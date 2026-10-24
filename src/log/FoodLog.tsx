@@ -78,6 +78,10 @@ export interface StepOffer {
   values: TargetValues
   message: string
   hold?: boolean
+  /** Stuck at the lowest safe level: things to check (T-083). */
+  checks?: string[]
+  /** An optional 2-week break at the burn level. */
+  breakValues?: TargetValues
 }
 
 function dayLabel(date: string, today: string): string {
@@ -207,6 +211,12 @@ export function FoodLog({
   const takeStep = async () => {
     if (!offer) return
     const saved = await targets!.save(offer.values, today, 'suggested')
+    setOffer(null)
+    setTarget(saved)
+  }
+  const takeBreak = async () => {
+    if (!offer?.breakValues) return
+    const saved = await targets!.save(offer.breakValues, today, 'suggested')
     setOffer(null)
     setTarget(saved)
   }
@@ -513,7 +523,26 @@ export function FoodLog({
           <span><strong>{week} of 7 days</strong> logged this week.</span>
         </p>
       )}
-      {offer && (
+      {offer?.checks && (
+        <section className="info stuck" role="status" aria-label="Weight not moving">
+          <p>{offer.message}</p>
+          <p>Try these first:</p>
+          <ul>
+            {offer.checks.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+          {offer.breakValues ? (
+            <>
+              <button className="link" onClick={() => void takeBreak()}>Take a 2-week break</button>{' '}
+              <button className="link" onClick={holdOk}>Not now</button>
+            </>
+          ) : (
+            <button className="link" onClick={holdOk}>OK</button>
+          )}
+        </section>
+      )}
+      {offer && !offer.checks && (
         <p className="info" role="status" aria-label="Next step">
           {offer.message}{' '}
           {offer.hold ? (

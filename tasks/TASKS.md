@@ -51,7 +51,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-018c | Food logging extras: barcode scan (free for everyone, Open Food Facts kept separate under the ODbL), batch-cooked weighing | Component tests for each |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
-| T-083 | Stuck at the calorie floor: a card with checks (log everything, walk more, then see a doctor) instead of a lower number; optional diet break of 1-2 weeks at maintenance after 8-12 weeks of cutting, accepted by the user | Engine tests |
 | T-100 | Optional reminders (log food, weigh in, workout day, coach reply), a switch for each and a quiet time; at most 1 message a day, sent at the time the person chose (T-147) | Engine, database and Edge Function tests |
 | T-102 | Optional second sign-in step with an authenticator app | RLS test; set-up component test |
 | T-082m | Optional readiness question before a session (4.14, later) | Engine tests |
@@ -78,6 +77,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-083 | Stuck at the calorie floor: a Food tab card with checks (log everything, weigh food, walk more, then a doctor) instead of a lower number; after 8 weeks of eating less, an optional 2-week break at the burn level, then an offer to go back. [Spec](../specs/T-083-stuck-at-floor.md) | `src/engine/floorStuck.test.ts` (4), `src/profile/cutHistory.test.ts` (3), `src/targets/floorCard.test.tsx` (2) |
 | T-136 | Build my own block: days a week, Grow or Keep for 11 muscles and one focus muscle; the focus gets an extra exercise and Grow more, kept muscles keep one exercise a week; reasons shown, choices saved with the plan. [Spec](../specs/T-136-build-my-own-block.md) | `src/training/buildBlock.test.ts` (5), `src/training/buildBlock.test.tsx` (2) |
 | T-135 | Ready-made workout plans: 16 plans with plain names on the Training tab, the best fit first marked "Best for you" with reasons (days, experience, kit, age); focus plans mark muscles Grow more; opens in the plan editor. [Spec](../specs/T-135-ready-made-plans.md) | `src/training/readyPlans.test.ts` (9), `src/training/readyPlans.test.tsx` (3) |
 | T-082l | 60-and-over defaults (at most 3 days, 8-12 reps and 2+ reps left on big lifts, smaller first sets, a balance or carry tip, longer rest) and rep range and rest defaults for everyone ([spec](../specs/T-082l-older-defaults.md)) | `src/training/olderDefaults.test.ts` (4), `src/training/olderDefaults.test.tsx` (2) |
