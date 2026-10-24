@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-24: T-135 ready-made workout plans
+- A "Ready-made plans" list on the Training tab with DK's 16 plans in basic English. Each has one plain line.
+- The best fit comes first, marked "Best for you", with its reasons. It uses days a week, experience, where you train and age.
+- Focus plans set their muscles to Grow more. Fit for Life uses gentle reps and a carry move.
+- "Use this plan" opens the plan editor. No database change.
+- Tests: `src/training/readyPlans.test.ts` (9), `src/training/readyPlans.test.tsx` (3).
+
 ## 2026-10-24: T-082l 60-and-over defaults, rep ranges and rest
 - `targetRir` takes `older`: from 60, big lifts keep 2 or more reps left. Age comes from the profile birth date.
 - The starter plan caps people 60 and over at 3 days, uses 8-12 reps on big lifts and beginner-size first sets, and suggests a balance or carry move.
