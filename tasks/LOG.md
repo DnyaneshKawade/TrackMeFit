@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-24: T-136 build my own block
+- A "Build my own block" button on the Training tab. It asks days, experience and where you train, then Grow or Keep for 11 muscles and one focus muscle.
+- The focus muscle gets an extra exercise on its days and "Grow more". Kept muscles keep one exercise a week.
+- The reasons say what changed. The choices save with the plan. No database change.
+- Tests: `src/training/buildBlock.test.ts` (5), `src/training/buildBlock.test.tsx` (2).
+
 ## 2026-10-24: T-135 ready-made workout plans
 - A "Ready-made plans" list on the Training tab with DK's 16 plans in basic English. Each has one plain line.
 - The best fit comes first, marked "Best for you", with its reasons. It uses days a week, experience, where you train and age.
