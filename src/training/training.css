@@ -88,8 +88,12 @@
 .plate-row .chip[aria-pressed='true'] { background: var(--p); color: var(--on-p); border-color: var(--p); }
 .plate-hint { font-size: 13px; margin: 4px 0 0; }
 .record { font-size: 14px; font-weight: 600; color: var(--pv); }
-.suggest-plan .reasons { padding-left: 18px; margin: 6px 0 12px; font-size: 14px; }
+.suggest-plan .reasons, .ready-plans .reasons { padding-left: 18px; margin: 6px 0 12px; font-size: 14px; }
 .suggest-day h4 { margin: 12px 0 4px; }
+.ready-plans .plan-card { display: block; }
+.ready-plans h3 { margin: 0 0 4px; }
+.ready-plans .badge { display: inline-block; margin: 0 0 4px; padding: 2px 10px; border-radius: 999px; background: var(--p); color: var(--on-p); font-size: 13px; font-weight: 600; }
+.ready-plans details { margin: 6px 0; }
 .warmups { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
 .warmups p { flex-basis: 100%; margin: 0; font-size: 13px; }
 .warmups .chip { padding: 6px 10px; font-size: 13px; }

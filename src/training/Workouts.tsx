@@ -11,6 +11,7 @@ import { ReviewView } from './ReviewView'
 import { SessionView } from './SessionView'
 import { SkipView } from './SkipView'
 import { SuggestPlan, type TrainingAnswers } from './SuggestPlan'
+import { ReadyPlans } from './ReadyPlans'
 import { SyncNote } from '../sync/SyncNote'
 import type { Plan, PlanDay, Session, SessionSummary, WorkoutStore } from './types'
 import { shiftDate } from '../log/types'
@@ -30,6 +31,7 @@ type View =
   | { kind: 'skip'; plan: Plan; day: PlanDay }
   | { kind: 'records' }
   | { kind: 'suggest' }
+  | { kind: 'ready' }
 
 /** How far back a past workout can be logged (T-126). */
 const PAST_DAYS = 365
@@ -258,6 +260,14 @@ export function Workouts({
     )
   }
 
+  if (view.kind === 'ready') {
+    return (
+      <main className="log">
+        <ReadyPlans answers={answers} age={age} onUse={(plan) => setView({ kind: 'plan', plan })} onClose={() => setView({ kind: 'home' })} />
+      </main>
+    )
+  }
+
   if (view.kind === 'records') {
     return (
       <main className="log">
@@ -384,6 +394,7 @@ export function Workouts({
         + New plan
       </button>
       <button className="add" onClick={() => setView({ kind: 'suggest' })}>Suggest a plan</button>
+      <button className="add" onClick={() => setView({ kind: 'ready' })}>Ready-made plans</button>
     </main>
   )
 }
