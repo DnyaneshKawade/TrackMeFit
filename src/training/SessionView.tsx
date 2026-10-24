@@ -132,6 +132,8 @@ export interface Block {
   beginner?: boolean
   /** Local date the block started, for once-a-block checks (T-082k). */
   startedOn?: string
+  /** 60 or over: big lifts keep 2 reps left and rest longer (T-082l). */
+  older?: boolean
 }
 
 export function SessionView({
@@ -335,8 +337,8 @@ export function SessionView({
                 onRemove={logged.has(exercise.id) ? undefined : () => hide(exercise.id, true)}
                 saveSetting={saveSetting}
                 copied={copied.get(exercise.id)}
-                onLogged={() => {
-                  const rest = restAfterSet(exercises, exercise.id)
+                onLogged={(set) => {
+                  const rest = restAfterSet(exercises, exercise.id, { failure: set.tag === 'failure', older: !!block?.older })
                   // In a superset, go straight to the next exercise; rest after the last.
                   setNow(rest === null ? exercises[i + 1].id : exercises.length > 1 ? exercises[0].id : null)
                   setRestEnds(rest === null ? null : Date.now() + rest * 1000)
@@ -475,7 +477,7 @@ function ExerciseLog({
   /** Sets copied from a past workout, to fill the boxes set by set (T-113). */
   copied?: Copied
   /** Starts the rest timer. */
-  onLogged: () => void
+  onLogged: (set: SetLog) => void
 }) {
   const deload = !!block && isDeloadWeek(block.week, block.hardWeeks)
   // Weights are saved in kg and shown in the person's unit (T-101).
@@ -504,7 +506,7 @@ function ExerciseLog({
   const light = (h: PastSession[] | null) =>
     deload && plan ? lightWeek({ sets: plan.sets, load: lightLoad, beginner: !!block?.beginner, lastWeightKg: lastWorking(h)?.weightKg ?? null }) : null
   // Reps left to aim for; 2 when the session follows no plan (T-082b).
-  const aim = light(history)?.rir ?? (block ? targetRir(block.week, block.hardWeeks, exercise.isolation) : 2)
+  const aim = light(history)?.rir ?? (block ? targetRir(block.week, block.hardWeeks, exercise.isolation, false, block.older) : 2)
   // No plateau advice or weight increases in a deload week.
   const advise = (h: PastSession[]) => {
     if (deload) return { next: null, plateau: null }
@@ -648,7 +650,7 @@ function ExerciseLog({
       setTag(null)
       setNote(null)
       setMini('')
-      onLogged()
+      onLogged(saved)
     } catch {
       setError('Couldn’t save the set. Check your connection and try again.')
     } finally {
@@ -723,7 +725,7 @@ function ExerciseLog({
       {block && !deload && (
         <p className="muted">
           {(() => {
-            const rir = targetRir(block.week, block.hardWeeks, exercise.isolation)
+            const rir = targetRir(block.week, block.hardWeeks, exercise.isolation, false, block.older)
             return rir === 0 ? 'Last hard week: take the final set close to failure.' : `Stop each set about ${rir} rep${rir > 1 ? 's' : ''} short of failure.`
           })()}
         </p>

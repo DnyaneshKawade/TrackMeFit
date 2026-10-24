@@ -13,6 +13,8 @@ export interface TrainingAnswers {
   trainingDays: number | null
   experience: Experience | null
   equipment: Where | null
+  /** yyyy-mm-dd, for the 60-and-over defaults (T-082l). */
+  birthDate?: string | null
 }
 
 const DAYS: [number, string][] = [2, 3, 4, 5, 6].map((n) => [n, String(n)])
@@ -40,7 +42,7 @@ function Choice<T extends string | number>({ label, options, value, onChange }: 
   )
 }
 
-export function SuggestPlan({ answers, onUse, onClose }: { answers?: TrainingAnswers; onUse: (plan: Plan) => void; onClose: () => void }) {
+export function SuggestPlan({ answers, age, onUse, onClose }: { answers?: TrainingAnswers; age?: number | null; onUse: (plan: Plan) => void; onClose: () => void }) {
   const asked = answers?.trainingDays ?? 3
   // An answer of 0, 1 or 7 shows as the nearest choice; the plan says why.
   const start = Math.min(6, Math.max(2, asked))
@@ -49,7 +51,7 @@ export function SuggestPlan({ answers, onUse, onClose }: { answers?: TrainingAns
     experience: answers?.experience ?? 'beginner',
     where: answers?.equipment ?? 'gym',
   })
-  const { plan, reasons } = useMemo(() => suggestPlan({ ...choices, days: choices.days === start ? asked : choices.days }), [choices, start, asked])
+  const { plan, reasons } = useMemo(() => suggestPlan({ ...choices, days: choices.days === start ? asked : choices.days, age }), [choices, start, asked, age])
 
   return (
     <section className="sheet suggest-plan" aria-label="Suggested plan">

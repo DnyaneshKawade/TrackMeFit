@@ -202,13 +202,18 @@ export function distributeSets(weeklySets: number, sessions: number, cap = MAX_S
 
 /** Target reps in reserve for a week of the block. Most sets stop 1-2 short of
  * failure; only safe isolation exercises reach failure in the last hard week. */
-export function targetRir(week: number, hardWeeks: number, isolation: boolean, deload = false): number {
+export function targetRir(week: number, hardWeeks: number, isolation: boolean, deload = false, older = false): number {
   if (deload) return 4
   const ramp = [3, 2, 1, 1]
   const idx = Math.round(((week - 1) / Math.max(1, hardWeeks - 1)) * (ramp.length - 1))
   const rir = ramp[Math.min(ramp.length - 1, Math.max(0, idx))]
+  if (older && !isolation) return Math.max(OLDER_RIR, rir)
   return isolation && week >= hardWeeks ? 0 : rir
 }
+
+/** From this age, big lifts keep 2 or more reps left (T-082l; Fragala 2019). */
+export const OLDER_AGE = 60
+export const OLDER_RIR = 2
 
 /** Estimated one-rep max from a set, counting reps left in the tank (Epley). */
 export function estimatedOneRepMax(weight: number, reps: number, rir = 0): number {

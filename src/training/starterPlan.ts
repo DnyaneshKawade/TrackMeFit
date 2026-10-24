@@ -3,7 +3,7 @@
 // low starting sets that the weekly review raises. Pure function, no I/O.
 // Nothing is saved: the person edits and saves it like any plan.
 
-import { distributeSets, startingSets, type Experience, type Muscle } from '../engine/training'
+import { distributeSets, OLDER_AGE, startingSets, type Experience, type Muscle } from '../engine/training'
 import { exerciseById, type Equipment as Kit } from './exercises'
 import type { Plan, PlanDay } from './types'
 
@@ -13,6 +13,8 @@ export interface StarterChoices {
   days: number
   experience: Experience
   where: Where
+  /** Whole years; 60 and over gets gentler defaults (T-082l). */
+  age?: number | null
 }
 
 export interface StarterPlan {
@@ -93,11 +95,31 @@ const MIN_SETS = 2
 
 const NEED_BAR = new Set(['pull-up', 'dips', 'hanging-leg-raise'])
 const MAX_SETS = 4
+/** From 60, 2 or 3 workouts a week (T-082l; Borde 2015). */
+const OLDER_MAX_DAYS = 3
+
+/** Big lifts that suit lower reps (T-082l, 4.13). */
+const BIG_LIFTS = new Set(['bench-press', 'incline-bench-press', 'back-squat', 'front-squat', 'deadlift', 'romanian-deadlift', 'barbell-row', 'overhead-press', 'leg-press', 'hack-squat'])
+/** Muscles that suit high reps. */
+const HIGH_REPS = new Set<Muscle>(['calves', 'forearms', 'abs'])
+
+/** Starting rep range: big lifts 6-10, other compounds 8-12, one-joint
+ * moves 10-15, calves, forearms and abs 10-20. Beginners and people 60 and
+ * over do big lifts at 8-12. */
+export function repRange(e: { id: string; primary: Muscle; isolation: boolean }, gentle = false): [number, number] {
+  if (HIGH_REPS.has(e.primary)) return [10, 20]
+  if (e.isolation) return [10, 15]
+  return BIG_LIFTS.has(e.id) && !gentle ? [6, 10] : [8, 12]
+}
 
 export function suggestPlan(c: StarterChoices): StarterPlan {
   const reasons: string[] = []
+  const older = !!c.age && c.age >= OLDER_AGE
   let days = c.days
-  if (days < 2) {
+  if (older && days > OLDER_MAX_DAYS) {
+    days = OLDER_MAX_DAYS
+    reasons.push('This plan has 3 workouts a week. At 60 and over, rest days help you recover.')
+  } else if (days < 2) {
     days = 2
     reasons.push('This plan has 2 workouts a week. That is the fewest that build muscle.')
   } else if (days > 6) {
@@ -133,7 +155,7 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
       slotsOf.set(m, (slotsOf.get(m) ?? 0) + 1)
     }
   const setsLeft = new Map<Muscle, number[]>()
-  for (const [m, n] of slotsOf) setsLeft.set(m, distributeSets(startingSets(m, c.experience), Math.max(n, 2)))
+  for (const [m, n] of slotsOf) setsLeft.set(m, distributeSets(startingSets(m, older ? 'beginner' : c.experience), Math.max(n, 2)))
 
   const beginner = c.experience === 'beginner'
   const planDays: PlanDay[] = picked.map((ids, i) => ({
@@ -142,7 +164,7 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
     exercises: ids.map((id) => {
       const e = exerciseById.get(id)!
       const sets = Math.min(MAX_SETS, Math.max(MIN_SETS, setsLeft.get(e.primary)!.shift() ?? MIN_SETS))
-      const [repMin, repMax] = e.isolation ? [10, 15] : beginner ? [8, 12] : [6, 10]
+      const [repMin, repMax] = repRange(e, beginner || older)
       return { exerciseId: id, sets, repMin, repMax }
     }),
   }))
@@ -150,6 +172,12 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
   reasons.push(
     beginner ? 'You are new to lifting, so sets start low. The weekly review adds sets when you recover well.' : 'Sets start low. The weekly review adds sets when you recover well.',
   )
+  if (older)
+    reasons.push(
+      'At 60 and over, big lifts use 8 to 12 reps.',
+      'Stop them at least 2 reps short of failure.',
+      'Add a balance or carry move too, like a farmer’s walk.',
+    )
   if (c.where === 'home') reasons.push('It uses dumbbells and body weight, for training at home.')
   if (c.where === 'none') reasons.push('It uses body weight only.')
   if (c.where !== 'gym' && picked.some((ids) => ids.some((id) => NEED_BAR.has(id)))) reasons.push('Some exercises need a bar, like pull-ups. Swap them if you have none.')
