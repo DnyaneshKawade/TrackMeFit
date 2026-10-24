@@ -22,6 +22,7 @@ import { readLightLoad, saveLightLoad } from './lightLoad'
 import { ShareWorkout } from './ShareWorkout'
 import { FeedbackSheet } from './FeedbackSheet'
 import { FinishView } from './FinishView'
+import { repOutCheck, repOutDue } from '../engine/repOut'
 import { buzzForWin } from '../settings/motion'
 import { deloadAdvice, isDeloadWeek, weekLabel } from './progression'
 import { formatRest, REST_STEP, restAfterSet, restLeft, supersetGroups } from './restTimer'
@@ -129,6 +130,8 @@ export interface Block {
   week: number
   hardWeeks: number
   beginner?: boolean
+  /** Local date the block started, for once-a-block checks (T-082k). */
+  startedOn?: string
 }
 
 export function SessionView({
@@ -302,6 +305,7 @@ export function SessionView({
                 block={block}
                 lightLoad={lightLoad}
                 warm={ids.slice(0, ids.indexOf(exercise.id)).some((id) => exerciseById.get(id)?.primary === exercise.primary)}
+                firstIsolation={ids.find((id) => { const e = exerciseById.get(id); return e?.primary === exercise.primary && e.isolation }) === exercise.id}
                 weekly={weekly?.[exercise.primary]}
                 askHealed={
                   // At the muscle's first exercise, before any of its sets (T-082g).
@@ -428,6 +432,7 @@ function ExerciseLog({
   block,
   lightLoad = 'week1',
   warm,
+  firstIsolation,
   weekly,
   askHealed,
   others,
@@ -449,6 +454,8 @@ function ExerciseLog({
   lightLoad?: LightLoad
   /** An earlier exercise today trains the same muscle (T-082c). */
   warm?: boolean
+  /** The first one-joint move for its muscle today (T-082k). */
+  firstIsolation?: boolean
   /** Sets a week for this exercise's muscle, and today's exercises (T-082e). */
   weekly?: number
   /** Asks how the muscle healed since last time; absent when not to ask (T-082g). */
@@ -571,6 +578,29 @@ function ExerciseLog({
 
   const { pending } = useSync(store.sync)
   const done = session.sets.filter((s) => s.exerciseId === exercise.id).sort((a, b) => a.setIndex - b.setIndex)
+  // Once a block, the last set goes all out to check reps left (T-082k).
+  const repOut =
+    !!block &&
+    !!plan &&
+    history !== null &&
+    repOutDue({
+      week: block.week,
+      deload,
+      isolation: exercise.isolation,
+      firstForMuscle: !!firstIsolation,
+      doneThisBlock: history.some((h) => (!block.startedOn || h.performedOn >= block.startedOn) && h.sets.some((x) => x.tag === 'failure')),
+    })
+  const doneWorking = done.filter((s) => s.tag !== 'warmup')
+  const outSet = repOut ? doneWorking.find((s) => s.tag === 'failure') : undefined
+  const outBefore = outSet ? doneWorking[doneWorking.indexOf(outSet) - 1] : undefined
+  const outResult = outSet && outBefore ? repOutCheck({ repsOut: outSet.reps, repsBefore: outBefore.reps, rirBefore: outBefore.rir ?? aim }) : null
+  const outNow = !!(repOut && !outSet && plan && doneWorking.length >= plan.sets - 1)
+  // The all-out set is marked "to failure", with no reps left.
+  useEffect(() => {
+    if (!outNow) return
+    setTag((t) => t ?? 'failure')
+    setRir('0')
+  }, [outNow])
   // Warm-ups build to the suggested weight, or last time's first working set (T-082c).
   const lastSet = history ? workingSets(history[0]?.sets ?? [])[0] : undefined
   const working = suggestion ? { weight: suggestion.weight, reps: suggestion.targetReps } : lastSet ? { weight: lastSet.weightKg, reps: lastSet.reps } : null
@@ -698,6 +728,13 @@ function ExerciseLog({
           })()}
         </p>
       )}
+      {outNow && (
+        <p className="suggest rep-out">
+          Last set: do as many good reps as you can. <span className="muted">This checks your reps left.</span>{' '}
+          {tag !== 'failure' && <button className="link" onClick={() => setTag('failure')}>Mark it to failure</button>}
+        </p>
+      )}
+      {outResult && <p className="suggest" role="status">{outResult.why}</p>}
       {suggestion && (
         <p className="suggest">
           Try {weightText(suggestion.weight, unit)}{exercise.assisted ? ' help' : ''} × {suggestion.targetReps}. <span className="muted">{suggestion.why}</span>

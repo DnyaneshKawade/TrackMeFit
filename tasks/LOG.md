@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-24: T-082k reps left check
+- New pure engine `src/engine/repOut.ts`: when the check is due, and how the all-out set compares with the guess.
+- The workout asks for an all-out last set on the first one-joint move per muscle, once a block, from week 2. It marks the set "to failure" with 0 reps left.
+- `suggestNext` ignores reps left on "to failure" sets, so the all-out set does not hold the weight next time.
+- Spec: `specs/T-082k-reps-left-check.md`. Tests: `src/engine/repOut.test.ts` (2), `src/training/repOut.test.tsx` (3).
+
 ## 2026-10-22: T-082j beginner start
 - `nextLoad` takes `linear`: a beginner's big lift adds one weight step when every set reaches the range with 2+ reps left.
 - `beginnerLinear` keeps it for 8 weeks from the lift's first workout. A double miss ends it, with a reason.
