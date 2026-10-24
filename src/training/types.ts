@@ -251,6 +251,7 @@ export function suggestNext(
     if (h.sets.some((s) => s.reps < repRange[0])) missStreak++
     else break
   }
+  // An all-out set says nothing about the reps left aimed for (T-082k).
   const first = history[history.length - 1]
   const linear =
     !!beginner &&
@@ -259,5 +260,5 @@ export function suggestNext(
       daysSinceFirst: beginner.complete && today ? daysBetween(first.performedOn, today) : null,
       misses: history.map((h) => h.sets.some((s) => s.reps < repRange[0])),
     })
-  return nextLoad({ weight: top, repsDone, repRange, increment: exercise.increment, missStreak, rirDone: topSets.map((s) => s.rir), targetRir, linear })
+  return nextLoad({ weight: top, repsDone, repRange, increment: exercise.increment, missStreak, rirDone: topSets.map((s) => (s.tag === 'failure' ? null : s.rir)), targetRir, linear })
 }
