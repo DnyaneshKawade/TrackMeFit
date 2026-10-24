@@ -61,6 +61,7 @@ import type { ClientStores } from './coach/ClientView'
 import { memoryPhotoStore, supabasePhotoStore, type PhotoStore } from './progress/photoStore'
 import type { DataStore } from './account/data'
 import { memoryFamilyStore, supabaseFamilyStore, type FamilyStore } from './family/family'
+import { SecondStepGate, type TwoStepProps } from './auth/SecondStep'
 
 // The bundled food list, downloaded only when the database can't answer.
 const loadBundledFoods = (): Promise<FoodFinder> => import('./food/catalogueData').then((m) => localFinder(m.searchIndex))
@@ -236,6 +237,19 @@ export function AppShell({
   const [details, setDetails] = useState<{ weightKg: number | null } | null>(null)
   // Set after a "Forgot password" link, until a new password is saved (T-085).
   const [recovering, setRecovering] = useState(false)
+  // Two-step sign-in on the Account page (T-102).
+  const twoStep = useMemo<TwoStepProps | null>(
+    () =>
+      auth?.secondStep && auth.setUpSecondStep && auth.verifySecondStep && auth.turnOffSecondStep
+        ? {
+            state: auth.secondStep.bind(auth),
+            setUp: auth.setUpSecondStep.bind(auth),
+            verify: auth.verifySecondStep.bind(auth),
+            turnOff: auth.turnOffSecondStep.bind(auth),
+          }
+        : null,
+    [auth],
+  )
 
   useEffect(() => {
     setProfile(undefined)
@@ -445,6 +459,7 @@ export function AppShell({
               changeEmail: auth.changeEmail?.bind(auth),
               sendPasswordCode: auth.sendPasswordCode?.bind(auth),
               addPassword: auth.addPassword?.bind(auth),
+              twoStep: twoStep ?? undefined,
             }}
             onDetails={
               canEditDetails
@@ -602,6 +617,7 @@ export default function App() {
     return finder ? () => Promise.resolve(finder) : loadBundledFoods
   }, [sb])
   return (
+    <SecondStepGate auth={auth}>
     <AppShell
       auth={auth}
       logStoreFor={(a) => offlineLogStore(supabaseLogStore(sb!, a.id), { storage: browserStorage, accountId: a.id })}
@@ -636,5 +652,6 @@ export default function App() {
       dataFor={(a) => () => import('./account/data').then((m) => m.supabaseDataStore(sb!, a.id))}
       familyFor={() => supabaseFamilyStore(sb!)}
     />
+    </SecondStepGate>
   )
 }

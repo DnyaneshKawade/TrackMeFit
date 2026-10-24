@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-24: T-102 optional two-step sign-in
+- The Account page can turn on two-step sign-in with a code app. Turning it on or off needs a code.
+- With it on, sign-in asks for the code before the app opens.
+- Migration `20261201000000_two_step_sign_in.sql` adds a restrictive policy to every table with row-level security and to photos. Without the code, no data can be read or changed.
+- Tests: `src/db/twoStep.test.ts` (4), `src/auth/secondStep.test.tsx` (4).
+
 ## 2026-10-24: T-083 stuck at the calorie floor
 - When the goal level is the lowest safe calories and weight barely moves for 2 weeks, the Food tab shows checks instead of a lower number.
 - After 8 weeks of eating less, it also offers a 2-week break at the calories you burn. After the break, it offers to go back.

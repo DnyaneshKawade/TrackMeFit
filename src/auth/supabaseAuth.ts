@@ -29,7 +29,42 @@ export function createSupabaseAuth(sb: SupabaseClient): AuthService {
     }
   }
 
+  const verifiedCodeApp = async () => {
+    const { data } = await sb.auth.mfa.listFactors()
+    const id = data?.totp.find((f) => f.status === 'verified')?.id
+    if (!id) throw new Error('no factor')
+    return id
+  }
+  const checkCode = async (factorId: string, code: string) => {
+    const { error } = await sb.auth.mfa.challengeAndVerify({ factorId, code: code.replace(/\D/g, '') })
+    if (error) throw error
+  }
+
   return {
+    async secondStep() {
+      const { data } = await sb.auth.mfa.getAuthenticatorAssuranceLevel()
+      if (data?.currentLevel === 'aal2') return 'on'
+      return data?.nextLevel === 'aal2' ? 'needs code' : 'off'
+    },
+    async setUpSecondStep() {
+      // A half-done set-up from before blocks a new one, so it goes first.
+      const { data: list } = await sb.auth.mfa.listFactors()
+      for (const f of list?.all ?? []) if (f.status === 'unverified') await sb.auth.mfa.unenroll({ factorId: f.id })
+      const { data, error } = await sb.auth.mfa.enroll({ factorType: 'totp', friendlyName: 'Track Me Fit' })
+      if (error) throw error
+      return { factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret }
+    },
+    async verifySecondStep(code, factorId) {
+      await checkCode(factorId ?? (await verifiedCodeApp()), code)
+    },
+    async turnOffSecondStep(code) {
+      const id = await verifiedCodeApp()
+      await checkCode(id, code)
+      const { error } = await sb.auth.mfa.unenroll({ factorId: id })
+      if (error) throw error
+      // A fresh token drops the two-step mark from this sign-in.
+      await sb.auth.refreshSession()
+    },
     async signUp({ email, password, name, role }) {
       const { data, error } = await sb.auth.signUp({
         email: email.trim(),

@@ -13,3 +13,5 @@
 .account .security dd { margin: 0; overflow-wrap: anywhere; }
 .account .range { display: flex; flex-wrap: wrap; gap: 6px; }
 .account .chip[aria-pressed='true'] { background: var(--p); color: var(--on-p); border-color: var(--p); }
+.two-step .qr { display: block; margin: 8px 0; background: #fff; border-radius: 8px; }
+.two-step h4 { margin: 12px 0 4px; }

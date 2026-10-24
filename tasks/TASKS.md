@@ -52,7 +52,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-100 | Optional reminders (log food, weigh in, workout day, coach reply), a switch for each and a quiet time; at most 1 message a day, sent at the time the person chose (T-147) | Engine, database and Edge Function tests |
-| T-102 | Optional second sign-in step with an authenticator app | RLS test; set-up component test |
 | T-082m | Optional readiness question before a session (4.14, later) | Engine tests |
 | T-080 | A coach makes a new exercise while editing a client's plan, saved so the client can see it (needs a database change: today a coach's own exercises are private to the coach) | RLS test; component test on the client page |
 | T-042b | Admin phase 2, food and content (after T-038): food editor, review queue for user-submitted foods, wrong-food reports, searches that found nothing, exercise library and popular own exercises | Approved foods public with reviewer recorded; rejected stay private |
@@ -77,6 +76,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-102 | Optional two-step sign-in with a code app: on or off on the Account page, a code screen after sign-in, and a restrictive database policy so a sign-in without the code sees none of the person's data. [Spec](../specs/T-102-two-step-sign-in.md) | `src/db/twoStep.test.ts` (4), `src/auth/secondStep.test.tsx` (4) |
 | T-083 | Stuck at the calorie floor: a Food tab card with checks (log everything, weigh food, walk more, then a doctor) instead of a lower number; after 8 weeks of eating less, an optional 2-week break at the burn level, then an offer to go back. [Spec](../specs/T-083-stuck-at-floor.md) | `src/engine/floorStuck.test.ts` (4), `src/profile/cutHistory.test.ts` (3), `src/targets/floorCard.test.tsx` (2) |
 | T-136 | Build my own block: days a week, Grow or Keep for 11 muscles and one focus muscle; the focus gets an extra exercise and Grow more, kept muscles keep one exercise a week; reasons shown, choices saved with the plan. [Spec](../specs/T-136-build-my-own-block.md) | `src/training/buildBlock.test.ts` (5), `src/training/buildBlock.test.tsx` (2) |
 | T-135 | Ready-made workout plans: 16 plans with plain names on the Training tab, the best fit first marked "Best for you" with reasons (days, experience, kit, age); focus plans mark muscles Grow more; opens in the plan editor. [Spec](../specs/T-135-ready-made-plans.md) | `src/training/readyPlans.test.ts` (9), `src/training/readyPlans.test.tsx` (3) |

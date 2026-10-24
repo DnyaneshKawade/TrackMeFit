@@ -16,6 +16,17 @@ export interface Account {
 
 export type Unsubscribe = () => void
 
+/** Two-step sign-in (T-102): on, set up but this sign-in still needs a
+ * code, or not set up. */
+export type SecondStepState = 'on' | 'needs code' | 'off'
+
+/** A code app being linked: the picture to scan and the key to type. */
+export interface NewCodeApp {
+  factorId: string
+  qr: string
+  secret: string
+}
+
 export interface AuthService {
   signUp(input: { email: string; password: string; name: string; role: Role }): Promise<{ needsEmailConfirm: boolean }>
   signIn(email: string, password: string): Promise<void>
@@ -36,6 +47,13 @@ export interface AuthService {
   sendPasswordCode?(): Promise<void>
   /** Adds a password with the emailed code (T-091b). */
   addPassword?(code: string, password: string): Promise<void>
+  /** Two-step sign-in with a code app (T-102). */
+  secondStep?(): Promise<SecondStepState>
+  setUpSecondStep?(): Promise<NewCodeApp>
+  /** Checks a code; with a new code app's id, that also turns it on. */
+  verifySecondStep?(code: string, factorId?: string): Promise<void>
+  /** Checks a code, then removes the code app. */
+  turnOffSecondStep?(code: string): Promise<void>
   /** Signs out this device only, or every device with 'all' (T-090). */
   signOut(where?: 'all'): Promise<void>
   current(): Promise<Account | null>
@@ -45,6 +63,7 @@ export interface AuthService {
 /** Turns errors from the sign-in service into plain words. */
 export function friendlyAuthError(e: unknown): string {
   const msg = e instanceof Error ? e.message : String(e)
+  if (/invalid totp|mfa_verification_failed|code .*(invalid|expired)/i.test(msg)) return 'This code is wrong. Type the newest code from your app.'
   if (/old password wrong/i.test(msg)) return 'Your old password is wrong.'
   if (/nonce|reauthentication/i.test(msg)) return 'This code is wrong or too old. Ask for a new one.'
   if (/invalid login credentials/i.test(msg)) return 'Email or password is wrong.'

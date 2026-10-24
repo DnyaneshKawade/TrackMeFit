@@ -5,6 +5,8 @@
 import { useState } from 'react'
 import { friendlyAuthError } from '../auth/types'
 import { checkEmail, checkPassword } from '../auth/validate'
+import type { TwoStepProps } from '../auth/SecondStep'
+import { TwoStepSection } from './TwoStep'
 
 export interface SecurityProps {
   email: string
@@ -13,6 +15,8 @@ export interface SecurityProps {
   changeEmail?: (email: string) => Promise<void>
   sendPasswordCode?: () => Promise<void>
   addPassword?: (code: string, password: string) => Promise<void>
+  /** Two-step sign-in with a code app (T-102). */
+  twoStep?: TwoStepProps
 }
 
 function ChangePassword({ save, onDone }: { save: (o: string, n: string) => Promise<void>; onDone: (note: string) => void }) {
@@ -170,7 +174,7 @@ function AddPassword({ email, send, save, onDone }: {
   )
 }
 
-export function Security({ email, signInWith, changePassword, changeEmail, sendPasswordCode, addPassword }: SecurityProps) {
+export function Security({ email, signInWith, changePassword, changeEmail, sendPasswordCode, addPassword, twoStep }: SecurityProps) {
   const [open, setOpen] = useState<'password' | 'email' | 'add' | null>(null)
   const [note, setNote] = useState('')
   const done = (n: string) => {
@@ -208,6 +212,7 @@ export function Security({ email, signInWith, changePassword, changeEmail, sendP
           )}
         </span>
       )}
+      {twoStep && <TwoStepSection twoStep={twoStep} />}
     </section>
   )
 }

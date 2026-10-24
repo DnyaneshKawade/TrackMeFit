@@ -90,6 +90,7 @@ Never skip or disable a test to get CI green.
 - No secrets in the repo; the repo is public. Only `VITE_` public values in the app.
 - Security headers on every response (`vercel.json`): no MIME sniffing, no framing, strict referrer, camera only for this site.
 - Dependency audit in CI blocks high and critical issues in app dependencies; Dependabot opens weekly update PRs.
+- Every new table with row-level security also gets the restrictive "two-step sign-in" policy from `20261201000000_two_step_sign_in.sql` (T-102); `src/db/twoStep.test.ts` fails without it.
 - Health data follows India's DPDP Act: consent, export, delete. See the admin plan.
 - A content security policy is still to do (T-052), after checking every place Supabase and Google sign-in load from.
 
