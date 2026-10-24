@@ -30,7 +30,7 @@ type View =
   | { kind: 'start' }
   | { kind: 'skip'; plan: Plan; day: PlanDay }
   | { kind: 'records' }
-  | { kind: 'suggest' }
+  | { kind: 'suggest'; build?: boolean }
   | { kind: 'ready' }
 
 /** How far back a past workout can be logged (T-126). */
@@ -255,7 +255,7 @@ export function Workouts({
   if (view.kind === 'suggest') {
     return (
       <main className="log">
-        <SuggestPlan answers={answers} age={age} onUse={(plan) => setView({ kind: 'plan', plan })} onClose={() => setView({ kind: 'home' })} />
+        <SuggestPlan answers={answers} age={age} build={view.build} onUse={(plan) => setView({ kind: 'plan', plan })} onClose={() => setView({ kind: 'home' })} />
       </main>
     )
   }
@@ -395,6 +395,7 @@ export function Workouts({
       </button>
       <button className="add" onClick={() => setView({ kind: 'suggest' })}>Suggest a plan</button>
       <button className="add" onClick={() => setView({ kind: 'ready' })}>Ready-made plans</button>
+      <button className="add" onClick={() => setView({ kind: 'suggest', build: true })}>Build my own block</button>
     </main>
   )
 }

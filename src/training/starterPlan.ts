@@ -3,8 +3,9 @@
 // low starting sets that the weekly review raises. Pure function, no I/O.
 // Nothing is saved: the person edits and saves it like any plan.
 
-import { distributeSets, OLDER_AGE, startingSets, type Experience, type Muscle } from '../engine/training'
-import { exerciseById, type Equipment as Kit } from './exercises'
+import { distributeSets, OLDER_AGE, startingSets, type Experience, type Muscle, type Priority } from '../engine/training'
+import { exerciseById, MUSCLE_NAMES, type Equipment as Kit } from './exercises'
+import { plainPriorities } from './priority'
 import type { Plan, PlanDay } from './types'
 
 export type Where = 'gym' | 'home' | 'none'
@@ -15,6 +16,9 @@ export interface StarterChoices {
   where: Where
   /** Whole years; 60 and over gets gentler defaults (T-082l). */
   age?: number | null
+  /** "Build my own block" (T-136): muscles to grow or keep, and one focus. */
+  priorities?: Partial<Record<Muscle, Priority>>
+  focus?: Muscle | null
 }
 
 export interface StarterPlan {
@@ -46,9 +50,22 @@ const SLOTS = {
   triceps: ['overhead-triceps-extension', 'triceps-pushdown', 'db-overhead-extension', 'bench-dip'],
   calves: ['standing-calf-raise', 'seated-calf-raise', 'single-leg-calf-raise'],
   abs: ['cable-crunch', 'hanging-leg-raise', 'ab-wheel'],
+  glutes: ['hip-thrust', 'db-hip-thrust', 'glute-bridge'],
 } satisfies Record<string, string[]>
 
 type Slot = keyof typeof SLOTS
+
+/** Muscles a person can grow, keep or focus on when building a block (T-136). */
+export const BUILD_MUSCLES = ['chest', 'back', 'sideDelts', 'rearDelts', 'biceps', 'triceps', 'quads', 'hamstrings', 'glutes', 'calves', 'abs'] as const
+export type BuildMuscle = (typeof BUILD_MUSCLES)[number]
+
+/** The extra exercise a focus muscle gets on its days. */
+const FOCUS_SLOT: Record<BuildMuscle, Slot> = {
+  chest: 'chestFly', back: 'row', sideDelts: 'lateral', rearDelts: 'rearDelt', biceps: 'biceps', triceps: 'triceps',
+  quads: 'quadIso', hamstrings: 'legCurl', glutes: 'glutes', calves: 'calves', abs: 'abs',
+}
+/** A kept muscle loses its extra exercises, but a day keeps at least this many. */
+const KEEP_DAY_LEAST = 3
 /** A slot and which choice to use: 0 for the "A" day, 1 for the "B" day. */
 type Pick = [Slot, 0 | 1]
 
@@ -146,6 +163,36 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
     return [...used]
   })
 
+  const priorities = plainPriorities({ ...c.priorities, ...(c.focus && { [c.focus]: 'more' as const }) })
+  const primary = (id: string) => exerciseById.get(id)!.primary
+
+  // A focus muscle gets one more exercise on each day that trains it, or on
+  // leg days for glutes, or on every day.
+  const focusSlot = c.focus && FOCUS_SLOT[c.focus as BuildMuscle]
+  if (c.focus && focusSlot) {
+    const m = c.focus
+    const target = [m, 'quads'].map((t) => picked.filter((ids) => ids.some((id) => primary(id) === t))).find((d) => d.length) ?? picked
+    const options = SLOTS[focusSlot].filter(allowed)
+    for (const ids of target) {
+      const id = options.find((x) => !ids.includes(x))
+      if (id) ids.push(id)
+    }
+    reasons.push(`${MUSCLE_NAMES[m]} is your focus. It gets an extra exercise and more sets.`)
+  }
+
+  // A kept muscle keeps only its first exercise of the week.
+  const kept = (Object.keys(priorities) as Muscle[]).filter((m) => priorities[m] === 'keep')
+  for (const m of kept) {
+    let seen = false
+    for (const ids of picked)
+      for (let i = 0; i < ids.length; i++) {
+        if (primary(ids[i]) !== m) continue
+        if (!seen) seen = true
+        else if (ids.length > KEEP_DAY_LEAST) ids.splice(i--, 1)
+      }
+  }
+  if (kept.length) reasons.push(`On Keep: ${kept.map((m) => MUSCLE_NAMES[m]).join(', ')}. They get fewer sets, enough to hold the muscle.`)
+
   // Weekly sets per muscle, spread over the exercises that train it. A muscle
   // with one exercise a week gets half, as if it were trained twice.
   const slotsOf = new Map<Muscle, number>()
@@ -155,7 +202,7 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
       slotsOf.set(m, (slotsOf.get(m) ?? 0) + 1)
     }
   const setsLeft = new Map<Muscle, number[]>()
-  for (const [m, n] of slotsOf) setsLeft.set(m, distributeSets(startingSets(m, older ? 'beginner' : c.experience), Math.max(n, 2)))
+  for (const [m, n] of slotsOf) setsLeft.set(m, distributeSets(startingSets(m, older ? 'beginner' : c.experience, priorities[m]), Math.max(n, 2)))
 
   const beginner = c.experience === 'beginner'
   const planDays: PlanDay[] = picked.map((ids, i) => ({
@@ -185,5 +232,7 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
     reasons.push('Some moves work the muscle when it is stretched. That may help it grow a bit more.')
   reasons.push('Change any exercise, set or day before you save.')
 
-  return { plan: { name: split.name, days: planDays, hardWeeks: 4 }, reasons }
+  const plan: Plan = { name: split.name, days: planDays, hardWeeks: 4 }
+  if (Object.keys(priorities).length) plan.priorities = priorities
+  return { plan, reasons }
 }
