@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-24: T-083 stuck at the calorie floor
+- When the goal level is the lowest safe calories and weight barely moves for 2 weeks, the Food tab shows checks instead of a lower number.
+- After 8 weeks of eating less, it also offers a 2-week break at the calories you burn. After the break, it offers to go back.
+- Uses the stored target history. No database change.
+- Tests: `src/engine/floorStuck.test.ts` (4), `src/profile/cutHistory.test.ts` (3), `src/targets/floorCard.test.tsx` (2).
+
 ## 2026-10-24: T-136 build my own block
 - A "Build my own block" button on the Training tab. It asks days, experience and where you train, then Grow or Keep for 11 muscles and one focus muscle.
 - The focus muscle gets an extra exercise on its days and "Grow more". Kept muscles keep one exercise a week.

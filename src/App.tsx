@@ -224,10 +224,11 @@ export function AppShell({
             const entries = (await store?.listRange?.(shiftDate(today, -LEARN_DAYS), today).catch(() => [])) ?? []
             const dayKcal = new Map<string, number>()
             for (const e of entries) dayKcal.set(e.loggedOn, (dayKcal.get(e.loggedOn) ?? 0) + e.kcal)
-            return next(profile, weightKg, target, today, account.id, { weighIns, dayKcal })
+            const history = (await targets?.history().catch(() => [])) ?? []
+            return next(profile, weightKg, target, today, account.id, { weighIns, dayKcal, history })
           }
         : undefined,
-    [profile, progress, store, account],
+    [profile, progress, store, account, targets],
   )
   // Set while the person changes their sign-up answers (T-070), from the
   // "Your details" page (T-084), which stays open while `details` is set.

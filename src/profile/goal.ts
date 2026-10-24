@@ -343,6 +343,10 @@ export interface NextStep {
   message: string
   /** Stay at this level for now: the person only taps OK. */
   hold: boolean
+  /** Stuck at the lowest safe level: things to check (T-083). */
+  checks?: string[]
+  /** Stuck after weeks of eating less: an optional 2-week break. */
+  breakValues?: Macros
 }
 
 /** Weight and food the weekly check looks at (T-067d). */
@@ -350,6 +354,21 @@ export interface CheckData {
   weighIns: WeighIn[]
   /** Calories logged on each day with food logged. */
   dayKcal: Map<string, number>
+  /** Every target the person has had, oldest first, for diet breaks (T-083). */
+  history?: DietTarget[]
+}
+
+/** The suggested target before the current one, and days since calories
+ * first went below the burn without a break in between (T-083). */
+export function cutHistory(history: DietTarget[], current: DietTarget, burn: number, today: string): { previousKcal: number | null; cutDays: number } {
+  const i = history.findIndex((t) => t.id === current.id)
+  // Without the current target in the history, only it is known.
+  const upTo = i < 0 ? [current] : history.slice(0, i + 1)
+  const before = upTo.length > 1 ? upTo[upTo.length - 2] : null
+  const previousKcal = before && before.source === 'suggested' ? before.kcal : null
+  let start: string | null = null
+  for (let k = upTo.length - 1; k >= 0 && upTo[k].source === 'suggested' && upTo[k].kcal < burn; k--) start = upTo[k].startsOn
+  return { previousKcal, cutDays: start ? daysBetween(start, today) : 0 }
 }
 
 /** The weekly check for a person on suggested targets: the next step, a
@@ -360,7 +379,10 @@ export function nextStep(p: ProfileInfo, weightKg: number, target: DietTarget, t
   if (target.source !== 'suggested' || target.setBy !== userId) return null
   const plan = buildPlan(p, weightKg, today)
   if (!plan.steps || !plan.suggested) return null
+  const { previousKcal, cutDays } = cutHistory(data.history ?? [], target, plan.steps.burn, today)
   const check = weeklyCheck({
+    previousKcal,
+    cutDays,
     burn: plan.steps.burn,
     rate: plan.steps.rate,
     weightKg,
@@ -369,13 +391,17 @@ export function nextStep(p: ProfileInfo, weightKg: number, target: DietTarget, t
     goalKcal: plan.steps.goalKcal,
     daysOnStep: daysBetween(target.startsOn, today),
     today,
-    ...data,
+    weighIns: data.weighIns,
+    dayKcal: data.dayKcal,
   })
   if (!check) return null
+  const values = (kcal: number) => dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney }).values
   return {
-    values: dailyTargets({ kcal: check.kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney }).values,
+    values: values(check.kcal),
     message: check.reason,
-    hold: check.kind === 'hold',
+    hold: check.kind === 'hold' || check.kind === 'stuck',
+    ...(check.checks && { checks: check.checks }),
+    ...(check.breakKcal && { breakValues: values(check.breakKcal) }),
   }
 }
 

@@ -110,17 +110,41 @@ export interface CheckInput extends StepInput {
   weighIns: WeighIn[]
   /** Calories logged on each day that has food logged. */
   dayKcal: Map<string, number>
+  /** The suggested target before this one, to tell a diet break (T-083). */
+  previousKcal?: number | null
+  /** Days since calories first went below the burn, without a break. */
+  cutDays?: number
 }
 
 export interface StepCheck {
-  /** Step down, or stay at this level for now. */
-  kind: 'step' | 'hold'
+  /** Step down, stay at this level for now, or stuck at the lowest safe
+   * level (T-083). "back" ends a diet break. */
+  kind: 'step' | 'hold' | 'stuck' | 'back'
   kcal: number
   goalKcal: number
   /** The burn learned from weight and food, when there was enough. */
   learnedBurn: number | null
   reason: string
+  /** Stuck: things to check instead of a lower number. */
+  checks?: string[]
+  /** Stuck after weeks of cutting: an optional break at the burn level. */
+  breakKcal?: number
 }
+
+/** A diet break lasts this long (Byrne 2018, Peos 2021: 1-2 weeks). */
+export const BREAK_DAYS = 14
+/** A break is offered after this many days of eating less (8-12 weeks). */
+export const BREAK_AFTER_DAYS = 56
+/** Stuck: losing less than this share of the planned pace. */
+const STUCK_SHARE = 0.5
+
+/** Things to check when weight stops moving at the lowest safe level. */
+export const STUCK_CHECKS = [
+  'Log every bite for a week, with oil and drinks.',
+  'Weigh your food on a scale when you can.',
+  'Walk more: add about 2,000 steps a day.',
+  'Still stuck in 2 more weeks? Talk to a doctor.',
+]
 
 /** Average weight change between two days, from the trend weight. Null
  * without a weigh-in near both ends. */
@@ -140,6 +164,17 @@ const kgText = (kg: number) => `${Math.abs(Math.round(kg * 10) / 10).toLocaleStr
  * days of weight and food, it learns the real burn and moves the goal. */
 export function weeklyCheck(i: CheckInput): StepCheck | null {
   if (i.daysOnStep < STEP_DAYS) return null
+  // Steps only go down, so a higher target than the one before is a break.
+  if (i.previousKcal && i.previousKcal < i.currentKcal) {
+    if (i.daysOnStep < BREAK_DAYS) return null
+    return {
+      kind: 'back',
+      kcal: i.previousKcal,
+      goalKcal: i.goalKcal,
+      learnedBurn: null,
+      reason: `Your 2-week break is over. Go back to ${fmt(i.previousKcal)} calories a day?`,
+    }
+  }
   let goalKcal = i.goalKcal
   let learnedBurn: number | null = null
   const long = trendChange(i.weighIns, i.today, LEARN_DAYS)
@@ -163,8 +198,31 @@ export function weeklyCheck(i: CheckInput): StepCheck | null {
     if (perWeek <= planned)
       return { kind: 'hold', kcal: i.currentKcal, goalKcal, learnedBurn, reason: `You are losing about ${kgText(perWeek)} a week. That is your pace, so stay at ${fmt(i.currentKcal)} calories for now.` }
   }
-  if (i.currentKcal <= goalKcal) return null
+  if (i.currentKcal <= goalKcal) return stuckCheck(i, goalKcal, learnedBurn, pace)
   const kcal = Math.max(goalKcal, i.currentKcal - STEP_KCAL)
   const atGoal = kcal === goalKcal ? ' This is your goal level.' : ''
   return { kind: 'step', kcal, goalKcal, learnedBurn, reason: `${learnt}Ready for your next step? Eat about ${fmt(kcal)} calories a day from today.${atGoal}` }
+}
+
+/** At the goal level, when that is the lowest safe level and weight has
+ * barely moved in 2 weeks: checks to try, never a lower number (T-083).
+ * After 8 weeks of eating less, a 2-week break may be offered too. */
+function stuckCheck(i: CheckInput, goalKcal: number, learnedBurn: number | null, pace: { kg: number; days: number } | null): StepCheck | null {
+  const burn = learnedBurn ?? i.burn
+  const planned = i.rate * i.weightKg
+  if (!pace || planned >= 0 || !calorieSteps({ ...i, burn, usualKcal: null }).atFloor) return null
+  const perWeek = (pace.kg / pace.days) * 7
+  if (perWeek <= planned * STUCK_SHARE) return null
+  const checks = [...STUCK_CHECKS]
+  const canBreak = (i.cutDays ?? 0) >= BREAK_AFTER_DAYS && round10(burn) > i.currentKcal
+  if (canBreak) checks.push(`You have eaten less for ${Math.floor(i.cutDays! / 7)} weeks. A 2-week break at the calories you burn may help.`)
+  return {
+    kind: 'stuck',
+    kcal: i.currentKcal,
+    goalKcal,
+    learnedBurn,
+    reason: 'Your weight has not moved much in 2 weeks. You are at the lowest safe calories.',
+    checks,
+    ...(canBreak && { breakKcal: round10(burn) }),
+  }
 }
