@@ -56,7 +56,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-083 | Stuck at the calorie floor: a card with checks (log everything, walk more, then see a doctor) instead of a lower number; optional diet break of 1-2 weeks at maintenance after 8-12 weeks of cutting, accepted by the user | Engine tests |
 | T-100 | Optional reminders (log food, weigh in, workout day, coach reply), a switch for each and a quiet time; at most 1 message a day, sent at the time the person chose (T-147) | Engine, database and Edge Function tests |
 | T-102 | Optional second sign-in step with an authenticator app | RLS test; set-up component test |
-| T-082l | Starter plan defaults for people 60 and over; rep range and rest defaults (4.12, 4.13) | Starter plan tests |
 | T-082m | Optional readiness question before a session (4.14, later) | Engine tests |
 | T-080 | A coach makes a new exercise while editing a client's plan, saved so the client can see it (needs a database change: today a coach's own exercises are private to the coach) | RLS test; component test on the client page |
 | T-042b | Admin phase 2, food and content (after T-038): food editor, review queue for user-submitted foods, wrong-food reports, searches that found nothing, exercise library and popular own exercises | Approved foods public with reviewer recorded; rejected stay private |
@@ -81,6 +80,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-082l | 60-and-over defaults (at most 3 days, 8-12 reps and 2+ reps left on big lifts, smaller first sets, a balance or carry tip, longer rest) and rep range and rest defaults for everyone ([spec](../specs/T-082l-older-defaults.md)) | `src/training/olderDefaults.test.ts` (4), `src/training/olderDefaults.test.tsx` (2) |
 | T-082k | Reps left check once a block: the last set of the first one-joint move per muscle goes all out from week 2, then says if the person stops too soon ([spec](../specs/T-082k-reps-left-check.md)) | `src/engine/repOut.test.ts` (2), `src/training/repOut.test.tsx` (3) |
 | T-082j | Beginner start: big lifts add weight each workout while every set reaches the range with 2+ reps left, for 8 weeks or until two misses in a row, then switch to adding reps first ([spec](../specs/T-082j-beginner-start.md)) | `src/engine/beginnerStart.test.ts` (4), `src/training/beginnerStart.test.tsx` (2) |
 | T-082h | Muscle priority: Grow more, Grow or Keep per muscle in the plan editor, any time in a block; the engine stops Grow at MAV high, lets Grow more reach MRV and holds Keep at MV ([spec](../specs/T-082h-muscle-priority.md)) | `src/engine/musclePriority.test.ts` (4), `src/training/musclePriority.test.tsx` (3), `src/db/musclePriority.test.ts` (1) |

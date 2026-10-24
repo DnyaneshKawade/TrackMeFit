@@ -14,6 +14,8 @@ import { SuggestPlan, type TrainingAnswers } from './SuggestPlan'
 import { SyncNote } from '../sync/SyncNote'
 import type { Plan, PlanDay, Session, SessionSummary, WorkoutStore } from './types'
 import { shiftDate } from '../log/types'
+import { ageOn } from '../profile/types'
+import { OLDER_AGE } from '../engine/training'
 import '../log/log.css'
 import './training.css'
 
@@ -157,7 +159,10 @@ export function Workouts({
     const days = new Set(p.days.map((d) => d.id))
     return (blockWorkouts ?? []).filter((w) => w.skipped && w.planDayId && days.has(w.planDayId) && w.performedOn >= shiftDate(today, -6))
   }
-  const blockOf = (p?: Plan) => (p ? { week: weekOf(p), hardWeeks: p.hardWeeks ?? 4, beginner: answers?.experience === 'beginner', startedOn: p.blockStartedOn } : undefined)
+  // 60 and over: gentler big lifts and defaults (T-082l).
+  const age = answers?.birthDate ? ageOn(answers.birthDate, today) : null
+  const older = age !== null && age >= OLDER_AGE
+  const blockOf = (p?: Plan) => (p ? { week: weekOf(p), hardWeeks: p.hardWeeks ?? 4, beginner: answers?.experience === 'beginner', startedOn: p.blockStartedOn, older } : undefined)
   const weeklyOf = (p?: Plan) => (p ? weeklySets(p) : undefined)
 
   const start = async (day: PlanDay | null) => {
@@ -248,7 +253,7 @@ export function Workouts({
   if (view.kind === 'suggest') {
     return (
       <main className="log">
-        <SuggestPlan answers={answers} onUse={(plan) => setView({ kind: 'plan', plan })} onClose={() => setView({ kind: 'home' })} />
+        <SuggestPlan answers={answers} age={age} onUse={(plan) => setView({ kind: 'plan', plan })} onClose={() => setView({ kind: 'home' })} />
       </main>
     )
   }

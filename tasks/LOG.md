@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-24: T-082l 60-and-over defaults, rep ranges and rest
+- `targetRir` takes `older`: from 60, big lifts keep 2 or more reps left. Age comes from the profile birth date.
+- The starter plan caps people 60 and over at 3 days, uses 8-12 reps on big lifts and beginner-size first sets, and suggests a balance or carry move.
+- New `repRange` for the starter plan: big lifts 6-10, other compounds 8-12, one-joint 10-15, calves, forearms and abs 10-20.
+- Rest: squats and deadlifts 3 minutes; 30 s more after a set to failure, and on compounds from 60.
+- The plan editor notes reps above 30.
+- Spec: `specs/T-082l-older-defaults.md`. Tests: `src/training/olderDefaults.test.ts` (4), `src/training/olderDefaults.test.tsx` (2).
+
 ## 2026-10-24: T-082k reps left check
 - New pure engine `src/engine/repOut.ts`: when the check is due, and how the all-out set compares with the guess.
 - The workout asks for an all-out last set on the first one-joint move per muscle, once a block, from week 2. It marks the set "to failure" with 0 reps left.

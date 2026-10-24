@@ -8,6 +8,9 @@ import type { Muscle, Priority } from '../engine/training'
 import { ExercisePicker, type ExerciseLibrary } from './ExercisePicker'
 import { checkPlan, MAX_DAYS, nextDayIndex, type Plan, type PlanExercise } from './types'
 
+/** Above this many reps, a set takes long and adds little (T-082l). */
+const HIGH_REPS = 30
+
 const num = (s: string) => (s.trim() === '' ? NaN : Number(s))
 
 export function PlanEditor({
@@ -116,6 +119,7 @@ export function PlanEditor({
       <WeeklySets plan={plan} />
       <MuscleFocus plan={plan} onChange={(m, p) => setPlan((x) => withPriority(x, m, p))} />
 
+      {plan.days.some((d) => d.exercises.some((e) => e.repMax > HIGH_REPS)) && <p className="muted">Above 30 reps, sets take long and add little.</p>}
       {problems.length > 0 && (
         <ul className="error" role="alert">
           {problems.map((p) => <li key={p}>{p}</li>)}
