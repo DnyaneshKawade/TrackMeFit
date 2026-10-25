@@ -17,7 +17,6 @@ export function MealSection({
   tick,
   onAdd,
   same,
-  toToday,
   children,
 }: {
   meal: Meal
@@ -25,8 +24,6 @@ export function MealSection({
   tick?: ReactNode
   onAdd: () => void
   same?: SameOffer
-  /** On an earlier day: adds this meal's food to today (T-048). */
-  toToday?: () => Promise<void>
   children: ReactNode
 }) {
   return (
@@ -43,11 +40,6 @@ export function MealSection({
       </header>
       {entries.length === 0 && !hasRows(children) ? <p className="muted">Not added yet</p> : <ul>{children}</ul>}
       {same && entries.length === 0 && <SameAgain meal={meal} offer={same} />}
-      {toToday && entries.length > 0 && (
-        <p className="same-again">
-          <BusyButton label={`Add ${MEAL_NAMES[meal]} to today`} onClick={toToday}>Add to today</BusyButton>
-        </p>
-      )}
     </section>
   )
 }
@@ -71,14 +63,14 @@ export function BusyButton({ label, onClick, children }: { label?: string; onCli
 }
 
 function SameAgain({ meal, offer }: { meal: Meal; offer: SameOffer }) {
-  const names = offer.foods.map((e) => e.foodName).join(', ')
+  const n = offer.foods.length
   return (
     <p className="same-again">
       <BusyButton label={`${offer.label} for ${MEAL_NAMES[meal]}`} onClick={offer.onCopy}>
         {offer.label}
       </BusyButton>
       <span className="muted">
-        {names} · {totals(offer.foods).kcal} calories
+        {n} {n === 1 ? 'food' : 'foods'} · {totals(offer.foods).kcal} calories
       </span>
     </p>
   )
@@ -106,25 +98,38 @@ export interface EntryActions {
   onCopy: (meal: Meal) => Promise<void>
 }
 
+const COPY_ICON = <path d="M9 9h10v10H9zM5 15V5h10" />
+const BIN_ICON = <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" />
+
+/** A logged food with a copy and a delete icon (DK, 25 Oct 2026). Copy picks
+ * another meal on the same day. Edit changes the amount. */
 export function EntryRow({ entry, pending, onRemove, actions }: { entry: LogEntry; pending: boolean; onRemove: () => void; actions?: EntryActions }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState<'edit' | 'copy' | null>(null)
+  const toggle = (what: 'edit' | 'copy') => setOpen(open === what ? null : what)
   return (
     <li className={open ? 'entry open' : 'entry'}>
       <EntryInfo entry={entry} pending={pending} />
       <span className="entry-buttons">
-        {actions && (
-          <button className="link" aria-label={`Change ${entry.foodName}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+        {actions && entry.grams !== null && (
+          <button className="link" aria-label={`Change ${entry.foodName}`} aria-expanded={open === 'edit'} onClick={() => toggle('edit')}>
             Edit
           </button>
         )}
-        <button className="link" aria-label={`Remove ${entry.foodName}`} onClick={onRemove}>✕</button>
+        {actions && (
+          <button className="icon" aria-label={`Copy ${entry.foodName}`} aria-expanded={open === 'copy'} onClick={() => toggle('copy')}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">{COPY_ICON}</svg>
+          </button>
+        )}
+        <button className="icon" aria-label={`Remove ${entry.foodName}`} onClick={onRemove}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">{BIN_ICON}</svg>
+        </button>
       </span>
-      {open && actions && <EntryEdit entry={entry} actions={actions} onDone={() => setOpen(false)} />}
+      {open && actions && <EntryEdit entry={entry} actions={actions} copy={open === 'copy'} onDone={() => setOpen(null)} />}
     </li>
   )
 }
 
-function EntryEdit({ entry, actions, onDone }: { entry: LogEntry; actions: EntryActions; onDone: () => void }) {
+function EntryEdit({ entry, actions, copy, onDone }: { entry: LogEntry; actions: EntryActions; copy: boolean; onDone: () => void }) {
   const [typed, setTyped] = useState(entry.grams === null ? '' : String(entry.grams))
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<string | null>(null)
@@ -141,8 +146,8 @@ function EntryEdit({ entry, actions, onDone }: { entry: LogEntry; actions: Entry
     }
   }
   return (
-    <div className="entry-edit" role="group" aria-label={`Change ${entry.foodName}`}>
-      {entry.grams !== null && (
+    <div className="entry-edit" role="group" aria-label={copy ? `Copy ${entry.foodName}` : `Change ${entry.foodName}`}>
+      {!copy && entry.grams !== null && (
         <form
           className="set-row"
           onSubmit={(e) => {
@@ -158,14 +163,16 @@ function EntryEdit({ entry, actions, onDone }: { entry: LogEntry; actions: Entry
           </button>
         </form>
       )}
-      <div className="copy-to">
-        <span className="muted">Copy to</span>
-        {MEALS.filter((m) => m !== entry.meal).map((m) => (
-          <button key={m} className="secondary" disabled={busy} aria-label={`Copy to ${MEAL_NAMES[m]}`} onClick={() => void run(() => actions.onCopy(m), `Copied to ${MEAL_NAMES[m]}.`)}>
-            {MEAL_NAMES[m]}
-          </button>
-        ))}
-      </div>
+      {copy && (
+        <div className="copy-to">
+          <span className="muted">Copy to</span>
+          {MEALS.filter((m) => m !== entry.meal).map((m) => (
+            <button key={m} className="secondary" disabled={busy} aria-label={`Copy to ${MEAL_NAMES[m]}`} onClick={() => void run(() => actions.onCopy(m), `Copied to ${MEAL_NAMES[m]}.`)}>
+              {MEAL_NAMES[m]}
+            </button>
+          ))}
+        </div>
+      )}
       {note && <p className="muted" role="status">{note}</p>}
     </div>
   )

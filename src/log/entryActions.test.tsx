@@ -41,23 +41,26 @@ describe('change or copy a logged food (T-134)', () => {
     expect(screen.queryByRole('group', { name: 'Change Poha' })).toBeNull()
   })
 
-  it('2. "Copy to Lunch" adds the same food to lunch, and breakfast keeps it', async () => {
+  it('2. the copy icon, then "Lunch", adds the same food to lunch, and breakfast keeps it', async () => {
     const store = memoryLogStore([POHA])
     show(store)
-    fireEvent.click(await screen.findByRole('button', { name: 'Change Poha' }))
-    fireEvent.click(within(screen.getByRole('group', { name: 'Change Poha' })).getByRole('button', { name: 'Copy to Lunch' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Copy Poha' }))
+    fireEvent.click(within(screen.getByRole('group', { name: 'Copy Poha' })).getByRole('button', { name: 'Copy to Lunch' }))
     expect(await screen.findByText('Copied to Lunch.')).toBeTruthy()
     expect(await day(store)).toEqual(['breakfast Poha 150 195', 'lunch Poha 150 195'])
     expect(within(meal('Lunch')).getByText('Poha')).toBeTruthy()
   })
 
-  it('3. a quick add has no amount to change, but can still be copied', async () => {
+  it('3. a quick add has no amount to change, but can still be copied or deleted', async () => {
     const store = memoryLogStore([QUICK])
     show(store)
-    fireEvent.click(await screen.findByRole('button', { name: 'Change Tea' }))
-    const edit = screen.getByRole('group', { name: 'Change Tea' })
-    expect(within(edit).queryByLabelText('Amount (g)')).toBeNull()
-    expect(within(edit).getAllByRole('button').map((b) => b.textContent)).toEqual(['Breakfast', 'Lunch', 'Dinner'])
+    await screen.findByRole('button', { name: 'Copy Tea' })
+    expect(screen.queryByRole('button', { name: 'Change Tea' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Copy Tea' }))
+    const copy = screen.getByRole('group', { name: 'Copy Tea' })
+    expect(within(copy).getAllByRole('button').map((b) => b.textContent)).toEqual(['Breakfast', 'Lunch', 'Dinner'])
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Tea' }))
+    await waitFor(async () => expect(await day(store)).toEqual([]))
   })
 
   it('4. in the meal plan, "Copy to" puts the same food and amount in another meal', async () => {

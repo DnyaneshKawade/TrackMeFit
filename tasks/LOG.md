@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-160b copy and delete icons, copy from the last day
+- DK didn't like how copying worked, so the T-048 buttons ("Add this day to today", "Add to today") are rolled back.
+- Each logged food now has a copy icon and a bin icon. Copy picks any other meal on the same day.
+- "Edit" now only changes the amount, so a quick add has no "Edit".
+- Each empty meal offers "Copy from" the last day with food, up to 30 days back. It shows a count, not every food name.
+- With a meal plan, "Copy from" doesn't show. The plan's tick boxes do the same.
+- Tests: `src/log/sameAsYesterday.test.tsx` (4, rewritten), `src/log/entryActions.test.tsx` (tests 2 and 3 changed).
+
 ## 2026-10-25: T-048 copy a meal or a whole day
 - On an earlier day of the Food tab, "Add this day to today" copies every food to today, in the same meals.
 - Each meal with food on an earlier day has "Add to today".
