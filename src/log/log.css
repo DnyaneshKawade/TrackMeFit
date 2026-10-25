@@ -186,6 +186,14 @@ button.goal-strip { cursor: pointer; }
 .day-nav .bell { position: relative; display: grid; place-items: center; font-size: 0; }
 .day-nav .bell svg { width: 24px; height: 24px; }
 .bell .badge { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: var(--p); color: var(--on-p); font-size: 11px; font-weight: 700; line-height: 18px; }
-.messages { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-.messages > div > .info { background: var(--tint); border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; font-size: 14px; }
+/* The message panel slides in from the right, over the tabs (T-164). */
+.panel-shade { position: fixed; inset: 0; z-index: 30; background: rgb(0 0 0 / 0.35); }
+.message-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 31; width: min(380px, 88vw); box-sizing: border-box; overflow-y: auto; padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); background: var(--card); box-shadow: -8px 0 24px rgb(0 0 0 / 0.18); }
+@media (prefers-reduced-motion: no-preference) {
+  .message-panel { animation: panel-in 0.22s ease-out; }
+  .panel-shade { animation: shade-in 0.22s ease-out; }
+}
+@keyframes panel-in { from { transform: translateX(100%); } }
+@keyframes shade-in { from { opacity: 0; } }
+.message-panel > div > .info { background: var(--tint); border-radius: 10px; padding: 10px 12px; margin: 10px 0 0; font-size: 14px; }
 .today-list .week { padding: 10px 0 0; margin: 10px 0 0; border-top: 1px solid var(--line); border-radius: 0; background: none; font-size: 14px; }
