@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
 import { remaining, type DietTarget, type TargetStore, type TargetValues } from '../targets/types'
@@ -11,7 +11,7 @@ import { useSync } from '../sync/useSync'
 import { excludedTags, hasNonvegOff } from '../profile/dietRules'
 import { dayExcluded, nonvegWeekday, vegDayReason, type DayChoice } from '../profile/nonvegDays'
 import { EntryRow, MealSection, type EntryActions, type SameOffer } from './MealSection'
-import { kindWeek, mealNow, weekStart } from './week'
+import { kindWeek, mealNow, weekStart, type KindWeek } from './week'
 import { readWeekCount } from '../settings/weekCount'
 import { goalWeight, type GoalWeight } from '../engine/goalWeight'
 import { todayChecks, tomorrowPeek, type TodayChecks, type WorkoutToday } from '../engine/today'
@@ -347,6 +347,67 @@ export function FoodLog({
     if (win && userId) markSeen(winsKey(userId), win.id, today)
     setWin(null)
   }
+  // Messages, most important first (T-162). Today shows only the first; the
+  // bell holds them all.
+  const messages: { key: string; node: ReactNode }[] = []
+  if (hello)
+    messages.push({
+      key: 'hello',
+      node: (
+        <p className="info win" role="status" aria-label="Welcome back">
+          {hello.message} <button className="link" onClick={helloOk}>OK</button>
+        </p>
+      ),
+    })
+  if (win)
+    messages.push({
+      key: 'win',
+      node: (
+        <p className="info win" role="status" aria-label="Small win">
+          {win.message} <button className="link" onClick={winOk}>OK</button>
+        </p>
+      ),
+    })
+  if (card)
+    messages.push({
+      key: 'card',
+      node: (
+        <section className="info period" aria-label={card.title}>
+          <h3>{card.title}</h3>
+          <ul>
+            {card.wins.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+          {card.before && card.after && (
+            <p className="before-after">
+              <span>Before: {card.before}</span> <span>Now: {card.after}</span>
+            </p>
+          )}
+          <p>{card.next}</p>
+          <button className="link" onClick={cardOk}>OK</button>
+        </section>
+      ),
+    })
+  if (stepList && !stepList.finished)
+    messages.push({
+      key: 'steps',
+      node: (
+        <section className="info first-steps" aria-label="First steps">
+          <h3>First steps: {stepList.count} of 5 done</h3>
+          <ul>
+            {stepList.items.map((i) => (
+              <li key={i.label} className={i.done ? 'done' : undefined}>
+                {i.done ? '✓ ' : ''}
+                {i.label}
+              </li>
+            ))}
+          </ul>
+          <button className="link" onClick={hideSteps}>Hide</button>
+        </section>
+      ),
+    })
+  const [bellOpen, setBellOpen] = useState(false)
 
   const takeStep = async () => {
     if (!offer) return
@@ -659,7 +720,21 @@ export function FoodLog({
         <button aria-label="Previous day" onClick={() => setDate(shiftDate(date, -1))}>‹</button>
         <h2>{dayLabel(date, today)}</h2>
         <button aria-label="Next day" disabled={date >= today} onClick={() => setDate(shiftDate(date, 1))}>›</button>
+        <Bell count={date === today ? messages.length : 0} onOpen={() => setBellOpen(true)} />
       </nav>
+      {bellOpen && (
+        <section className="sheet messages" aria-label="Messages">
+          <header className="sheet-head">
+            <h2>Messages</h2>
+            <button className="link" onClick={() => setBellOpen(false)}>Close</button>
+          </header>
+          {date === today && messages.length ? (
+            messages.map((m) => <div key={m.key}>{m.node}</div>)
+          ) : (
+            <p className="muted">No new messages. Wins and notes show here.</p>
+          )}
+        </section>
+      )}
 
       {goal && <GoalStrip goal={goal} onOpen={onGoal} />}
 
@@ -672,59 +747,9 @@ export function FoodLog({
       </dl>
 
       {targets && target && <LeftToday target={target} eaten={day} checks={checks} byCoach={!!userId && target.setBy !== userId} onEdit={() => setEditingTargets(true)} />}
-      {checks && <TodayList checks={checks} />}
+      {checks && <TodayList checks={checks} week={week?.days.some((d) => d.mark === 'done') ? week : null} />}
       {peek && <p className="peek muted">{peek}</p>}
-      {week?.days.some((d) => d.mark === 'done') && (
-        <div className="week">
-          <span className="week-dots" aria-hidden="true">
-            {week.days.map((d) => (
-              <span key={d.date} className={`dot ${d.mark}`} />
-            ))}
-          </span>
-          <p role="status" aria-label="This week">{week.line}</p>
-        </div>
-      )}
-      {stepList && !stepList.finished && (
-        <section className="info first-steps" aria-label="First steps">
-          <h3>First steps: {stepList.count} of 5 done</h3>
-          <ul>
-            {stepList.items.map((i) => (
-              <li key={i.label} className={i.done ? 'done' : undefined}>
-                {i.done ? '✓ ' : ''}
-                {i.label}
-              </li>
-            ))}
-          </ul>
-          <button className="link" onClick={hideSteps}>Hide</button>
-        </section>
-      )}
-      {hello && (
-        <p className="info win" role="status" aria-label="Welcome back">
-          {hello.message} <button className="link" onClick={helloOk}>OK</button>
-        </p>
-      )}
-      {card && (
-        <section className="info period" aria-label={card.title}>
-          <h3>{card.title}</h3>
-          <ul>
-            {card.wins.map((w) => (
-              <li key={w}>{w}</li>
-            ))}
-          </ul>
-          {card.before && card.after && (
-            <p className="before-after">
-              <span>Before: {card.before}</span> <span>Now: {card.after}</span>
-            </p>
-          )}
-          <p>{card.next}</p>
-          <button className="link" onClick={cardOk}>OK</button>
-        </section>
-      )}
-      {win && (
-        <p className="info win" role="status" aria-label="Small win">
-          {win.message} <button className="link" onClick={winOk}>OK</button>
-        </p>
-      )}
+      {!bellOpen && messages[0]?.node}
       {offer?.checks && (
         <section className="info stuck" role="status" aria-label="Weight not moving">
           <p>{offer.message}</p>
@@ -841,7 +866,7 @@ function GoalStrip({ goal, onOpen }: { goal: GoalWeight; onOpen?: () => void }) 
 }
 
 /** "Today: 2 of 4 done" with a tick for each (T-156). */
-function TodayList({ checks }: { checks: TodayChecks }) {
+function TodayList({ checks, week }: { checks: TodayChecks; week: KindWeek | null }) {
   return (
     <section className="today-list" aria-label="Today checklist">
       <h3>{checks.text}</h3>
@@ -853,7 +878,30 @@ function TodayList({ checks }: { checks: TodayChecks }) {
           </li>
         ))}
       </ul>
+      {week && (
+        <div className="week">
+          <span className="week-dots" aria-hidden="true">
+            {week.days.map((d) => (
+              <span key={d.date} className={`dot ${d.mark}`} />
+            ))}
+          </span>
+          <p role="status" aria-label="This week">{week.line}</p>
+        </div>
+      )}
     </section>
+  )
+}
+
+/** The bell at the top of Today, with how many messages wait (T-162). */
+function Bell({ count, onOpen }: { count: number; onOpen: () => void }) {
+  return (
+    <button className="bell" aria-label={count ? `Messages, ${count} new` : 'Messages'} onClick={onOpen}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+        <path d="M10 20.5a2 2 0 0 0 4 0" />
+      </svg>
+      {count > 0 && <span className="badge" aria-hidden="true">{count}</span>}
+    </button>
   )
 }
 

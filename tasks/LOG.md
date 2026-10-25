@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-162 message bell
+- DK asked to move the blue Today boxes into one place and chose "Bell + one card".
+- A bell next to the day holds all messages with a count. Today shows only the most important one.
+- The week dots now sit inside the "Today: X of 4 done" box.
+- Added T-163 for phone alerts. DK chose opt-in, with only three kinds.
+
 ## 2026-10-25: T-152 friendly voice
 - Added the voice rules to `docs/words.md` and spec `specs/T-152-friendly-voice.md`.
 - Rewrote 46 messages from the wording check: records and goals lead with the win, stalls and weaker days say "normal" then the next step, empty screens give a first step.
