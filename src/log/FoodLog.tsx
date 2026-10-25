@@ -18,6 +18,7 @@ import { todayChecks, tomorrowPeek, type TodayChecks, type WorkoutToday } from '
 import type { WeighIn } from '../engine/diet'
 import { winToShow, type Win } from '../engine/wins'
 import type { PeriodCard } from '../engine/weekCard'
+import { firstSteps, type FirstStepsDone } from '../engine/firstSteps'
 import './log.css'
 
 // The food search loads when first opened, to keep the first load small.
@@ -84,6 +85,14 @@ interface Seen {
 const winsKey = (userId: string) => `tmf:wins:${userId}`
 const cardsKey = (userId: string) => `tmf:cards:${userId}`
 const welcomeKey = (userId: string) => `tmf:welcome:${userId}`
+const firstStepsKey = (userId: string) => `tmf:first-steps:${userId}`
+function stepsHidden(userId: string) {
+  try {
+    return localStorage.getItem(firstStepsKey(userId)) === 'hide'
+  } catch {
+    return false
+  }
+}
 function readSeen(key: string): Seen {
   try {
     const v = JSON.parse(localStorage.getItem(key) ?? 'null') as Seen | null
@@ -138,6 +147,7 @@ export function FoodLog({
   trainedDays,
   periodCards,
   welcome,
+  firstStepsDone,
   hour = new Date().getHours(),
   today = localDate(),
 }: {
@@ -169,6 +179,8 @@ export function FoodLog({
   periodCards?: () => Promise<PeriodCard[]>
   /** A kind note after quiet days, or a comeback win (T-151). */
   welcome?: () => Promise<Win | null>
+  /** Which first steps are done, for the "First steps" card (T-146). */
+  firstStepsDone?: () => Promise<FirstStepsDone>
   /** The hour now, for the evening peek at tomorrow. */
   hour?: number
   today?: string
@@ -300,6 +312,29 @@ export function FoodLog({
       live = false
     }
   }, [welcome, userId, date, today, loggedToday])
+  // "First steps: 2 of 5 done" until all are done or it is hidden (T-146).
+  const [steps, setSteps] = useState<FirstStepsDone | null>(null)
+  useEffect(() => {
+    setSteps(null)
+    if (!firstStepsDone || !userId || date !== today || stepsHidden(userId)) return
+    let live = true
+    firstStepsDone().then(
+      (d) => live && setSteps(d),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [firstStepsDone, userId, date, today, loggedToday])
+  const hideSteps = () => {
+    try {
+      if (userId) localStorage.setItem(firstStepsKey(userId), 'hide')
+    } catch {
+      // Not kept; it shows again after a reload.
+    }
+    setSteps(null)
+  }
+  const stepList = steps && firstSteps(steps)
   const helloOk = () => {
     if (hello && userId) markSeen(welcomeKey(userId), hello.id, today)
     setHello(null)
@@ -648,6 +683,20 @@ export function FoodLog({
           </span>
           <p role="status" aria-label="This week">{week.line}</p>
         </div>
+      )}
+      {stepList && !stepList.finished && (
+        <section className="info first-steps" aria-label="First steps">
+          <h3>First steps: {stepList.count} of 5 done</h3>
+          <ul>
+            {stepList.items.map((i) => (
+              <li key={i.label} className={i.done ? 'done' : undefined}>
+                {i.done ? '✓ ' : ''}
+                {i.label}
+              </li>
+            ))}
+          </ul>
+          <button className="link" onClick={hideSteps}>Hide</button>
+        </section>
       )}
       {hello && (
         <p className="info win" role="status" aria-label="Welcome back">

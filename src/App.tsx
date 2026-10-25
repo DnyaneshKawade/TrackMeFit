@@ -251,6 +251,22 @@ export function AppShell({
         : undefined,
     [store, workouts, progress, targets, profile],
   )
+  // "First steps" (T-146): a meal, a workout and a weigh-in, ever. Setup
+  // saves the first weigh-in, so this needs a second one.
+  const firstStepsDone = useMemo(
+    () =>
+      store
+        ? async () => {
+            const [first, count, weighIns] = await Promise.all([
+              store.firstLoggedOn?.().catch(() => null) ?? null,
+              workouts?.countWorkouts?.().catch(() => 0) ?? 0,
+              progress?.weighIns().catch(() => []) ?? [],
+            ])
+            return { meal: !!first, workout: (count ?? 0) > 0, weighIn: weighIns.length > 1 }
+          }
+        : undefined,
+    [store, workouts, progress],
+  )
   // Welcome back (T-151): the last 30 days of food and workouts, read once.
   const welcome = useMemo(
     () =>
@@ -641,6 +657,7 @@ export function AppShell({
             trainedDays={trainedDays}
             periodCards={weekCards}
             welcome={welcome}
+            firstStepsDone={firstStepsDone}
           />
         </Suspense>
       )}

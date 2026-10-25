@@ -33,3 +33,9 @@ export const DIETS: [DietPref, string][] = [
   ['vegan', 'Vegan'],
   ['jain', 'Jain'],
 ]
+
+/** The lines of "Making your plan", one for each part of the answers. */
+export function makingLines(trainingDays: number | null): string[] {
+  const days = trainingDays ? `Your ${trainingDays} training ${trainingDays === 1 ? 'day' : 'days'}` : 'Your training'
+  return ['Your weight and height', 'Your food habits', days, 'Done']
+}

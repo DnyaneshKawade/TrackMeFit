@@ -27,7 +27,7 @@ import '../log/log.css'
 import '../training/training.css'
 import './profile.css'
 import { HowPlanWorks } from './HowPlanWorks'
-import { ACTIVITY, DIETS, EQUIPMENT, EXPERIENCE, GOALS, STEPS } from './labels'
+import { ACTIVITY, DIETS, EQUIPMENT, EXPERIENCE, GOALS, STEPS, makingLines } from './labels'
 
 export interface OnboardingResult {
   profile: ProfileInfo
@@ -100,6 +100,9 @@ function Multi({
 
 const fmt = (n: number) => n.toLocaleString('en-IN')
 
+/** Each line of "Making your plan" shows this long (T-146). */
+const MAKING_MS = 700
+
 /** First-run questions in short steps, ending with a plan the person can
  * accept or ignore. Everything after the first step has a sensible default
  * or a skip. With `edit`, the same steps change the answers later (T-070). */
@@ -111,6 +114,7 @@ export function Onboarding({
   loadFoods,
   today = localDate(),
   edit,
+  makingMs = MAKING_MS,
 }: {
   initial: ProfileInfo
   onFinish: (r: OnboardingResult) => Promise<void>
@@ -123,8 +127,12 @@ export function Onboarding({
   today?: string
   /** Changing earlier answers: the latest weight fills the weight box. */
   edit?: { weightKg: number | null; step?: number }
+  /** Time for each line of "Making your plan"; 0 leaves the screen out. */
+  makingMs?: number
 }) {
   const [step, setStep] = useState(edit?.step ?? 0)
+  // "Making your plan" (T-146): the lines shown so far, or null when not on.
+  const [making, setMaking] = useState<number | null>(null)
   const [about, setAbout] = useState<AboutYou>({
     fullName: initial.fullName,
     sex: initial.sex,
@@ -168,6 +176,12 @@ export function Onboarding({
     if (paces.length && !paces.some((x) => x.rate === p.goalRate)) patch({ goalRate: recommendedPace(paces).rate })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paceKey])
+  const lines = makingLines(p.trainingDays)
+  useEffect(() => {
+    if (making === null) return
+    const t = setTimeout(() => setMaking(making + 1 >= lines.length ? null : making + 1), makingMs)
+    return () => clearTimeout(t)
+  }, [making, makingMs, lines.length])
   const targetError = size ? checkTargetWeight(targetText, weightKg, p.goal) : null
   const eventError = checkEventDate(eventText, today)
 
@@ -232,6 +246,7 @@ export function Onboarding({
       }
       setBusy(false)
     }
+    if (!edit && makingMs > 0 && step + 1 === STEPS.length - 1) setMaking(1)
     setStep(step + 1)
   }
 
@@ -294,6 +309,18 @@ export function Onboarding({
 
   const diet = estimate()
   const plan = step === STEPS.length - 1 ? buildPlan(merged(), weightKg, today) : null
+
+  if (making !== null)
+    return (
+      <main className="log onboarding making">
+        <h1>Making your plan</h1>
+        <ul role="status" aria-label="Making your plan">
+          {lines.slice(0, making).map((l) => (
+            <li key={l}>✓ {l}</li>
+          ))}
+        </ul>
+      </main>
+    )
 
   return (
     <main className="log onboarding">
@@ -521,6 +548,7 @@ export function Onboarding({
 
       {step === 6 && plan && (
         <>
+          {!edit && <p className="info good-choice">Good choice. Your plan is made for you. It is safe and simple. You can change anything.</p>}
           <section className="plan" aria-label="Your numbers">
             <p>{bmiResult(weightKg, Number(about.heightCm)).message}</p>
             <p>{plan.maintenance.message}</p>

@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-146 making your plan, and first steps
+- After setup, a short "Making your plan" screen names each step, then the plan opens with a "Good choice" note.
+- The Food tab shows "First steps: 2 of 5 done" until a meal, a workout and a second weigh-in are logged. Hide keeps it hidden.
+- No database change. The app test now waits for the plan after the short screen.
+- Spec: `specs/T-146-making-your-plan.md`. Tests: `src/profile/Onboarding.test.tsx` (3 new), `src/engine/firstSteps.test.ts` (1), `src/log/firstSteps.test.tsx` (1).
+
 ## 2026-10-25: T-151 welcome back
 - After 2 quiet days, the Food tab shows one kind note. On return, a comeback win.
 - People who slipped get a fresh start note on Monday, the 1st or their birthday.

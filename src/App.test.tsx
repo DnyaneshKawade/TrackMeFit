@@ -75,7 +75,9 @@ describe('first run', () => {
     pick('What you eat', 'Vegetarian')
     click('Next')
     click('Skip this step')
-    click('Use these targets')
+    // "Making your plan" names each step first (T-146).
+    expect(await screen.findByRole('heading', { name: 'Making your plan' })).toBeTruthy()
+    fireEvent.click(await screen.findByRole('button', { name: 'Use these targets' }, { timeout: 5000 }))
 
     expect(await screen.findByRole('region', { name: 'Breakfast' })).toBeTruthy()
     expect((await profiles.get()).goal).toBe('lose')
