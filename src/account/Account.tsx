@@ -1,6 +1,7 @@
 // The Account page (spec T-042a5): download my data, ask for a change, and
 // delete my account.
 
+import { Credits } from './Credits'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { useEffect, useState } from 'react'
 import { localDate } from '../log/types'
@@ -542,6 +543,7 @@ export function Account({
         <Download store={store} save={save} />
         <AskForChange store={store} />
       </section>
+      <Credits />
       {onSignOut && (
         <section aria-label="Sign out">
           <button className="secondary" onClick={onSignOut}>Sign out</button>
