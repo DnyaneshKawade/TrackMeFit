@@ -48,6 +48,7 @@ describe('hosting', () => {
   it('sends app paths to the app but leaves built files and icons alone', () => {
     expect(rewrite.test('/privacy.html')).toBe(false)
     expect(rewrite.test('/delete-account.html')).toBe(false)
+    expect(rewrite.test('/terms.html')).toBe(false)
     expect(rewrite.test('/')).toBe(true)
     expect(rewrite.test('/training')).toBe(true)
     expect(rewrite.test('/assets/index-abc.js')).toBe(false)

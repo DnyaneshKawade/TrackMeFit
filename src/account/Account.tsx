@@ -539,6 +539,8 @@ export function Account({
         <h3>Your data and privacy</h3>
         <p>
           <a href="/privacy.html" target="_blank" rel="noreferrer">Read our privacy policy</a>
+          {' · '}
+          <a href="/terms.html" target="_blank" rel="noreferrer">Terms of use</a>
         </p>
         <Download store={store} save={save} />
         <AskForChange store={store} />

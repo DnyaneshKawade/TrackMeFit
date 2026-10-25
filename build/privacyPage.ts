@@ -3,6 +3,7 @@
 
 import { CONTACT_EMAIL, SECTIONS, UPDATED, contactLines, type Section } from '../src/legal/privacy'
 import { DELETE_SECTIONS } from '../src/legal/deleteAccount'
+import { TERMS_SECTIONS, TERMS_UPDATED } from '../src/legal/terms'
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
@@ -50,10 +51,15 @@ ${body}
 
 /** The privacy policy (T-077). */
 export function privacyPage(email = CONTACT_EMAIL): string {
-  return page('Privacy policy', `<p class="muted">Updated on ${escape(UPDATED)}.</p>`, sectionsHtml([...SECTIONS, { heading: 'Contact us', lines: contactLines(email) }]))
+  return page('Privacy policy', `<p class="muted">Updated on ${escape(UPDATED)}.</p>`, sectionsHtml([...SECTIONS, { heading: 'Contact us', lines: contactLines(email) }]) + '\n<p><a href="/terms.html">Read our terms of use</a></p>')
 }
 
 /** How to delete an account, with or without the app (T-098). */
 export function deletePage(): string {
   return page('Delete your account', '<p>You can delete your Track Me Fit account and all its data at any time.</p>', sectionsHtml(DELETE_SECTIONS) + '\n<p><a href="/privacy.html">Read our privacy policy</a></p>')
+}
+
+/** The terms of use (T-168). */
+export function termsPage(): string {
+  return page('Terms of use', `<p class="muted">Updated on ${escape(TERMS_UPDATED)}.</p>`, sectionsHtml(TERMS_SECTIONS) + '\n<p><a href="/privacy.html">Read our privacy policy</a></p>')
 }
