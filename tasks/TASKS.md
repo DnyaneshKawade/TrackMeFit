@@ -28,6 +28,8 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
+| T-167 | Credits screen under Me: Open Food Facts (ODbL, with a link), USDA FoodData Central, the DM Sans font (SIL Open Font License) and the open-source libraries. From the copyright check, 25 Oct 2026 | Screen test that each credit and link shows |
+| T-168 | Terms of use page: people own what they add (foods, photos, coach plans); they let Track Me Fit show it in the app; no copying others' work; how to report a copy. Needed before T-137 store apps | Page test; words test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |

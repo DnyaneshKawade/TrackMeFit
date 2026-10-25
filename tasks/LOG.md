@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: copyright check
+- No copyright problems found. Food, exercise, icon, font and library sources are all free to use.
+- Added `data/export/README.md` with the ODbL notice for `off_products.csv`.
+- New tasks: T-167 credits screen, T-168 terms of use.
+- No code change. No tests.
+
 ## 2026-10-25: T-166 error screen instead of a blank page
 - DK saw a blank page after #186. The new icons work in a real browser, so the cause wasn't found here.
 - A crash now shows "Something went wrong.", the error text and a Reload button.
