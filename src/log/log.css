@@ -163,3 +163,11 @@ button.goal-strip { cursor: pointer; }
 .coach-steps li.now .mark { background: var(--warn-bg); border: 1px solid var(--warn-line); }
 .coach-steps li.later { opacity: 0.7; }
 .day-total[data-quiet] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+/* Kind week dots (T-141): grey for rest and open days, never red. */
+.week { flex-wrap: wrap; }
+.week p { margin: 0; }
+.week-dots { display: flex; gap: 6px; }
+.week-dots .dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--pv); }
+.week-dots .done { background: var(--pv); }
+.week-dots .rest { border-color: var(--muted, #8a93a0); background: var(--muted, #8a93a0); opacity: 0.45; }
+.week-dots .later { opacity: 0.35; }

@@ -24,3 +24,43 @@ export function mealNow(now: Date): Meal {
   const h = now.getHours()
   return h < 11 ? 'breakfast' : h < 16 ? 'lunch' : h < 19 ? 'snacks' : 'dinner'
 }
+
+/** Kind streaks (spec T-141): missed days this many a week are free rest days. */
+export const FREE_REST_DAYS = 2
+
+/** done: food or a workout. rest: a planned rest day or a free one. open:
+ * nothing yet, today included. later: still to come. */
+export type DayMark = 'done' | 'rest' | 'open' | 'later'
+
+export interface KindWeek {
+  days: { date: string; mark: DayMark }[]
+  /** Days done plus rest days. Never goes down as the week goes on. */
+  count: number
+  /** The plain line shown under the dots. */
+  line: string
+}
+
+/** This week, Monday to Sunday. A day counts with food or a workout. A day
+ * skipped on purpose in the plan is a planned rest day and counts. Up to 2
+ * other past days count as free rest days. Today is never missed: there is
+ * still time. Nothing here is a sad message. */
+export function kindWeek(today: string, active: ReadonlySet<string>, planned: ReadonlySet<string>): KindWeek {
+  const monday = weekStart(today)
+  let free = FREE_REST_DAYS
+  const days = Array.from({ length: 7 }, (_, k) => {
+    const date = shiftDate(monday, k)
+    let mark: DayMark
+    if (date > today) mark = 'later'
+    else if (active.has(date)) mark = 'done'
+    else if (planned.has(date)) mark = 'rest'
+    else if (date < today && free > 0) {
+      free--
+      mark = 'rest'
+    } else mark = 'open'
+    return { date, mark }
+  })
+  const count = days.filter((d) => d.mark === 'done' || d.mark === 'rest').length
+  const rested = days.some((d) => d.mark === 'rest')
+  const line = count >= 7 ? 'A full week. Well done.' : rested ? `${count} of 7 days this week. Rest days count too.` : `${count} of 7 days logged this week.`
+  return { days, count, line }
+}

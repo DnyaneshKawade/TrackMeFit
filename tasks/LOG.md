@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-141 kind streaks
+- The week count on the Food tab now counts workout days too, and plan days skipped on purpose.
+- Up to 2 missed days a week are free rest days. Today is never missed.
+- 7 dots show Monday to Sunday. Rest days are grey. The line is never sad.
+- A Show or Hide switch on the Me page, kept on this phone. No database change.
+- Spec: `specs/T-141-kind-streaks.md`. Tests: `src/log/kindWeek.test.ts` (4), `src/log/kindWeek.test.tsx` (2).
+
 ## 2026-10-25: T-148 small wins, and T-102 dropped
 - The Food tab shows one calm win a day: first meal, first workout, 10 and 25 workouts, a full week, protein on 5 days, every 2 kg.
 - Weight wins use the average weight. Seen wins are kept on the device. No database change.
