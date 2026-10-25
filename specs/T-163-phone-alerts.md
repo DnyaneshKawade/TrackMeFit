@@ -1,6 +1,6 @@
 # T-163: Phone alerts, opt-in
 
-Status: agreed (part a built; part b is the server job)
+Status: built
 Task: [T-163](../tasks/TASKS.md)
 
 ## Problem
@@ -28,6 +28,19 @@ opt-in" on 25 Oct 2026. This replaces T-100.
 11. On Today, "Not now" stops the question on this phone.
 12. On Today, "Yes, turn on" turns on all three, or says why it could not.
 
+Part b, the server job:
+
+13. The server job's rules match the app's rules exactly.
+14. One database read lists people with an alert on and a phone added,
+    with what the rules need. Only the server job may run it.
+15. The job works in India time.
+16. A due alert goes to every phone of the person and is logged once.
+    Phones are read once for everyone.
+17. Phones that took alerts away are removed. When no phone got an alert,
+    it is not logged.
+18. Nothing goes out in quiet hours.
+19. The key maker page works on the device only, and search engines skip it.
+
 ## Rules and reasons
 - Food reminder hour: after meals 8 pm, night 9 pm, morning 9 am, no answer
   8 pm.
@@ -51,8 +64,17 @@ opt-in" on 25 Oct 2026. This replaces T-100.
 - Two people on one phone: the phone's address belongs to whoever set it up
   first.
 
+## Server job (part b)
+- Edge Function `send-alerts`: `handler.ts` (tested), `rules.ts` (a copy of
+  `src/engine/alerts.ts`), `index.ts` (web push and the database).
+- Migration `20261203000000_alert_job.sql`: `alert_candidates(date)`, for the
+  service role only.
+- A `pg_cron` timer calls it at :30 every hour UTC, with `CRON_SECRET`.
+- Setup steps: [docs/phone-alerts-setup.md](../docs/phone-alerts-setup.md).
+- Keys: `public/alert-keys.html` makes them in the browser.
+
 ## Out of scope
-Part b: the hourly server job that sends alerts (Edge Function and cron).
+Time zones other than India. Alerts for coaches.
 
 ## Tests
 | Criterion | Test file |
@@ -61,3 +83,7 @@ Part b: the hourly server job that sends alerts (Edge Function and cron).
 | 6, 7 | `src/db/phoneAlerts.test.ts` |
 | 8 | `src/pwa.test.ts` |
 | 9 to 12 | `src/account/phoneAlerts.test.tsx` |
+| 13 | `src/engine/alertsCopy.test.ts` |
+| 14 | `src/db/alertJob.test.ts` |
+| 15 to 18 | `src/settings/alertJob.test.ts` |
+| 19 | `src/pwa.test.ts` |

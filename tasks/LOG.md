@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-163b phone alerts server job
+- Added the `send-alerts` Edge Function, run every hour by a database timer.
+- One database read gives what the rules need for everyone. No query per person.
+- The function runs a copy of the app's alert rules; a test keeps them the same.
+- Dead phones are removed. Added a key maker page and click-by-click setup steps.
+
 ## 2026-10-25: T-163a phone alerts, part a
 - DK chose opt-in alerts with three kinds: food reminder, weekly check, coach messages.
 - Added the alert rules, three tables, the switches in Me and a one-time ask in the bell.

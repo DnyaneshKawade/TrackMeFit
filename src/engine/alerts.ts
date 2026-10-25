@@ -1,7 +1,10 @@
 // Phone alerts (spec T-163): which alerts to send this hour. Pure, so the
 // server job and the tests share one set of rules. Every alert says why.
+// The server job runs a copy: supabase/functions/send-alerts/rules.ts must
+// match this file exactly (src/engine/alertsCopy.test.ts checks it).
 
-import type { LogTime } from '../profile/types'
+/** The answer to "When will you log your food?" (same as the profile's). */
+export type LogTime = 'after_meals' | 'night' | 'morning'
 
 export type AlertKind = 'food' | 'weekly' | 'coach'
 
