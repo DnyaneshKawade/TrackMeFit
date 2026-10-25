@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-168 terms of use
+- New page at /terms.html, in plain words like the privacy policy.
+- It says people own what they add, and we only keep and show it in the app.
+- It bans copying others' work and says how to report a copy.
+- It also covers age, "not a doctor", coaches and the law of India.
+- Linked from sign-up, the Me page and the privacy policy.
+- A lawyer should read it before the store apps go out (T-137).
+- Tests: `build/termsPage.test.ts` (3), `src/auth/SignIn.test.tsx` (+1), `src/account/Account.test.tsx`, `src/pwa.test.ts`.
+
 ## 2026-10-25: T-169 copy a day in a workout plan
 - Each day in the plan editor has a "Copy day" button.
 - It copies the exercises, sets and reps to another day or to a new day.

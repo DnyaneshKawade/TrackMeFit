@@ -212,4 +212,10 @@ describe('privacy policy link (T-077)', () => {
     expect(link().getAttribute('href')).toBe('/privacy.html')
     expect(screen.getByText(/See what we keep and why/)).toBeTruthy()
   })
+
+  it('3. sign-up links to the terms of use (T-168)', () => {
+    render(<SignIn auth={fakeAuth()} />)
+    fireEvent.click(screen.getByRole('tab', { name: 'Create account' }))
+    expect(screen.getByRole('link', { name: 'Terms of use' }).getAttribute('href')).toBe('/terms.html')
+  })
 })

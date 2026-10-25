@@ -28,7 +28,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
-| T-168 | Terms of use page: people own what they add (foods, photos, coach plans); they let Track Me Fit show it in the app; no copying others' work; how to report a copy. Needed before T-137 store apps | Page test; words test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |
@@ -64,6 +63,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-168 | Terms of use page at /terms.html ([spec](../specs/T-168-terms-of-use.md)): people own what they add, we only keep and show it in the app, no copying, how to report a copy, 18+, not a doctor. Linked from sign-up, Me and the privacy policy | `build/termsPage.test.ts` (3), `src/auth/SignIn.test.tsx` (+1), `src/account/Account.test.tsx`, `src/pwa.test.ts` |
 | T-169 | Copy a day in a workout plan ([spec](../specs/T-169-copy-plan-day.md)): "Copy day" copies its exercises to another day or a new day. DK ask, 25 Oct 2026 | `src/training/copyDay.test.tsx` (4) |
 | T-167 | Credits section under Me: Open Food Facts (ODbL), USDA, DM Sans font, React, Supabase and Vite, each with a link | `src/account/credits.test.tsx` (1) |
 | T-049 | Checked badge and one entry per food in search ([spec](../specs/T-049-checked-foods.md)): "✓ Checked" for USDA, Indian tables and our dishes; the amount screen says where the numbers come from and flags labels that don't add up; the same food (name, brand and numbers) shows once, keeping the best source | `src/food/trust.test.ts` (4), `src/log/foodBadge.test.tsx` (2) |

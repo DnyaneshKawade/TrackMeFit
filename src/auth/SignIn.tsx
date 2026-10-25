@@ -125,6 +125,8 @@ export function SignIn({ auth }: { auth: AuthService }) {
       <p className="auth-hint">
         {mode === 'signUp' && 'See what we keep and why: '}
         <a href="/privacy.html" target="_blank" rel="noreferrer">Privacy policy</a>
+        {' · '}
+        <a href="/terms.html" target="_blank" rel="noreferrer">Terms of use</a>
       </p>
 
       {mode === 'signIn' && <button className="auth-link" onClick={() => switchMode('reset')}>Forgot password?</button>}
