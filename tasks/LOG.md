@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-052 content security policy
+- Every page now sends a content security policy header.
+- The browser runs only our own code, and talks only to our site and Supabase.
+- Other sites can't show the app in a frame.
+- Built pages were loaded in Chromium with the header: no blocked items.
+- Sign-in on the preview link still needs a manual check.
+- Tests: `src/csp.test.ts` (4).
+
 ## 2026-10-25: T-168 terms of use
 - New page at /terms.html, in plain words like the privacy policy.
 - It says people own what they add, and we only keep and show it in the app.

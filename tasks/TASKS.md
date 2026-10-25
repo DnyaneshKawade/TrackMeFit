@@ -52,7 +52,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-045 | Export and import: CSV and JSON for food, workouts and body data; import from Strong, Hevy and FitNotes | Round-trip export/import tests; sample files from each app |
 | T-046 | Training engine extras: illness advice (restart, deload or continue), learned MEV and MRV per person, fresh exercises at a new block, optional "felt the muscle" tie-breaker | Engine tests, each with its reason |
 | T-047 | Diet suggestion extras, all opt-in: "don't raise calories during a cut", weekly target split across training and rest days, stall options (ease the goal, maintenance break, end the diet) | Engine tests, each with its reason |
-| T-052 | Content security policy header, after listing every place Supabase and Google sign-in load from | Header test; manual sign-in check on a preview |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
 | T-054 | End-to-end tests in a real browser (Playwright) against the preview link: sign in, log food, log a set | E2E suite in CI |
 | T-055 | Automated accessibility checks (lint rules and axe in component tests) | Lint in CI; axe assertions |
@@ -63,6 +62,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-052 | Content security policy header ([spec](../specs/T-052-csp.md)): scripts only from our site (alert keys page by hash), data only to our site and Supabase, no frames or plugins. Checked in Chromium with the built pages | `src/csp.test.ts` (4) |
 | T-168 | Terms of use page at /terms.html ([spec](../specs/T-168-terms-of-use.md)): people own what they add, we only keep and show it in the app, no copying, how to report a copy, 18+, not a doctor. Linked from sign-up, Me and the privacy policy | `build/termsPage.test.ts` (3), `src/auth/SignIn.test.tsx` (+1), `src/account/Account.test.tsx`, `src/pwa.test.ts` |
 | T-169 | Copy a day in a workout plan ([spec](../specs/T-169-copy-plan-day.md)): "Copy day" copies its exercises to another day or a new day. DK ask, 25 Oct 2026 | `src/training/copyDay.test.tsx` (4) |
 | T-167 | Credits section under Me: Open Food Facts (ODbL), USDA, DM Sans font, React, Supabase and Vite, each with a link | `src/account/credits.test.tsx` (1) |
