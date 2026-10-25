@@ -7,30 +7,82 @@
 <title>Alert keys</title>
 <style>
   body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; background: #f5f6f8; color: #1b2430; }
-  textarea { width: 100%; box-sizing: border-box; font: 13px/1.4 ui-monospace, monospace; padding: 8px; border: 1px solid #c9d0da; border-radius: 8px; }
+  textarea, input { width: 100%; box-sizing: border-box; font: 13px/1.4 ui-monospace, monospace; padding: 8px; border: 1px solid #c9d0da; border-radius: 8px; background: #fff; }
   button { font: inherit; padding: 10px 18px; border: 0; border-radius: 10px; background: #1f5fad; color: #fff; cursor: pointer; }
+  button.copy { padding: 4px 12px; font-size: 14px; margin-top: 4px; }
   label { display: block; font-weight: 600; margin: 16px 0 4px; }
+  .note { color: #55606e; font-size: 14px; margin: 2px 0 0; }
+  section { background: #fff; border-radius: 12px; padding: 4px 16px 16px; margin-top: 20px; }
 </style>
 </head>
 <body>
 <h1>Phone alert keys</h1>
-<p>For the app owner, once, when setting up phone alerts (spec T-163b).</p>
-<p>The keys are made on this phone or computer. Nothing is sent anywhere.</p>
+<p>For the app owner, once, when setting up phone alerts.</p>
+<p>The keys are made on this computer. Nothing is sent anywhere.</p>
 <p><button id="make">Make keys</button></p>
-<label for="public">Public key (VITE_VAPID_PUBLIC_KEY and VAPID_PUBLIC_KEY)</label>
-<textarea id="public" rows="3" readonly></textarea>
-<label for="private">Private key (VAPID_PRIVATE_KEY). Keep it secret.</label>
-<textarea id="private" rows="2" readonly></textarea>
-<label for="cron">Timer secret (CRON_SECRET). Keep it secret.</label>
-<textarea id="cron" rows="2" readonly></textarea>
+
+<section>
+  <label for="public">1. Public key</label>
+  <textarea id="public" rows="3" readonly></textarea>
+  <p class="note">Goes in Vercel as VITE_VAPID_PUBLIC_KEY, and in Supabase as VAPID_PUBLIC_KEY.</p>
+  <button class="copy" data-copy="public">Copy</button>
+
+  <label for="private">2. Private key</label>
+  <textarea id="private" rows="2" readonly></textarea>
+  <p class="note">Goes in Supabase as VAPID_PRIVATE_KEY. Keep it secret.</p>
+  <button class="copy" data-copy="private">Copy</button>
+
+  <label for="cron">3. Timer secret</label>
+  <textarea id="cron" rows="2" readonly></textarea>
+  <p class="note">Goes in Supabase as CRON_SECRET. Keep it secret.</p>
+  <button class="copy" data-copy="cron">Copy</button>
+</section>
+
+<section>
+  <label for="project">4. Your Supabase project ID</label>
+  <input id="project" placeholder="Paste the ID or your Supabase web address">
+  <p class="note">The timer code below fills in by itself.</p>
+
+  <label for="sql">5. Timer code for the SQL Editor</label>
+  <textarea id="sql" rows="9" readonly></textarea>
+  <button class="copy" data-copy="sql">Copy</button>
+</section>
+
 <script>
+  const $ = (id) => document.getElementById(id)
   const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
-  document.getElementById('make').addEventListener('click', async () => {
+  // Accepts the bare ID, the dashboard address (.../project/ID) or the API address (ID.supabase.co).
+  const projectId = (text) => (text.match(/project\/([a-z0-9]+)/) || text.match(/([a-z0-9]{15,})\.supabase\.co/) || text.trim().match(/^([a-z0-9]{15,})$/) || [])[1] || ''
+  const fillSql = () => {
+    const id = projectId($('project').value)
+    const secret = $('cron').value
+    if (!id || !secret) { $('sql').value = !secret ? 'Click Make keys first.' : 'Paste your project ID above.'; return }
+    $('sql').value = [
+      "select cron.schedule('send-alerts', '30 * * * *', $$",
+      '  select net.http_post(',
+      "    url := '" + 'https:' + '//' + id + ".supabase.co/functions/v1/send-alerts',",
+      "    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-secret', '" + secret + "'),",
+      "    body := '{}'::jsonb",
+      '  );',
+      '$$);',
+    ].join('\n')
+  }
+  $('make').addEventListener('click', async () => {
     const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])
-    document.getElementById('public').value = b64url(await crypto.subtle.exportKey('raw', pair.publicKey))
-    document.getElementById('private').value = (await crypto.subtle.exportKey('jwk', pair.privateKey)).d
-    document.getElementById('cron').value = b64url(crypto.getRandomValues(new Uint8Array(32)))
+    $('public').value = b64url(await crypto.subtle.exportKey('raw', pair.publicKey))
+    $('private').value = (await crypto.subtle.exportKey('jwk', pair.privateKey)).d
+    $('cron').value = b64url(crypto.getRandomValues(new Uint8Array(32)))
+    fillSql()
   })
+  $('project').addEventListener('input', fillSql)
+  document.querySelectorAll('button.copy').forEach((button) => button.addEventListener('click', async () => {
+    const box = $(button.dataset.copy)
+    if (!box.value) return
+    try { await navigator.clipboard.writeText(box.value) } catch { box.select(); document.execCommand('copy') }
+    button.textContent = 'Copied'
+    setTimeout(() => (button.textContent = 'Copy'), 1500)
+  }))
+  fillSql()
 </script>
 </body>
 </html>
