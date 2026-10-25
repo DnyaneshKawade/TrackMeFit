@@ -19,6 +19,7 @@ import type { WeighIn } from '../engine/diet'
 import { winToShow, type Win } from '../engine/wins'
 import type { PeriodCard } from '../engine/weekCard'
 import { firstSteps, type FirstStepsDone } from '../engine/firstSteps'
+import { markAlertsAsked } from '../settings/alerts'
 import './log.css'
 
 // The food search loads when first opened, to keep the first load small.
@@ -148,6 +149,8 @@ export function FoodLog({
   periodCards,
   welcome,
   firstStepsDone,
+  alertAsk,
+  turnOnAlerts,
   hour = new Date().getHours(),
   today = localDate(),
 }: {
@@ -181,6 +184,10 @@ export function FoodLog({
   welcome?: () => Promise<Win | null>
   /** Which first steps are done, for the "First steps" card (T-146). */
   firstStepsDone?: () => Promise<FirstStepsDone>
+  /** Whether to ask about phone alerts now (T-163). */
+  alertAsk?: () => Promise<boolean>
+  /** Turns every alert on; gives a reason when it can't. */
+  turnOnAlerts?: () => Promise<string | null>
   /** The hour now, for the evening peek at tomorrow. */
   hour?: number
   today?: string
@@ -335,6 +342,30 @@ export function FoodLog({
     setSteps(null)
   }
   const stepList = steps && firstSteps(steps)
+  // Ask once about phone alerts, after a few days of use (T-163).
+  const [askAlerts, setAskAlerts] = useState(false)
+  const [alertNote, setAlertNote] = useState<string | null>(null)
+  useEffect(() => {
+    setAskAlerts(false)
+    if (!alertAsk || !userId || date !== today) return
+    let live = true
+    alertAsk().then(
+      (yes) => live && setAskAlerts(yes),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [alertAsk, userId, date, today])
+  const alertsDone = () => {
+    if (userId) markAlertsAsked(userId)
+    setAskAlerts(false)
+  }
+  const alertsYes = async () => {
+    const why = turnOnAlerts ? await turnOnAlerts().catch(() => 'Couldn’t save. Check your connection and try again.') : null
+    if (why) setAlertNote(why)
+    else alertsDone()
+  }
   const helloOk = () => {
     if (hello && userId) markSeen(welcomeKey(userId), hello.id, today)
     setHello(null)
@@ -386,6 +417,19 @@ export function FoodLog({
           )}
           <p>{card.next}</p>
           <button className="link" onClick={cardOk}>OK</button>
+        </section>
+      ),
+    })
+  if (askAlerts)
+    messages.push({
+      key: 'alerts',
+      node: (
+        <section className="info" aria-label="Phone alerts">
+          <p>Want reminders on your phone? We send a food reminder, your weekly check and coach messages.</p>
+          <p className="muted">Two a day at most. Never at night. You can change this in Me.</p>
+          {alertNote && <p role="alert">{alertNote}</p>}
+          <button className="link" onClick={() => void alertsYes()}>Yes, turn on</button>{' '}
+          <button className="link" onClick={alertsDone}>Not now</button>
         </section>
       ),
     })

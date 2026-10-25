@@ -13,6 +13,8 @@ import type { WeightUnit } from '../engine/units'
 import { applyTheme, readTheme, saveTheme, type ThemeChoice } from '../settings/theme'
 import { applyMotion, readMotion, saveMotion, type MotionChoice } from '../settings/motion'
 import { readWeekCount, saveWeekCount, type WeekCountChoice } from '../settings/weekCount'
+import { PhoneAlerts } from './PhoneAlerts'
+import type { AlertStore, PushResult } from '../settings/alerts'
 import './account.css'
 
 export interface UnitsProps {
@@ -424,6 +426,7 @@ export function Account({
   family,
   canCoach,
   units,
+  alerts,
   save = saveFile,
 }: {
   store: DataStore
@@ -451,6 +454,8 @@ export function Account({
   canCoach?: boolean
   /** kg or lb for gym weights (T-101). */
   units?: UnitsProps
+  /** Opt-in phone alerts (T-163). */
+  alerts?: { store: AlertStore; enable: () => Promise<PushResult> }
   save?: (name: string, text: string) => void
 }) {
   return (
@@ -468,6 +473,7 @@ export function Account({
       <Look />
       <Motion />
       <WeekCount />
+      {alerts && <PhoneAlerts {...alerts} />}
       {units && <Units {...units} />}
       {security && <Security {...security} />}
       {onSignOutAll && <SignOutAll onSignOutAll={onSignOutAll} />}
@@ -510,6 +516,7 @@ export function AccountTab({
   family?: { store: FamilyStore; teen: boolean }
   canCoach?: boolean
   units?: UnitsProps
+  alerts?: { store: AlertStore; enable: () => Promise<PushResult> }
 }) {
   const [store, setStore] = useState<DataStore | null>(null)
   useEffect(() => {

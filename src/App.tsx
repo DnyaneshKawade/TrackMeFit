@@ -61,6 +61,7 @@ import type { ClientStores } from './coach/ClientView'
 import { memoryPhotoStore, supabasePhotoStore, type PhotoStore } from './progress/photoStore'
 import type { DataStore } from './account/data'
 import { memoryFamilyStore, supabaseFamilyStore, type FamilyStore } from './family/family'
+import { alertsAsked, memoryAlertStore, supabaseAlertStore, type AlertStore } from './settings/alerts'
 
 // The bundled food list, downloaded only when the database can't answer.
 const loadBundledFoods = (): Promise<FoodFinder> => import('./food/catalogueData').then((m) => localFinder(m.searchIndex))
@@ -96,6 +97,8 @@ export function AppShell({
   viewing = null,
   dataFor = () => () => import('./account/data').then((m) => m.memoryDataStore()),
   familyFor = () => memoryFamilyStore({ parent: 'Meena' }),
+  alertStoreFor = () => memoryAlertStore(),
+  pushKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
 }: {
   auth: AuthService | null
   logStoreFor?: (account: Account) => LogStore
@@ -129,6 +132,10 @@ export function AppShell({
   viewing?: Viewing | null
   /** The person's own data: download, requests and delete (T-042a5). Loaded when the page opens. */
   dataFor?: (account: Account) => () => Promise<DataStore>
+  /** Opt-in phone alerts (T-163). */
+  alertStoreFor?: (account: Account) => AlertStore
+  /** The server's public key for phone alerts; alerts stay off without it. */
+  pushKey?: string
   /** A teen's parent, or an adult's children (T-086). */
   familyFor?: (account: Account) => FamilyStore
 }) {
@@ -294,6 +301,47 @@ export function AppShell({
           }
         : undefined,
     [store, workouts, profile],
+  )
+  // Phone alerts (T-163): the switches, and asking once after a few days of use.
+  const alertStore = useMemo(() => (account?.role === 'user' ? alertStoreFor(account) : null), [account?.id, account?.role]) // eslint-disable-line react-hooks/exhaustive-deps
+  const alerts = useMemo(
+    () =>
+      alertStore
+        ? { store: alertStore, enable: () => import('./settings/push').then((m) => m.askForPush(pushKey)) }
+        : undefined,
+    [alertStore, pushKey],
+  )
+  const alertAsk = useMemo(
+    () =>
+      alertStore && account && store?.listRange && pushKey
+        ? async () => {
+            if (alertsAsked(account.id)) return false
+            const [{ shouldAskForAlerts }, { pushSupported }] = await Promise.all([import('./engine/alerts'), import('./settings/push')])
+            const today = localDate()
+            const from = shiftDate(today, -30)
+            const [switches, food, done] = await Promise.all([
+              alertStore.switches(),
+              store.listRange!(from, today),
+              workouts?.summaries(from, today).catch(() => []) ?? [],
+            ])
+            const days = new Set([...food.map((e) => e.loggedOn), ...done.map((s) => s.performedOn)])
+            return shouldAskForAlerts({ activeDays: days.size, asked: false, supported: pushSupported(), switches })
+          }
+        : undefined,
+    [alertStore, account, store, workouts, pushKey],
+  )
+  const turnOnAlerts = useMemo(
+    () =>
+      alerts
+        ? async () => {
+            const r = await alerts.enable()
+            if (!r.ok) return r.why
+            await alerts.store.addPhone(r.address)
+            await alerts.store.saveSwitches({ food: true, weekly: true, coach: true })
+            return null
+          }
+        : undefined,
+    [alerts],
   )
   // Workout days and days skipped on purpose count in the kind week (T-141).
   const trainedDays = useMemo(
@@ -576,6 +624,7 @@ export function AppShell({
                   }
                 : undefined
             }
+            alerts={alerts}
             onCoach={() => setTab('progress')}
             who={`${account.name || account.email}${account.role === 'coach' ? ' (coach)' : ''}`}
             onSignOut={() => {
@@ -666,6 +715,8 @@ export function AppShell({
             periodCards={weekCards}
             welcome={welcome}
             firstStepsDone={firstStepsDone}
+            alertAsk={alertAsk}
+            turnOnAlerts={turnOnAlerts}
           />
         </Suspense>
       )}
@@ -721,6 +772,7 @@ export default function App() {
       targetStoreFor={(a) => supabaseTargetStore(sb!, a.id)}
       workoutStoreFor={(a) => offlineWorkoutStore(supabaseWorkoutStore(sb!, a.id), { storage: browserStorage, accountId: a.id })}
       exerciseStoreFor={(a) => supabaseExerciseStore(sb!, a.id)}
+      alertStoreFor={(a) => supabaseAlertStore(sb!, a.id)}
       profileStoreFor={(a) => supabaseProfileStore(sb!, a.id)}
       progressStoreFor={(a) => supabaseProgressStore(sb!, a.id)}
       photoStoreFor={(a) => supabasePhotoStore(sb!, a.id)}

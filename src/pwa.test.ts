@@ -96,3 +96,28 @@ describe('service worker pages (T-077)', () => {
     expect(await navigate('/training')).toEqual(['/'])
   })
 })
+
+describe('phone alerts in the service worker (T-163)', () => {
+  it('8. a push shows the alert, and a tap opens the app', async () => {
+    const listeners: Record<string, (e: unknown) => void> = {}
+    const shown: [string, { body: string; tag: string }][] = []
+    const opened: string[] = []
+    const self = {
+      location: { origin: 'https://app.test' },
+      addEventListener: (t: string, fn: (e: unknown) => void) => (listeners[t] = fn),
+      registration: { showNotification: async (title: string, o: { body: string; tag: string }) => void shown.push([title, o]) },
+      clients: { matchAll: async () => [], openWindow: async (u: string) => void opened.push(u) },
+    }
+    new Function('self', 'caches', 'fetch', read('public/sw.js').toString())(self, {}, async () => ({}))
+    let wait: Promise<unknown> = Promise.resolve()
+    const payload = { title: 'Time to log food', body: 'Log today’s food now. It takes one minute.', kind: 'food', url: '/' }
+    listeners.push({ data: { json: () => payload }, waitUntil: (p: Promise<unknown>) => (wait = p) })
+    await wait
+    expect(shown).toEqual([['Time to log food', expect.objectContaining({ body: payload.body, tag: 'food' })]])
+    let closed = false
+    listeners.notificationclick({ notification: { close: () => (closed = true), data: { url: '/' } }, waitUntil: (p: Promise<unknown>) => (wait = p) })
+    await wait
+    expect(closed).toBe(true)
+    expect(opened).toEqual(['/'])
+  })
+})
