@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-163c clearer phone alert setup
+- DK asked for simpler setup steps, mainly for the keys and Vercel settings.
+- Rewrote the steps click by click, with what each key is for and a fixes list.
+- The key page now has Copy buttons and builds the timer SQL from the project ID.
+- Fixed the key page address to track-me-fit-dpvu.vercel.app.
+
 ## 2026-10-25: T-163b phone alerts server job
 - Added the `send-alerts` Edge Function, run every hour by a database timer.
 - One database read gives what the rules need for everyone. No query per person.
