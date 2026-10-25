@@ -11,7 +11,7 @@ import { SyncNote } from '../sync/SyncNote'
 import { useSync } from '../sync/useSync'
 import { excludedTags, hasNonvegOff } from '../profile/dietRules'
 import { dayExcluded, nonvegWeekday, vegDayReason, type DayChoice } from '../profile/nonvegDays'
-import { EntryRow, MealSection, type EntryActions, type SameOffer } from './MealSection'
+import { BusyButton, EntryRow, MealSection, type EntryActions, type SameOffer } from './MealSection'
 import { kindWeek, mealNow, weekStart, type KindWeek } from './week'
 import { readWeekCount } from '../settings/weekCount'
 import { goalWeight, type GoalWeight } from '../engine/goalWeight'
@@ -674,6 +674,29 @@ export function FoodLog({
     }
   }
 
+  // Copy a meal or a whole earlier day to today (T-048), one food at a time,
+  // so a lost connection keeps what was saved.
+  const [copied, setCopied] = useState<string | null>(null)
+  useEffect(() => setCopied(null), [date])
+  const copyToToday = async (foods: LogEntry[]) => {
+    setError(null)
+    setCopied(null)
+    let n = 0
+    try {
+      for (const e of foods) {
+        await store.add(repeatEntry(e, e.meal, today))
+        n++
+      }
+      setCopied(`Added ${n} ${n === 1 ? 'food' : 'foods'} to today.`)
+    } catch {
+      setError(n ? `Added ${n} of ${foods.length}. Try again for the rest.` : 'Couldn’t add that to today. Try again.')
+    }
+  }
+  const toTodayFor = (meal: Meal) => {
+    const foods = (entries ?? []).filter((e) => e.meal === meal)
+    return date < today && foods.length ? () => copyToToday(foods) : undefined
+  }
+
   if (editingTargets) {
     return (
       <main className="log">
@@ -757,7 +780,7 @@ export function FoodLog({
   const plainMeals = MEALS.map((meal) => {
     const items = (entries ?? []).filter((e) => e.meal === meal)
     return (
-      <MealSection key={meal} meal={meal} entries={items} onAdd={() => openAdd(meal)} same={sameFor(meal)}>
+      <MealSection key={meal} meal={meal} entries={items} onAdd={() => openAdd(meal)} same={sameFor(meal)} toToday={toTodayFor(meal)}>
         {items.map((e) => (
           <EntryRow key={e.id} entry={e} pending={pending.has(e.id)} onRemove={() => void remove(e.id)} actions={actionsFor(e)} />
         ))}
@@ -854,6 +877,12 @@ export function FoodLog({
         </button>
       )}
       {error && <p className="error" role="alert">{error}</p>}
+      {entries && date < today && entries.length > 0 && (
+        <p className="copy-day">
+          <BusyButton onClick={() => copyToToday(entries)}>Add this day to today</BusyButton>
+        </p>
+      )}
+      {copied && <p className="info" role="status">{copied}</p>}
       <SyncNote sync={sync} noun={['entry', 'entries']} />
       {entries === null && <p className="muted">Loading…</p>}
 
@@ -871,6 +900,7 @@ export function FoodLog({
               onRemove={(id) => void remove(id)}
               actionsFor={actionsFor}
               sameFor={sameFor}
+              toTodayFor={toTodayFor}
               onAdd={openAdd}
               onChangePlan={mealPlans ? () => setPlanning(true) : undefined}
               byCoach={!!userId && !!saved.createdBy && saved.createdBy !== userId}
