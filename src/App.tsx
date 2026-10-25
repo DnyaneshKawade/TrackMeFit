@@ -75,6 +75,7 @@ import { memoryPhotoStore, supabasePhotoStore, type PhotoStore } from './progres
 import type { DataStore } from './account/data'
 import { memoryFamilyStore, supabaseFamilyStore, type FamilyStore } from './family/family'
 import { alertsAsked, memoryAlertStore, supabaseAlertStore, type AlertStore } from './settings/alerts'
+import { memoryWaterStore, supabaseWaterStore, type WaterStore } from './log/water'
 
 // The bundled food list, downloaded only when the database can't answer.
 const loadBundledFoods = (): Promise<FoodFinder> => import('./food/catalogueData').then((m) => localFinder(m.searchIndex))
@@ -111,6 +112,7 @@ export function AppShell({
   dataFor = () => () => import('./account/data').then((m) => m.memoryDataStore()),
   familyFor = () => memoryFamilyStore({ parent: 'Meena' }),
   alertStoreFor = () => memoryAlertStore(),
+  waterStoreFor = () => memoryWaterStore(),
   pushKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
 }: {
   auth: AuthService | null
@@ -147,6 +149,8 @@ export function AppShell({
   dataFor?: (account: Account) => () => Promise<DataStore>
   /** Opt-in phone alerts (T-163). */
   alertStoreFor?: (account: Account) => AlertStore
+  /** Glasses of water a day (T-144). */
+  waterStoreFor?: (account: Account) => WaterStore
   /** The server's public key for phone alerts; alerts stay off without it. */
   pushKey?: string
   /** A teen's parent, or an adult's children (T-086). */
@@ -316,6 +320,7 @@ export function AppShell({
     [store, workouts, profile],
   )
   // Phone alerts (T-163): the switches, and asking once after a few days of use.
+  const waterStore = useMemo(() => (account ? waterStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const alertStore = useMemo(() => (account?.role === 'user' ? alertStoreFor(account) : null), [account?.id, account?.role]) // eslint-disable-line react-hooks/exhaustive-deps
   const alerts = useMemo(
     () =>
@@ -767,6 +772,7 @@ export function AppShell({
             alertAsk={alertAsk}
             turnOnAlerts={turnOnAlerts}
             name={account.name}
+            water={waterStore ?? undefined}
           />
         </Suspense>
       )}
@@ -824,6 +830,7 @@ export default function App() {
       workoutStoreFor={(a) => offlineWorkoutStore(supabaseWorkoutStore(sb!, a.id), { storage: browserStorage, accountId: a.id })}
       exerciseStoreFor={(a) => supabaseExerciseStore(sb!, a.id)}
       alertStoreFor={(a) => supabaseAlertStore(sb!, a.id)}
+      waterStoreFor={(a) => supabaseWaterStore(sb!, a.id)}
       profileStoreFor={(a) => supabaseProfileStore(sb!, a.id)}
       progressStoreFor={(a) => supabaseProgressStore(sb!, a.id)}
       photoStoreFor={(a) => supabasePhotoStore(sb!, a.id)}

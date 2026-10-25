@@ -32,7 +32,7 @@ export const SECTIONS: Section[] = [
     lines: [
       '- Your account: name and email. Coaches also give a phone number.',
       '- Your details: birth date, height, sex, goal and food habits.',
-      '- What you log: food, weight, body size, workouts and check-ins.',
+      '- What you log: food, water, weight, body size, workouts and check-ins.',
       '- Progress photos and coach certificates you add.',
       '- Messages between you and your coach.',
       '- Requests and feedback you send us, and our answers.',

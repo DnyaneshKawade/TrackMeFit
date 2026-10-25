@@ -35,7 +35,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-140b | Real-user test: 20 to 50 people for a month, using "Send feedback" and the "Who comes back" counts (T-140a) | Counts match a seeded database (done in T-140a) |
 | T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
-| T-144 | Water tracking: glasses a day with a simple goal | Log tests; screen test |
 | T-145 | Friends: follow a friend and see their workouts if they allow it (sharing as text is T-121) | RLS tests; screen tests |
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-018c | Food logging extras: barcode scan (free for everyone, Open Food Facts kept separate under the ODbL), batch-cooked weighing | Component tests for each |
@@ -65,6 +64,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-144 | Water tracking ([spec](../specs/T-144-water.md)): a Water card on the Food tab, "+ 1 glass" and "−", 8 glasses (about 2 litres) by default, goal 4 to 16; no goal with a kidney or heart condition; table `water_logs`, in "Download my data" | `src/engine/water.test.ts` (3), `src/db/water.test.ts` (1), `src/log/water.test.tsx` (5) |
 | T-140a | Feedback and "who comes back" ([spec](../specs/T-140a-feedback.md)): "Send feedback" on Me (problem, idea or other); owners read it newest first on a new Feedback admin page, with a table of people who came back in week 2 and week 4 by the week they joined; in "Download my data" and the privacy policy | `src/db/feedback.test.ts` (3), `src/admin/feedback.test.tsx` (2) |
 | T-159 | Plans feel made for you ([spec](../specs/T-159-made-for-you.md)): "Riya’s meal plan" and "Riya’s plans" with chips (goal, food choice, days, place); "Why this?" on each planned food; a journey bar under the greeting (Start, Learning your body, Steady progress, Goal) that moves when the burn is learned (T-150) | `src/engine/journey.test.ts` (3), `src/madeForYou.test.tsx` (4) |
 | T-158 | "Since you started" ([spec](../specs/T-158-since-you-started.md)): Progress opens with a story card (weight against the first weigh-in, waist, workouts, how long); photo compare can show one photo over the other with a slider | `src/engine/story.test.ts` (3), `src/progress/story.test.tsx` (3) |

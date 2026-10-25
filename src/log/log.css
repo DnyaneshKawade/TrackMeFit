@@ -202,3 +202,10 @@ button.goal-strip { cursor: pointer; }
 .plan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .plan-chips > * { padding: 2px 10px; border-radius: 999px; background: var(--tint); color: var(--p-ink); font-size: 13px; font-weight: 600; }
 .today-plan .link.why, .planned .link.why { font-size: 13px; }
+
+/* The water card (T-144): a row of small glasses, filled in blue. */
+.water .water-glasses { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.water .glass { width: 14px; height: 18px; border: 1.5px solid var(--p); border-radius: 2px 2px 5px 5px; box-sizing: border-box; }
+.water .glass.full { background: var(--p); }
+.water .water-buttons { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.water .water-buttons .secondary { min-width: 44px; }

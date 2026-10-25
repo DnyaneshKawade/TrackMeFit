@@ -21,6 +21,8 @@ import { winToShow, type Win } from '../engine/wins'
 import type { PeriodCard } from '../engine/weekCard'
 import { firstSteps, type FirstStepsDone } from '../engine/firstSteps'
 import { markAlertsAsked } from '../settings/alerts'
+import { WaterCard } from './WaterCard'
+import type { WaterStore } from './water'
 import './log.css'
 
 // The food search loads when first opened, to keep the first load small.
@@ -155,6 +157,7 @@ export function FoodLog({
   alertAsk,
   turnOnAlerts,
   name,
+  water,
   hour = new Date().getHours(),
   today = localDate(),
 }: {
@@ -194,6 +197,8 @@ export function FoodLog({
   turnOnAlerts?: () => Promise<string | null>
   /** The person's name, for "Riya’s meal plan" (T-159). */
   name?: string
+  /** Glasses of water a day (T-144). */
+  water?: WaterStore
   /** The hour now, for the evening peek at tomorrow. */
   hour?: number
   today?: string
@@ -795,6 +800,7 @@ export function FoodLog({
       {targets && target && <LeftToday target={target} eaten={day} checks={checks} byCoach={!!userId && target.setBy !== userId} onEdit={() => setEditingTargets(true)} />}
       {checks && <TodayList checks={checks} week={week?.days.some((d) => d.mark === 'done') ? week : null} />}
       {peek && <p className="peek muted">{peek}</p>}
+      {water && <WaterCard store={water} date={date} limitFluids={!!(diet?.medical?.kidney || diet?.medical?.heart)} />}
       {!bellOpen && messages[0]?.node}
       {offer?.checks && (
         <section className="info stuck" role="status" aria-label="Weight not moving">

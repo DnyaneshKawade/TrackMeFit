@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-144 water tracking
+- The Food tab has a Water card: one tap adds a glass, with a goal of 8.
+- People can change the goal from 4 to 16 glasses.
+- With a kidney or heart condition, there is no goal, only a doctor note.
+- Needs migration `20261205000000_water.sql`.
+
 ## 2026-10-25: T-140a feedback and who comes back
 - Me has a "Send feedback" form: something is wrong, an idea, or something else.
 - Owners read it on a new Feedback page in Admin, newest first.
