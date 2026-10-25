@@ -81,3 +81,15 @@
 .weigh-in .missed { margin: 4px 0 0 -8px; font-size: 14px; }
 .weigh-in .day-pick, .measure-form input[type='date'] { margin-top: 8px; }
 .weigh-in .day-pick input, .measure-form input[type='date'] { font: inherit; padding: 10px 12px; border: 1.5px solid var(--field-line); border-radius: 10px; }
+
+/* One photo over the other, wiped by a slider (T-158). */
+.photos .photo-wipe { position: relative; width: 100%; max-width: 420px; aspect-ratio: 3 / 4; justify-self: center; overflow: hidden; border-radius: 8px; }
+.photos .photo-wipe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photos .photo-wipe .wipe-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 4px rgb(0 0 0 / 0.5); }
+.photos .photo-compare input[type='range'] { width: 100%; max-width: 420px; justify-self: center; }
+
+/* "Since you started" (T-158). */
+.story { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--tint); color: var(--p-ink); }
+.story h3 { margin: 0 0 6px; font-size: 16px; }
+.story h3 span { font-weight: 400; color: var(--muted); font-size: 14px; }
+.story ul { margin: 0; padding-left: 18px; }
