@@ -33,6 +33,8 @@ export interface LogStore {
   recent(): Promise<LogEntry[]>
   /** Entries from one date to another, both included (T-062). */
   listRange?(from: string, to: string): Promise<LogEntry[]>
+  /** The first day with food logged, for the first-meal win (T-148). */
+  firstLoggedOn?(): Promise<string | null>
   /** Present when entries can wait on the phone to sync (T-027). */
   sync?: LogSync
 }

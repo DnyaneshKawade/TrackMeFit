@@ -81,6 +81,11 @@ export function supabaseLogStore(sb: SupabaseClient, userId: string): LogStore {
       if (error) throw error
       return (data as FoodLogRow[]).map(fromRow)
     },
+    async firstLoggedOn() {
+      const { data, error } = await sb.from('food_logs').select('logged_on').eq('user_id', userId).order('logged_on').limit(1).maybeSingle()
+      if (error) throw error
+      return (data?.logged_on as string | undefined) ?? null
+    },
     async recent() {
       const { data, error } = await sb
         .from('food_logs')

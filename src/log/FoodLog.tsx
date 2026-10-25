@@ -15,6 +15,7 @@ import { daysLogged, mealNow, weekStart } from './week'
 import { goalWeight, type GoalWeight } from '../engine/goalWeight'
 import { todayChecks, tomorrowPeek, type TodayChecks, type WorkoutToday } from '../engine/today'
 import type { WeighIn } from '../engine/diet'
+import { winToShow, type Win } from '../engine/wins'
 import './log.css'
 
 // The food search loads when first opened, to keep the first load small.
@@ -72,6 +73,29 @@ function sayLater(targetId: string, date: string) {
   }
 }
 
+/** Wins already shown on this phone, and the day the last one was (T-148). */
+interface SeenWins {
+  ids: string[]
+  day: string
+}
+const winsKey = (userId: string) => `tmf:wins:${userId}`
+function readWins(userId: string): SeenWins {
+  try {
+    const v = JSON.parse(localStorage.getItem(winsKey(userId)) ?? 'null') as SeenWins | null
+    return v && Array.isArray(v.ids) ? v : { ids: [], day: '' }
+  } catch {
+    return { ids: [], day: '' }
+  }
+}
+function markWin(userId: string, id: string, day: string) {
+  const seen = readWins(userId)
+  try {
+    localStorage.setItem(winsKey(userId), JSON.stringify({ ids: [...seen.ids, id].slice(-200), day }))
+  } catch {
+    // Not kept; it shows again after a reload.
+  }
+}
+
 /** A weekly calorie step the person can take (T-067a), or a reason to stay
  * at this level for now (T-067d). */
 export interface StepOffer {
@@ -101,6 +125,7 @@ export function FoodLog({
   mealPlans,
   latestWeight = noWeight,
   nextStep,
+  wins,
   goalKg = null,
   weighIns,
   onGoal,
@@ -121,6 +146,8 @@ export function FoodLog({
   latestWeight?: () => Promise<number | null>
   /** The next weekly calorie step for the current target, if one is due. */
   nextStep?: (target: DietTarget) => Promise<StepOffer | null>
+  /** Small wins earned now, bigger ones first (T-148). */
+  wins?: () => Promise<Win[]>
   /** The goal weight, for the goal strip (T-154). */
   goalKg?: number | null
   weighIns?: () => Promise<WeighIn[]>
@@ -207,6 +234,30 @@ export function FoodLog({
       live = false
     }
   }, [nextStep, target, date, today])
+
+  // One small win a day at most, on today's page (T-148). It checks again
+  // when today's first food is logged, for the first-meal win.
+  const [win, setWin] = useState<Win | null>(null)
+  const loggedToday = date === today && !!entries?.length
+  useEffect(() => {
+    setWin(null)
+    if (!wins || !userId || date !== today) return
+    const seen = readWins(userId)
+    if (seen.day === today) return
+    let live = true
+    // A convenience: if it can't be worked out, nothing shows.
+    wins().then(
+      (list) => live && setWin(winToShow(list, new Set(seen.ids))),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [wins, userId, date, today, loggedToday])
+  const winOk = () => {
+    if (win && userId) markWin(userId, win.id, today)
+    setWin(null)
+  }
 
   const takeStep = async () => {
     if (!offer) return
@@ -521,6 +572,11 @@ export function FoodLog({
         <p className="week" role="status" aria-label="This week">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6" /></svg>
           <span><strong>{week} of 7 days</strong> logged this week.</span>
+        </p>
+      )}
+      {win && (
+        <p className="info win" role="status" aria-label="Small win">
+          {win.message} <button className="link" onClick={winOk}>OK</button>
         </p>
       )}
       {offer?.checks && (

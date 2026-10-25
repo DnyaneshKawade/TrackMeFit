@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-148 small wins, and T-102 dropped
+- The Food tab shows one calm win a day: first meal, first workout, 10 and 25 workouts, a full week, protein on 5 days, every 2 kg.
+- Weight wins use the average weight. Seen wins are kept on the device. No database change.
+- T-102 (two-step sign-in for users) was dropped by DK. PR #166 was closed unmerged.
+- Spec: `specs/T-148-small-wins.md`. Tests: `src/engine/wins.test.ts` (5), `src/log/smallWin.test.tsx` (3).
+
 ## 2026-10-24: T-083 stuck at the calorie floor
 - When the goal level is the lowest safe calories and weight barely moves for 2 weeks, the Food tab shows checks instead of a lower number.
 - After 8 weeks of eating less, it also offers a 2-week break at the calories you burn. After the break, it offers to go back.

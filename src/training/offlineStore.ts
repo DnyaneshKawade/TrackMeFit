@@ -229,6 +229,7 @@ export function offlineWorkoutStore(
     // Records read many workouts, so they are not kept on the phone.
     exerciseHistory: async (exerciseId, limit) => hideDeleted(await remote.exerciseHistory(exerciseId, limit)),
     sessionsBetween: async (from, to) => hideDeleted(await remote.sessionsBetween(from, to)),
+    ...(remote.countWorkouts && { countWorkouts: remote.countWorkouts.bind(remote) }),
     summaries: async (from, to) => {
       const gone = waitingDeletes().sessions
       const list = await cached(

@@ -30,7 +30,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 |---|---|---|
 | T-146 | "Making your plan" screen after setup that names each step (your weight, your food habits, your training days); a calm "Good choice" note; a "First steps: 2 of 5 done" card (log a meal, a workout, a weigh-in). Study: `reviews/keep-people-coming-back.md` | Screen tests |
 | T-147 | Two setup questions: "When will you log your food?" and "If you miss a day, what will you do?"; reminders (T-100) use the answer | Profile and screen tests |
-| T-148 | Small wins and milestones with calm messages: first meal, first workout, first full week, every 2 kg, 10 and 25 workouts, protein goal 5 of 7 days | Engine tests, each with its reason; screen test |
 | T-149 | Monday "Your week" card (wins first, then one next step) and a monthly "Your month" card with before and after | Engine tests; screen tests |
 | T-150 | "We now know your body" moment when the burn is first learned from 3 weeks of data (T-067d) | Engine test; screen test |
 | T-151 | Welcome back: a kind note after 2 quiet days, a "coming back" win on return, fresh-start offers on Monday, the 1st and birthdays; no list of missed days, no lower targets as punishment | Engine tests; screen test |
@@ -52,7 +51,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-100 | Optional reminders (log food, weigh in, workout day, coach reply), a switch for each and a quiet time; at most 1 message a day, sent at the time the person chose (T-147) | Engine, database and Edge Function tests |
-| T-102 | Optional second sign-in step with an authenticator app | RLS test; set-up component test |
 | T-082m | Optional readiness question before a session (4.14, later) | Engine tests |
 | T-080 | A coach makes a new exercise while editing a client's plan, saved so the client can see it (needs a database change: today a coach's own exercises are private to the coach) | RLS test; component test on the client page |
 | T-042b | Admin phase 2, food and content (after T-038): food editor, review queue for user-submitted foods, wrong-food reports, searches that found nothing, exercise library and popular own exercises | Approved foods public with reviewer recorded; rejected stay private |
@@ -77,6 +75,8 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-148 | Small wins: calm one-line notes for the first meal, first workout, 10 and 25 workouts, a full week of logging, protein on 5 days, and every 2 kg toward the goal by the average weight; one a day on the Food tab, each shown once. [Spec](../specs/T-148-small-wins.md) | `src/engine/wins.test.ts` (5), `src/log/smallWin.test.tsx` (3) |
+| T-102 | Dropped: optional two-step sign-in for normal users. DK said it is over-securing (25 Oct 2026). PR #166 was closed. Admins keep their second step (T-042a). | None |
 | T-083 | Stuck at the calorie floor: a Food tab card with checks (log everything, weigh food, walk more, then a doctor) instead of a lower number; after 8 weeks of eating less, an optional 2-week break at the burn level, then an offer to go back. [Spec](../specs/T-083-stuck-at-floor.md) | `src/engine/floorStuck.test.ts` (4), `src/profile/cutHistory.test.ts` (3), `src/targets/floorCard.test.tsx` (2) |
 | T-136 | Build my own block: days a week, Grow or Keep for 11 muscles and one focus muscle; the focus gets an extra exercise and Grow more, kept muscles keep one exercise a week; reasons shown, choices saved with the plan. [Spec](../specs/T-136-build-my-own-block.md) | `src/training/buildBlock.test.ts` (5), `src/training/buildBlock.test.tsx` (2) |
 | T-135 | Ready-made workout plans: 16 plans with plain names on the Training tab, the best fit first marked "Best for you" with reasons (days, experience, kit, age); focus plans mark muscles Grow more; opens in the plan editor. [Spec](../specs/T-135-ready-made-plans.md) | `src/training/readyPlans.test.ts` (9), `src/training/readyPlans.test.tsx` (3) |
