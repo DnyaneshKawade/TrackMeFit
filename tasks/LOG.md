@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-056 version and what's new
+- The Me page shows the app's version and a "What's new" link.
+- The version is the newest day in this log, plus how many changes it has.
+- The new /changes.html page lists each change by day, newest first.
+- Both are made from this log when the app is built.
+- Tests: `build/changelog.test.ts` (4), `src/account/Account.test.tsx`, `src/pwa.test.ts`.
+
 ## 2026-10-25: T-055 screen reader checks
 - Lint now checks screen reader and keyboard rules on every screen.
 - Tests run axe on six main screens. It found no problems.

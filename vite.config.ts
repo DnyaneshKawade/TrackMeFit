@@ -4,6 +4,10 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildId, stampServiceWorker } from './build/swStamp'
 import { deletePage, privacyPage, termsPage } from './build/privacyPage'
+import { appVersion, changesPage, parseLog } from './build/changelog'
+
+// The version and "What's new" page come from the work log (T-056).
+const log = parseLog(readFileSync('tasks/LOG.md', 'utf8'))
 
 // After a production build, name the offline cache after this build so the
 // service worker drops the previous deploy's files.
@@ -28,7 +32,7 @@ function stampSw(): Plugin {
 
 // Writes the privacy policy as a plain page at /privacy.html (T-077), and
 // how to delete an account at /delete-account.html (T-098), and the terms of
-// use at /terms.html (T-168).
+// use at /terms.html (T-168), and what's new at /changes.html (T-056).
 function privacy(): Plugin {
   let outDir = 'dist'
   return {
@@ -41,6 +45,7 @@ function privacy(): Plugin {
       writeFileSync(resolve(outDir, 'privacy.html'), privacyPage())
       writeFileSync(resolve(outDir, 'delete-account.html'), deletePage())
       writeFileSync(resolve(outDir, 'terms.html'), termsPage())
+      writeFileSync(resolve(outDir, 'changes.html'), changesPage(log))
     },
   }
 }
@@ -48,4 +53,5 @@ function privacy(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), stampSw(), privacy()],
+  define: { __APP_VERSION__: JSON.stringify(appVersion(log)) },
 })

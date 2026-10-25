@@ -546,6 +546,9 @@ export function Account({
         <AskForChange store={store} />
       </section>
       <Credits />
+      <p className="muted version">
+        Version {__APP_VERSION__} · <a href="/changes.html" target="_blank" rel="noreferrer">What’s new</a>
+      </p>
       {onSignOut && (
         <section aria-label="Sign out">
           <button className="secondary" onClick={onSignOut}>Sign out</button>
