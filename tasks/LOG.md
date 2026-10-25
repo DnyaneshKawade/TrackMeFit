@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-151 welcome back
+- After 2 quiet days, the Food tab shows one kind note. On return, a comeback win.
+- People who slipped get a fresh start note on Monday, the 1st or their birthday.
+- No list of missed days and no lower targets. Seen notes are kept on the phone. No database change.
+- Spec: `specs/T-151-welcome-back.md`. Tests: `src/engine/welcomeBack.test.ts` (4), `src/log/welcomeBack.test.tsx` (1).
+
 ## 2026-10-25: T-149 week and month cards
 - The Food tab shows "Your week" for last week, wins first, then one next step.
 - In the first 7 days of a month, "Your month" also shows weight before and now.

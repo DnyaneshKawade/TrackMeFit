@@ -83,6 +83,7 @@ interface Seen {
 }
 const winsKey = (userId: string) => `tmf:wins:${userId}`
 const cardsKey = (userId: string) => `tmf:cards:${userId}`
+const welcomeKey = (userId: string) => `tmf:welcome:${userId}`
 function readSeen(key: string): Seen {
   try {
     const v = JSON.parse(localStorage.getItem(key) ?? 'null') as Seen | null
@@ -136,6 +137,7 @@ export function FoodLog({
   training,
   trainedDays,
   periodCards,
+  welcome,
   hour = new Date().getHours(),
   today = localDate(),
 }: {
@@ -165,6 +167,8 @@ export function FoodLog({
   trainedDays?: (from: string, to: string) => Promise<{ done: string[]; rested: string[] }>
   /** "Your month" and "Your week" cards for the last month and week (T-149). */
   periodCards?: () => Promise<PeriodCard[]>
+  /** A kind note after quiet days, or a comeback win (T-151). */
+  welcome?: () => Promise<Win | null>
   /** The hour now, for the evening peek at tomorrow. */
   hour?: number
   today?: string
@@ -280,6 +284,26 @@ export function FoodLog({
       live = false
     }
   }, [periodCards, userId, date, today])
+  // Welcome back (T-151): each note once. It checks again when today's first
+  // food is logged, so the comeback win shows right away.
+  const [hello, setHello] = useState<Win | null>(null)
+  useEffect(() => {
+    setHello(null)
+    if (!welcome || !userId || date !== today) return
+    const seen = readSeen(welcomeKey(userId))
+    let live = true
+    welcome().then(
+      (w) => live && setHello(w && !seen.ids.includes(w.id) ? w : null),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [welcome, userId, date, today, loggedToday])
+  const helloOk = () => {
+    if (hello && userId) markSeen(welcomeKey(userId), hello.id, today)
+    setHello(null)
+  }
   const cardOk = () => {
     if (card && userId) markSeen(cardsKey(userId), card.id, today)
     setCard(null)
@@ -624,6 +648,11 @@ export function FoodLog({
           </span>
           <p role="status" aria-label="This week">{week.line}</p>
         </div>
+      )}
+      {hello && (
+        <p className="info win" role="status" aria-label="Welcome back">
+          {hello.message} <button className="link" onClick={helloOk}>OK</button>
+        </p>
       )}
       {card && (
         <section className="info period" aria-label={card.title}>
