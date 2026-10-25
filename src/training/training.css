@@ -6,7 +6,8 @@
 .field { display: grid; gap: 6px; font-weight: 600; margin: 12px 0; }
 .field input, .plan-day input, .set-row input { font: inherit; padding: 10px; border: 1.5px solid var(--field-line); border-radius: 10px; min-width: 0; }
 .plan-day { border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; margin: 12px 0; }
-.plan-day .row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-bottom: 8px; }
+.plan-day .copy-day { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.plan-day .row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 8px; }
 .plan-ex { display: grid; grid-template-columns: 1fr 56px 110px auto; gap: 8px; align-items: end; padding: 8px 0; border-top: 1px solid var(--line); }
 .plan-ex label { display: grid; gap: 2px; font-size: 12px; }
 .plan-ex-name { font-weight: 600; align-self: center; }

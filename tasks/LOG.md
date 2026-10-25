@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-169 copy a day in a workout plan
+- Each day in the plan editor has a "Copy day" button.
+- It copies the exercises, sets and reps to another day or to a new day.
+- Copies go after the other day's own exercises, so nothing is lost.
+- Tests: `src/training/copyDay.test.tsx` (4).
+
 ## 2026-10-25: T-167 credits
 - The Me page has a new "Credits" section. It thanks the free food data, font and code the app uses.
 - Open Food Facts is named with a link to its licence, as the Open Database License asks.
