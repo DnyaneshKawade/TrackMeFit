@@ -11,7 +11,8 @@ import { useSync } from '../sync/useSync'
 import { excludedTags, hasNonvegOff } from '../profile/dietRules'
 import { dayExcluded, nonvegWeekday, vegDayReason, type DayChoice } from '../profile/nonvegDays'
 import { EntryRow, MealSection, type EntryActions, type SameOffer } from './MealSection'
-import { daysLogged, mealNow, weekStart } from './week'
+import { kindWeek, mealNow, weekStart } from './week'
+import { readWeekCount } from '../settings/weekCount'
 import { goalWeight, type GoalWeight } from '../engine/goalWeight'
 import { todayChecks, tomorrowPeek, type TodayChecks, type WorkoutToday } from '../engine/today'
 import type { WeighIn } from '../engine/diet'
@@ -130,6 +131,7 @@ export function FoodLog({
   weighIns,
   onGoal,
   training,
+  trainedDays,
   hour = new Date().getHours(),
   today = localDate(),
 }: {
@@ -155,6 +157,8 @@ export function FoodLog({
   onGoal?: () => void
   /** Today's workout and tomorrow's plan day, for the checklist (T-156). */
   training?: () => Promise<{ workout: WorkoutToday; tomorrow: string | null }>
+  /** Workout days and planned rest days (skipped on purpose), for the kind week count (T-141). */
+  trainedDays?: (from: string, to: string) => Promise<{ done: string[]; rested: string[] }>
   /** The hour now, for the evening peek at tomorrow. */
   hour?: number
   today?: string
@@ -353,6 +357,20 @@ export function FoodLog({
     if (!store.listRange || from >= today) return setEarlier([])
     store.listRange(from, shiftDate(today, -1)).then((es) => setEarlier(es.map((e) => e.loggedOn)), () => setEarlier(null))
   }, [store, today])
+  // Workouts and planned rest days count too (T-141). Without them, food alone counts.
+  const [weekTraining, setWeekTraining] = useState<{ done: string[]; rested: string[] } | null>(null)
+  useEffect(() => {
+    if (!trainedDays) return
+    let live = true
+    trainedDays(weekStart(today), today).then(
+      (t) => live && setWeekTraining(t),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [trainedDays, today])
+  const [showWeek] = useState(() => readWeekCount() === 'show')
 
   /** Loads food search, recent foods and the person's own foods. */
   const prepareSearch = () => {
@@ -536,7 +554,10 @@ export function FoodLog({
     : null
   const breakfast = saved?.plan.meals.find((m) => m.name === 'Breakfast')?.items.slice(0, 2).map((i) => i.name).join(', ') || null
   const peek = isToday ? tomorrowPeek({ hour, workout: trained?.tomorrow ?? null, breakfast }) : null
-  const week = earlier && date === today && entries ? daysLogged(earlier, today, entries.length > 0) : 0
+  const week =
+    showWeek && earlier && date === today && entries
+      ? kindWeek(today, new Set([...earlier, ...(entries.length ? [today] : []), ...(weekTraining?.done ?? [])]), new Set(weekTraining?.rested))
+      : null
   const plainMeals = MEALS.map((meal) => {
     const items = (entries ?? []).filter((e) => e.meal === meal)
     return (
@@ -568,11 +589,15 @@ export function FoodLog({
       {targets && target && <LeftToday target={target} eaten={day} checks={checks} byCoach={!!userId && target.setBy !== userId} onEdit={() => setEditingTargets(true)} />}
       {checks && <TodayList checks={checks} />}
       {peek && <p className="peek muted">{peek}</p>}
-      {week > 0 && (
-        <p className="week" role="status" aria-label="This week">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4L19 6" /></svg>
-          <span><strong>{week} of 7 days</strong> logged this week.</span>
-        </p>
+      {week?.days.some((d) => d.mark === 'done') && (
+        <div className="week">
+          <span className="week-dots" aria-hidden="true">
+            {week.days.map((d) => (
+              <span key={d.date} className={`dot ${d.mark}`} />
+            ))}
+          </span>
+          <p role="status" aria-label="This week">{week.line}</p>
+        </div>
       )}
       {win && (
         <p className="info win" role="status" aria-label="Small win">

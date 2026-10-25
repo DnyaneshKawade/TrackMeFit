@@ -12,6 +12,7 @@ import type { FamilyStore } from '../family/family'
 import type { WeightUnit } from '../engine/units'
 import { applyTheme, readTheme, saveTheme, type ThemeChoice } from '../settings/theme'
 import { applyMotion, readMotion, saveMotion, type MotionChoice } from '../settings/motion'
+import { readWeekCount, saveWeekCount, type WeekCountChoice } from '../settings/weekCount'
 import './account.css'
 
 export interface UnitsProps {
@@ -67,6 +68,28 @@ function Motion() {
         ))}
       </span>
       <p className="muted">Small moves and a short buzz when you win. If your phone is set to reduce motion, they stay off.</p>
+    </section>
+  )
+}
+
+/** Show or hide the week count on the Food tab (T-141). Saved on this phone only. */
+function WeekCount() {
+  const [choice, setChoice] = useState<WeekCountChoice>(() => readWeekCount())
+  const pick = (c: WeekCountChoice) => {
+    setChoice(c)
+    saveWeekCount(c)
+  }
+  return (
+    <section aria-label="Week count">
+      <h3>Week count</h3>
+      <span className="range" role="group" aria-label="Days this week on the Food tab">
+        {(['show', 'hide'] as const).map((c) => (
+          <button key={c} className="chip" aria-pressed={c === choice} onClick={() => pick(c)}>
+            {c === 'show' ? 'Show' : 'Hide'}
+          </button>
+        ))}
+      </span>
+      <p className="muted">The Food tab shows how many days you came this week. You can hide it.</p>
     </section>
   )
 }
@@ -444,6 +467,7 @@ export function Account({
       )}
       <Look />
       <Motion />
+      <WeekCount />
       {units && <Units {...units} />}
       {security && <Security {...security} />}
       {onSignOutAll && <SignOutAll onSignOutAll={onSignOutAll} />}

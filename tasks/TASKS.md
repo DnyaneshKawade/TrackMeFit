@@ -41,7 +41,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |
 | T-139 | AI help, parked (DK, 22 Oct 2026): start with a free smart food search over our own data; paid AI later only for open questions, with a daily limit and the key on the server | Search tests; function test with the key never in the app |
 | T-140 | Real-user test: 20 to 50 people for a month, an in-app "Send feedback" form, and a count of who comes back each week | Feedback form test; counts match a seeded database |
-| T-141 | Kind streaks: count days logged this week ("5 of 7"), not an unbroken chain; two free rest days a week; planned rest days count; no sad message when it breaks; a switch to hide it (with T-100 reminders). Study: `reviews/keep-people-coming-back.md` | Engine tests; screen test |
 | T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
 | T-144 | Water tracking: glasses a day with a simple goal | Log tests; screen test |
@@ -75,6 +74,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-141 | Kind streaks: the Food tab week count now counts food or workout days, plan days skipped on purpose, and 2 free rest days; 7 dots Monday to Sunday, rest in grey; never a sad line; a Show or Hide switch on the Me page. [Spec](../specs/T-141-kind-streaks.md) | `src/log/kindWeek.test.ts` (4), `src/log/kindWeek.test.tsx` (2) |
 | T-148 | Small wins: calm one-line notes for the first meal, first workout, 10 and 25 workouts, a full week of logging, protein on 5 days, and every 2 kg toward the goal by the average weight; one a day on the Food tab, each shown once. [Spec](../specs/T-148-small-wins.md) | `src/engine/wins.test.ts` (5), `src/log/smallWin.test.tsx` (3) |
 | T-102 | Dropped: optional two-step sign-in for normal users. DK said it is over-securing (25 Oct 2026). PR #166 was closed. Admins keep their second step (T-042a). | None |
 | T-083 | Stuck at the calorie floor: a Food tab card with checks (log everything, weigh food, walk more, then a doctor) instead of a lower number; after 8 weeks of eating less, an optional 2-week break at the burn level, then an offer to go back. [Spec](../specs/T-083-stuck-at-floor.md) | `src/engine/floorStuck.test.ts` (4), `src/profile/cutHistory.test.ts` (3), `src/targets/floorCard.test.tsx` (2) |

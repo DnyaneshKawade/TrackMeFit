@@ -230,6 +230,19 @@ export function AppShell({
         : undefined,
     [profile, progress, store, account, targets],
   )
+  // Workout days and days skipped on purpose count in the kind week (T-141).
+  const trainedDays = useMemo(
+    () =>
+      workouts
+        ? async (from: string, to: string) => {
+            const done: string[] = []
+            const rested: string[] = []
+            for (const s of await workouts.summaries(from, to)) (s.skipped ? rested : done).push(s.performedOn)
+            return { done, rested }
+          }
+        : undefined,
+    [workouts],
+  )
   // Small wins on the Food tab (T-148): a few small reads, all at once.
   const wins = useMemo(
     () =>
@@ -577,6 +590,7 @@ export function AppShell({
             weighIns={weighIns}
             onGoal={() => go('progress')}
             training={training}
+            trainedDays={trainedDays}
           />
         </Suspense>
       )}
