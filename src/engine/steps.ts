@@ -159,6 +159,20 @@ export function trendChange(weighIns: WeighIn[], today: string, days: number): {
 
 const kgText = (kg: number) => `${Math.abs(Math.round(kg * 10) / 10).toLocaleString('en-IN')} kg`
 
+/** The real burn from 21 days of weight and 14 days of food, moved halfway
+ * from the first guess. Null until there is enough (T-067d, T-150). */
+export function learnBurn(burn: number, weighIns: WeighIn[], dayKcal: Map<string, number>, today: string): number | null {
+  const long = trendChange(weighIns, today, LEARN_DAYS)
+  if (!long) return null
+  const from = dayNo(today) - long.days
+  const logged = [...dayKcal].filter(([d]) => dayNo(d) > from && d <= today).map(([, k]) => k)
+  if (logged.length < LEARN_LOGGED_DAYS) return null
+  const eaten = logged.reduce((a, b) => a + b, 0) / logged.length
+  const seen = eaten - (long.kg * KCAL_PER_KG) / long.days
+  const moved = Math.max(-MAX_LEARN_KCAL, Math.min(MAX_LEARN_KCAL, LEARN_BLEND * (seen - burn)))
+  return round10(burn + moved)
+}
+
 /** The weekly check before each step (spec T-067d). Null when no check is
  * due. It holds when weight already falls at the chosen pace. After 21
  * days of weight and food, it learns the real burn and moves the goal. */
@@ -176,19 +190,8 @@ export function weeklyCheck(i: CheckInput): StepCheck | null {
     }
   }
   let goalKcal = i.goalKcal
-  let learnedBurn: number | null = null
-  const long = trendChange(i.weighIns, i.today, LEARN_DAYS)
-  if (long) {
-    const from = dayNo(i.today) - long.days
-    const logged = [...i.dayKcal].filter(([d]) => dayNo(d) > from && d <= i.today).map(([, k]) => k)
-    if (logged.length >= LEARN_LOGGED_DAYS) {
-      const eaten = logged.reduce((a, b) => a + b, 0) / logged.length
-      const seen = eaten - (long.kg * KCAL_PER_KG) / long.days
-      const moved = Math.max(-MAX_LEARN_KCAL, Math.min(MAX_LEARN_KCAL, LEARN_BLEND * (seen - i.burn)))
-      learnedBurn = round10(i.burn + moved)
-      goalKcal = calorieSteps({ ...i, burn: learnedBurn, usualKcal: null }).goalKcal
-    }
-  }
+  const learnedBurn = learnBurn(i.burn, i.weighIns, i.dayKcal, i.today)
+  if (learnedBurn !== null) goalKcal = calorieSteps({ ...i, burn: learnedBurn, usualKcal: null }).goalKcal
   const learnt = learnedBurn !== null ? `Your weight and food logs show you burn about ${fmt(learnedBurn)} calories. ` : ''
 
   const pace = trendChange(i.weighIns, i.today, PACE_DAYS)

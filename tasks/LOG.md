@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-150 we now know your body
+- When 3 weeks of weight and food show the real burn, the Food tab shows a one-time win with the number.
+- `learnBurn` is now its own function, used by the weekly check and by this win. No database change.
+- Spec: `specs/T-150-we-know-your-body.md`. Tests: `src/engine/bodyLearned.test.ts` (3), `src/log/smallWin.test.tsx` (1 new).
+
 ## 2026-10-25: T-146 making your plan, and first steps
 - After setup, a short "Making your plan" screen names each step, then the plan opens with a "Good choice" note.
 - The Food tab shows "First steps: 2 of 5 done" until a meal, a workout and a second weigh-in are logged. Hide keeps it hidden.

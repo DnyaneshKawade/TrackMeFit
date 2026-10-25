@@ -53,4 +53,9 @@ describe('counts for wins (T-148)', () => {
     await w.skipDay('2026-10-21', { dayIndex: 0, name: 'Push', exercises: [] })
     expect(await w.countWorkouts!()).toBe(1)
   })
+
+  it('T-150. shows "We now know your body" as a win', async () => {
+    show(async () => [{ id: 'body-learned', message: 'We now know your body. You burn about 2,150 calories a day. 🎉' }])
+    expect((await screen.findByRole('status', { name: 'Small win' })).textContent).toMatch(/^We now know your body\. You burn about 2,150 calories a day\./)
+  })
 })
