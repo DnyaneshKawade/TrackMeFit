@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-045 bring in workouts from other apps
+- Workouts has a new button: "Bring in workouts from another app".
+- It reads CSV files from Strong, Hevy and FitNotes.
+- Names we know match our exercises. The rest become your own exercises.
+- You can change the guessed muscle before saving.
+- Days that already have a workout are left out, so nothing doubles.
+- Sets that look wrong, like 900 kg, are left out and counted.
+- Everything saves in a few big writes. No database change.
+- Left for later (T-045b): our own CSV export and body data import.
+- Tests: `src/training/importWorkouts.test.ts` (6), `src/training/importScreen.test.tsx` (2), `src/db/importWorkouts.test.ts` (1).
+
 ## 2026-10-25: T-018c scan a pack's barcode
 - Add food has a "Scan" button. It opens the camera on phones with a barcode reader.
 - Anyone can also type the number under the bars.

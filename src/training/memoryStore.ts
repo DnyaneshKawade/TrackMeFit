@@ -102,6 +102,13 @@ export function memoryWorkoutStore(
         .sort((a, b) => a.on.localeCompare(b.on) || a.f.order - b.f.order)
       return latestFeedback(dated.map(({ f }) => f))
     },
+    async workoutDates(from, to) {
+      return new Set(sessions.filter((s) => s.performedOn >= from && s.performedOn <= to).map((s) => s.performedOn))
+    },
+    async importWorkouts(list) {
+      for (const w of list) sessions.push({ id: id(), performedOn: w.performedOn, planDayId: null, name: 'Workout', note: w.note, sets: w.sets.map((x) => ({ ...x, id: id() })) })
+      return list.length
+    },
     async startBlock(planId, date, week = 1) {
       plans = plans.map((p) => (p.id === planId ? { ...p, blockStartedOn: date, blockStartWeek: week } : p))
     },

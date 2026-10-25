@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { localDate } from '../log/types'
 import type { ExerciseLibrary } from './ExercisePicker'
 import type { ExerciseStore } from './exerciseStore'
@@ -21,6 +21,9 @@ import { owner, trainingChips } from '../profile/chips'
 import '../log/log.css'
 import './training.css'
 
+// Only opened once, so it loads when asked for (T-045).
+const ImportWorkouts = lazy(() => import('./ImportWorkouts').then((m) => ({ default: m.ImportWorkouts })))
+
 type View =
   | { kind: 'home' }
   | { kind: 'plan'; plan: Plan }
@@ -33,6 +36,7 @@ type View =
   | { kind: 'records' }
   | { kind: 'suggest'; build?: boolean }
   | { kind: 'ready' }
+  | { kind: 'import' }
 
 /** How far back a past workout can be logged (T-126). */
 const PAST_DAYS = 365
@@ -117,6 +121,12 @@ export function Workouts({
           const row = await exercises.addCustom(e)
           const saved = customExercise(row.id, row)
           setCustomExercises([saved, ...customExercises()])
+          return saved
+        },
+        async addCustomMany(list) {
+          const rows = exercises.addCustomMany ? await exercises.addCustomMany(list) : await Promise.all(list.map((e) => exercises.addCustom(e)))
+          const saved = rows.map((row) => customExercise(row.id, row))
+          setCustomExercises([...saved, ...customExercises()])
           return saved
         },
         async updateCustom(id, e) {
@@ -272,6 +282,16 @@ export function Workouts({
     )
   }
 
+  if (view.kind === 'import') {
+    return (
+      <main className="log">
+        <Suspense fallback={<p className="muted">Loading…</p>}>
+          <ImportWorkouts store={store} library={library} onClose={back} />
+        </Suspense>
+      </main>
+    )
+  }
+
   if (view.kind === 'records') {
     return (
       <main className="log">
@@ -405,6 +425,7 @@ export function Workouts({
       <button className="add" onClick={() => setView({ kind: 'suggest' })}>Suggest a plan</button>
       <button className="add" onClick={() => setView({ kind: 'ready' })}>Ready-made plans</button>
       <button className="add" onClick={() => setView({ kind: 'suggest', build: true })}>Build my own block</button>
+      <button className="add" onClick={() => setView({ kind: 'import' })}>Bring in workouts from another app</button>
     </main>
   )
 }

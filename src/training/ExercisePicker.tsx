@@ -7,6 +7,8 @@ export interface ExerciseLibrary {
   favourites: Set<string>
   setFavourite: (id: string, on: boolean) => Promise<void>
   addCustom: (e: NewExercise) => Promise<Exercise>
+  /** Many at once, for bringing in workouts (T-045). */
+  addCustomMany?: (list: NewExercise[]) => Promise<Exercise[]>
   /** Edit or remove an own exercise (T-043c). */
   updateCustom: (id: string, e: NewExercise) => Promise<Exercise>
   setHidden: (id: string, hidden: boolean) => Promise<void>

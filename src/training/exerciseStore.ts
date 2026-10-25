@@ -15,6 +15,8 @@ export interface ExerciseStore {
   /** The person's own exercises, newest first. */
   custom(): Promise<SavedExercise[]>
   addCustom(e: NewExercise): Promise<SavedExercise>
+  /** Saves many own exercises in one write, in the same order (T-045). */
+  addCustomMany?(list: NewExercise[]): Promise<SavedExercise[]>
   /** Changes name, muscle, equipment or one-joint flag (T-043c). */
   updateCustom(id: string, e: NewExercise): Promise<SavedExercise>
   /** Removes from the list, or brings back; past sets keep it (T-043c). */
@@ -42,6 +44,11 @@ export function memoryExerciseStore(init: { custom?: SavedExercise[]; favourites
       const x: SavedExercise = { ...e, name: e.name.trim(), id: `custom:${n++}` }
       own.unshift(x)
       return x
+    },
+    async addCustomMany(list) {
+      const saved = list.map((e): SavedExercise => ({ ...e, name: e.name.trim(), id: `custom:${n++}` }))
+      own.unshift(...[...saved].reverse())
+      return saved
     },
     async updateCustom(id, e) {
       const i = own.findIndex((x) => x.id === id)
@@ -115,6 +122,22 @@ export function supabaseExerciseStore(sb: SupabaseClient, userId: string): Exerc
           .single(),
       )
       return customFromRow(row as CustomExerciseRow)
+    },
+    async addCustomMany(list) {
+      if (!list.length) return []
+      const rows = check(
+        await sb
+          .from('custom_exercises')
+          .insert(list.map((e) => ({ name: e.name.trim(), primary_muscle: e.primary, equipment: e.equipment, isolation: e.isolation })))
+          .select(COLUMNS),
+      ) as CustomExerciseRow[]
+      // Matched back by name, since the answer's order isn't promised.
+      const byName = new Map(rows.map((r) => [r.name, customFromRow(r)]))
+      return list.map((e) => {
+        const x = byName.get(e.name.trim())
+        if (!x) throw new Error('exercise not saved')
+        return x
+      })
     },
     async updateCustom(id, e) {
       const row = check(
