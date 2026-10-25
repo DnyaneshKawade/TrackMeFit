@@ -2,6 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Onboarding } from './Onboarding'
+import { makingLines } from './labels'
 import { EMPTY_PROFILE } from './types'
 import { createSearchIndex } from '../food/search'
 import { localFinder } from '../food/finder'
@@ -40,7 +41,7 @@ function food() {
 const setup = (over: Partial<Parameters<typeof Onboarding>[0]> = {}) => {
   const onFinish = vi.fn().mockResolvedValue(undefined)
   const onSkip = vi.fn().mockResolvedValue(undefined)
-  render(<Onboarding initial={EMPTY_PROFILE} onFinish={onFinish} onSkip={onSkip} today={TODAY} {...over} />)
+  render(<Onboarding initial={EMPTY_PROFILE} onFinish={onFinish} onSkip={onSkip} today={TODAY} makingMs={0} {...over} />)
   return { onFinish, onSkip }
 }
 
@@ -538,5 +539,45 @@ describe('calorie steps in setup (T-067a)', () => {
     click('Use these targets')
     await waitFor(() => expect(onFinish).toHaveBeenCalled())
     expect(onFinish.mock.calls[0][0].targets.kcal).toBe(1820)
+  })
+})
+
+describe('making your plan (T-146)', () => {
+  it('1. names each step on a short screen before the plan', async () => {
+    setup({ makingMs: 20 })
+    aboutYou()
+    pick('Health conditions', 'None of these')
+    click('Next')
+    training()
+    pick('Your main goal', 'Lose fat')
+    click('Next')
+    food()
+    click('Skip this step')
+    const list = await screen.findByRole('status', { name: 'Making your plan' })
+    expect(list.textContent).toContain('Your weight and height')
+    await waitFor(() => expect(screen.getByRole('status', { name: 'Making your plan' }).textContent).toContain('Your 3 training days'))
+    expect(await screen.findByRole('heading', { name: 'Your plan', level: 1 })).toBeTruthy()
+  })
+
+  it('2. a calm "Good choice" note on the plan, not when changing answers', async () => {
+    setup()
+    aboutYou()
+    pick('Health conditions', 'None of these')
+    click('Next')
+    training()
+    pick('Your main goal', 'Lose fat')
+    click('Next')
+    food()
+    click('Skip this step')
+    expect(screen.getByText('Good choice. Your plan is made for you. It is safe and simple. You can change anything.')).toBeTruthy()
+    cleanup()
+    setup({ edit: { weightKg: 64, step: 6 }, initial: { ...EMPTY_PROFILE, fullName: 'Asha', sex: 'female', birthDate: '1995-06-15', heightCm: 160, activity: 'desk', trainingDays: 3, experience: 'beginner', equipment: 'gym', goal: 'maintain', dietPref: 'veg' } })
+    expect(screen.queryByText(/^Good choice\./)).toBeNull()
+  })
+
+  it('3. the lines name the training days', () => {
+    expect(makingLines(4)).toEqual(['Your weight and height', 'Your food habits', 'Your 4 training days', 'Done'])
+    expect(makingLines(1)[2]).toBe('Your 1 training day')
+    expect(makingLines(null)[2]).toBe('Your training')
   })
 })

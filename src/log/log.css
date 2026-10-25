@@ -176,3 +176,7 @@ button.goal-strip { cursor: pointer; }
 .period ul { margin: 0 0 8px; padding-left: 20px; }
 .period p { margin: 0 0 8px; }
 .before-after { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 600; }
+/* "First steps" card (T-146). */
+.first-steps h3 { margin: 0 0 6px; }
+.first-steps ul { margin: 0 0 8px; padding-left: 20px; }
+.first-steps li.done { color: var(--muted); }
