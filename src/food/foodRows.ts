@@ -77,6 +77,9 @@ const COLUMNS: (keyof FoodRow)[] = [
 ]
 
 // Postgres array literal: {"a","b"} with quotes and backslashes escaped.
+/** The columns a food is read with, for `select`. */
+export const FOOD_COLUMNS = COLUMNS.join(', ')
+
 const pgArray = (xs: string[]) => `{${xs.map((x) => `"${x.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`).join(',')}}`
 // Text array columns; `portions` is jsonb and is always written as JSON, so
 // a food without portions is [] and not {} (which the app can't read).

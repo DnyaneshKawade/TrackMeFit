@@ -27,6 +27,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 ## To do
 
 | ID | Task | Tests planned |
+| T-018d | Live Open Food Facts lookup for packs we don't have, through a server function that caches each pack (ODbL kept separate); a scanning library for iPhone | Function test; scan test |
 |---|---|---|
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
@@ -38,7 +39,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-144 | (Parked by DK, 25 Oct 2026, for later; built on branch `t-144-water`, PR #183) Water tracking: glasses a day with a simple goal | Log tests; screen test |
 | T-145 | Friends: follow a friend and see their workouts if they allow it (sharing as text is T-121) | RLS tests; screen tests |
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
-| T-018c | Food logging extras: barcode scan (free for everyone, Open Food Facts kept separate under the ODbL), batch-cooked weighing | Component tests for each |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-082m | Optional readiness question before a session (4.14, later) | Engine tests |
@@ -60,6 +60,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-018c | Scan a pack's barcode ([spec](../specs/T-018c-barcode-scan.md)): "Scan" in Add food uses the phone's barcode reader or a typed number; unknown packs are added with their barcode; own foods first; works offline for foods on the phone. Batch-cooked food was already covered by "New recipe" with the pot's cooked weight | `src/food/barcode.test.ts` (3), `src/log/scanFood.test.tsx` (4) |
 | T-056 | Version and "What's new" ([spec](../specs/T-056-version-whats-new.md)): version from the newest log day (e.g. 2026.10.25.28) on the Me page, and /changes.html built from `tasks/LOG.md` titles | `build/changelog.test.ts` (4), `src/account/Account.test.tsx`, `src/pwa.test.ts` |
 | T-055 | Automatic screen reader and keyboard checks ([spec](../specs/T-055-a11y-checks.md)): jsx-a11y lint rules, axe on sign-in, food log, add food, workouts, plan editor and Me. Fixed tab rows and the QR code text | `src/a11y.test.tsx` (5), lint |
 | T-052 | Content security policy header ([spec](../specs/T-052-csp.md)): scripts only from our site (alert keys page by hash), data only to our site and Supabase, no frames or plugins. Checked in Chromium with the built pages | `src/csp.test.ts` (4) |

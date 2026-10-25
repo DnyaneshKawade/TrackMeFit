@@ -24,10 +24,11 @@ import {
 // The food and recipe forms load when first opened, to keep the first download small.
 const CreateFood = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateFood })))
 const CreateRecipe = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateRecipe })))
+const ScanFood = lazy(() => import('./ScanFood').then((m) => ({ default: m.ScanFood })))
 
 const STATE_HINT = { raw: 'Weigh it raw', cooked: 'Cooked weight', asSold: 'As sold' } as const
 
-type View = 'search' | 'quick' | 'create' | 'recipe' | 'mine'
+type View = 'search' | 'quick' | 'create' | 'recipe' | 'mine' | 'scan'
 
 export function AddFood({
   meal,
@@ -65,6 +66,8 @@ export function AddFood({
   const [view, setView] = useState<View>('search')
   const [query, setQuery] = useState('')
   const [picked, setPicked] = useState<Food | null>(null)
+  // A scanned pack nobody added yet, kept with the new food (T-018c).
+  const [newBarcode, setNewBarcode] = useState<string | undefined>()
   const [repeatError, setRepeatError] = useState<string | null>(null)
   // Every food shows, whatever the diet: people sometimes eat outside it.
   const found = useFoodSearch(index, query, 30)
@@ -98,6 +101,7 @@ export function AddFood({
 
   const created = (food: Food) => {
     setPicked(food)
+    setNewBarcode(undefined)
     setView('search')
   }
 
@@ -117,7 +121,16 @@ export function AddFood({
   } else if (view === 'quick') {
     body = <QuickAdd meal={meal} target={to} date={date} onAdd={onAdd} onBack={() => setView('search')} />
   } else if (view === 'create') {
-    body = <CreateFood initialName={query} onCreate={onCreate} onCreated={created} onBack={() => setView('search')} />
+    body = <CreateFood initialName={query} barcode={newBarcode} onCreate={onCreate} onCreated={created} onBack={() => { setNewBarcode(undefined); setView('search') }} />
+  } else if (view === 'scan') {
+    body = (
+      <ScanFood
+        finder={index}
+        onFound={(f) => { setPicked(f); setView('search') }}
+        onAddNew={(code) => { setNewBarcode(code); setQuery(''); setView('create') }}
+        onBack={() => setView('search')}
+      />
+    )
   } else if (view === 'recipe') {
     body = <CreateRecipe index={index} onCreate={onCreate} onCreated={created} onBack={() => setView('search')} />
   } else if (view === 'mine') {
@@ -135,6 +148,7 @@ export function AddFood({
           autoFocus
         />
         <div className="shortcuts">
+          <button className="chip" onClick={() => setView('scan')}>Scan</button>
           {quickAdd && <button className="chip" onClick={() => setView('quick')}>Quick add</button>}
           <button className="chip" onClick={() => setView('create')}>New food</button>
           <button className="chip" onClick={() => setView('recipe')}>New recipe</button>

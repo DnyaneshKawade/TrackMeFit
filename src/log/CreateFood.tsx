@@ -10,11 +10,14 @@ const SAVE_FAILED = 'Couldn’t save. Check your connection and try again.'
  * then opened so they can log it straight away. */
 export function CreateFood({
   initialName,
+  barcode,
   onCreate,
   onCreated,
   onBack,
 }: {
   initialName: string
+  /** A scanned pack nobody added yet; saved with the food (T-018c). */
+  barcode?: string
   onCreate: (food: NewCustomFood) => Promise<Food>
   onCreated: (food: Food) => void
   onBack: () => void
@@ -43,7 +46,7 @@ export function CreateFood({
     if (result.warning && warning !== result.warning) return setWarning(result.warning)
     setBusy(true)
     try {
-      onCreated(await onCreate(result.food))
+      onCreated(await onCreate(barcode ? { ...result.food, barcode } : result.food))
     } catch {
       setErrors({ form: SAVE_FAILED })
       setBusy(false)
@@ -55,6 +58,7 @@ export function CreateFood({
       <button type="button" className="link" onClick={onBack}>← Back to search</button>
       <h3>New food</h3>
       <p className="muted">Copy the numbers from the label, or from anywhere you trust. Only you and your coach see it.</p>
+      {barcode && <p className="muted">Barcode {barcode}. Next time, scanning it finds this food.</p>}
       {field('name', 'Name', 'text')}
       {field('brand', 'Brand (optional)', 'text')}
       <fieldset className="choice">

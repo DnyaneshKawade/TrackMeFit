@@ -107,6 +107,6 @@ describe('storing your own foods', () => {
       id: 'custom:abc', name: 'Chikki', state: 'asSold', per100g: { kcal: 480, proteinG: 12, carbG: 60, fatG: 22 },
       portions: [{ label: '1 piece', grams: 25 }], source: 'user', sourceId: 'abc',
     })
-    expect(customToRow(f)).toEqual({ name: 'Chikki', brand: null, state: 'asSold', kcal: 480, protein_g: 12, carb_g: 60, fat_g: 22, portions: [{ label: '1 piece', grams: 25 }], recipe: null })
+    expect(customToRow(f)).toEqual({ name: 'Chikki', brand: null, barcode: null, state: 'asSold', kcal: 480, protein_g: 12, carb_g: 60, fat_g: 22, portions: [{ label: '1 piece', grams: 25 }], recipe: null })
   })
 })
