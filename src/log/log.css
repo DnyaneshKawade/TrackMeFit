@@ -171,3 +171,8 @@ button.goal-strip { cursor: pointer; }
 .week-dots .done { background: var(--pv); }
 .week-dots .rest { border-color: var(--muted, #8a93a0); background: var(--muted, #8a93a0); opacity: 0.45; }
 .week-dots .later { opacity: 0.35; }
+/* "Your week" and "Your month" cards (T-149). */
+.period h3 { margin: 0 0 6px; }
+.period ul { margin: 0 0 8px; padding-left: 20px; }
+.period p { margin: 0 0 8px; }
+.before-after { display: flex; gap: 16px; flex-wrap: wrap; font-weight: 600; }

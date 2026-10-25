@@ -17,6 +17,7 @@ import { goalWeight, type GoalWeight } from '../engine/goalWeight'
 import { todayChecks, tomorrowPeek, type TodayChecks, type WorkoutToday } from '../engine/today'
 import type { WeighIn } from '../engine/diet'
 import { winToShow, type Win } from '../engine/wins'
+import type { PeriodCard } from '../engine/weekCard'
 import './log.css'
 
 // The food search loads when first opened, to keep the first load small.
@@ -74,24 +75,26 @@ function sayLater(targetId: string, date: string) {
   }
 }
 
-/** Wins already shown on this phone, and the day the last one was (T-148). */
-interface SeenWins {
+/** Wins and week cards already shown on this phone, and the day the last
+ * one was (T-148, T-149). */
+interface Seen {
   ids: string[]
   day: string
 }
 const winsKey = (userId: string) => `tmf:wins:${userId}`
-function readWins(userId: string): SeenWins {
+const cardsKey = (userId: string) => `tmf:cards:${userId}`
+function readSeen(key: string): Seen {
   try {
-    const v = JSON.parse(localStorage.getItem(winsKey(userId)) ?? 'null') as SeenWins | null
+    const v = JSON.parse(localStorage.getItem(key) ?? 'null') as Seen | null
     return v && Array.isArray(v.ids) ? v : { ids: [], day: '' }
   } catch {
     return { ids: [], day: '' }
   }
 }
-function markWin(userId: string, id: string, day: string) {
-  const seen = readWins(userId)
+function markSeen(key: string, id: string, day: string) {
+  const seen = readSeen(key)
   try {
-    localStorage.setItem(winsKey(userId), JSON.stringify({ ids: [...seen.ids, id].slice(-200), day }))
+    localStorage.setItem(key, JSON.stringify({ ids: [...seen.ids, id].slice(-200), day }))
   } catch {
     // Not kept; it shows again after a reload.
   }
@@ -132,6 +135,7 @@ export function FoodLog({
   onGoal,
   training,
   trainedDays,
+  periodCards,
   hour = new Date().getHours(),
   today = localDate(),
 }: {
@@ -159,6 +163,8 @@ export function FoodLog({
   training?: () => Promise<{ workout: WorkoutToday; tomorrow: string | null }>
   /** Workout days and planned rest days (skipped on purpose), for the kind week count (T-141). */
   trainedDays?: (from: string, to: string) => Promise<{ done: string[]; rested: string[] }>
+  /** "Your month" and "Your week" cards for the last month and week (T-149). */
+  periodCards?: () => Promise<PeriodCard[]>
   /** The hour now, for the evening peek at tomorrow. */
   hour?: number
   today?: string
@@ -246,7 +252,7 @@ export function FoodLog({
   useEffect(() => {
     setWin(null)
     if (!wins || !userId || date !== today) return
-    const seen = readWins(userId)
+    const seen = readSeen(winsKey(userId))
     if (seen.day === today) return
     let live = true
     // A convenience: if it can't be worked out, nothing shows.
@@ -258,8 +264,28 @@ export function FoodLog({
       live = false
     }
   }, [wins, userId, date, today, loggedToday])
+  // "Your week" or "Your month": the first one not seen, at most one a day (T-149).
+  const [card, setCard] = useState<PeriodCard | null>(null)
+  useEffect(() => {
+    setCard(null)
+    if (!periodCards || !userId || date !== today) return
+    const seen = readSeen(cardsKey(userId))
+    if (seen.day === today) return
+    let live = true
+    periodCards().then(
+      (list) => live && setCard(list.find((c) => !seen.ids.includes(c.id)) ?? null),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [periodCards, userId, date, today])
+  const cardOk = () => {
+    if (card && userId) markSeen(cardsKey(userId), card.id, today)
+    setCard(null)
+  }
   const winOk = () => {
-    if (win && userId) markWin(userId, win.id, today)
+    if (win && userId) markSeen(winsKey(userId), win.id, today)
     setWin(null)
   }
 
@@ -598,6 +624,23 @@ export function FoodLog({
           </span>
           <p role="status" aria-label="This week">{week.line}</p>
         </div>
+      )}
+      {card && (
+        <section className="info period" aria-label={card.title}>
+          <h3>{card.title}</h3>
+          <ul>
+            {card.wins.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+          {card.before && card.after && (
+            <p className="before-after">
+              <span>Before: {card.before}</span> <span>Now: {card.after}</span>
+            </p>
+          )}
+          <p>{card.next}</p>
+          <button className="link" onClick={cardOk}>OK</button>
+        </section>
       )}
       {win && (
         <p className="info win" role="status" aria-label="Small win">

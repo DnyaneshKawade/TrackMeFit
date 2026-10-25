@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-149 week and month cards
+- The Food tab shows "Your week" for last week, wins first, then one next step.
+- In the first 7 days of a month, "Your month" also shows weight before and now.
+- One card a day, each shown once. Seen cards are kept on the phone. No database change.
+- Spec: `specs/T-149-week-cards.md`. Tests: `src/engine/weekCard.test.ts` (5), `src/log/weekCard.test.tsx` (1).
+
 ## 2026-10-25: T-141 kind streaks
 - The week count on the Food tab now counts workout days too, and plan days skipped on purpose.
 - Up to 2 missed days a week are free rest days. Today is never missed.
