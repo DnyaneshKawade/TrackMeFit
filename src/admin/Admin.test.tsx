@@ -41,7 +41,7 @@ describe('admin tab (T-042a1)', () => {
     const service = memoryAdmin({ me: 'dk', level: 'owner', team: [DK] })
     render(<Admin service={service} me="dk" level="owner" />)
     fireEvent.click(await screen.findByRole('button', { name: 'Set it up' }))
-    expect(await screen.findByRole('img', { name: 'Picture to scan with your code app' })).toBeTruthy()
+    expect(await screen.findByRole('img', { name: 'Code to scan with your code app' })).toBeTruthy()
     expect(screen.getByText('ABCD EFGH')).toBeTruthy()
     type('6-digit code', '111111')
     click('Turn on')

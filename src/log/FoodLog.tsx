@@ -959,6 +959,8 @@ function MessagePanel({ onClose, children }: { onClose: () => void; children: Re
   }, [onClose])
   return (
     <>
+      {/* A tap outside closes the panel. Keyboard users press Escape (above). */}
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
       <div className="panel-shade" data-testid="panel-shade" onClick={onClose} />
       <aside className="message-panel" role="dialog" aria-modal="true" aria-label="Messages">
         <header className="sheet-head">

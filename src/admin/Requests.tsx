@@ -64,10 +64,10 @@ export function Requests({ service }: { service: AdminService }) {
     <section aria-label="Requests">
       <h3>Requests</h3>
       <p className="muted">People ask here to fix their data, or to coach. Answer within 90 days.</p>
-      <nav className="tabs" role="tablist" aria-label="Request lists">
+      <div className="tabs" role="tablist" aria-label="Request lists">
         <button role="tab" aria-selected={status === 'open'} onClick={() => setStatus('open')}>Open</button>
         <button role="tab" aria-selected={status === 'closed'} onClick={() => setStatus('closed')}>Closed</button>
-      </nav>
+      </div>
       {status === 'open' && <p className="muted">The oldest request comes first.</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {done && <p role="status">{done}</p>}

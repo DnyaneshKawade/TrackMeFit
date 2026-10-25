@@ -558,7 +558,7 @@ export function AppShell({
     setTab(t)
   }
   const tabs = (
-    <nav className="bottom-tabs" role="tablist" aria-label="Main">
+    <div className="bottom-tabs" role="tablist" aria-label="Main">
       <button role="tab" aria-selected={tab === 'food'} onClick={() => go('food')}><TabIcon name="food" />Today</button>
       <button role="tab" aria-selected={tab === 'training'} onClick={() => go('training')}><TabIcon name="training" />Workouts</button>
       <button role="tab" aria-selected={tab === 'progress'} onClick={() => go('progress')}><TabIcon name="progress" />Progress</button>
@@ -571,7 +571,7 @@ export function AppShell({
       {myData && !view && (
         <button role="tab" aria-selected={tab === 'account'} onClick={() => go('account')}><TabIcon name="me" />Me</button>
       )}
-    </nav>
+    </div>
   )
   const topbar = (
     <>
