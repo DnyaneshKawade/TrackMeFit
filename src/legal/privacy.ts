@@ -35,7 +35,7 @@ export const SECTIONS: Section[] = [
       '- What you log: food, weight, body size, workouts and check-ins.',
       '- Progress photos and coach certificates you add.',
       '- Messages between you and your coach.',
-      '- Requests you send us, and our answers.',
+      '- Requests and feedback you send us, and our answers.',
       '- Phone alerts you turn on, and your phone’s alert address.',
       'Your weight, food and photos are health data. We treat them with extra care.',
     ],

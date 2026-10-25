@@ -32,7 +32,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |
 | T-139 | AI help, parked (DK, 22 Oct 2026): start with a free smart food search over our own data; paid AI later only for open questions, with a daily limit and the key on the server | Search tests; function test with the key never in the app |
-| T-140 | Real-user test: 20 to 50 people for a month, an in-app "Send feedback" form, and a count of who comes back each week | Feedback form test; counts match a seeded database |
+| T-140b | Real-user test: 20 to 50 people for a month, using "Send feedback" and the "Who comes back" counts (T-140a) | Counts match a seeded database (done in T-140a) |
 | T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
 | T-144 | Water tracking: glasses a day with a simple goal | Log tests; screen test |
@@ -65,6 +65,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-140a | Feedback and "who comes back" ([spec](../specs/T-140a-feedback.md)): "Send feedback" on Me (problem, idea or other); owners read it newest first on a new Feedback admin page, with a table of people who came back in week 2 and week 4 by the week they joined; in "Download my data" and the privacy policy | `src/db/feedback.test.ts` (3), `src/admin/feedback.test.tsx` (2) |
 | T-159 | Plans feel made for you ([spec](../specs/T-159-made-for-you.md)): "Riya’s meal plan" and "Riya’s plans" with chips (goal, food choice, days, place); "Why this?" on each planned food; a journey bar under the greeting (Start, Learning your body, Steady progress, Goal) that moves when the burn is learned (T-150) | `src/engine/journey.test.ts` (3), `src/madeForYou.test.tsx` (4) |
 | T-158 | "Since you started" ([spec](../specs/T-158-since-you-started.md)): Progress opens with a story card (weight against the first weigh-in, waist, workouts, how long); photo compare can show one photo over the other with a slider | `src/engine/story.test.ts` (3), `src/progress/story.test.tsx` (3) |
 | T-163c | Clearer phone alert setup: [setup steps](../docs/phone-alerts-setup.md) rewritten click by click (what each key is, Vercel and Supabase screens, fixes); key page gets Copy buttons and fills in the timer SQL from the project ID; fixed the key page address | `src/pwa.test.ts` (test 19, unchanged) |

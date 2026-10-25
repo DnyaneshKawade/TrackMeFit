@@ -4,7 +4,7 @@
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { useEffect, useState } from 'react'
 import { localDate } from '../log/types'
-import { dataError, fileName, saveFile, type DataRequest, type DataStore } from './data'
+import { dataError, fileName, saveFile, type DataRequest, type DataStore, type FeedbackKind } from './data'
 import type { CoachStore } from '../coach/store'
 import { Security, type SecurityProps } from './Security'
 import { FamilyPart } from '../family/FamilyPart'
@@ -156,6 +156,59 @@ function Download({ store, save }: { store: DataStore; save: (name: string, text
       >
         {busy ? 'Getting your data…' : 'Download my data'}
       </button>
+    </section>
+  )
+}
+
+const FEEDBACK_KINDS: [FeedbackKind, string][] = [
+  ['problem', 'Something is wrong'],
+  ['idea', 'An idea'],
+  ['other', 'Something else'],
+]
+
+/** A short note to the team, for the real-user test (T-140a). */
+function SendFeedback({ store }: { store: DataStore }) {
+  const [kind, setKind] = useState<FeedbackKind>('problem')
+  const [note, setNote] = useState('')
+  const [error, setError] = useState('')
+  const [sent, setSent] = useState(false)
+  const [busy, setBusy] = useState(false)
+  return (
+    <section aria-label="Send feedback">
+      <h3>Send feedback</h3>
+      <p>Tell us what works and what doesn't. We read every message.</p>
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault()
+          setError('')
+          setSent(false)
+          setBusy(true)
+          try {
+            await store.sendFeedback(kind, note)
+            setNote('')
+            setSent(true)
+          } catch (err) {
+            setError(dataError(err))
+          } finally {
+            setBusy(false)
+          }
+        }}
+      >
+        <div className="range" role="group" aria-label="What is it about?">
+          {FEEDBACK_KINDS.map(([k, label]) => (
+            <button key={k} type="button" className="chip" aria-pressed={kind === k} onClick={() => setKind(k)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <label>
+          Your message
+          <textarea value={note} maxLength={1000} onChange={(e) => setNote(e.target.value)} />
+        </label>
+        {error && <p className="error" role="alert">{error}</p>}
+        {sent && <p role="status">Thank you. Your message is sent.</p>}
+        <button className="primary" disabled={busy || !note.trim()}>Send feedback</button>
+      </form>
     </section>
   )
 }
@@ -480,6 +533,7 @@ export function Account({
       {coach && <CoachPart coach={coach} onOpen={onCoach} />}
       {canCoach && <CoachAsk store={store} />}
       {family && <FamilyPart store={family.store} teen={family.teen} />}
+      <SendFeedback store={store} />
       <section aria-label="Your data and privacy">
         <h3>Your data and privacy</h3>
         <p>

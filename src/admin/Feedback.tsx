@@ -1,0 +1,92 @@
+// The Feedback page (spec T-140a): notes people sent from Me, newest first,
+// and how many people come back in their second and fourth week.
+
+import { useEffect, useState } from 'react'
+import { adminError, FEEDBACK_PAGE, type AdminService, type ComeBackWeek, type FeedbackRow } from './service'
+
+const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+const KIND: Record<FeedbackRow['kind'], string> = { problem: 'Something is wrong', idea: 'Idea', other: 'Other' }
+/** "3 of 5", or "Not yet" before anyone's week has passed. */
+const back = (n: number, of: number) => (of ? `${n} of ${of}` : 'Not yet')
+
+export function Feedback({ service }: { service: AdminService }) {
+  const [weeks, setWeeks] = useState<ComeBackWeek[] | null>(null)
+  const [rows, setRows] = useState<FeedbackRow[] | null>(null)
+  const [more, setMore] = useState(false)
+  const [error, setError] = useState('')
+
+  const load = async (after?: FeedbackRow) => {
+    setError('')
+    try {
+      const page = await service.feedback(after)
+      setRows((old) => (after ? [...(old ?? []), ...page] : page))
+      setMore(page.length === FEEDBACK_PAGE)
+    } catch (e) {
+      setError(adminError(e))
+    }
+  }
+  useEffect(() => {
+    void load()
+    service.comeBack().then(setWeeks, (e) => setError(adminError(e)))
+  }, [service]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <>
+      {error && <p className="error" role="alert">{error}</p>}
+      <section aria-label="Who comes back">
+        <h3>Who comes back</h3>
+        <p className="muted">People who log food, a workout or their weight again. Counts only, by the week they joined.</p>
+        {weeks === null ? (
+          <p className="muted">Loading…</p>
+        ) : weeks.length === 0 ? (
+          <p className="muted">Nobody joined in the last 8 weeks.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Joined in the week of</th>
+                <th scope="col">Joined</th>
+                <th scope="col">Back in week 2</th>
+                <th scope="col">Back in week 4</th>
+              </tr>
+            </thead>
+            <tbody>
+              {weeks.map((w) => (
+                <tr key={w.weekStart}>
+                  <td>{day(w.weekStart)}</td>
+                  <td>{w.joined}</td>
+                  <td>{back(w.back2, w.reached2)}</td>
+                  <td>{back(w.back4, w.reached4)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+      <section aria-label="Feedback">
+        <h3>Feedback</h3>
+        {rows === null ? (
+          <p className="muted">Loading…</p>
+        ) : rows.length === 0 ? (
+          <p className="muted">No feedback yet.</p>
+        ) : (
+          <ul className="requests" aria-label="Feedback notes">
+            {rows.map((f) => (
+              <li key={f.id}>
+                <p>
+                  <strong>{KIND[f.kind]}</strong> · {f.name || f.email} · {day(f.createdAt)}
+                </p>
+                <p>{f.note}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {more && rows && (
+          <button className="secondary" onClick={() => void load(rows[rows.length - 1])}>
+            Show more
+          </button>
+        )}
+      </section>
+    </>
+  )
+}

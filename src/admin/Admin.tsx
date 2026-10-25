@@ -1,5 +1,5 @@
 // The Admin tab (spec T-042a1): the second step at sign-in, then the People
-// page (T-042a2), the Coaches page (T-042a3), the Requests page (T-042a5) and the admin team for owners. The database checks every rule; these screens only ask.
+// page (T-042a2), the Coaches page (T-042a3), the Requests page (T-042a5), the Feedback page (T-140a) and the admin team for owners. The database checks every rule; these screens only ask.
 
 import { useEffect, useState } from 'react'
 import { adminError, type AdminAccess, type AdminLevel, type AdminMember, type AdminService, type NewFactor, type SecondStep } from './service'
@@ -7,6 +7,7 @@ import { ReasonForm } from './ReasonForm'
 import { People } from './People'
 import { Coaches } from './Coaches'
 import { Requests } from './Requests'
+import { Feedback } from './Feedback'
 import './admin.css'
 
 const LEVELS: { value: AdminLevel; label: string }[] = [
@@ -204,7 +205,7 @@ function Team({ service, me }: { service: AdminService; me: string }) {
 
 export function Admin({ service, me, level }: { service: AdminService; me: string; level: AdminLevel }) {
   const [step, setStep] = useState<SecondStep | null>(null)
-  const [page, setPage] = useState<'people' | 'coaches' | 'requests' | 'team'>('people')
+  const [page, setPage] = useState<'people' | 'coaches' | 'requests' | 'feedback' | 'team'>('people')
   useEffect(() => {
     void service.secondStep().then(setStep)
   }, [service])
@@ -221,6 +222,7 @@ export function Admin({ service, me, level }: { service: AdminService; me: strin
             <button role="tab" aria-selected={page === 'people'} onClick={() => setPage('people')}>People</button>
             <button role="tab" aria-selected={page === 'coaches'} onClick={() => setPage('coaches')}>Coaches</button>
             <button role="tab" aria-selected={page === 'requests'} onClick={() => setPage('requests')}>Requests</button>
+            <button role="tab" aria-selected={page === 'feedback'} onClick={() => setPage('feedback')}>Feedback</button>
             <button role="tab" aria-selected={page === 'team'} onClick={() => setPage('team')}>Admin team</button>
           </nav>
           {page === 'people' ? (
@@ -229,6 +231,8 @@ export function Admin({ service, me, level }: { service: AdminService; me: strin
             <Coaches service={service} />
           ) : page === 'requests' ? (
             <Requests service={service} />
+          ) : page === 'feedback' ? (
+            <Feedback service={service} />
           ) : (
             <Team service={service} me={me} />
           )}
