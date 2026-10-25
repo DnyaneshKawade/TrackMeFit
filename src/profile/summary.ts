@@ -1,7 +1,7 @@
 // The signup answers as rows, one list per signup step (spec T-084).
 
 import { NONVEG_OFF_DAYS, NO_ONION_GARLIC } from './dietRules'
-import { ACTIVITY, DIETS, EQUIPMENT, EXPERIENCE, GOALS } from './labels'
+import { ACTIVITY, DIETS, EQUIPMENT, EXPERIENCE, GOALS, LOG_TIMES, SLIP_PLANS } from './labels'
 import { ALLERGIES, FASTING, ageOn, questionsFor, type ProfileInfo } from './types'
 
 const fmt = (n: number) => n.toLocaleString('en-IN')
@@ -45,6 +45,8 @@ export function summaryRows(p: ProfileInfo, weightKg: number | null, today: stri
       ...(days.length ? [['Veg days', days.join(', ')] as Row] : []),
       ['Fasting', namesOf(FASTING, p.fasting).join(', ') || 'None'],
       ['Allergies', namesOf(ALLERGIES, p.allergies).join(', ') || 'None'],
+      ['When you log', nameOf(LOG_TIMES, p.logTime ?? null)],
+      ['After a missed day', nameOf(SLIP_PLANS, p.slipPlan ?? null)],
     ],
     [['Usual day', p.currentDiet ? `About ${fmt(p.currentDiet.kcal)} calories and ${fmt(p.currentDiet.proteinG)} g protein` : null]],
   ]

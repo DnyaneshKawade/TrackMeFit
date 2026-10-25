@@ -28,7 +28,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
-| T-147 | Two setup questions: "When will you log your food?" and "If you miss a day, what will you do?"; reminders (T-100) use the answer | Profile and screen tests |
 | T-150 | "We now know your body" moment when the burn is first learned from 3 weeks of data (T-067d) | Engine test; screen test |
 | T-152 | Friendly voice guide in `docs/words.md` (name and goal, "you can" not "you must", kind after a slip, one emoji only for wins, grey not red for missed days); rewrite about 45 old messages in 15 files using the before-and-after list in `reviews/wording-check.md` (win first, "normal" then a next step, always a hopeful next step, show the goal, calm praise; error messages stay) | Words test; changed screen tests |
 | T-153 | Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
@@ -71,6 +70,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-147 | Two optional setup questions on the Food habits step: "When will you log your food?" and "If you miss a day, what will you do?"; saved in `profiles.log_time` and `profiles.slip_plan`; shown in Your details; the welcome-back note uses the missed-day plan. Reminders (T-100) will use the log time. [Spec](../specs/T-147-plan-questions.md) | `src/profile/Onboarding.test.tsx` (2 new), `src/db/planQuestions.test.ts` (1), `src/engine/welcomeBack.test.ts` (1 new), summary and profile tests |
 | T-146 | "Making your plan" screen after setup that names each step (weight and height, food habits, training days, done) in about 3 seconds; a calm "Good choice" note on the plan; a "First steps: 2 of 5 done" card on the Food tab (log a meal, a workout, a second weigh-in) with Hide. [Spec](../specs/T-146-making-your-plan.md) | `src/profile/Onboarding.test.tsx` (3 new), `src/engine/firstSteps.test.ts` (1), `src/log/firstSteps.test.tsx` (1) |
 | T-151 | Welcome back: after 2 quiet days, one kind note ("No stress. Log one thing today and you are back."); a comeback win on return; fresh-start notes on Monday, the 1st and birthdays only for people who slipped; no list of missed days and no lower targets; each note once. [Spec](../specs/T-151-welcome-back.md) | `src/engine/welcomeBack.test.ts` (4), `src/log/welcomeBack.test.tsx` (1) |
 | T-149 | "Your week" card for last week and "Your month" card in the first 7 days of a month: wins first (food days, workouts, protein days, weight toward the goal), then one next step with a reason; the month card shows weight before and now; one card a day on the Food tab, each shown once. [Spec](../specs/T-149-week-cards.md) | `src/engine/weekCard.test.ts` (5), `src/log/weekCard.test.tsx` (1) |

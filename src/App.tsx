@@ -289,6 +289,7 @@ export function AppShell({
               activeToday: days.has(today),
               weekStart: weekStart(today),
               birthDate: profile?.birthDate ?? null,
+              slipPlan: profile?.slipPlan ?? null,
             })
           }
         : undefined,

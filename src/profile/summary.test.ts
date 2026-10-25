@@ -41,6 +41,8 @@ describe('profile summary (T-084)', () => {
       ['Veg days', 'Tue'],
       ['Fasting', 'Ekadashi'],
       ['Allergies', 'Peanuts'],
+      ['When you log', null],
+      ['After a missed day', null],
     ])
     expect(rows[5]).toEqual([['Usual day', 'About 1,850 calories and 48 g protein']])
   })
