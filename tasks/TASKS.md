@@ -52,7 +52,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-045 | Export and import: CSV and JSON for food, workouts and body data; import from Strong, Hevy and FitNotes | Round-trip export/import tests; sample files from each app |
 | T-046 | Training engine extras: illness advice (restart, deload or continue), learned MEV and MRV per person, fresh exercises at a new block, optional "felt the muscle" tie-breaker | Engine tests, each with its reason |
 | T-047 | Diet suggestion extras, all opt-in: "don't raise calories during a cut", weekly target split across training and rest days, stall options (ease the goal, maintenance break, end the diet) | Engine tests, each with its reason |
-| T-049 | Food source and checked badge in search and on the amount screen; merge duplicate entries | Search and component tests |
 | T-052 | Content security policy header, after listing every place Supabase and Google sign-in load from | Header test; manual sign-in check on a preview |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
 | T-054 | End-to-end tests in a real browser (Playwright) against the preview link: sign in, log food, log a set | E2E suite in CI |
@@ -64,6 +63,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-049 | Checked badge and one entry per food in search ([spec](../specs/T-049-checked-foods.md)): "✓ Checked" for USDA, Indian tables and our dishes; the amount screen says where the numbers come from and flags labels that don't add up; the same food (name, brand and numbers) shows once, keeping the best source | `src/food/trust.test.ts` (4), `src/log/foodBadge.test.tsx` (2) |
 | T-166 | Error screen instead of a blank page ([spec](../specs/T-166-error-screen.md)): "Something went wrong.", the error text and a Reload button; one automatic reload when a new version removed a file the page needs | `src/errorScreen.test.tsx` (2) |
 | T-165 | Pen, copy and bin icons on every food ([spec](../specs/T-165-plan-row-icons.md)); no "Why this?" or "Change amount" links; the bin hides a planned food for today; foods added by hand on a plan day show ticked, in italics (DK, 25 Oct 2026) | `src/log/planRowIcons.test.tsx` (4), `src/log/TodayPlan.test.tsx` (test 6 changed), `src/madeForYou.test.tsx` (test 1 changed) |
 | T-160b | Copy and delete icons on each logged food (copy to any other meal that day); "Copy from" on each empty meal uses the last day with food, up to 30 days back, and shows a count instead of every food name; no "Copy from" on a meal plan day, where ticks do the same. Rolls back the T-048 "Add this day to today" buttons (DK, 25 Oct 2026). Specs [T-160](../specs/T-160-same-as-yesterday.md), [T-134](../specs/T-134-change-copy-food.md) | `src/log/sameAsYesterday.test.tsx` (4), `src/log/entryActions.test.tsx` (2 changed) |
