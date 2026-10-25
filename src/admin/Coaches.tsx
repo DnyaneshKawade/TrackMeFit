@@ -234,11 +234,11 @@ export function Coaches({ service }: { service: AdminService }) {
     <section aria-label="Coaches">
       <h3>Coaches</h3>
       <Switch service={service} />
-      <nav className="tabs" role="tablist" aria-label="Coach lists">
+      <div className="tabs" role="tablist" aria-label="Coach lists">
         {GROUPS.map((g) => (
           <button key={g.value} role="tab" aria-selected={group === g.value} onClick={() => setGroup(g.value)}>{g.label}</button>
         ))}
-      </nav>
+      </div>
       {group === 'waiting' && <p className="muted">The coach who has waited longest comes first.</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {rows === null ? (

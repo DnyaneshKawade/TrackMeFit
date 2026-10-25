@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-055 screen reader checks
+- Lint now checks screen reader and keyboard rules on every screen.
+- Tests run axe on six main screens. It found no problems.
+- Lint found two small things, now fixed: tab rows and the QR code text.
+- Tests: `src/a11y.test.tsx` (5), plus the lint rules.
+
 ## 2026-10-25: T-052 content security policy
 - Every page now sends a content security policy header.
 - The browser runs only our own code, and talks only to our site and Supabase.

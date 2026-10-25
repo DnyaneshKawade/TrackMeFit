@@ -83,7 +83,7 @@ function SecondStepScreen({ step, service, onDone }: { step: SecondStep; service
       ) : (
         <>
           <p>Scan this picture with your code app.</p>
-          <img className="qr" src={factor.qr} alt="Picture to scan with your code app" width={180} height={180} />
+          <img className="qr" src={factor.qr} alt="Code to scan with your code app" width={180} height={180} />
           <p className="muted">
             Can't scan? Type this key: <code>{factor.secret}</code>
           </p>
@@ -218,13 +218,13 @@ export function Admin({ service, me, level }: { service: AdminService; me: strin
         <SecondStepScreen step={step} service={service} onDone={() => setStep('on')} />
       ) : level === 'owner' ? (
         <>
-          <nav className="tabs" role="tablist" aria-label="Admin pages">
+          <div className="tabs" role="tablist" aria-label="Admin pages">
             <button role="tab" aria-selected={page === 'people'} onClick={() => setPage('people')}>People</button>
             <button role="tab" aria-selected={page === 'coaches'} onClick={() => setPage('coaches')}>Coaches</button>
             <button role="tab" aria-selected={page === 'requests'} onClick={() => setPage('requests')}>Requests</button>
             <button role="tab" aria-selected={page === 'feedback'} onClick={() => setPage('feedback')}>Feedback</button>
             <button role="tab" aria-selected={page === 'team'} onClick={() => setPage('team')}>Admin team</button>
-          </nav>
+          </div>
           {page === 'people' ? (
             <People service={service} me={me} />
           ) : page === 'coaches' ? (
