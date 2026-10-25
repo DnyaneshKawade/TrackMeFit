@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-164 message panel
+- DK asked for the bell to open a side panel, like Instagram or Facebook.
+- The list now slides in from the right over the page, with a dark shade behind it.
+- A tap outside, Escape or Close shuts it.
+
 ## 2026-10-25: T-162 message bell
 - DK asked to move the blue Today boxes into one place and chose "Bell + one card".
 - A bell next to the day holds all messages with a count. Today shows only the most important one.

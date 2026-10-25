@@ -723,17 +723,13 @@ export function FoodLog({
         <Bell count={date === today ? messages.length : 0} onOpen={() => setBellOpen(true)} />
       </nav>
       {bellOpen && (
-        <section className="sheet messages" aria-label="Messages">
-          <header className="sheet-head">
-            <h2>Messages</h2>
-            <button className="link" onClick={() => setBellOpen(false)}>Close</button>
-          </header>
+        <MessagePanel onClose={() => setBellOpen(false)}>
           {date === today && messages.length ? (
             messages.map((m) => <div key={m.key}>{m.node}</div>)
           ) : (
             <p className="muted">No new messages. Wins and notes show here.</p>
           )}
-        </section>
+        </MessagePanel>
       )}
 
       {goal && <GoalStrip goal={goal} onOpen={onGoal} />}
@@ -889,6 +885,28 @@ function TodayList({ checks, week }: { checks: TodayChecks; week: KindWeek | nul
         </div>
       )}
     </section>
+  )
+}
+
+/** Messages in a panel that slides in from the side (T-164). A tap outside
+ * or Escape closes it. */
+function MessagePanel({ onClose, children }: { onClose: () => void; children: ReactNode }) {
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', key)
+    return () => document.removeEventListener('keydown', key)
+  }, [onClose])
+  return (
+    <>
+      <div className="panel-shade" data-testid="panel-shade" onClick={onClose} />
+      <aside className="message-panel" role="dialog" aria-modal="true" aria-label="Messages">
+        <header className="sheet-head">
+          <h2>Messages</h2>
+          <button className="link" onClick={onClose} autoFocus>Close</button>
+        </header>
+        {children}
+      </aside>
+    </>
   )
 }
 

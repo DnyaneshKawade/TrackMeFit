@@ -69,6 +69,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-164 | Message panel ([spec](../specs/T-164-message-panel.md)): the bell opens messages in a panel that slides in from the right, like Instagram; a tap outside, Escape or Close shuts it | `src/log/messageBell.test.tsx` (5) |
 | T-162 | Message bell on Today ([spec](../specs/T-162-message-bell.md)): a bell with a count holds welcome back, small wins, "Your week" and first steps; Today shows only the most important one; week dots move into the "Today: X of 4 done" box | `src/log/messageBell.test.tsx` (4) |
 | T-152 | Friendly voice: guide in `docs/words.md`; 46 messages rewritten in 17 files (win first, "normal" then next step, hopeful empty screens, "Your plan, made for you", "Start my plan"); words test checks calm praise and no guilt | `src/words.test.ts` (4, 5); changed text in 22 test files |
 | T-150 | "We now know your body": once the burn is learned from 3 weeks of weight and 14 days of food (T-067d), a one-time win on the Food tab says how many calories the person burns; for any goal; `learnBurn` split out of the weekly check. [Spec](../specs/T-150-we-know-your-body.md) | `src/engine/bodyLearned.test.ts` (3), `src/log/smallWin.test.tsx` (1 new) |

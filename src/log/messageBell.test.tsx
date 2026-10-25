@@ -31,13 +31,13 @@ describe('message bell on Today (T-162)', () => {
   it('2. the bell lists every message; OK clears one, and Today shows the next', async () => {
     show({ welcome: async () => quiet, wins: async () => [record] })
     fireEvent.click(await screen.findByRole('button', { name: 'Messages, 2 new' }))
-    const list = screen.getByRole('region', { name: 'Messages' })
+    const list = screen.getByRole('dialog', { name: 'Messages' })
     expect(within(list).getByRole('status', { name: 'Welcome back' })).toBeTruthy()
     expect(within(list).getByRole('status', { name: 'Small win' })).toBeTruthy()
     fireEvent.click(within(within(list).getByRole('status', { name: 'Welcome back' })).getByRole('button', { name: 'OK' }))
     expect(screen.getByRole('button', { name: 'Messages, 1 new' })).toBeTruthy()
     fireEvent.click(within(list).getByRole('button', { name: 'Close' }))
-    expect(screen.queryByRole('region', { name: 'Messages' })).toBeNull()
+    expect(screen.queryByRole('dialog', { name: 'Messages' })).toBeNull()
     expect(screen.getByRole('status', { name: 'Small win' }).textContent).toMatch(/^One full week of logging\. Well done\./)
   })
 
@@ -54,5 +54,17 @@ describe('message bell on Today (T-162)', () => {
     show({ store: memoryLogStore([at('a', '2026-10-19')]), trainedDays: async () => ({ done: ['2026-10-20'], rested: [] }) })
     const line = await screen.findByRole('status', { name: 'This week' })
     expect(within(screen.getByRole('region', { name: 'Today checklist' })).getByRole('status', { name: 'This week' })).toBe(line)
+  })
+
+  it('5. the list opens as a side panel; a tap outside or Escape closes it (T-164)', async () => {
+    show({ welcome: async () => quiet })
+    fireEvent.click(await screen.findByRole('button', { name: 'Messages, 1 new' }))
+    expect(screen.getByRole('dialog', { name: 'Messages' }).className).toBe('message-panel')
+    fireEvent.click(screen.getByTestId('panel-shade'))
+    expect(screen.queryByRole('dialog', { name: 'Messages' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Messages, 1 new' }))
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: 'Messages' })).toBeNull()
+    expect(screen.getByRole('status', { name: 'Welcome back' })).toBeTruthy()
   })
 })
