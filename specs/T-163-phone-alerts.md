@@ -71,7 +71,8 @@ Part b, the server job:
   service role only.
 - A `pg_cron` timer calls it at :30 every hour UTC, with `CRON_SECRET`.
 - Setup steps: [docs/phone-alerts-setup.md](../docs/phone-alerts-setup.md).
-- Keys: `public/alert-keys.html` makes them in the browser.
+- Keys: `public/alert-keys.html` makes them in the browser. Each box has a
+  Copy button, and the page fills in the timer SQL from the project ID (T-163c).
 
 ## Out of scope
 Time zones other than India. Alerts for coaches.
