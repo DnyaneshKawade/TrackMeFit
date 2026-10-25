@@ -32,6 +32,7 @@ export default function TodayPlan({
   onRemove,
   actionsFor,
   sameFor,
+  toTodayFor,
   onAdd,
   onChangePlan,
   byCoach = false,
@@ -53,6 +54,8 @@ export default function TodayPlan({
   actionsFor?: (e: LogEntry) => EntryActions
   /** The day before's food for a meal, to add again (T-160). */
   sameFor?: (meal: Meal) => SameOffer | undefined
+  /** On an earlier day: adds a meal's food to today (T-048). */
+  toTodayFor?: (meal: Meal) => (() => Promise<void>) | undefined
   onAdd: (meal: Meal) => void
   /** Opens the plan editor (T-061). */
   onChangePlan?: () => void
@@ -196,6 +199,7 @@ export default function TodayPlan({
             tick={mealRows.length > 0 && <TickBox label={`Ate all of ${mealRows[0].meal}`} state={state(mealRows)} disabled={busy} onChange={(on) => void set(mealRows, on)} />}
             onAdd={() => onAdd(meal)}
             same={sameFor?.(meal)}
+            toToday={toTodayFor?.(meal)}
           >
             {mealRows.map(plannedRow)}
             {byHand.map((e) => (

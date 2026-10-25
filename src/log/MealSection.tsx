@@ -11,7 +11,24 @@ export interface SameOffer {
   onCopy: () => Promise<void>
 }
 
-export function MealSection({ meal, entries, tick, onAdd, same, children }: { meal: Meal; entries: LogEntry[]; tick?: ReactNode; onAdd: () => void; same?: SameOffer; children: ReactNode }) {
+export function MealSection({
+  meal,
+  entries,
+  tick,
+  onAdd,
+  same,
+  toToday,
+  children,
+}: {
+  meal: Meal
+  entries: LogEntry[]
+  tick?: ReactNode
+  onAdd: () => void
+  same?: SameOffer
+  /** On an earlier day: adds this meal's food to today (T-048). */
+  toToday?: () => Promise<void>
+  children: ReactNode
+}) {
   return (
     <section className="meal" aria-label={MEAL_NAMES[meal]}>
       <header>
@@ -26,26 +43,40 @@ export function MealSection({ meal, entries, tick, onAdd, same, children }: { me
       </header>
       {entries.length === 0 && !hasRows(children) ? <p className="muted">Not added yet</p> : <ul>{children}</ul>}
       {same && entries.length === 0 && <SameAgain meal={meal} offer={same} />}
+      {toToday && entries.length > 0 && (
+        <p className="same-again">
+          <BusyButton label={`Add ${MEAL_NAMES[meal]} to today`} onClick={toToday}>Add to today</BusyButton>
+        </p>
+      )}
     </section>
   )
 }
 
-function SameAgain({ meal, offer }: { meal: Meal; offer: SameOffer }) {
+/** A button that stays off while its copy is saving, so one tap adds once. */
+export function BusyButton({ label, onClick, children }: { label?: string; onClick: () => Promise<void>; children: ReactNode }) {
   const [busy, setBusy] = useState(false)
-  const names = offer.foods.map((e) => e.foodName).join(', ')
-  const copy = async () => {
+  const run = async () => {
     setBusy(true)
     try {
-      await offer.onCopy()
+      await onClick()
     } finally {
       setBusy(false)
     }
   }
   return (
+    <button className="secondary" disabled={busy} aria-label={label} onClick={() => void run()}>
+      {children}
+    </button>
+  )
+}
+
+function SameAgain({ meal, offer }: { meal: Meal; offer: SameOffer }) {
+  const names = offer.foods.map((e) => e.foodName).join(', ')
+  return (
     <p className="same-again">
-      <button className="secondary" disabled={busy} aria-label={`${offer.label} for ${MEAL_NAMES[meal]}`} onClick={() => void copy()}>
+      <BusyButton label={`${offer.label} for ${MEAL_NAMES[meal]}`} onClick={offer.onCopy}>
         {offer.label}
-      </button>
+      </BusyButton>
       <span className="muted">
         {names} · {totals(offer.foods).kcal} calories
       </span>

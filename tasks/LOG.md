@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-048 copy a meal or a whole day
+- On an earlier day of the Food tab, "Add this day to today" copies every food to today, in the same meals.
+- Each meal with food on an earlier day has "Add to today".
+- Foods are saved one at a time. If the connection drops, the message says how many were added.
+- Weekly averages were already on the Progress tab (T-062), so they are not repeated here.
+- T-144 water tracking is marked parked (DK, 25 Oct 2026). PR #183 was closed, branch `t-144-water` kept.
+- Tests: `src/log/copyDay.test.tsx` (4).
+
 ## 2026-10-25: T-140a feedback and who comes back
 - Me has a "Send feedback" form: something is wrong, an idea, or something else.
 - Owners read it on a new Feedback page in Admin, newest first.

@@ -35,7 +35,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-140b | Real-user test: 20 to 50 people for a month, using "Send feedback" and the "Who comes back" counts (T-140a) | Counts match a seeded database (done in T-140a) |
 | T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
-| T-144 | Water tracking: glasses a day with a simple goal | Log tests; screen test |
+| T-144 | (Parked by DK, 25 Oct 2026, for later; built on branch `t-144-water`, PR #183) Water tracking: glasses a day with a simple goal | Log tests; screen test |
 | T-145 | Friends: follow a friend and see their workouts if they allow it (sharing as text is T-121) | RLS tests; screen tests |
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-018c | Food logging extras: barcode scan (free for everyone, Open Food Facts kept separate under the ODbL), batch-cooked weighing | Component tests for each |
@@ -52,7 +52,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-045 | Export and import: CSV and JSON for food, workouts and body data; import from Strong, Hevy and FitNotes | Round-trip export/import tests; sample files from each app |
 | T-046 | Training engine extras: illness advice (restart, deload or continue), learned MEV and MRV per person, fresh exercises at a new block, optional "felt the muscle" tie-breaker | Engine tests, each with its reason |
 | T-047 | Diet suggestion extras, all opt-in: "don't raise calories during a cut", weekly target split across training and rest days, stall options (ease the goal, maintenance break, end the diet) | Engine tests, each with its reason |
-| T-048 | Copy a whole meal or day; weekly averages in the log | Log tests; component tests |
 | T-049 | Food source and checked badge in search and on the amount screen; merge duplicate entries | Search and component tests |
 | T-052 | Content security policy header, after listing every place Supabase and Google sign-in load from | Header test; manual sign-in check on a preview |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
@@ -65,6 +64,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-048 | Copy a meal or a whole day ([spec](../specs/T-048-copy-meal-or-day.md)): on an earlier day, "Add this day to today" and "Add to today" on each meal; foods saved one at a time; weekly averages were already on Progress (T-062) | `src/log/copyDay.test.tsx` (4) |
 | T-140a | Feedback and "who comes back" ([spec](../specs/T-140a-feedback.md)): "Send feedback" on Me (problem, idea or other); owners read it newest first on a new Feedback admin page, with a table of people who came back in week 2 and week 4 by the week they joined; in "Download my data" and the privacy policy | `src/db/feedback.test.ts` (3), `src/admin/feedback.test.tsx` (2) |
 | T-159 | Plans feel made for you ([spec](../specs/T-159-made-for-you.md)): "Riya’s meal plan" and "Riya’s plans" with chips (goal, food choice, days, place); "Why this?" on each planned food; a journey bar under the greeting (Start, Learning your body, Steady progress, Goal) that moves when the burn is learned (T-150) | `src/engine/journey.test.ts` (3), `src/madeForYou.test.tsx` (4) |
 | T-158 | "Since you started" ([spec](../specs/T-158-since-you-started.md)): Progress opens with a story card (weight against the first weigh-in, waist, workouts, how long); photo compare can show one photo over the other with a slider | `src/engine/story.test.ts` (3), `src/progress/story.test.tsx` (3) |
