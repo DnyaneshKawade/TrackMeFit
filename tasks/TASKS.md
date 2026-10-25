@@ -28,7 +28,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
-| T-167 | Credits screen under Me: Open Food Facts (ODbL, with a link), USDA FoodData Central, the DM Sans font (SIL Open Font License) and the open-source libraries. From the copyright check, 25 Oct 2026 | Screen test that each credit and link shows |
 | T-168 | Terms of use page: people own what they add (foods, photos, coach plans); they let Track Me Fit show it in the app; no copying others' work; how to report a copy. Needed before T-137 store apps | Page test; words test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
@@ -65,6 +64,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-167 | Credits section under Me: Open Food Facts (ODbL), USDA, DM Sans font, React, Supabase and Vite, each with a link | `src/account/credits.test.tsx` (1) |
 | T-049 | Checked badge and one entry per food in search ([spec](../specs/T-049-checked-foods.md)): "✓ Checked" for USDA, Indian tables and our dishes; the amount screen says where the numbers come from and flags labels that don't add up; the same food (name, brand and numbers) shows once, keeping the best source | `src/food/trust.test.ts` (4), `src/log/foodBadge.test.tsx` (2) |
 | T-166 | Error screen instead of a blank page ([spec](../specs/T-166-error-screen.md)): "Something went wrong.", the error text and a Reload button; one automatic reload when a new version removed a file the page needs | `src/errorScreen.test.tsx` (2) |
 | T-165 | Pen, copy and bin icons on every food ([spec](../specs/T-165-plan-row-icons.md)); no "Why this?" or "Change amount" links; the bin hides a planned food for today; foods added by hand on a plan day show ticked, in italics (DK, 25 Oct 2026) | `src/log/planRowIcons.test.tsx` (4), `src/log/TodayPlan.test.tsx` (test 6 changed), `src/madeForYou.test.tsx` (test 1 changed) |

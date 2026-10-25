@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-167 credits
+- The Me page has a new "Credits" section. It thanks the free food data, font and code the app uses.
+- Open Food Facts is named with a link to its licence, as the Open Database License asks.
+- Tests: `src/account/credits.test.tsx` (1).
+
 ## 2026-10-25: T-049 checked badge and one entry per food
 - Search shows "✓ Checked" for USDA, Indian food tables and our own dishes.
 - The amount screen says where the numbers come from. A pack label that doesn't add up says so.
