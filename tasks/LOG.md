@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-165 pen, copy and bin icons on every food
+- Every food row has a pen (amount), a copy icon (another meal, same day) and a bin.
+- On a plan day, "Why this?" and "Change amount" are gone (DK).
+- The pen on a planned food logs it at the new amount. The bin hides a planned food for today only.
+- Foods added by hand on a plan day show ticked like plan foods, with the name in italics.
+- Tests: `src/log/planRowIcons.test.tsx` (4); `TodayPlan.test.tsx` test 6 and `madeForYou.test.tsx` test 1 changed.
+
 ## 2026-10-25: T-160b copy and delete icons, copy from the last day
 - DK didn't like how copying worked, so the T-048 buttons ("Add this day to today", "Add to today") are rolled back.
 - Each logged food now has a copy icon and a bin icon. Copy picks any other meal on the same day.

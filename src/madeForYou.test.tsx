@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 // Spec T-159: plans feel made for you. The name and chips on the meal and
-// workout plans, "Why this?" on each planned food, and the journey bar.
+// workout plans, and the journey bar.
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { FoodLog } from './log/FoodLog'
@@ -40,7 +40,7 @@ const PLAN: MealPlan = {
 const veg = { dietPref: 'veg' as const, foodRules: [], allergies: [], currentDiet: { counts: {} }, medical: {}, goal: 'lose' as const }
 
 describe('plans feel made for you (T-159)', () => {
-  it('1. the meal plan carries the name and chips, and "Why this?" shows the reason', async () => {
+  it('1. the meal plan carries the name and chips, with no "Why this?" (removed by DK, 25 Oct 2026)', async () => {
     render(
       <FoodLog
         store={memoryLogStore()}
@@ -56,12 +56,8 @@ describe('plans feel made for you (T-159)', () => {
     expect(within(plan).getByText('Riya’s meal plan')).toBeTruthy()
     expect(within(within(plan).getByRole('list', { name: 'Made for you' })).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Lose fat', 'Veg'])
     expect(screen.queryByText('One of your protein picks.')).toBeNull()
-    const why = screen.getByRole('button', { name: 'Why Paneer?' })
-    fireEvent.click(why)
-    expect(why.getAttribute('aria-expanded')).toBe('true')
-    expect(screen.getByText('One of your protein picks.')).toBeTruthy()
-    fireEvent.click(why)
-    expect(screen.queryByText('One of your protein picks.')).toBeNull()
+    await screen.findByRole('button', { name: 'Change Paneer' })
+    expect(screen.queryByRole('button', { name: /^Why / })).toBeNull()
   })
 
   it('2. workout plans carry the name and chips: days, goal and place', async () => {

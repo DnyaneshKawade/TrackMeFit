@@ -9,9 +9,19 @@ import { vegDayPlan } from '../engine/mealPlan'
 import type { DietTag } from '../food/types'
 import type { SavedMealPlan } from '../profile/mealPlanStore'
 import { PLAN_FOODS, planFoodsFor } from '../profile/planFoods'
-import { EntryInfo, EntryRow, MealSection, type EntryActions } from './MealSection'
+import { EntryInfo, EntryRow, FoodRow, MealSection, type EntryActions } from './MealSection'
 import { PLAN_MEAL, planEntry, planRows, resized, tickedEntries, tickState, type PlanRow, type TickState } from './planTicks'
-import { MAX_GRAMS, MEALS, type LogEntry, type Meal, type NewLogEntry } from './types'
+import { MEALS, type LogEntry, type Meal, type NewLogEntry } from './types'
+
+const SKIP_KEY = 'tmf.planSkip.'
+
+function readSkipped(date: string): Set<string> {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(SKIP_KEY + date) ?? '[]') as string[])
+  } catch {
+    return new Set()
+  }
+}
 
 function TickBox({ label, state, disabled, onChange }: { label: string; state: TickState; disabled: boolean; onChange: (on: boolean) => void }) {
   const ref = useRef<HTMLInputElement>(null)
@@ -67,12 +77,22 @@ export default function TodayPlan({
     for (const m of saved.plan.meals) for (const i of m.items) if (i.weighed === 'as eaten' && !i.tags?.some((t) => excluded.has(t))) allowed.add(i.foodId)
     return vegDayPlan(saved.plan, PLAN_FOODS, allowed, saved.picks, vegWhy)
   }, [saved, excluded, vegWhy])
-  const rows = useMemo(() => planRows(saved.id, plan.meals), [saved.id, plan])
+  // Planned foods removed for today with the bin. Kept on this phone only;
+  // "Change plan" removes a food for every day.
+  const [skipped, setSkipped] = useState<Set<string>>(() => readSkipped(date))
+  useEffect(() => setSkipped(readSkipped(date)), [date])
+  const skip = (key: string) => {
+    const next = new Set(skipped).add(key)
+    setSkipped(next)
+    try {
+      localStorage.setItem(SKIP_KEY + date, JSON.stringify([...next]))
+    } catch {
+      // Without storage the food is hidden until the page reloads.
+    }
+  }
+  const rows = useMemo(() => planRows(saved.id, plan.meals).filter((r) => !skipped.has(r.key)), [saved.id, plan, skipped])
   const ticked = useMemo(() => tickedEntries(entries), [entries])
   const [busy, setBusy] = useState(false)
-  const [editing, setEditing] = useState<{ key: string; grams: string; problem?: string } | null>(null)
-  // The one "Why this?" reason open (T-159).
-  const [why, setWhy] = useState<string | null>(null)
 
   const run = async (add: NewLogEntry[], remove: string[]) => {
     if (!add.length && !remove.length) return
@@ -89,15 +109,6 @@ export default function TodayPlan({
       on ? list.filter((r) => !ticked.has(r.key)).map((r) => planEntry(r.item, r.key, r.meal, date)) : [],
       on ? [] : list.flatMap((r) => (ticked.has(r.key) ? [ticked.get(r.key)!.id] : [])),
     )
-  const saveAmount = async () => {
-    if (!editing) return
-    const old = ticked.get(editing.key)
-    const grams = Number(editing.grams.replace(',', '.'))
-    if (!(grams > 0 && grams <= MAX_GRAMS)) return setEditing({ ...editing, problem: `Enter 1 to ${MAX_GRAMS} g.` })
-    setEditing(null)
-    if (old && grams !== old.grams) await run([resized(old, grams)], [old.id])
-  }
-
   const state = (list: PlanRow[]) => tickState(list.map((r) => r.key), ticked)
   const planKeys = new Set(rows.map((r) => r.key))
   const done = rows.filter((r) => ticked.has(r.key)).length
@@ -105,47 +116,37 @@ export default function TodayPlan({
   const plannedRow = (r: PlanRow) => {
     const i = r.item
     const logged = ticked.get(r.key)
+    const planned = planEntry(i, r.key, r.meal, date)
     const box = <TickBox label={`Ate ${i.name}`} state={logged ? 'all' : 'none'} disabled={busy} onChange={(on) => void set([r], on)} />
+    const info = logged ? (
+      <EntryInfo entry={logged} pending={pending.has(logged.id)} />
+    ) : (
+      <div>
+        <span>{i.name}</span>
+        <span className="muted">
+          {i.grams} g {i.weighed}
+          {i.hint && `, ${i.hint}`} · {Math.round(i.macros.kcal)} calories
+        </span>
+      </div>
+    )
+    // The pen logs a new amount; the copy is a food added by hand, not a tick.
     return (
-      <li key={r.key} className={logged ? 'planned ticked' : 'planned'}>
-        {box}
-        {logged ? (
-          <EntryInfo entry={logged} pending={pending.has(logged.id)} />
-        ) : (
-          <div>
-            <span>{i.name}</span>
-            <span className="muted">
-              {i.grams} g {i.weighed}
-              {i.hint && `, ${i.hint}`} · {Math.round(i.macros.kcal)} calories
-            </span>
-          </div>
-        )}
-        {vegWhy && i.reason.startsWith(vegWhy) ? (
-          <small className="muted reason">{i.reason}</small>
-        ) : (
-          !logged &&
-          i.reason && (
-            <>
-              <button className="link why" aria-expanded={why === r.key} aria-label={`Why ${i.name}?`} onClick={() => setWhy(why === r.key ? null : r.key)}>
-                Why this?
-              </button>
-              {why === r.key && <small className="muted reason">{i.reason}</small>}
-            </>
-          )
-        )}
-        {logged && editing?.key !== r.key && (
-          <button className="link" aria-label={`Change amount of ${i.name}`} onClick={() => setEditing({ key: r.key, grams: String(logged.grams ?? '') })}>
-            Change amount
-          </button>
-        )}
-        {editing?.key === r.key && (
-          <span className="set-row">
-            <input aria-label={`${i.name} amount eaten (g)`} inputMode="decimal" value={editing.grams} onChange={(e) => setEditing({ key: r.key, grams: e.target.value })} />
-            <button className="primary" disabled={busy} onClick={() => void saveAmount()}>Save</button>
-            {editing.problem && <span className="error" role="alert">{editing.problem}</span>}
-          </span>
-        )}
-      </li>
+      <FoodRow
+        key={r.key}
+        className={logged ? 'planned ticked' : 'planned'}
+        tick={box}
+        info={info}
+        tools={{
+          name: i.name,
+          meal: PLAN_MEAL[r.meal],
+          grams: logged ? logged.grams : planned.grams,
+          onAmount: (g) => (logged ? run([resized(logged, g)], [logged.id]) : run([resized(planned, g)], [])),
+          onCopy: (m) => run([{ ...(logged ?? planned), meal: m, planItem: undefined }], []),
+          onRemove: () => (logged ? void set([r], false) : skip(r.key)),
+        }}
+      >
+        {vegWhy && i.reason.startsWith(vegWhy) && <small className="muted reason">{i.reason}</small>}
+      </FoodRow>
     )
   }
 
@@ -195,7 +196,15 @@ export default function TodayPlan({
           >
             {mealRows.map(plannedRow)}
             {byHand.map((e) => (
-              <EntryRow key={e.id} entry={e} pending={pending.has(e.id)} onRemove={() => onRemove(e.id)} actions={actionsFor?.(e)} />
+              <EntryRow
+                key={e.id}
+                entry={e}
+                pending={pending.has(e.id)}
+                onRemove={() => onRemove(e.id)}
+                actions={actionsFor?.(e)}
+                extra
+                tick={<TickBox label={`Ate ${e.foodName}`} state="all" disabled={busy} onChange={(on) => !on && onRemove(e.id)} />}
+              />
             ))}
           </MealSection>
         )
