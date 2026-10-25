@@ -30,7 +30,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 |---|---|---|
 | T-146 | "Making your plan" screen after setup that names each step (your weight, your food habits, your training days); a calm "Good choice" note; a "First steps: 2 of 5 done" card (log a meal, a workout, a weigh-in). Study: `reviews/keep-people-coming-back.md` | Screen tests |
 | T-147 | Two setup questions: "When will you log your food?" and "If you miss a day, what will you do?"; reminders (T-100) use the answer | Profile and screen tests |
-| T-149 | Monday "Your week" card (wins first, then one next step) and a monthly "Your month" card with before and after | Engine tests; screen tests |
 | T-150 | "We now know your body" moment when the burn is first learned from 3 weeks of data (T-067d) | Engine test; screen test |
 | T-151 | Welcome back: a kind note after 2 quiet days, a "coming back" win on return, fresh-start offers on Monday, the 1st and birthdays; no list of missed days, no lower targets as punishment | Engine tests; screen test |
 | T-152 | Friendly voice guide in `docs/words.md` (name and goal, "you can" not "you must", kind after a slip, one emoji only for wins, grey not red for missed days); rewrite about 45 old messages in 15 files using the before-and-after list in `reviews/wording-check.md` (win first, "normal" then a next step, always a hopeful next step, show the goal, calm praise; error messages stay) | Words test; changed screen tests |
@@ -74,6 +73,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-149 | "Your week" card for last week and "Your month" card in the first 7 days of a month: wins first (food days, workouts, protein days, weight toward the goal), then one next step with a reason; the month card shows weight before and now; one card a day on the Food tab, each shown once. [Spec](../specs/T-149-week-cards.md) | `src/engine/weekCard.test.ts` (5), `src/log/weekCard.test.tsx` (1) |
 | T-141 | Kind streaks: the Food tab week count now counts food or workout days, plan days skipped on purpose, and 2 free rest days; 7 dots Monday to Sunday, rest in grey; never a sad line; a Show or Hide switch on the Me page. [Spec](../specs/T-141-kind-streaks.md) | `src/log/kindWeek.test.ts` (4), `src/log/kindWeek.test.tsx` (2) |
 | T-148 | Small wins: calm one-line notes for the first meal, first workout, 10 and 25 workouts, a full week of logging, protein on 5 days, and every 2 kg toward the goal by the average weight; one a day on the Food tab, each shown once. [Spec](../specs/T-148-small-wins.md) | `src/engine/wins.test.ts` (5), `src/log/smallWin.test.tsx` (3) |
 | T-102 | Dropped: optional two-step sign-in for normal users. DK said it is over-securing (25 Oct 2026). PR #166 was closed. Admins keep their second step (T-042a). | None |

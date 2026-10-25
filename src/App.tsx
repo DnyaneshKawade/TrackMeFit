@@ -230,6 +230,27 @@ export function AppShell({
         : undefined,
     [profile, progress, store, account, targets],
   )
+  // "Your week" and, in the first week of a month, "Your month" (T-149).
+  // One range read for food and one for workouts, counted in the engine.
+  const weekCards = useMemo(
+    () =>
+      store?.listRange
+        ? async () => {
+            const today = localDate()
+            const [{ periodCards, periodsToRead }, { weekStart }] = await Promise.all([import('./engine/weekCard'), import('./log/week')])
+            const { periods, from, to } = periodsToRead(today, weekStart, shiftDate)
+            const [food, done, weighIns, target] = await Promise.all([
+              store.listRange!(from, to),
+              workouts?.summaries(from, to).catch(() => []) ?? [],
+              progress?.weighIns().catch(() => []) ?? [],
+              targets?.forDate(to).catch(() => null) ?? null,
+            ])
+            const goal = profile?.goal === 'lose' || profile?.goal === 'gain' ? profile.goal : null
+            return periodCards(periods, food, done, weighIns, target?.proteinG ?? null, goal)
+          }
+        : undefined,
+    [store, workouts, progress, targets, profile],
+  )
   // Workout days and days skipped on purpose count in the kind week (T-141).
   const trainedDays = useMemo(
     () =>
@@ -591,6 +612,7 @@ export function AppShell({
             onGoal={() => go('progress')}
             training={training}
             trainedDays={trainedDays}
+            periodCards={weekCards}
           />
         </Suspense>
       )}
