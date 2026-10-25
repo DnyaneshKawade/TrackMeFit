@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { amountFor, type Food } from '../food/types'
 import type { FoodFinder } from '../food/finder'
 import { useFoodSearch } from '../food/useFoodSearch'
+import { foodCheck, mergeDuplicates, SOURCE_NAME } from '../food/trust'
 import { OFF_ATTRIBUTION } from '../food/off'
 import type { CustomFood, NewCustomFood } from '../food/custom'
 import {
@@ -25,7 +26,6 @@ const CreateFood = lazy(() => import('./CreateFood').then((m) => ({ default: m.C
 const CreateRecipe = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateRecipe })))
 
 const STATE_HINT = { raw: 'Weigh it raw', cooked: 'Cooked weight', asSold: 'As sold' } as const
-const SOURCE_NAME = { trackMeFit: 'Indian dish', usda: 'USDA', openFoodFacts: 'Open Food Facts', user: 'My food' } as Record<string, string>
 
 type View = 'search' | 'quick' | 'create' | 'recipe' | 'mine'
 
@@ -69,7 +69,8 @@ export function AddFood({
   // Every food shows, whatever the diet: people sometimes eat outside it.
   const found = useFoodSearch(index, query, 30)
   const pending = found.pending
-  const results = found.results
+  // The same food from two places shows once (T-049).
+  const results = useMemo(() => mergeDuplicates(found.results), [found.results])
   const offered = useMemo(() => recentFoods(recent ?? []), [recent])
   // Recent foods open with their portions, looked up by id once.
   const [recentFoodsById, setRecentFoodsById] = useState<Map<string, Food>>(new Map())
@@ -154,7 +155,8 @@ export function AddFood({
                   <button onClick={() => setPicked(f)}>
                     <span className="result-name">{f.name}{f.brand ? `, ${f.brand}` : ''}</span>
                     <span className="muted">
-                      {f.per100g.kcal} calories per 100 g · {SOURCE_NAME[f.source] ?? f.source}
+                      {f.per100g.kcal} calories per 100 g · {SOURCE_NAME[f.source]}
+                      {foodCheck(f).checked && <span className="checked"> · ✓ Checked</span>}
                     </span>
                   </button>
                 </li>
@@ -420,10 +422,7 @@ function Amount({
         Add to {target}
       </button>
       {food.source === 'openFoodFacts' && <p className="credit">{OFF_ATTRIBUTION}</p>}
-      {food.state === 'cooked' && food.source === 'trackMeFit' && (
-        <p className="credit">Calculated from a standard home recipe; your cooking may differ.</p>
-      )}
-      {food.source === 'user' && <p className="credit">Your own food. Values are what you entered.</p>}
+      <p className="credit">{foodCheck(food).reason}</p>
     </div>
   )
 }

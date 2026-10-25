@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-049 checked badge and one entry per food
+- Search shows "✓ Checked" for USDA, Indian food tables and our own dishes.
+- The amount screen says where the numbers come from. A pack label that doesn't add up says so.
+- The same food shows once in search: same name, brand and numbers. About 100 repeats in the bundled list.
+- The best source is kept: own food, our dish, lab tables, then pack labels. Nothing is changed in the data.
+- Tests: `src/food/trust.test.ts` (4), `src/log/foodBadge.test.tsx` (2).
+
 ## 2026-10-25: copyright check
 - No copyright problems found. Food, exercise, icon, font and library sources are all free to use.
 - Added `data/export/README.md` with the ODbL notice for `off_products.csv`.
