@@ -6,7 +6,7 @@ import { weeklySets } from './progression'
 import { withPriority } from './priority'
 import type { Muscle, Priority } from '../engine/training'
 import { ExercisePicker, type ExerciseLibrary } from './ExercisePicker'
-import { checkPlan, MAX_DAYS, nextDayIndex, type Plan, type PlanExercise } from './types'
+import { checkPlan, copyDay, MAX_DAYS, nextDayIndex, type Plan, type PlanExercise } from './types'
 
 /** Above this many reps, a set takes long and adds little (T-082l). */
 const HIGH_REPS = 30
@@ -28,6 +28,7 @@ export function PlanEditor({
 }) {
   const [plan, setPlan] = useState<Plan>(initial)
   const [picking, setPicking] = useState<number | null>(null)
+  const [copying, setCopying] = useState<number | null>(null)
   const [problems, setProblems] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
 
@@ -78,8 +79,26 @@ export function PlanEditor({
           <legend className="sr-only">Day {i + 1}</legend>
           <div className="row">
             <input aria-label={`Day ${i + 1} name`} value={d.name} onChange={(e) => setDay(i, (x) => ({ ...x, name: e.target.value }))} placeholder={`Day ${i + 1}, e.g. Push`} />
+            <button className="link" aria-expanded={copying === i} onClick={() => setCopying(copying === i ? null : i)}>Copy day</button>
             <button className="link" onClick={() => setPlan({ ...plan, days: plan.days.filter((_, j) => j !== i) })}>Remove day</button>
           </div>
+          {copying === i && (
+            <div className="choice copy-day" role="group" aria-label={`Copy day ${i + 1} to`}>
+              <span className="muted">Copy to</span>
+              {plan.days.map((t, j) =>
+                j === i ? null : (
+                  <button key={t.id ?? `new-${t.dayIndex}`} className="chip" onClick={() => { setPlan((p) => ({ ...p, days: copyDay(p.days, i, j) })); setCopying(null) }}>
+                    {t.name.trim() || `Day ${j + 1}`}
+                  </button>
+                ),
+              )}
+              {plan.days.length < MAX_DAYS && (
+                <button className="chip" onClick={() => { setPlan((p) => ({ ...p, days: copyDay(p.days, i) })); setCopying(null) }}>
+                  New day
+                </button>
+              )}
+            </div>
+          )}
           {d.exercises.map((e, k) => {
             const name = exerciseById.get(e.exerciseId)?.name ?? e.exerciseId
             return (

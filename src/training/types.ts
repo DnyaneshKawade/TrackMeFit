@@ -190,6 +190,23 @@ export function nextDayIndex(days: PlanDay[]): number {
   return i
 }
 
+/**
+ * Copy one day's exercises (T-169). With no target, the copy becomes a new
+ * day at the end. A target day keeps its exercises and gets the copies after
+ * them, so nothing typed is lost. An unnamed target takes the source's name.
+ */
+export function copyDay(days: PlanDay[], from: number, to?: number): PlanDay[] {
+  const src = days[from]
+  if (!src) return days
+  const copies = src.exercises.map((e) => ({ ...e }))
+  if (to === undefined) {
+    if (days.length >= MAX_DAYS) return days
+    return [...days, { dayIndex: nextDayIndex(days), name: src.name, exercises: copies }]
+  }
+  if (to === from || !days[to]) return days
+  return days.map((d, i) => (i === to ? { ...d, name: d.name.trim() ? d.name : src.name, exercises: [...d.exercises, ...copies] } : d))
+}
+
 export function checkSet(weightKg: number, reps: number, rir: number | null): string | null {
   if (!(weightKg >= 0 && weightKg <= 600)) return 'Weight must be 0 to 600 kg.'
   if (!Number.isInteger(reps) || reps < 0 || reps > 100) return 'Reps must be a whole number from 0 to 100.'

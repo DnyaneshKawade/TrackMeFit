@@ -64,6 +64,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-169 | Copy a day in a workout plan ([spec](../specs/T-169-copy-plan-day.md)): "Copy day" copies its exercises to another day or a new day. DK ask, 25 Oct 2026 | `src/training/copyDay.test.tsx` (4) |
 | T-167 | Credits section under Me: Open Food Facts (ODbL), USDA, DM Sans font, React, Supabase and Vite, each with a link | `src/account/credits.test.tsx` (1) |
 | T-049 | Checked badge and one entry per food in search ([spec](../specs/T-049-checked-foods.md)): "✓ Checked" for USDA, Indian tables and our dishes; the amount screen says where the numbers come from and flags labels that don't add up; the same food (name, brand and numbers) shows once, keeping the best source | `src/food/trust.test.ts` (4), `src/log/foodBadge.test.tsx` (2) |
 | T-166 | Error screen instead of a blank page ([spec](../specs/T-166-error-screen.md)): "Something went wrong.", the error text and a Reload button; one automatic reload when a new version removed a file the page needs | `src/errorScreen.test.tsx` (2) |
