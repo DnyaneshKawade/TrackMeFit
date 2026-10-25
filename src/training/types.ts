@@ -89,6 +89,13 @@ export const workingSets = (sets: SetLog[]) => sets.filter((s) => s.tag !== 'war
 
 export type NewSet = Omit<SetLog, 'id'>
 
+/** A past workout brought in from another app, ready to save (T-045). */
+export interface ImportedWorkout {
+  performedOn: string
+  note: string
+  sets: NewSet[]
+}
+
 export interface Session {
   id: string
   performedOn: string
@@ -156,6 +163,10 @@ export interface WorkoutStore {
   /** Starts a new training block (after a deload) from a date. */
   /** Week is the block week on that date; 1 unless a coach starts later (T-107). */
   startBlock(planId: string, date: string, week?: number): Promise<void>
+  /** Dates from one day to another that already have a workout or skip (T-045). Needs a connection. */
+  workoutDates?(from: string, to: string): Promise<Set<string>>
+  /** Saves many past workouts in a few writes; all or none (T-045). Needs a connection. */
+  importWorkouts?(workouts: ImportedWorkout[]): Promise<number>
   /** Present when sessions and sets can wait on the phone to sync (T-027). */
   sync?: Sync
 }

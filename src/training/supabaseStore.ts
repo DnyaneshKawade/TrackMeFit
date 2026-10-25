@@ -6,7 +6,7 @@ import { localDate } from '../log/types'
 import type { Muscle, Priority } from '../engine/training'
 import { plainPriorities } from './priority'
 import { latestFeedback, type Feedback, type FeedbackRow } from './feedback'
-import { MAX_RECORD_SESSIONS, MAX_SUMMARIES, type PastSession, type Plan, type Session, type SessionSummary, type SetLog, type SetTag, type WorkoutStore } from './types'
+import { MAX_RECORD_SESSIONS, MAX_SUMMARIES, type NewSet, type PastSession, type Plan, type Session, type SessionSummary, type SetLog, type SetTag, type WorkoutStore } from './types'
 
 interface SetRow { id: string; exercise_id: string; set_index: number; weight_kg: number | string; reps: number; rir: number | null; tag?: SetTag | null; mini_reps?: number[] | null; duration_sec?: number | null; distance_km?: number | string | null; note?: string | null }
 
@@ -78,6 +78,13 @@ export const summaryFromRow = (r: SummaryRow): SessionSummary => ({
   exerciseIds: [...new Set(r.set_logs.map((x) => x.exercise_id))],
   ...skippedFrom(r),
 })
+
+/** Rows per write or read page when bringing in workouts (T-045). */
+const IMPORT_CHUNK = 500
+
+const chunks = <T>(list: T[], size = IMPORT_CHUNK) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size))
+
+export const setRow = (sessionId: string, s: NewSet) => ({ session_id: sessionId, exercise_id: s.exerciseId, set_index: s.setIndex, weight_kg: s.weightKg, reps: s.reps, rir: s.rir, tag: s.tag ?? null, mini_reps: s.miniReps ?? null, duration_sec: s.seconds ?? null, distance_km: s.distanceKm ?? null, is_warmup: s.tag === 'warmup', note: s.note ?? null })
 
 const SET_COLUMNS = 'id, exercise_id, set_index, weight_kg, reps, rir, tag, mini_reps, duration_sec, distance_km, note'
 
@@ -177,7 +184,7 @@ export function supabaseWorkoutStore(sb: SupabaseClient, userId: string, { templ
       return session((check({ data, error }) as { id: string }).id)
     },
     async addSet(sessionId, s, id) {
-      const row = { session_id: sessionId, exercise_id: s.exerciseId, set_index: s.setIndex, weight_kg: s.weightKg, reps: s.reps, rir: s.rir, tag: s.tag ?? null, mini_reps: s.miniReps ?? null, duration_sec: s.seconds ?? null, distance_km: s.distanceKm ?? null, is_warmup: s.tag === 'warmup', note: s.note ?? null }
+      const row = setRow(sessionId, s)
       const { data, error } = await sb
         .from('set_logs')
         .insert({ ...row, ...(id ? { id } : {}) })
@@ -239,6 +246,41 @@ export function supabaseWorkoutStore(sb: SupabaseClient, userId: string, { templ
           .limit(MAX_SUMMARIES),
       ) as unknown as { performed_on: string; set_logs: SetRow[] }[]
       return rows.map((r): PastSession => ({ performedOn: r.performed_on, sets: r.set_logs.map(setFromRow) }))
+    },
+    // Pages of dates, not one read per day.
+    async workoutDates(from, to) {
+      const dates = new Set<string>()
+      for (let at = 0; ; at += IMPORT_CHUNK) {
+        const rows = check(
+          await sb
+            .from('workout_sessions')
+            .select('performed_on')
+            .eq('user_id', userId)
+            .gte('performed_on', from)
+            .lte('performed_on', to)
+            .order('performed_on')
+            .range(at, at + IMPORT_CHUNK - 1),
+        ) as { performed_on: string }[]
+        for (const r of rows) dates.add(r.performed_on)
+        if (rows.length < IMPORT_CHUNK) return dates
+      }
+    },
+    // Ids are made here so sets can name their workout without reading back.
+    // If any write fails, the workouts saved so far are taken back.
+    async importWorkouts(list) {
+      const withIds = list.map((w) => ({ id: crypto.randomUUID(), w }))
+      const saved: string[] = []
+      try {
+        for (const part of chunks(withIds)) {
+          check(await sb.from('workout_sessions').insert(part.map(({ id, w }) => ({ id, performed_on: w.performedOn, note: w.note || null }))))
+          saved.push(...part.map((x) => x.id))
+        }
+        for (const part of chunks(withIds.flatMap(({ id, w }) => w.sets.map((s) => setRow(id, s))), IMPORT_CHUNK * 2)) check(await sb.from('set_logs').insert(part))
+      } catch (err) {
+        for (const ids of chunks(saved)) await sb.from('workout_sessions').delete().in('id', ids)
+        throw err
+      }
+      return list.length
     },
     async saveNote(sessionId, note) {
       check(await sb.from('workout_sessions').update({ note: note.trim() || null }).eq('id', sessionId))

@@ -49,7 +49,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-042c4 | Safety alerts: coach-set targets under 1,200 kcal, loss faster than 1% a week for 3 weeks, sign-ups under 18; contact or pause a coach | Alert rules tests, shared with the coach attention list |
 | T-042c5 | Complaints queue with the 90-day clock; feature switches (new sign-ups, food submissions, maintenance) and banners | A switched-off feature hides; a complaint past its date shows first |
-| T-045 | Export and import: CSV and JSON for food, workouts and body data; import from Strong, Hevy and FitNotes | Round-trip export/import tests; sample files from each app |
+| T-045b | Export food, workouts and body data as CSV and JSON, and bring in body data from other apps | Round-trip export and import tests |
 | T-046 | Training engine extras: illness advice (restart, deload or continue), learned MEV and MRV per person, fresh exercises at a new block, optional "felt the muscle" tie-breaker | Engine tests, each with its reason |
 | T-047 | Diet suggestion extras, all opt-in: "don't raise calories during a cut", weekly target split across training and rest days, stall options (ease the goal, maintenance break, end the diet) | Engine tests, each with its reason |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
@@ -60,6 +60,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-045 | Bring in workouts from Strong, Hevy and FitNotes ([spec](../specs/T-045-import-workouts.md)): reads their CSV files, matches exercise names, makes own exercises for the rest with a guessed muscle, and leaves out days that already have a workout | `src/training/importWorkouts.test.ts` (6), `src/training/importScreen.test.tsx` (2), `src/db/importWorkouts.test.ts` (1) |
 | T-018c | Scan a pack's barcode ([spec](../specs/T-018c-barcode-scan.md)): "Scan" in Add food uses the phone's barcode reader or a typed number; unknown packs are added with their barcode; own foods first; works offline for foods on the phone. Batch-cooked food was already covered by "New recipe" with the pot's cooked weight | `src/food/barcode.test.ts` (3), `src/log/scanFood.test.tsx` (4) |
 | T-056 | Version and "What's new" ([spec](../specs/T-056-version-whats-new.md)): version from the newest log day (e.g. 2026.10.25.28) on the Me page, and /changes.html built from `tasks/LOG.md` titles | `build/changelog.test.ts` (4), `src/account/Account.test.tsx`, `src/pwa.test.ts` |
 | T-055 | Automatic screen reader and keyboard checks ([spec](../specs/T-055-a11y-checks.md)): jsx-a11y lint rules, axe on sign-in, food log, add food, workouts, plan editor and Me. Fixed tab rows and the QR code text | `src/a11y.test.tsx` (5), lint |

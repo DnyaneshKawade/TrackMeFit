@@ -230,6 +230,8 @@ export function offlineWorkoutStore(
     exerciseHistory: async (exerciseId, limit) => hideDeleted(await remote.exerciseHistory(exerciseId, limit)),
     sessionsBetween: async (from, to) => hideDeleted(await remote.sessionsBetween(from, to)),
     ...(remote.countWorkouts && { countWorkouts: remote.countWorkouts.bind(remote) }),
+    ...(remote.workoutDates && { workoutDates: remote.workoutDates.bind(remote) }),
+    ...(remote.importWorkouts && { importWorkouts: remote.importWorkouts.bind(remote) }),
     summaries: async (from, to) => {
       const gone = waitingDeletes().sessions
       const list = await cached(
