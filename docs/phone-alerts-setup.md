@@ -32,6 +32,8 @@ Each box has a **Copy** button. Use it, so nothing is missed.
 3. Fill in the form at the top of the page:
    - **Key**: type `VITE_VAPID_PUBLIC_KEY`
    - **Value**: on the Key page, click **Copy** under box 1. Paste it here.
+   - **Type**: if Vercel asks **Secret** or **Config**, pick **Config**. The
+     public key is safe to share.
    - **Environments**: pick **All Environments** (or tick Production,
      Preview and Development).
 4. Click **Save**.
