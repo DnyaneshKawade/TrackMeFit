@@ -78,7 +78,7 @@ describe('weekly check (T-067d)', () => {
     const fast = weeklyCheck({ ...base, weighIns: weighIns(-0.6) })!
     expect(fast.kind).toBe('hold')
     expect(fast.kcal).toBe(2180)
-    expect(fast.reason).toMatch(/^You are losing about 0\.\d kg a week\. That is your pace, so stay at 2,180 calories for now\.$/)
+    expect(fast.reason).toMatch(/^You are losing about 0\.\d kg a week\. That is your pace! Stay at 2,180 calories for now\.$/)
     expect(weeklyCheck({ ...base, weighIns: weighIns(-0.1) })!.kind).toBe('step')
     // Old weigh-ins only: no pace, so it steps as planned.
     expect(weeklyCheck({ ...base, weighIns: weighIns(-0.6).slice(0, 10) })!.kind).toBe('step')
@@ -90,7 +90,7 @@ describe('weekly check (T-067d)', () => {
     expect(c.learnedBurn).toBe(2320) // halfway from 2,430 to 2,200, to 10 calories
     expect(c.goalKcal).toBeLessThan(1960)
     expect(c.kind).toBe('step')
-    expect(c.reason).toMatch(/^Your weight and food logs show you burn about 2,320 calories\. Ready for your next step\?/)
+    expect(c.reason).toMatch(/^We now know your body\. You burn about 2,320 calories a day\. Ready for your next step\?/)
     // A big gap moves the burn 500 calories at most, and floors still hold.
     const big = weeklyCheck({ ...base, weighIns: weighIns(0), dayKcal: logs(900, 21) })!
     expect(big.learnedBurn).toBe(1930)

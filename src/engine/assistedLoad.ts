@@ -28,6 +28,6 @@ export function assistedNext(i: AssistedInput): LoadDecision {
     if (i.help <= 0) return { weight: 0, targetReps: hi, why: 'You need no help now. Try the exercise without the machine.' }
     return { weight: Math.max(0, i.help - step), targetReps: lo, why: `Hit ${hi} reps on every set, so the help goes down.` }
   }
-  if (i.missStreak >= 2) return { weight: i.help + step, targetReps: lo, why: 'Missed the target twice, so use a little more help.' }
+  if (i.missStreak >= 2) return { weight: i.help + step, targetReps: lo, why: 'This was hard twice. So use a little more help. Then you build back up.' }
   return { weight: i.help, targetReps: Math.min(hi, Math.max(0, ...i.repsDone) + 1), why: 'Same help; aim for one more rep.' }
 }

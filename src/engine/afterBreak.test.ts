@@ -21,7 +21,7 @@ describe('back after a break (T-082f)', () => {
     expect(suggestNext(past('2026-10-01'), bench, [6, 10], 2, '2026-10-11')).toEqual({
       weight: 90,
       targetReps: 8,
-      why: 'You had 10 days off. So start 10% lighter today.',
+      why: 'Welcome back after 10 days off! Start 10% lighter today. You’ll be back up soon.',
     })
     expect(afterBreak(20)?.cut).toBe(0.1)
   })
@@ -32,7 +32,7 @@ describe('back after a break (T-082f)', () => {
     expect(suggestNext(past('2026-09-01'), bench, [6, 10], 2, '2026-10-14')).toEqual({
       weight: 70,
       targetReps: 8,
-      why: 'You had 43 days off. So start 30% lighter today.',
+      why: 'Welcome back after 43 days off! Start 30% lighter today. You’ll be back up soon.',
     })
   })
 

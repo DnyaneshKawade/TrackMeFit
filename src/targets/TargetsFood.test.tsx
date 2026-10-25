@@ -118,7 +118,7 @@ describe('next calorie step on the food log (T-067a)', () => {
   it('6 (T-067d). a hold has only OK, and OK hides it for a week', async () => {
     localStorage.clear()
     const targets = memoryTargetStore('me', [week1])
-    const hold = { ...offer, values: week1, hold: true, message: 'You are losing about 0.6 kg a week. That is your pace, so stay at 1,820 calories for now.' }
+    const hold = { ...offer, values: week1, hold: true, message: 'You are losing about 0.6 kg a week. That is your pace! Stay at 1,820 calories for now.' }
     show(targets, vi.fn(async () => hold))
     const card = await screen.findByRole('status', { name: 'Next step' })
     expect(within(card).queryByRole('button', { name: 'Use it' })).toBeNull()

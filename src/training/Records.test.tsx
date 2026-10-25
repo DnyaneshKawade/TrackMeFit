@@ -150,7 +150,7 @@ describe('records and strength graphs (T-044)', () => {
 
   it('says what to do with no workouts yet', async () => {
     await open(memoryWorkoutStore())
-    expect(await screen.findByText('Log a workout to see your records.')).toBeTruthy()
+    expect(await screen.findByText('Your records start with your first workout.')).toBeTruthy()
     expect(await screen.findByText('0 workouts in October 2026.')).toBeTruthy()
   })
 })
@@ -178,12 +178,12 @@ describe('"New record" during a workout (T-044b)', () => {
     const name = 'Bench press (barbell)'
     await screen.findByText(/Last time/)
     await logSet(name, '72.5', '5')
-    expect(note()).toBe('🏆 New record: heaviest weight. Your best before was 70 kg.')
+    expect(note()).toBe('🏆 New record! Your heaviest ever. Before, your best was 70 kg.')
     // Today's sets count: the same set again is no record.
     await logSet(name, '72.5', '5')
     expect(note()).toBeNull()
     await logSet(name, '70', '8')
-    expect(note()).toBe('🏆 New record: best one-rep max guess, 88.5 kg. Your best before was 84.5 kg.')
+    expect(note()).toBe('🏆 New record! Your one-rep max guess is now 88.5 kg. Before, it was 84.5 kg.')
     click(`Remove set 3 of ${name}`)
     await waitFor(() => expect(note()).toBeNull())
   })
@@ -195,7 +195,7 @@ describe('"New record" during a workout (T-044b)', () => {
     await logSet('Dips', '0', '20')
     expect(note()).toBeNull()
     await logSet('Dips', '0', '16')
-    expect(note()).toBe('🏆 New record: most reps in a set. Your best before was 15.')
+    expect(note()).toBe('🏆 New record! Your most reps in a set. Before, your best was 15.')
   })
 
   it('5. the first workout with an exercise shows no record', async () => {

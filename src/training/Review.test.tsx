@@ -60,7 +60,7 @@ describe('week review', () => {
     render(<Workouts store={store} today={TODAY} />)
     fireEvent.click(await screen.findByRole('button', { name: 'Review week for Upper' }))
     expect(await screen.findByText('Chest: 3 → 5 sets')).toBeTruthy()
-    expect(screen.getByText('Getting stronger and healing early, so two more sets.')).toBeTruthy()
+    expect(screen.getByText('You’re getting stronger and healing early! So two more sets.')).toBeTruthy()
     expect(screen.getByText(/Back: 3 sets/)).toBeTruthy()
     expect((await store.plans())[0].days[0].exercises[0].sets).toBe(3)
     click('Apply these changes')

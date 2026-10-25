@@ -37,7 +37,7 @@ describe('delete and put back (T-123)', () => {
     expect(await store.sessionsOn(TODAY)).toHaveLength(1)
     click('Delete this workout')
     click('Yes, delete')
-    expect(await screen.findByText('No workout logged today.')).toBeTruthy()
+    expect(await screen.findByText('No workout yet today. Ready when you are.')).toBeTruthy()
     expect(await store.sessionsOn(TODAY)).toEqual([])
     expect(await store.exerciseHistory('bench-press')).toEqual([])
   })

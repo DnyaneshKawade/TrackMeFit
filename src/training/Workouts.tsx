@@ -339,7 +339,7 @@ export function Workouts({
       <h2>Today’s training</h2>
       {error && <p className="error" role="alert">{error}</p>}
       <SyncNote sync={store.sync} noun={['workout entry', 'workout entries']} />
-      {sessions.length === 0 && <p className="muted">No workout logged today.</p>}
+      {sessions.length === 0 && <p className="muted">No workout yet today. Ready when you are.</p>}
       <ul className="session-list">
         {sessions.map((s) => (
           <li key={s.id}>
@@ -364,7 +364,7 @@ export function Workouts({
       <h2 className="plans-head">My plans</h2>
       {plans === null && <p className="muted">Loading…</p>}
       {plans?.length === 0 && (
-        <p className="muted">No plan yet. A plan is a few training days. Each day has exercises, sets and reps. Not sure where to start? Get a suggested plan.</p>
+        <p className="muted">No plan yet. Let’s make one for you. It takes one minute. Not sure where to start? Get a suggested plan.</p>
       )}
       <ul className="session-list">
         {plans?.map((p) => {

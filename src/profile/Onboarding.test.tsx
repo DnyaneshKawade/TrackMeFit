@@ -109,7 +109,7 @@ describe('onboarding', () => {
     type('Target weight (kg, optional)', '66')
     expect(screen.getByText(/should be below your weight today/)).toBeTruthy()
     type('Target weight (kg, optional)', '58')
-    expect(screen.getByRole('status', { name: 'Goal date' }).textContent).toMatch(/^First 2 kg by 1 December\. At about 0\.32 kg a week, you’d reach 58 kg by .*\. That is about 4 months\./)
+    expect(screen.getByRole('status', { name: 'Goal date' }).textContent).toMatch(/^First 2 kg by 1 December\. At about 0\.32 kg a week, you reach 58 kg by .*\. That is about 4 months\./)
   })
 
   it('an event date says where the pace gets you by then, and a past date is refused (T-041b)', () => {
@@ -153,13 +153,13 @@ describe('onboarding', () => {
     click('Next')
 
     expect(heading()).toBe('Your plan')
-    expect(screen.getByText('You’d reach 58 kg before your event on 1 March 2027.')).toBeTruthy()
-    const targets = screen.getByRole('region', { name: 'Suggested daily targets' })
+    expect(screen.getByText('You will reach 58 kg before your event on 1 March 2027!')).toBeTruthy()
+    const targets = screen.getByRole('region', { name: 'Your plan, made for you' })
     // The usual day (520 calories) is below the goal level, so there are no steps.
     expect(targets.textContent).toMatch(/Your usual day is already low\. So you start at your goal of 1,470 calories\./)
     expect(targets.textContent).toMatch(/you’d lose about 0\.\d+ kg a week/)
     expect(targets.textContent).toMatch(/only suggestions, based on food research\. They are not medical advice\. You decide whether to follow them\./)
-    click('Use these targets')
+    click('Start my plan')
     await waitFor(() => expect(onFinish).toHaveBeenCalled())
     const r = onFinish.mock.calls[0][0]
     expect(r.weightKg).toBe(64)
@@ -252,7 +252,7 @@ describe('onboarding', () => {
     click('Next')
     food()
     click('Skip this step')
-    expect(screen.queryByRole('region', { name: 'Suggested daily targets' })).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Your plan, made for you' })).toBeNull()
     click('Start tracking')
     await waitFor(() => expect(onFinish.mock.calls[0][0].targets).toBeNull())
   })
@@ -267,7 +267,7 @@ describe('onboarding', () => {
     click('Next')
     food()
     click('Skip this step')
-    click('Use these targets')
+    click('Start my plan')
     expect(await screen.findByText(/Couldn’t save/)).toBeTruthy()
   })
 })
@@ -397,7 +397,7 @@ describe('suggested day of meals (T-058b)', () => {
     expect(screen.getByText('Fried snacks, sweets and cold drinks stay out. Amounts come in roti, katori and grams.')).toBeTruthy()
     click('Not now')
     expect(plan().textContent).toMatch(/No problem/)
-    click('Use these targets')
+    click('Start my plan')
     await waitFor(() => expect(onFinish).toHaveBeenCalled())
     expect(onFinish.mock.calls[0][0].mealPlan).toBeNull()
   })
@@ -429,7 +429,7 @@ describe('suggested day of meals (T-058b)', () => {
 
     click('Use this plan')
     expect(plan().textContent).toMatch(/will be saved when you finish/)
-    click('Use these targets')
+    click('Start my plan')
     await waitFor(() => expect(onFinish).toHaveBeenCalled())
     const saved = onFinish.mock.calls[0][0].mealPlan
     expect(saved.picks).toContain('tmf:ing:paneer')
@@ -469,7 +469,7 @@ describe('gain paces (T-059)', () => {
     expect(paceButtons()).toEqual(['Lean', 'Steady', 'Faster (recommended)', 'Catch up'])
     expect(pressed()).toBe('Faster (recommended)')
     type('Target weight (kg, optional)', '55')
-    expect(screen.getByRole('status', { name: 'Goal date' }).textContent).toMatch(/^First 2 kg by .* you’d reach 55 kg by .*\. That is about 7 months\./)
+    expect(screen.getByRole('status', { name: 'Goal date' }).textContent).toMatch(/^First 2 kg by .* you reach 55 kg by .*\. That is about 7 months\./)
   })
 
   it('6, 11. a health answer changed later keeps the pace gentle and re-picks it', () => {
@@ -529,14 +529,14 @@ describe('calorie steps in setup (T-067a)', () => {
     click('Skip this step')
 
     expect(heading()).toBe('Your plan')
-    const targets = screen.getByRole('region', { name: 'Suggested daily targets' })
-    expect(within(targets).getByRole('heading').textContent).toBe('Suggested daily targets for week 1')
+    const targets = screen.getByRole('region', { name: 'Your plan, made for you' })
+    expect(within(targets).getByRole('heading').textContent).toBe('Your plan for week 1, made for you')
     const steps = within(targets).getAllByRole('listitem').filter((li) => li.closest('ol'))
     expect(steps.map((li) => li.textContent)).toEqual(['Week 1: 1,820 calories', 'Week 2: 1,570 calories', 'Week 3: 1,470 calories (your goal level)'])
     expect(targets.textContent).toMatch(/You tap OK before each new step\./)
     // T-076: the cards on how the plan works sit under the targets.
     expect(screen.getByRole('region', { name: 'How your plan works' }).textContent).toMatch(/Week 1 is 1,820 calories, about what you burn\./)
-    click('Use these targets')
+    click('Start my plan')
     await waitFor(() => expect(onFinish).toHaveBeenCalled())
     expect(onFinish.mock.calls[0][0].targets.kcal).toBe(1820)
   })

@@ -98,7 +98,7 @@ describe('sets and progression', () => {
   })
   it('adds weight after hitting the top of the range on every set, with the reason', () => {
     const s = suggestNext([{ performedOn: '2026-10-10', sets: [set(0, 60, 10), set(1, 60, 10), set(2, 60, 10)] }], bench, [6, 10])
-    expect(s).toEqual({ weight: 62.5, targetReps: 6, why: 'Hit 10 reps on every set, so the weight goes up.' })
+    expect(s).toEqual({ weight: 62.5, targetReps: 6, why: '10 reps on every set. You’re stronger! The weight goes up.' })
   })
   it('asks for one more rep otherwise, and drops the weight after two misses', () => {
     expect(suggestNext([{ performedOn: 'a', sets: [set(0, 60, 8), set(1, 60, 7)] }], bench, [6, 10])).toMatchObject({ weight: 60, targetReps: 9 })

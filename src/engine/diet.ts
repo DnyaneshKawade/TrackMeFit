@@ -97,10 +97,10 @@ const BLEND = 0.5
 /** Re-estimates expenditure from what was actually eaten and how trend weight
  * moved. Adherence-neutral: it never asks whether the user hit targets. */
 export function updateExpenditure(previousTdee: number, week: WeekLog): ExpenditureUpdate {
-  if (week.flagged) return { tdee: previousTdee, updated: false, reason: 'Week marked as unusual, so no change.' }
+  if (week.flagged) return { tdee: previousTdee, updated: false, reason: 'A different week. No problem. Your plan stays the same.' }
   const logged = week.intakeKcal.filter((k): k is number => k !== null)
   if (logged.length < MIN_LOGGED_DAYS) {
-    return { tdee: previousTdee, updated: false, reason: `Only ${logged.length} days logged; need ${MIN_LOGGED_DAYS} to update.` }
+    return { tdee: previousTdee, updated: false, reason: `Log ${MIN_LOGGED_DAYS - logged.length} more days. Then we can make your plan better.` }
   }
   const days = week.intakeKcal.length
   const avgIntake = logged.reduce((a, b) => a + b, 0) / logged.length

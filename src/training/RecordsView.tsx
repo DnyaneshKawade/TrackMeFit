@@ -217,7 +217,7 @@ function ExerciseList({ store, today, onPick }: { store: WorkoutStore; today: st
       <h3>Your exercises</h3>
       {error && <p className="error">Couldn’t load your exercises. Check your connection.</p>}
       {!error && !list && <p className="muted">Loading…</p>}
-      {list?.length === 0 && <p className="muted">Log a workout to see your records.</p>}
+      {list?.length === 0 && <p className="muted">Your records start with your first workout.</p>}
       <ul className="session-list">
         {list?.map((e) => (
           <li key={e.id}>

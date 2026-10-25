@@ -205,7 +205,7 @@ export function goalTimeline(currentKg: number, targetKg: number, rate: number, 
   const byDate = shiftDate(today, weeks * 7)
   const pace = Math.round(perWeek * 100) / 100
   const span = weeks > 12 ? `about ${Math.round(weeks / 4.35)} months` : `around ${weeks} weeks`
-  let message = `At about ${pace} kg a week, you’d reach ${targetKg} kg by ${monthOf(byDate)}. That is ${span}.`
+  let message = `At about ${pace} kg a week, you reach ${targetKg} kg by ${monthOf(byDate)}. That is ${span}.`
   if (weeks > 8) {
     const firstKg = Math.min(2, gap)
     const first = shiftDate(today, Math.max(1, Math.ceil(firstKg / perWeek)) * 7)
@@ -239,12 +239,12 @@ export function eventNote(currentKg: number, targetKg: number | null, rate: numb
   const expected = Math.round((currentKg + Math.sign(rate) * perWeek * weeks) * 10) / 10
   if (targetKg === null) return `At this pace, you’d be about ${expected} kg on ${when}.`
   const t = goalTimeline(currentKg, targetKg, rate, today)
-  if (t && t.byDate <= eventDate) return `You’d reach ${targetKg} kg before your event on ${when}.`
+  if (t && t.byDate <= eventDate) return `You will reach ${targetKg} kg before your event on ${when}!`
   const needed = Math.round((Math.abs(targetKg - currentKg) / weeks) * 100) / 100
   return (
     `On ${when}, you’d be about ${expected} kg, not ${targetKg} kg. ` +
     `Reaching ${targetKg} kg by then needs about ${needed} kg a week. ` +
-    'That is faster than your pace. Pick a closer target. Or keep your pace and get there later.'
+    'That is too fast to be safe. Pick a closer target first. Or reach it a bit later.'
   )
 }
 

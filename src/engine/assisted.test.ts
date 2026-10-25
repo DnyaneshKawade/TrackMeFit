@@ -19,8 +19,8 @@ describe('assisted machines (T-117)', () => {
   })
 
   it('2. a new record is less help, or more reps with the same help', () => {
-    expect(assistedNewRecord(H, [], { weightKg: 25, reps: 4 })).toBe('New record: least help. Your best before was 30 kg.')
-    expect(assistedNewRecord(H, [], { weightKg: 30, reps: 6 })).toBe('New record: 6 reps with 30 kg of help.')
+    expect(assistedNewRecord(H, [], { weightKg: 25, reps: 4 })).toBe('New record! Your least help ever. Before, your best was 30 kg.')
+    expect(assistedNewRecord(H, [], { weightKg: 30, reps: 6 })).toBe('New record! 6 reps with 30 kg of help.')
     expect(assistedNewRecord(H, [], { weightKg: 30, reps: 5 })).toBeNull()
     expect(assistedNewRecord(H, [], { weightKg: 50, reps: 12 })).toBeNull()
     expect(assistedNewRecord(H, [], { weightKg: 10, reps: 5, tag: 'warmup' })).toBeNull()

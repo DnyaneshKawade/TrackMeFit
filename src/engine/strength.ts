@@ -94,7 +94,7 @@ export function exerciseRecords(sessions: StrengthSession[]): ExerciseRecords {
     .map((p) => ({ date: p.date, value: measure === 'e1rm' ? round05(p.e1rm) : p.reps }))
 
   const notes: string[] = []
-  if (!perSession.length) notes.push('Log this exercise to see your records.')
+  if (!perSession.length) notes.push('Do this exercise once. Then your records show here.')
   else if (measure === 'e1rm') {
     notes.push(`Worked out from sets of ${REP_CAP} reps or fewer. Higher reps give a poor guess.`)
     notes.push('Heaviest for 5 reps: the most you lifted 5 or more times.')
@@ -132,13 +132,13 @@ export function newRecord(past: StrengthSession[], today: StrengthSet[], logged:
   if (!past.some((p) => p.sets.some(working))) return null
   const before = exerciseRecords([...past, { performedOn: '9999-12-31', sets: today }])
   const old = before.heaviest
-  if (old && set.weightKg > old.weightKg) return { kind: 'heaviest', text: `New record: heaviest weight. Your best before was ${weightText(old.weightKg, unit)}.` }
+  if (old && set.weightKg > old.weightKg) return { kind: 'heaviest', text: `New record! Your heaviest ever. Before, your best was ${weightText(old.weightKg, unit)}.` }
   const est = e1rm(set.weightKg, set.reps)
   const best = before.bestE1rm
   if (est !== null && best && round05(est) > best.e1rm)
-    return { kind: 'e1rm', text: `New record: best one-rep max guess, ${weightText(round05(est), unit)}. Your best before was ${weightText(best.e1rm, unit)}.` }
+    return { kind: 'e1rm', text: `New record! Your one-rep max guess is now ${weightText(round05(est), unit)}. Before, it was ${weightText(best.e1rm, unit)}.` }
   const most = before.mostReps
-  if (!old && set.weightKg === 0 && most && set.reps > most.reps) return { kind: 'reps', text: `New record: most reps in a set. Your best before was ${most.reps}.` }
+  if (!old && set.weightKg === 0 && most && set.reps > most.reps) return { kind: 'reps', text: `New record! Your most reps in a set. Before, your best was ${most.reps}.` }
   return null
 }
 
