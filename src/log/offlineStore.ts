@@ -74,9 +74,11 @@ export function offlineLogStore(
 
   const between = (from: string, to: string) => (e: { loggedOn: string }) => e.loggedOn >= from && e.loggedOn <= to
   const listRange = remote.listRange?.bind(remote)
+  const firstLoggedOn = remote.firstLoggedOn?.bind(remote)
 
   return {
     sync,
+    ...(firstLoggedOn && { firstLoggedOn }),
     ...(listRange && {
       /** From the server, or the days kept on the phone when offline. */
       async listRange(from: string, to: string) {

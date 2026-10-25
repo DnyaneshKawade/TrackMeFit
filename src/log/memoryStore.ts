@@ -19,6 +19,9 @@ export function memoryLogStore(initial: LogEntry[] = []): LogStore {
     async listRange(from, to) {
       return rows.filter((r) => r.loggedOn >= from && r.loggedOn <= to)
     },
+    async firstLoggedOn() {
+      return rows.reduce<string | null>((a, r) => (a === null || r.loggedOn < a ? r.loggedOn : a), null)
+    },
     async recent() {
       return [...rows].reverse().slice(0, 200)
     },

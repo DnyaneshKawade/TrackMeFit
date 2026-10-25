@@ -230,6 +230,29 @@ export function AppShell({
         : undefined,
     [profile, progress, store, account, targets],
   )
+  // Small wins on the Food tab (T-148): a few small reads, all at once.
+  const wins = useMemo(
+    () =>
+      store
+        ? async () => {
+            const today = localDate()
+            const [{ earnedWins }, { weekStart }] = await Promise.all([import('./engine/wins'), import('./log/week')])
+            const monday = weekStart(today)
+            const [firstFoodOn, week, count, weighIns, target] = await Promise.all([
+              store.firstLoggedOn?.().catch(() => null) ?? null,
+              store.listRange?.(monday, today).catch(() => []) ?? [],
+              workouts?.countWorkouts?.().catch(() => null) ?? null,
+              progress?.weighIns().catch(() => []) ?? [],
+              targets?.forDate(today).catch(() => null) ?? null,
+            ])
+            const weekProtein = new Map<string, number>()
+            for (const e of week) weekProtein.set(e.loggedOn, (weekProtein.get(e.loggedOn) ?? 0) + e.proteinG)
+            const goal = profile?.goal === 'lose' || profile?.goal === 'gain' ? profile.goal : null
+            return earnedWins({ today, weekStart: monday, firstFoodOn, weekProtein, proteinTarget: target?.proteinG ?? null, workouts: count, weighIns, goal })
+          }
+        : undefined,
+    [store, workouts, progress, targets, profile],
+  )
   // Set while the person changes their sign-up answers (T-070), from the
   // "Your details" page (T-084), which stays open while `details` is set.
   const [editing, setEditing] = useState<{ weightKg: number | null; step?: number } | null>(null)
@@ -549,6 +572,7 @@ export function AppShell({
             mealPlans={mealPlans}
             latestWeight={latestWeight}
             nextStep={nextStep}
+            wins={wins}
             goalKg={profile?.targetWeightKg ?? null}
             weighIns={weighIns}
             onGoal={() => go('progress')}

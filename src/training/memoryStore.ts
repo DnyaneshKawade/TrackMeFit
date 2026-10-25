@@ -64,6 +64,9 @@ export function memoryWorkoutStore(
     async exerciseHistory(exerciseId, limit = MAX_RECORD_SESSIONS) {
       return store.history(exerciseId, '9999-12-31', limit)
     },
+    async countWorkouts() {
+      return sessions.filter((s) => !s.skipped).length
+    },
     async summaries(from, to) {
       return sessions
         .filter((s) => s.performedOn >= from && s.performedOn <= to)

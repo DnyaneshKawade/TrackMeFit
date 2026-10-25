@@ -209,6 +209,11 @@ export function supabaseWorkoutStore(sb: SupabaseClient, userId: string, { templ
     async exerciseHistory(exerciseId, limit = MAX_RECORD_SESSIONS) {
       return store.history(exerciseId, '9999-12-31', limit)
     },
+    async countWorkouts() {
+      const { count, error } = await sb.from('workout_sessions').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('skipped', false)
+      if (error) throw error
+      return count ?? 0
+    },
     async summaries(from, to) {
       const rows = check(
         await sb
