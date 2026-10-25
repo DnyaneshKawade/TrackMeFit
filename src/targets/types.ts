@@ -8,7 +8,12 @@ export interface TargetValues {
   proteinG: number
   carbG: number
   fatG: number
+  /** Opt-in (T-047): weekdays with more calories, Monday 0 to Sunday 6. Rest days get less. */
+  trainingDays?: number[]
 }
+
+/** The four numbers of a target, without the training days. */
+export type MacroKey = 'kcal' | 'proteinG' | 'carbG' | 'fatG'
 
 export interface DietTarget extends TargetValues {
   id: string
@@ -27,19 +32,19 @@ export interface TargetStore {
   history(): Promise<DietTarget[]>
 }
 
-export const LIMITS: Record<keyof TargetValues, [number, number]> = {
+export const LIMITS: Record<MacroKey, [number, number]> = {
   kcal: [800, 6000],
   proteinG: [0, 400],
   carbG: [0, 800],
   fatG: [0, 300],
 }
 
-const NAMES: Record<keyof TargetValues, string> = { kcal: 'Calories', proteinG: 'Protein', carbG: 'Carbs', fatG: 'Fat' }
+const NAMES: Record<MacroKey, string> = { kcal: 'Calories', proteinG: 'Protein', carbG: 'Carbs', fatG: 'Fat' }
 
 /** Field errors in plain words; empty when the values can be saved. */
-export function checkTarget(v: Partial<Record<keyof TargetValues, number>>): Partial<Record<keyof TargetValues, string>> {
-  const errors: Partial<Record<keyof TargetValues, string>> = {}
-  for (const key of Object.keys(LIMITS) as (keyof TargetValues)[]) {
+export function checkTarget(v: Partial<Record<MacroKey, number>>): Partial<Record<MacroKey, string>> {
+  const errors: Partial<Record<MacroKey, string>> = {}
+  for (const key of Object.keys(LIMITS) as (MacroKey)[]) {
     const [min, max] = LIMITS[key]
     const n = v[key]
     if (n === undefined || Number.isNaN(n)) errors[key] = `Enter ${NAMES[key].toLowerCase()}.`

@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-047 diet extras
+- New opt-in in the targets form: "Eat more on training days".
+- Pick your days. They get 10% more, from carbs. Rest days get less.
+- The week adds up the same, and rest days stay above the safe level.
+- Stuck at the lowest safe calories? You can now eat a bit more, or stop the diet.
+- A test checks that a cut never raises calories on its own.
+- Database: new column `diet_targets.training_days`.
+- Tests: `src/engine/daySplit.test.ts` (3), `src/engine/stallOptions.test.ts` (2), `src/targets/dietExtras.test.tsx` (3), `src/db/trainingDays.test.ts` (1).
+
 ## 2026-10-25: T-045 bring in workouts from other apps
 - Workouts has a new button: "Bring in workouts from another app".
 - It reads CSV files from Strong, Hevy and FitNotes.

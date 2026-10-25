@@ -347,6 +347,8 @@ export interface NextStep {
   checks?: string[]
   /** Stuck after weeks of eating less: an optional 2-week break. */
   breakValues?: Macros
+  /** Stuck: eat a little more, or stop the diet (T-047). Saved as the person's own targets. */
+  stallChoices?: { kind: 'ease' | 'end'; values: Macros; reason: string }[]
 }
 
 /** The burn learned from the person's own weight and food, or null until
@@ -411,6 +413,7 @@ export function nextStep(p: ProfileInfo, weightKg: number, target: DietTarget, t
     hold: check.kind === 'hold' || check.kind === 'stuck',
     ...(check.checks && { checks: check.checks }),
     ...(check.breakKcal && { breakValues: values(check.breakKcal) }),
+    ...(check.options?.length && { stallChoices: check.options.map((o) => ({ kind: o.kind, values: values(o.kcal), reason: o.reason })) }),
   }
 }
 

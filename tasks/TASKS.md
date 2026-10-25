@@ -51,7 +51,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c5 | Complaints queue with the 90-day clock; feature switches (new sign-ups, food submissions, maintenance) and banners | A switched-off feature hides; a complaint past its date shows first |
 | T-045b | Export food, workouts and body data as CSV and JSON, and bring in body data from other apps | Round-trip export and import tests |
 | T-046 | Training engine extras: illness advice (restart, deload or continue), learned MEV and MRV per person, fresh exercises at a new block, optional "felt the muscle" tie-breaker | Engine tests, each with its reason |
-| T-047 | Diet suggestion extras, all opt-in: "don't raise calories during a cut", weekly target split across training and rest days, stall options (ease the goal, maintenance break, end the diet) | Engine tests, each with its reason |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
 | T-054 | End-to-end tests in a real browser (Playwright) against the preview link: sign in, log food, log a set | E2E suite in CI |
 | T-041c | Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
@@ -60,6 +59,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-047 | Diet extras ([spec](../specs/T-047-diet-extras.md)): opt-in more calories on training days (the week adds up the same), "Eat a bit more" or "Stop the diet" when stuck, and a test that a cut never raises calories on its own | `src/engine/daySplit.test.ts` (3), `src/engine/stallOptions.test.ts` (2), `src/targets/dietExtras.test.tsx` (3), `src/db/trainingDays.test.ts` (1) |
 | T-045 | Bring in workouts from Strong, Hevy and FitNotes ([spec](../specs/T-045-import-workouts.md)): reads their CSV files, matches exercise names, makes own exercises for the rest with a guessed muscle, and leaves out days that already have a workout | `src/training/importWorkouts.test.ts` (6), `src/training/importScreen.test.tsx` (2), `src/db/importWorkouts.test.ts` (1) |
 | T-018c | Scan a pack's barcode ([spec](../specs/T-018c-barcode-scan.md)): "Scan" in Add food uses the phone's barcode reader or a typed number; unknown packs are added with their barcode; own foods first; works offline for foods on the phone. Batch-cooked food was already covered by "New recipe" with the pot's cooked weight | `src/food/barcode.test.ts` (3), `src/log/scanFood.test.tsx` (4) |
 | T-056 | Version and "What's new" ([spec](../specs/T-056-version-whats-new.md)): version from the newest log day (e.g. 2026.10.25.28) on the Me page, and /changes.html built from `tasks/LOG.md` titles | `build/changelog.test.ts` (4), `src/account/Account.test.tsx`, `src/pwa.test.ts` |
