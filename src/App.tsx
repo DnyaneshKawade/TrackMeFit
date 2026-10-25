@@ -251,6 +251,33 @@ export function AppShell({
         : undefined,
     [store, workouts, progress, targets, profile],
   )
+  // Welcome back (T-151): the last 30 days of food and workouts, read once.
+  const welcome = useMemo(
+    () =>
+      store?.listRange
+        ? async () => {
+            const today = localDate()
+            const [{ welcomeBack, lastActiveDay }, { weekStart }] = await Promise.all([import('./engine/welcomeBack'), import('./log/week')])
+            const from = shiftDate(today, -30)
+            const [food, done, first] = await Promise.all([
+              store.listRange!(from, today),
+              workouts?.summaries(from, today).catch(() => []) ?? [],
+              store.firstLoggedOn?.().catch(() => null) ?? null,
+            ])
+            // A day skipped on purpose is a planned rest, not a quiet day.
+            const days = new Set([...food.map((e) => e.loggedOn), ...done.map((s) => s.performedOn)])
+            return welcomeBack({
+              today,
+              lastActive: lastActiveDay(today, days),
+              usedBefore: !!first || days.size > 0,
+              activeToday: days.has(today),
+              weekStart: weekStart(today),
+              birthDate: profile?.birthDate ?? null,
+            })
+          }
+        : undefined,
+    [store, workouts, profile],
+  )
   // Workout days and days skipped on purpose count in the kind week (T-141).
   const trainedDays = useMemo(
     () =>
@@ -613,6 +640,7 @@ export function AppShell({
             training={training}
             trainedDays={trainedDays}
             periodCards={weekCards}
+            welcome={welcome}
           />
         </Suspense>
       )}
