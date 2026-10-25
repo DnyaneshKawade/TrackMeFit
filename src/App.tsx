@@ -308,25 +308,32 @@ export function AppShell({
         : undefined,
     [workouts],
   )
-  // Small wins on the Food tab (T-148): a few small reads, all at once.
+  // Small wins on the Food tab (T-148): a few small reads, all at once. The
+  // food read covers 3 weeks, to tell when the burn is first learned (T-150).
   const wins = useMemo(
     () =>
       store
         ? async () => {
             const today = localDate()
-            const [{ earnedWins }, { weekStart }] = await Promise.all([import('./engine/wins'), import('./log/week')])
+            const [{ earnedWins }, { weekStart }, { bodyLearned, LEARN_DAYS }] = await Promise.all([import('./engine/wins'), import('./log/week'), import('./profile/goal')])
             const monday = weekStart(today)
-            const [firstFoodOn, week, count, weighIns, target] = await Promise.all([
+            const [firstFoodOn, food, count, weighIns, target] = await Promise.all([
               store.firstLoggedOn?.().catch(() => null) ?? null,
-              store.listRange?.(monday, today).catch(() => []) ?? [],
+              store.listRange?.(shiftDate(today, -LEARN_DAYS), today).catch(() => []) ?? [],
               workouts?.countWorkouts?.().catch(() => null) ?? null,
               progress?.weighIns().catch(() => []) ?? [],
               targets?.forDate(today).catch(() => null) ?? null,
             ])
             const weekProtein = new Map<string, number>()
-            for (const e of week) weekProtein.set(e.loggedOn, (weekProtein.get(e.loggedOn) ?? 0) + e.proteinG)
+            const dayKcal = new Map<string, number>()
+            for (const e of food) {
+              dayKcal.set(e.loggedOn, (dayKcal.get(e.loggedOn) ?? 0) + e.kcal)
+              if (e.loggedOn >= monday) weekProtein.set(e.loggedOn, (weekProtein.get(e.loggedOn) ?? 0) + e.proteinG)
+            }
             const goal = profile?.goal === 'lose' || profile?.goal === 'gain' ? profile.goal : null
-            return earnedWins({ today, weekStart: monday, firstFoodOn, weekProtein, proteinTarget: target?.proteinG ?? null, workouts: count, weighIns, goal })
+            const latest = weighIns.reduce<(typeof weighIns)[number] | null>((a, w) => (!a || w.date > a.date ? w : a), null)
+            const learnedBurn = profile && latest ? bodyLearned(profile, latest.kg, today, weighIns, dayKcal) : null
+            return earnedWins({ today, weekStart: monday, firstFoodOn, weekProtein, proteinTarget: target?.proteinG ?? null, workouts: count, weighIns, goal, learnedBurn })
           }
         : undefined,
     [store, workouts, progress, targets, profile],

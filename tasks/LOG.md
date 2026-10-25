@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-150 we now know your body
+- When 3 weeks of weight and food show the real burn, the Food tab shows a one-time win with the number.
+- `learnBurn` is now its own function, used by the weekly check and by this win. No database change.
+- Spec: `specs/T-150-we-know-your-body.md`. Tests: `src/engine/bodyLearned.test.ts` (3), `src/log/smallWin.test.tsx` (1 new).
+
 ## 2026-10-25: T-147 two setup questions
 - The Food habits step asks when you will log food and what you will do after a missed day. Both are optional.
 - Answers are saved on the profile and shown in Your details. The welcome-back note uses the missed-day plan.

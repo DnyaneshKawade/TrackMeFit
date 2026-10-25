@@ -26,6 +26,8 @@ export interface WinInput {
   weighIns: WeighIn[]
   /** Which way the goal weight is. Other goals get no weight wins. */
   goal: 'lose' | 'gain' | null
+  /** The burn first learned from 3 weeks of weight and food (T-150). */
+  learnedBurn?: number | null
 }
 
 /** Weight wins come in steps of this many kg. */
@@ -66,6 +68,9 @@ export function earnedWins(i: WinInput): Win[] {
     if (step >= KG_STEP)
       out.push({ id: `kg-${i.goal}-${step}`, message: `You have ${i.goal === 'lose' ? 'lost' : 'gained'} ${step} kg since you started. 🎉` })
   }
+  // The biggest moment: the app now knows how much this person burns.
+  if (i.learnedBurn)
+    out.push({ id: 'body-learned', message: `We now know your body. You burn about ${i.learnedBurn.toLocaleString('en-IN')} calories a day. 🎉` })
   return out.reverse()
 }
 

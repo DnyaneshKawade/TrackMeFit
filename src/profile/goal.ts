@@ -16,7 +16,7 @@ import {
   type Macros,
 } from '../engine/diet'
 import { dailyTargets } from '../engine/nutrients'
-import { calorieSteps, weeklyCheck, type StepPlan } from '../engine/steps'
+import { calorieSteps, learnBurn, weeklyCheck, type StepPlan } from '../engine/steps'
 export { LEARN_DAYS } from '../engine/steps'
 import type { WeighIn } from '../engine/diet'
 import { shiftDate } from '../log/types'
@@ -347,6 +347,15 @@ export interface NextStep {
   checks?: string[]
   /** Stuck after weeks of eating less: an optional 2-week break. */
   breakValues?: Macros
+}
+
+/** The burn learned from the person's own weight and food, or null until
+ * there are 3 weeks of it (T-150). Needs the setup answers. */
+export function bodyLearned(p: ProfileInfo, weightKg: number, today: string, weighIns: WeighIn[], dayKcal: Map<string, number>): number | null {
+  if (!p.sex || !p.heightCm || !p.birthDate || !p.activity || p.trainingDays === null || !p.goal) return null
+  const plan = buildPlan(p, weightKg, today)
+  const guess = plan.steps?.burn ?? (plan.maintenance.low + plan.maintenance.high) / 2
+  return learnBurn(guess, weighIns, dayKcal, today)
 }
 
 /** Weight and food the weekly check looks at (T-067d). */
