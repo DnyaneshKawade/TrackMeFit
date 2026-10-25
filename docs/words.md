@@ -25,6 +25,27 @@ checks rules 1, 2 and 7 on every change (specs
 8. **Easy to translate.** Hindi and Marathi come later. Plain sentences with
    no idioms translate well. Keep food names local: roti, katori, dal.
 
+## Voice: kind and hopeful (T-152)
+The app talks like a calm, kind coach. These rules come from
+[the wording check](../specs/T-152-friendly-voice.md). The test checks rules
+6 and 7.
+
+1. **Win first, then the reason.** "10 reps on every set. You're stronger!
+   The weight goes up."
+2. **Normal, then the next step.** After bad news, say it is normal. Then say
+   what we do. "Weaker two workouts in a row. That happens to everyone."
+3. **Always end with hope.** Never end on a problem. "Not moving yet? That is
+   normal at first. Keep logging for two weeks."
+4. **"We" for the plan, "you" for wins.** "We cut sets. You recover."
+5. **Show the goal.** Say how far they are: "You are 90% there!"
+6. **Calm praise.** One "!" and one emoji at most, and only for real wins.
+7. **No fear, guilt or hurry.** Never "Don't give up" or "You will lose your
+   streak". Never fake hurry like "Only today".
+8. **"You can", not "you must".** Offer choices. "You can change anything."
+9. **Missed days are grey, not red.** A missed day is not a mistake.
+10. **Errors stay short and calm.** "Couldn't save. Check your connection and
+    try again."
+
 ## Word list
 | Avoid | Use |
 |---|---|

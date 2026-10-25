@@ -38,7 +38,7 @@ describe('assisted machines (T-117)', () => {
     fireEvent.change(card.getByLabelText(`${NAME} reps`), { target: { value: '7' } })
     fireEvent.click(card.getByRole('button', { name: 'Log set' }))
     expect(await card.findByText(/Set 1: 35 kg help × 7/)).toBeTruthy()
-    expect(card.getByRole('status').textContent).toMatch(/New record: least help\. Your best before was 40 kg\./)
+    expect(card.getByRole('status').textContent).toMatch(/New record! Your least help ever\. Before, your best was 40 kg\./)
   })
 
   it('7. records and the graph show least help', async () => {

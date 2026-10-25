@@ -12,7 +12,7 @@ describe('weight steps from reps left (T-082b)', () => {
     expect(nextLoad({ ...base, rirDone: [3, 3, 3] })).toEqual({
       weight: 62.5,
       targetReps: 6,
-      why: 'You had 3 reps left, but the aim was 1. So the weight goes up.',
+      why: 'You had 3 reps left. The aim was 1. You’re ready for more weight!',
     })
     // 1 above the aim is within how far off people guess: same as before.
     expect(nextLoad({ ...base, rirDone: [2, 2, 2] })).toMatchObject({ weight: 60, targetReps: 9 })

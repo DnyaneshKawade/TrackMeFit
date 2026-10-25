@@ -30,7 +30,7 @@ export function assistedRecords(sessions: StrengthSession[]): AssistedRecords {
       if (better(s, leastHelp)) leastHelp = lift
       if (!mostReps || s.reps > mostReps.reps) mostReps = lift
     }
-  const notes = leastHelp ? ['The weight here is help. Less help means you are stronger.', 'Warm-ups and drop sets are left out.'] : ['Log this exercise to see your records.']
+  const notes = leastHelp ? ['The weight here is help. Less help means you are stronger.', 'Warm-ups and drop sets are left out.'] : ['Do this exercise once. Then your records show here.']
   return { leastHelp, mostReps, notes }
 }
 
@@ -41,8 +41,8 @@ export function assistedNewRecord(past: StrengthSession[], today: StrengthSet[],
   const old = assistedRecords([...past, { performedOn: '9999-12-31', sets: today }]).leastHelp
   if (!old || !better(set, old)) return null
   return set.weightKg < old.weightKg
-    ? `New record: least help. Your best before was ${weightText(old.weightKg, unit)}.`
-    : `New record: ${set.reps} reps with ${weightText(set.weightKg, unit)} of help.`
+    ? `New record! Your least help ever. Before, your best was ${weightText(old.weightKg, unit)}.`
+    : `New record! ${set.reps} reps with ${weightText(set.weightKg, unit)} of help.`
 }
 
 export type AssistedGraphKind = 'help' | 'reps' | 'sets'

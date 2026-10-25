@@ -93,7 +93,7 @@ describe('week review', () => {
       feedback: [{ muscle: 'chest', recovery: 'healedEarly', effort: 'easy', pain: false }],
     })
     const chest = r.muscles.find((m) => m.muscle === 'chest')!
-    expect(chest).toMatchObject({ sets: 7, nextSets: 9, why: 'Getting stronger and healing early, so two more sets.' })
+    expect(chest).toMatchObject({ sets: 7, nextSets: 9, why: 'You’re getting stronger and healing early! So two more sets.' })
     expect(r.proposed.days[0].exercises[0].sets).toBe(5)
   })
   it('cuts sets and suggests a swap when something hurt, but never below maintenance', () => {

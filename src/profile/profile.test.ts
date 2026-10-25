@@ -124,7 +124,7 @@ describe('BMI and goal', () => {
     const t = goalTimeline(70, 68, -0.005, TODAY)!
     expect(t.weeks).toBe(6) // 0.35 kg a week for 2 kg
     expect(t.byDate).toBe('2026-11-24')
-    expect(t.message).toBe('At about 0.35 kg a week, you’d reach 68 kg by November 2026. That is around 6 weeks.')
+    expect(t.message).toBe('At about 0.35 kg a week, you reach 68 kg by November 2026. That is around 6 weeks.')
     expect(goalTimeline(70, 70, -0.005, TODAY)).toBeNull()
   })
 })
@@ -276,7 +276,7 @@ describe('gain paces (T-059)', () => {
   it('10. a long goal starts with a first milestone and is said in months', () => {
     const t = goalTimeline(50, 60, 0.005, TODAY)!
     expect(t.weeks).toBe(40)
-    expect(t.message).toBe('First 2 kg by 8 December. At about 0.25 kg a week, you’d reach 60 kg by July 2027. That is about 9 months.')
+    expect(t.message).toBe('First 2 kg by 8 December. At about 0.25 kg a week, you reach 60 kg by July 2027. That is about 9 months.')
     const faster = goalTimeline(50, 60, 0.0075, TODAY)!
     expect(faster.weeks).toBe(27)
   })
@@ -330,13 +330,13 @@ describe('event date for the goal (T-041b)', () => {
   })
 
   it('2. a target reached in time says so', () => {
-    expect(eventNote(64, 58, -0.005, T, '2027-03-01')).toBe('You’d reach 58 kg before your event on 1 March 2027.')
+    expect(eventNote(64, 58, -0.005, T, '2027-03-01')).toBe('You will reach 58 kg before your event on 1 March 2027!')
   })
 
   it('3. a target not reached in time gives the weight then and the pace it needs, without changing the pace', () => {
     expect(eventNote(64, 58, -0.005, T, '2027-01-26')).toBe(
       'On 26 January 2027, you’d be about 59.2 kg, not 58 kg. Reaching 58 kg by then needs about 0.4 kg a week. ' +
-        'That is faster than your pace. Pick a closer target. Or keep your pace and get there later.',
+        'That is too fast to be safe. Pick a closer target first. Or reach it a bit later.',
     )
   })
 
@@ -349,7 +349,7 @@ describe('event date for the goal (T-041b)', () => {
 
   it('5. the plan summary carries the note, and the date is saved', () => {
     const plan = buildPlan({ ...asha, eventDate: '2027-03-01' }, 64, T)
-    expect(plan.eventNote).toBe('You’d reach 60 kg before your event on 1 March 2027.')
+    expect(plan.eventNote).toBe('You will reach 60 kg before your event on 1 March 2027!')
     expect(buildPlan(asha, 64, T).eventNote).toBeNull()
     expect(toRow({ ...asha, eventDate: '2027-03-01' }).event_date).toBe('2027-03-01')
     expect(fromRow({ ...toRow(asha), event_date: '2027-03-01' }).eventDate).toBe('2027-03-01')
@@ -417,7 +417,7 @@ describe('next calorie step (T-067a)', () => {
     const hold = nextStep(asha, 64, target(), TODAY, 'me', { weighIns, dayKcal: new Map() })!
     expect(hold.hold).toBe(true)
     expect(hold.values.kcal).toBe(1820)
-    expect(hold.message).toMatch(/That is your pace, so stay at 1,820 calories for now\.$/)
+    expect(hold.message).toMatch(/That is your pace! Stay at 1,820 calories for now\.$/)
     expect(nextStep(asha, 64, target(), TODAY, 'me')!.hold).toBe(false)
   })
 })

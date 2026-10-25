@@ -35,9 +35,9 @@ export function goalProgress(sessions: StrengthSession[], goal: Goal, unit: Weig
     }
   const percent = best ? Math.min(100, Math.round((best.weightKg / goal.kg) * 100)) : 0
   const text = reached
-    ? `Goal reached: ${goalText(goal, unit)}. Time to set a new one.`
+    ? `You reached your goal: ${goalText(goal, unit)}! Ready for a new one?`
     : best
-      ? `Goal: ${goalText(goal, unit)}. Your best is ${weightText(best.weightKg, unit)} × ${best.reps}, ${percent}% of the way.`
+      ? `Goal: ${goalText(goal, unit)}. Your best is ${weightText(best.weightKg, unit)} × ${best.reps}. You are ${percent}% there!`
       : `Goal: ${goalText(goal, unit)}. Do a set of ${goal.reps} or more reps to see your progress.`
   return { best, reached, percent, text }
 }

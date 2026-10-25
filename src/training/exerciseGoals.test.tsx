@@ -49,7 +49,7 @@ describe('exercise goals (T-119)', () => {
 
     fireEvent.click(card.getByRole('button', { name: `History and graph for ${NAME}` }))
     const page = within(await screen.findByRole('region', { name: `Records for ${NAME}` }))
-    expect((await page.findByRole('status')).textContent).toBe('Goal: 100 kg × 1. Your best is 90 kg × 2, 90% of the way.')
+    expect((await page.findByRole('status')).textContent).toBe('Goal: 100 kg × 1. Your best is 90 kg × 2. You are 90% there!')
     fireEvent.click(page.getByRole('button', { name: 'Graph' }))
     fireEvent.change(page.getByRole('combobox'), { target: { value: 'heaviest' } })
     expect(page.getByText(/The dashed line is your goal, 100 kg\./)).toBeTruthy()
@@ -72,7 +72,7 @@ describe('exercise goals (T-119)', () => {
     await screen.findByRole('button', { name: `Settings for ${NAME}` })
     fireEvent.click(card.getByRole('button', { name: `History and graph for ${NAME}` }))
     const page = within(await screen.findByRole('region', { name: `Records for ${NAME}` }))
-    expect((await page.findByRole('status')).textContent).toBe('🎯 Goal reached: 85 kg × 2. Time to set a new one.')
+    expect((await page.findByRole('status')).textContent).toBe('🎯 You reached your goal: 85 kg × 2! Ready for a new one?')
   })
 
   it('7. assisted machines have no goal boxes', async () => {

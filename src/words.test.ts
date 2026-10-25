@@ -53,6 +53,12 @@ const MAX_WORDS = 12
 /** The hardest reading level allowed for a file's sentences (school grade). */
 const MAX_GRADE = 5
 
+/** Fear, guilt and fake hurry make people quit (T-152, docs/words.md). */
+const GUILT = /don['’]t give up|lose your streak|you failed|only today|last chance|hurry/i
+
+/** Emoji in a piece of text. */
+const EMOJI = /\p{Extended_Pictographic}/gu
+
 /** Phrases allowed where the hard word is explained once. */
 const EXPLAINED = ['in gyms it is called a deload']
 
@@ -138,6 +144,18 @@ describe('simple words (T-064, T-075)', () => {
       // Too few words for a fair grade.
       return words >= 30 && grade > MAX_GRADE ? [`${file}: grade ${grade.toFixed(1)}`] : []
     })
+    expect(found).toEqual([])
+  })
+
+  it('4. calm praise: one "!" and one emoji at most in any text (T-152)', () => {
+    const found = Object.entries(sources).flatMap(([file, code]) =>
+      textsIn(code).filter((t) => (t.match(/!/g) ?? []).length > 1 || (t.match(EMOJI) ?? []).length > 1).map((t) => `${file}: "${t}"`),
+    )
+    expect(found).toEqual([])
+  })
+
+  it('5. no fear, guilt or fake hurry in any text (T-152)', () => {
+    const found = Object.entries(sources).flatMap(([file, code]) => textsIn(code).filter((t) => GUILT.test(t)).map((t) => `${file}: "${t}"`))
     expect(found).toEqual([])
   })
 })

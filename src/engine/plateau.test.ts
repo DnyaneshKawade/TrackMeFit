@@ -24,21 +24,21 @@ describe('plateau check (T-082e)', () => {
     expect(plateauCheck(base(weekly([60, 5], [60, 8], [60, 8], [60, 8])))).toEqual({
       action: 'lighter',
       weight: 52.5,
-      why: 'No new best in 3 sessions. You also missed the target. So do one lighter session to recover.',
+      why: 'No new best in 3 sessions. That is normal. You also missed the target. So do one lighter session to recover.',
     })
   })
 
   it('3. 3 sessions with no new best and few sets for the muscle says add a set', () => {
     expect(plateauCheck({ ...base(weekly([60, 8], [60, 8], [60, 8], [60, 8])), weeklySets: 6 })).toEqual({
       action: 'addSet',
-      why: 'No new best in 3 sessions. This muscle gets 6 sets a week. So add one set here.',
+      why: 'No new best in 3 sessions. That is normal. This muscle gets 6 sets a week. So add one set here.',
     })
   })
 
   it('4. 3 sessions with no new best and enough sets says swap at the next block, naming a similar exercise', () => {
     expect(plateauCheck(base(weekly([60, 8], [60, 8], [60, 8], [62.5, 8])))).toEqual({
       action: 'swap',
-      why: 'No new best in 3 sessions. At your next block, try Dumbbell bench press instead.',
+      why: 'No new best in 3 sessions. That is normal. At your next block, try Dumbbell bench press instead.',
     })
     const bench = exerciseById.get('bench-press')!
     const swap = similarExercise(bench, new Set(['bench-press']))!

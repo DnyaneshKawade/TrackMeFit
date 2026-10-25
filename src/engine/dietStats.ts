@@ -114,11 +114,11 @@ export function dietStats(entries: StatsEntry[], targets: StatsTarget[], from: s
   const topFoods = [...foods.values()].sort((a, b) => b.times - a.times || a.name.localeCompare(b.name)).slice(0, topCount)
 
   const notes: string[] = []
-  if (!entries.some((e) => e.loggedOn >= from && e.loggedOn <= today)) notes.push('Log food for a few days to see your stats.')
+  if (!entries.some((e) => e.loggedOn >= from && e.loggedOn <= today)) notes.push('Log food for 3 days. Then you will see your progress here.')
   else if (!hasTargets) notes.push('Set your daily targets to see days on target.')
   else {
     notes.push(`On target means calories within ${ON_TARGET_SHARE * 100}% of your target.`)
-    notes.push(`The protein streak counts days you reach ${PROTEIN_SHARE * 100}% of your protein target.`)
+    notes.push(`Protein days count when you reach ${PROTEIN_SHARE * 100}% of your protein.`)
   }
   if (n && n < days.length - 1) notes.push('Days with nothing logged are left out of the averages. Today is left out until it is over.')
   else if (n) notes.push('Today is left out of the averages until it is over.')

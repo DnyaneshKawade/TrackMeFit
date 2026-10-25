@@ -160,7 +160,7 @@ describe('back after a break (T-082f)', () => {
     click(/^Push/)
     const bench = await screen.findByRole('region', { name: 'Bench press (barbell)' })
     expect(await within(bench).findByText(/Try 47.5 kg × 10/)).toBeTruthy()
-    expect(within(bench).getByText('You had 22 days off. So start 20% lighter today.')).toBeTruthy()
+    expect(within(bench).getByText('Welcome back after 22 days off! Start 20% lighter today. You’ll be back up soon.')).toBeTruthy()
     expect((screen.getByLabelText('Bench press (barbell) weight (kg)') as HTMLInputElement).value).toBe('47.5')
   })
 })
@@ -182,7 +182,7 @@ describe('plateau check (T-082e)', () => {
     click(/^Push/)
     const bench = await screen.findByRole('region', { name: 'Bench press (barbell)' })
     await within(bench).findByText(/Try 60 kg × \d+\./)
-    expect(within(bench).getByText(/^No new best in 3 sessions\. (This muscle gets [\d.]+ sets a week\. So add one set here|At your next block, try .+ instead)\.$/)).toBeTruthy()
+    expect(within(bench).getByText(/^No new best in 3 sessions\. That is normal\. (This muscle gets [\d.]+ sets a week\. So add one set here|At your next block, try .+ instead)\.$/)).toBeTruthy()
   })
 })
 

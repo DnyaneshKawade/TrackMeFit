@@ -192,14 +192,14 @@ export function weeklyCheck(i: CheckInput): StepCheck | null {
   let goalKcal = i.goalKcal
   const learnedBurn = learnBurn(i.burn, i.weighIns, i.dayKcal, i.today)
   if (learnedBurn !== null) goalKcal = calorieSteps({ ...i, burn: learnedBurn, usualKcal: null }).goalKcal
-  const learnt = learnedBurn !== null ? `Your weight and food logs show you burn about ${fmt(learnedBurn)} calories. ` : ''
+  const learnt = learnedBurn !== null ? `We now know your body. You burn about ${fmt(learnedBurn)} calories a day. ` : ''
 
   const pace = trendChange(i.weighIns, i.today, PACE_DAYS)
   const planned = i.rate * i.weightKg
   if (pace && planned < 0) {
     const perWeek = (pace.kg / pace.days) * 7
     if (perWeek <= planned)
-      return { kind: 'hold', kcal: i.currentKcal, goalKcal, learnedBurn, reason: `You are losing about ${kgText(perWeek)} a week. That is your pace, so stay at ${fmt(i.currentKcal)} calories for now.` }
+      return { kind: 'hold', kcal: i.currentKcal, goalKcal, learnedBurn, reason: `You are losing about ${kgText(perWeek)} a week. That is your pace! Stay at ${fmt(i.currentKcal)} calories for now.` }
   }
   if (i.currentKcal <= goalKcal) return stuckCheck(i, goalKcal, learnedBurn, pace)
   const kcal = Math.max(goalKcal, i.currentKcal - STEP_KCAL)

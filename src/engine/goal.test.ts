@@ -14,14 +14,14 @@ describe('exercise goals (T-119)', () => {
     expect(p.best).toEqual({ weightKg: 90, reps: 5, performedOn: '2026-10-08' })
     expect(p.reached).toBeNull()
     expect(p.percent).toBe(90)
-    expect(p.text).toBe('Goal: 100 kg × 5. Your best is 90 kg × 5, 90% of the way.')
+    expect(p.text).toBe('Goal: 100 kg × 5. Your best is 90 kg × 5. You are 90% there!')
   })
 
   it('2. marks the first set that met the goal', () => {
     const p = goalProgress([day('2026-10-08', [100, 1]), day('2026-10-01', [100, 2]), day('2026-09-20', [60, 10, 'warmup'])], { kg: 100, reps: 1 })
     expect(p.reached).toEqual({ weightKg: 100, reps: 2, performedOn: '2026-10-01' })
     expect(p.percent).toBe(100)
-    expect(p.text).toBe('Goal reached: 100 kg × 1. Time to set a new one.')
+    expect(p.text).toBe('You reached your goal: 100 kg × 1! Ready for a new one?')
   })
 
   it('3. with no set of enough reps it says what to do, and lb users see lb', () => {

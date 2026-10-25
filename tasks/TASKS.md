@@ -28,8 +28,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
-| T-152 | Friendly voice guide in `docs/words.md` (name and goal, "you can" not "you must", kind after a slip, one emoji only for wins, grey not red for missed days); rewrite about 45 old messages in 15 files using the before-and-after list in `reviews/wording-check.md` (win first, "normal" then a next step, always a hopeful next step, show the goal, calm praise; error messages stay) | Words test; changed screen tests |
-| T-153 | Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
+| T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-158 | Progress tab opens with a "Since you started" story card (weight, waist, workouts) and a first-and-latest photo compare slider | Engine test for the story numbers; screen tests |
 | T-159 | Plans feel made for you: the person's name on plan headers, chips (goal, days, veg), "Why this?" links to the engine's reasons; a journey bar (Start, Learning your body, Steady progress, Goal) that moves with T-150 | Engine test for the journey stage; screen tests |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
@@ -69,6 +68,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-152 | Friendly voice: guide in `docs/words.md`; 46 messages rewritten in 17 files (win first, "normal" then next step, hopeful empty screens, "Your plan, made for you", "Start my plan"); words test checks calm praise and no guilt | `src/words.test.ts` (4, 5); changed text in 22 test files |
 | T-150 | "We now know your body": once the burn is learned from 3 weeks of weight and 14 days of food (T-067d), a one-time win on the Food tab says how many calories the person burns; for any goal; `learnBurn` split out of the weekly check. [Spec](../specs/T-150-we-know-your-body.md) | `src/engine/bodyLearned.test.ts` (3), `src/log/smallWin.test.tsx` (1 new) |
 | T-147 | Two optional setup questions on the Food habits step: "When will you log your food?" and "If you miss a day, what will you do?"; saved in `profiles.log_time` and `profiles.slip_plan`; shown in Your details; the welcome-back note uses the missed-day plan. Reminders (T-100) will use the log time. [Spec](../specs/T-147-plan-questions.md) | `src/profile/Onboarding.test.tsx` (2 new), `src/db/planQuestions.test.ts` (1), `src/engine/welcomeBack.test.ts` (1 new), summary and profile tests |
 | T-146 | "Making your plan" screen after setup that names each step (weight and height, food habits, training days, done) in about 3 seconds; a calm "Good choice" note on the plan; a "First steps: 2 of 5 done" card on the Food tab (log a meal, a workout, a second weigh-in) with Hide. [Spec](../specs/T-146-making-your-plan.md) | `src/profile/Onboarding.test.tsx` (3 new), `src/engine/firstSteps.test.ts` (1), `src/log/firstSteps.test.tsx` (1) |

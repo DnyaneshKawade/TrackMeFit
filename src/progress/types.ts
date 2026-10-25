@@ -94,7 +94,7 @@ export function weightSummary(weighIns: WeighIn[]): WeightSummary | null {
       trendKg: round1(now),
       weekChangeKg: null,
       weekRate: null,
-      message: 'Weigh in most mornings for a week. Then you’ll see where your weight is going.',
+      message: 'Weigh in most mornings this week. Next week you will see your progress.',
     }
   }
   const change = round1(now - before.kg)
@@ -112,17 +112,17 @@ export function goalNote(goal: GoalChoice | null, weekRate: number | null): stri
   if (weekRate === null || goal === null) return null
   const pct = (r: number) => `${Math.abs(Math.round(r * 1000) / 10)} %`
   if (goal === 'lose') {
-    if (weekRate < -0.01) return `You’re losing ${pct(weekRate)} of your weight a week. That is faster than the 1 % safe limit. Eat a little more to keep your muscle.`
-    if (weekRate <= -0.0025) return `You’re losing ${pct(weekRate)} of your weight a week. That’s a good pace for fat loss.`
-    return 'Your weight isn’t dropping yet. Give it two weeks of steady logging before cutting food further.'
+    if (weekRate < -0.01) return `You’re losing fast: ${pct(weekRate)} of your weight a week. Eat a little more. Then you lose fat, not muscle.`
+    if (weekRate <= -0.0025) return `You’re losing ${pct(weekRate)} of your weight a week. That is a great pace! Keep going.`
+    return 'Not moving yet? That is normal at first. Keep logging for two weeks. Then we will check your plan.'
   }
   if (goal === 'gain') {
     if (weekRate > 0.005) return `You’re gaining ${pct(weekRate)} a week. Slower, around 0.25 to 0.5 %, keeps the gain mostly muscle.`
-    if (weekRate >= 0.001) return `You’re gaining ${pct(weekRate)} a week. That’s a good pace to build muscle.`
-    return 'Your weight isn’t going up yet. Add a little food if this holds for two weeks.'
+    if (weekRate >= 0.001) return `You’re gaining ${pct(weekRate)} a week. That is a great pace to build muscle!`
+    return 'Not gaining yet? That is normal at first. If it stays for two weeks, add a little food.'
   }
-  if (Math.abs(weekRate) <= 0.0025) return 'Your weight is holding steady, which is what your goal needs.'
-  return `Your weight moved ${pct(weekRate)} this week. Small changes are normal. Look at the average over a few weeks.`
+  if (Math.abs(weekRate) <= 0.0025) return 'Your weight is steady. That is just what your goal needs. Well done.'
+  return `Your weight moved ${pct(weekRate)} this week. That is normal. The average shows your real progress.`
 }
 
 export interface ChartPoint {

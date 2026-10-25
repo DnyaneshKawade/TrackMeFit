@@ -560,8 +560,8 @@ export function Onboarding({
             {plan.eventNote && <p>{plan.eventNote}</p>}
           </section>
           {plan.suggested ? (
-            <section className="plan-targets" aria-label="Suggested daily targets">
-              <h2>{plan.steps && plan.steps.steps.length > 1 ? 'Suggested daily targets for week 1' : 'Suggested daily targets'}</h2>
+            <section className="plan-targets" aria-label="Your plan, made for you">
+              <h2>{plan.steps && plan.steps.steps.length > 1 ? 'Your plan for week 1, made for you' : 'Your plan, made for you'}</h2>
               <dl className="macros">
                 <div>
                   <dt>Calories</dt>
@@ -647,7 +647,7 @@ export function Onboarding({
         ) : plan?.suggested ? (
           <span className="finish">
             <button type="button" className="primary" onClick={() => void finish(plan.suggested)} disabled={busy}>
-              Use these targets
+              {edit ? 'Use these targets' : 'Start my plan'}
             </button>
             <button type="button" className="link" onClick={() => void finish(null)} disabled={busy}>
               {edit ? 'Keep my current targets' : 'I’ll set my own'}

@@ -17,7 +17,7 @@ describe('weight summary', () => {
     const s = weightSummary(days('2026-10-01', 5, 70, -0.1))!
     expect(s.weekChangeKg).toBeNull()
     expect(s.latestKg).toBe(69.6)
-    expect(s.message).toMatch(/for a week/)
+    expect(s.message).toMatch(/this week/)
   })
 
   it('reports the trend and its change over the last 7 days', () => {
@@ -45,18 +45,18 @@ describe('weight summary', () => {
 
 describe('goal notes', () => {
   it('flags fat loss faster than 1 % a week', () => {
-    expect(goalNote('lose', -0.015)).toMatch(/faster than the 1 % safe limit/)
-    expect(goalNote('lose', -0.006)).toMatch(/good pace/)
-    expect(goalNote('lose', 0.001)).toMatch(/isn’t dropping/)
+    expect(goalNote('lose', -0.015)).toMatch(/losing fast.*Eat a little more/)
+    expect(goalNote('lose', -0.006)).toMatch(/great pace/)
+    expect(goalNote('lose', 0.001)).toMatch(/Not moving yet\? That is normal/)
   })
   it('keeps muscle gain slow', () => {
     expect(goalNote('gain', 0.008)).toMatch(/Slower/)
-    expect(goalNote('gain', 0.003)).toMatch(/good pace/)
-    expect(goalNote('gain', 0)).toMatch(/isn’t going up/)
+    expect(goalNote('gain', 0.003)).toMatch(/great pace/)
+    expect(goalNote('gain', 0)).toMatch(/Not gaining yet\? That is normal/)
   })
   it('expects maintenance and recomp to hold steady', () => {
-    expect(goalNote('maintain', 0.001)).toMatch(/holding steady/)
-    expect(goalNote('recomp', -0.008)).toMatch(/Small changes are normal/)
+    expect(goalNote('maintain', 0.001)).toMatch(/steady\. That is just what your goal needs/)
+    expect(goalNote('recomp', -0.008)).toMatch(/That is normal\. The average/)
   })
   it('says nothing without a rate or a goal', () => {
     expect(goalNote('lose', null)).toBeNull()

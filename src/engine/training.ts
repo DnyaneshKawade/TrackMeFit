@@ -125,9 +125,9 @@ export function nextWeekSets(current: number, f: MuscleFeedback, landmarks: Land
     if (f.downStreak >= 2) {
       change = -2
       recoverySession = true
-      why = 'You got weaker two workouts in a row. So we cut sets and add an easier workout.'
+      why = 'Weaker two workouts in a row. That happens to everyone. We cut sets and add an easier workout. Then you recover.'
     } else {
-      why = 'You were a little weaker once. Sets stay the same to see if it happens again.'
+      why = 'A weaker day happens to everyone. Sets stay the same this week.'
     }
   } else if (f.recovery === 'stillSore') {
     change = (f.stillSoreTimes ?? 1) >= 2 ? -1 : 0
@@ -136,15 +136,15 @@ export function nextWeekSets(current: number, f: MuscleFeedback, landmarks: Land
     why = 'It felt hard, so sets stay the same.'
   } else if (f.performance === 'up' && early) {
     change = most
-    why = f.beginner ? 'Getting stronger and healing early, so one more set.' : 'Getting stronger and healing early, so two more sets.'
+    why = f.beginner ? 'You’re getting stronger and healing early! So one more set.' : 'You’re getting stronger and healing early! So two more sets.'
   } else if (f.performance === 'same' && f.recovery === 'onTime') {
     why = 'Same strength and healed just in time. Sets stay the same.'
   } else if (f.recovery === null) {
     change = f.performance === 'up' ? 1 : 0
-    why = change ? 'Getting stronger, so one more set.' : 'No soreness answer yet, so sets stay the same.'
+    why = change ? 'You’re getting stronger! So one more set.' : 'No soreness answer yet, so sets stay the same.'
   } else {
     change = 1
-    why = f.performance === 'up' ? 'Getting stronger and healing on time, so one more set.' : 'Healing well, so one more set.'
+    why = f.performance === 'up' ? 'You’re getting stronger and healing on time! So one more set.' : 'Healing well, so one more set.'
   }
   // A low pump with early healing means there is room for a little more.
   if (f.pump === 'low' && early && change > 0 && change < most && !f.pain && f.effort !== 'hard') {
@@ -283,11 +283,11 @@ export function nextLoad(i: LoadInput): LoadDecision {
     if (i.weight > 0 && i.increment / i.weight > MAX_JUMP_FRACTION) {
       return { weight: i.weight, targetReps: hi + 1, why: 'The next weight is a big jump. So add a rep to each set first.' }
     }
-    return { weight: i.weight + i.increment, targetReps: lo, why: `Hit ${hi} reps on every set, so the weight goes up.` }
+    return { weight: i.weight + i.increment, targetReps: lo, why: `${hi} reps on every set. You’re stronger! The weight goes up.` }
   }
   if (i.missStreak >= 2) {
     const dropped = Math.max(0, Math.floor((i.weight * 0.92) / i.increment) * i.increment)
-    return { weight: dropped, targetReps: lo, why: 'Missed the target twice, so the weight comes down a little.' }
+    return { weight: dropped, targetReps: lo, why: 'This weight was hard twice. So we go a little lighter. Then you build back up.' }
   }
   const best = Math.max(0, ...i.repsDone)
   const logged = (i.rirDone ?? []).filter((r): r is number => r !== null)
@@ -298,7 +298,7 @@ export function nextLoad(i: LoadInput): LoadDecision {
       return {
         weight: i.weight + i.increment,
         targetReps: lo,
-        why: `You had ${left} reps left, but the aim was ${i.targetRir}. So the weight goes up.`,
+        why: `You had ${left} reps left. The aim was ${i.targetRir}. You’re ready for more weight!`,
       }
     }
     if (left < i.targetRir) {
@@ -315,7 +315,7 @@ export function afterBreak(daysOff: number): { cut: number; why: string } | null
   if (!(daysOff >= 10)) return null
   const cut = daysOff >= 43 ? 0.3 : daysOff >= 21 ? 0.2 : 0.1
   const pct = Math.round(cut * 100)
-  return { cut, why: `You had ${Math.floor(daysOff)} days off. So start ${pct}% lighter today.` }
+  return { cut, why: `Welcome back after ${Math.floor(daysOff)} days off! Start ${pct}% lighter today. You’ll be back up soon.` }
 }
 
 /** Load for the first session back: the cut, rounded down to the weight step,

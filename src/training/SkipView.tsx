@@ -26,7 +26,7 @@ export function SkipView({ day, next, onSkip, onClose }: { day: PlanDay; next?: 
         <h2>Skip {day.name}?</h2>
         <button className="link" onClick={onClose}>Close</button>
       </header>
-      <p>{next ? `Your plan moves on to ${next.name}.` : 'Your plan starts this day again next time.'} The skip shows in your week review.</p>
+      <p>Rest is part of training. {next ? `Next time is ${next.name}.` : 'Next time is this day again.'} The skip shows in your week review.</p>
       <div className="choice" role="group" aria-label="Reason">
         <span className="muted">Why? (you can leave this out)</span>
         {REASONS.map((r) => (

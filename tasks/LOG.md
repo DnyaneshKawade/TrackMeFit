@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-152 friendly voice
+- Added the voice rules to `docs/words.md` and spec `specs/T-152-friendly-voice.md`.
+- Rewrote 46 messages from the wording check: records and goals lead with the win, stalls and weaker days say "normal" then the next step, empty screens give a first step.
+- Setup now says "Your plan, made for you" and "Start my plan". Editing keeps "Use these targets".
+- `src/words.test.ts` now checks one "!" and one emoji at most, and no guilt or fake hurry.
+- T-153 festival mode parked by DK for later.
+
 ## 2026-10-25: T-150 we now know your body
 - When 3 weeks of weight and food show the real burn, the Food tab shows a one-time win with the number.
 - `learnBurn` is now its own function, used by the weekly check and by this win. No database change.

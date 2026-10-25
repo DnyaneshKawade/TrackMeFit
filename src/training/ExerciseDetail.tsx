@@ -129,7 +129,7 @@ function AssistedRecordsView({ records, unit }: { records: AssistedRecords; unit
 
 function History({ sessions, unit, assisted }: { sessions: StrengthSession[]; unit: WeightUnit; assisted: boolean }) {
   const days = useMemo(() => (assisted ? assistedHistory(sessions) : historyWithRecords(sessions)), [sessions, assisted])
-  if (!days.length) return <p className="muted">Log this exercise to see your history.</p>
+  if (!days.length) return <p className="muted">Do this exercise once. Then your history shows here.</p>
   return (
     <>
       <p className="muted">🏆 marks a new record on that day.</p>

@@ -64,7 +64,7 @@ describe('food stats on Progress (T-062)', () => {
 
   it('6. says what to do with no food or no targets', async () => {
     let section = await show([])
-    expect(await within(section).findByText('Log food for a few days to see your stats.')).toBeTruthy()
+    expect(await within(section).findByText('Log food for 3 days. Then you will see your progress here.')).toBeTruthy()
     expect(within(section).queryByRole('img')).toBeNull()
     cleanup()
     section = await show([entry(1, 1800, 90)], [])

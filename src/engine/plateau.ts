@@ -69,7 +69,7 @@ export function plateauCheck(i: PlateauInput): PlateauAdvice | null {
   const recent = bests.slice(0, PLATEAU_SESSIONS)
   if (before <= 0 || recent.some((b) => b <= 0 || b >= before * MIN_GAIN)) return null
 
-  const lead = `No new best in ${PLATEAU_SESSIONS} sessions.`
+  const lead = `No new best in ${PLATEAU_SESSIONS} sessions. That is normal.`
   const last = h[0].sets
   if (last.some((s) => s.reps < i.repRange[0])) {
     const top = Math.max(...last.map((s) => s.weightKg))

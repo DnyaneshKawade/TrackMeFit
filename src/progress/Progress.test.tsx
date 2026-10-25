@@ -18,7 +18,7 @@ describe('progress tab', () => {
   it('shows food stats when the food log is given (T-062)', async () => {
     render(<Progress store={memoryProgressStore()} goal="lose" today={TODAY} log={memoryLogStore()} />)
     const stats = await screen.findByRole('region', { name: 'Food stats' })
-    expect(await within(stats).findByText('Log food for a few days to see your stats.')).toBeTruthy()
+    expect(await within(stats).findByText('Log food for 3 days. Then you will see your progress here.')).toBeTruthy()
   })
 
   it('saves today’s weight and updates it instead of adding a second one', async () => {
@@ -32,7 +32,7 @@ describe('progress tab', () => {
     type('Today’s weight (kg)', '64.5')
     click('Save')
     expect(await screen.findByRole('button', { name: 'Update' })).toBeTruthy()
-    expect(screen.getByText(/Weigh in most mornings for a week/)).toBeTruthy()
+    expect(screen.getByText(/Weigh in most mornings this week/)).toBeTruthy()
 
     type('Today’s weight (kg)', '64.2')
     click('Update')
@@ -45,7 +45,7 @@ describe('progress tab', () => {
     render(<Progress store={memoryProgressStore(weighIns)} goal="lose" today={TODAY} />)
     const trend = await screen.findByRole('region', { name: 'Average weight' })
     expect(trend.textContent).toMatch(/Your average weight is .* kg\. It went down .* kg this week\./)
-    expect(trend.textContent).toMatch(/isn’t dropping yet|good pace/)
+    expect(trend.textContent).toMatch(/Not moving yet|great pace/)
     expect(screen.getByRole('img', { name: /^Weight from/ })).toBeTruthy()
     expect(within(screen.getByRole('region', { name: 'Recent weigh-ins' })).getAllByRole('listitem')).toHaveLength(7)
   })

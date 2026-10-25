@@ -69,7 +69,7 @@ describe('food stats (T-062)', () => {
   it('6. says what to do with no food or no targets', () => {
     const empty = dietStats([], [TARGET], FROM, TODAY)
     expect(empty.average).toBeNull()
-    expect(empty.notes).toEqual(['Log food for a few days to see your stats.'])
+    expect(empty.notes).toEqual(['Log food for 3 days. Then you will see your progress here.'])
     const noTargets = dietStats([entry('2026-10-10', 1000, 50)], [], FROM, TODAY)
     expect(noTargets.daysOnTarget).toBeNull()
     expect(noTargets.proteinStreak).toBeNull()

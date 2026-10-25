@@ -103,7 +103,7 @@ export function ReviewView({
                   Apply these changes
                 </button>
               ) : (
-                <p className="muted">No changes to make this week.</p>
+                <p className="muted">All good! Your plan stays the same this week.</p>
               )}
             </>
           )}
