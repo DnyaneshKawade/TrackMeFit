@@ -15,3 +15,7 @@
 .admin .certs { list-style: none; padding: 0; display: grid; gap: 12px; }
 .admin .certs img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
 .admin-team .tag { margin-left: 8px; font-size: 0.85em; padding: 0 6px; border-radius: 8px; background: var(--warn-bg); border: 1px solid var(--warn-line); }
+
+/* "Who comes back" (T-140a): a small table of counts. */
+.admin table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.admin th, .admin td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; }

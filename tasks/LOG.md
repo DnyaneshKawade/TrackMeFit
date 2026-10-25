@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-140a feedback and who comes back
+- Me has a "Send feedback" form: something is wrong, an idea, or something else.
+- Owners read it on a new Feedback page in Admin, newest first.
+- The same page counts who came back in week 2 and week 4, by join week.
+- Needs migration `20261204000000_feedback.sql`. T-140b is the real-user test itself.
+
 ## 2026-10-25: T-159 plans feel made for you
 - Plans now carry the person's name: "Riya’s meal plan" and "Riya’s plans".
 - Small chips show their goal, food choice, days and place.

@@ -15,6 +15,9 @@ export interface DataRequest {
   kind: 'change' | 'coach'
 }
 
+/** What a feedback note is about (T-140a). */
+export type FeedbackKind = 'problem' | 'idea' | 'other'
+
 export interface DataStore {
   /** Every table's rows for this person, with photo links that last 7 days. */
   exportAll(): Promise<Record<string, unknown>>
@@ -27,6 +30,8 @@ export interface DataStore {
   withdraw(id: string): Promise<void>
   /** Deletes the account and all its data, then ends the sign-in here. */
   deleteMe(): Promise<void>
+  /** Sends a short note to the team (T-140a). */
+  sendFeedback(kind: FeedbackKind, note: string): Promise<void>
 }
 
 /** Photo links in the download last this long. */
@@ -57,10 +62,17 @@ export function dataError(e: unknown): string {
 }
 
 /** An in-memory stand-in, for screen tests. */
-export function memoryDataStore(opts: { data?: Record<string, unknown>; requests?: DataRequest[]; refuseDelete?: string } = {}): DataStore & { deleted: boolean } {
+export function memoryDataStore(
+  opts: { data?: Record<string, unknown>; requests?: DataRequest[]; refuseDelete?: string } = {},
+): DataStore & { deleted: boolean; feedback: { kind: FeedbackKind; note: string }[] } {
   const requests = [...(opts.requests ?? [])]
   const store = {
     deleted: false,
+    feedback: [] as { kind: FeedbackKind; note: string }[],
+    async sendFeedback(kind: FeedbackKind, note: string) {
+      if (!note.trim() || note.length > 1000) throw new Error('violates check constraint')
+      store.feedback.push({ kind, note: note.trim() })
+    },
     exportAll: async () => ({ ...(opts.data ?? {}) }),
     requests: async () => [...requests].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
     async ask(note: string) {
@@ -123,6 +135,10 @@ export function supabaseDataStore(sb: SupabaseClient, userId: string): DataStore
     },
     async askToCoach(note) {
       const { error } = await sb.from('data_requests').insert({ note: note.trim(), kind: 'coach' })
+      if (error) throw error
+    },
+    async sendFeedback(kind, note) {
+      const { error } = await sb.from('feedback').insert({ kind, note: note.trim() })
       if (error) throw error
     },
     async withdraw(id) {

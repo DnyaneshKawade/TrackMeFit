@@ -91,6 +91,32 @@ export interface RequestRow {
 /** Requests shown per page. */
 export const REQUEST_PAGE = 50
 
+/** A note someone sent from Me (T-140a). */
+export interface FeedbackRow {
+  id: string
+  personId: string
+  email: string
+  name: string
+  kind: 'problem' | 'idea' | 'other'
+  note: string
+  createdAt: string
+}
+
+/** Feedback shown per page. */
+export const FEEDBACK_PAGE = 50
+
+/** People who joined in one week, and how many came back (T-140a). */
+export interface ComeBackWeek {
+  /** Monday of the week they joined. */
+  weekStart: string
+  joined: number
+  /** People whose week 2 has passed, and how many of them came back in it. */
+  reached2: number
+  back2: number
+  reached4: number
+  back4: number
+}
+
 export interface NewFactor {
   factorId: string
   /** A picture to scan, as an image link. */
@@ -133,6 +159,10 @@ export interface AdminService {
   closeRequest(id: string, answer: string): Promise<void>
   /** Makes the person a coach and closes their request (T-103). */
   makeCoach(id: string, answer: string): Promise<void>
+  /** Feedback newest first, FEEDBACK_PAGE at a time (T-140a). */
+  feedback(after?: FeedbackRow): Promise<FeedbackRow[]>
+  /** The last 8 weeks of people joining, newest first, with week 2 and 4 return counts. */
+  comeBack(): Promise<ComeBackWeek[]>
 }
 
 /** Database errors in plain words. */
@@ -188,6 +218,8 @@ export function memoryAdmin(opts: {
   coaches?: CoachFile[]
   coachApproval?: boolean
   requests?: RequestRow[]
+  feedback?: FeedbackRow[]
+  comeBack?: ComeBackWeek[]
 }): AdminService & { log: string[] } {
   let step: SecondStep = opts.step ?? 'not set up'
   const team = new Map((opts.team ?? []).map((m) => [m.userId, { ...m }]))
@@ -219,6 +251,16 @@ export function memoryAdmin(opts: {
   const requests = new Map((opts.requests ?? []).map((r) => [r.id, { ...r }]))
   return {
     log,
+    async feedback(after) {
+      need('x')
+      const all = [...(opts.feedback ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id))
+      const start = after ? all.findIndex((f) => f.id === after.id) + 1 : 0
+      return all.slice(start, start + FEEDBACK_PAGE)
+    },
+    async comeBack() {
+      need('x')
+      return [...(opts.comeBack ?? [])]
+    },
     async requests(status, after) {
       need('x')
       const sign = status === 'open' ? 1 : -1

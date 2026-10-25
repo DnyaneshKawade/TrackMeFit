@@ -3,7 +3,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { VIEW_KEY, type ViewMarker } from './viewing'
-import { COACH_PAGE, PEOPLE_PAGE, REQUEST_PAGE, type AdminLevel, type AdminService, type CoachRow, type CoachStatus } from './service'
+import { COACH_PAGE, FEEDBACK_PAGE, PEOPLE_PAGE, REQUEST_PAGE, type AdminLevel, type AdminService, type CoachRow, type CoachStatus, type FeedbackRow } from './service'
 
 /** Starts a view from the Admin tab. Runs as the owner. */
 async function startView(sb: SupabaseClient, storage: Pick<Storage, 'setItem' | 'removeItem'>, person: string, name: string, reason: string, now = Date.now()): Promise<void> {
@@ -160,6 +160,31 @@ export function supabaseAdmin(sb: SupabaseClient): AdminService {
         closedAt: (r.closed_at as string | null) ?? null,
         daysLeft: r.days_left as number,
         kind: (r.kind as 'change' | 'coach') ?? 'change',
+      }))
+    },
+    async feedback(after) {
+      const { data, error } = await sb.rpc('admin_feedback', { after_at: after?.createdAt ?? null, after_id: after?.id ?? null, lim: FEEDBACK_PAGE })
+      if (error) throw error
+      return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+        id: r.id as string,
+        personId: r.person_id as string,
+        email: r.email as string,
+        name: (r.name as string) ?? '',
+        kind: r.kind as FeedbackRow['kind'],
+        note: r.note as string,
+        createdAt: r.created_at as string,
+      }))
+    },
+    async comeBack() {
+      const { data, error } = await sb.rpc('admin_come_back', { weeks: 8 })
+      if (error) throw error
+      return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+        weekStart: r.week_start as string,
+        joined: r.joined as number,
+        reached2: r.reached_2 as number,
+        back2: r.back_2 as number,
+        reached4: r.reached_4 as number,
+        back4: r.back_4 as number,
       }))
     },
     closeRequest: (id, answer) => run('admin_close_request', { request: id, answer_text: answer }),
