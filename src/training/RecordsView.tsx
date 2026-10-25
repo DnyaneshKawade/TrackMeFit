@@ -284,12 +284,12 @@ export function RecordsView({ store, today, onClose, onOpen }: { store: WorkoutS
         cardioById.has(exerciseId) ? (
           <CardioDetail store={store} exerciseId={exerciseId} onBack={() => setExerciseId(null)} />
         ) : (
-          <ExerciseDetail store={store} exerciseId={exerciseId} today={today} onBack={() => setExerciseId(null)} />
+          <ExerciseDetail store={store} exerciseId={exerciseId} today={today} onBack={() => setExerciseId(null)} onOpen={onOpen} />
         )
       ) : (
         <>
           <Calendar store={store} today={today} onOpen={onOpen} />
-          <TrainingVolume store={store} today={today} />
+          <TrainingVolume store={store} today={today} onOpen={onOpen} />
           <ExerciseList store={store} today={today} onPick={setExerciseId} />
           <PlateCalculator />
         </>
