@@ -7,6 +7,12 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - `learnBurn` is now its own function, used by the weekly check and by this win. No database change.
 - Spec: `specs/T-150-we-know-your-body.md`. Tests: `src/engine/bodyLearned.test.ts` (3), `src/log/smallWin.test.tsx` (1 new).
 
+## 2026-10-25: T-147 two setup questions
+- The Food habits step asks when you will log food and what you will do after a missed day. Both are optional.
+- Answers are saved on the profile and shown in Your details. The welcome-back note uses the missed-day plan.
+- Database: `20261201000000_plan_questions.sql` adds `profiles.log_time` and `profiles.slip_plan`. Run it before merging.
+- Spec: `specs/T-147-plan-questions.md`. Tests: `src/profile/Onboarding.test.tsx` (2 new), `src/db/planQuestions.test.ts` (1), `src/engine/welcomeBack.test.ts` (1 new).
+
 ## 2026-10-25: T-146 making your plan, and first steps
 - After setup, a short "Making your plan" screen names each step, then the plan opens with a "Good choice" note.
 - The Food tab shows "First steps: 2 of 5 done" until a meal, a workout and a second weigh-in are logged. Hide keeps it hidden.

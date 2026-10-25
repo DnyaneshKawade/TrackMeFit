@@ -10,6 +10,10 @@ export type Experience = 'beginner' | 'intermediate' | 'advanced'
 export type GoalChoice = 'lose' | 'maintain' | 'gain' | 'recomp'
 export type DietPref = 'veg' | 'eggetarian' | 'nonveg' | 'vegan' | 'jain'
 export type Equipment = 'gym' | 'home' | 'none'
+/** When the person plans to log food (T-147). */
+export type LogTime = 'after_meals' | 'night' | 'morning'
+/** What the person plans to do after a missed day (T-147). */
+export type SlipPlan = 'next_meal' | 'next_day' | 'from_memory'
 
 export interface ProfileInfo {
   fullName: string
@@ -42,6 +46,9 @@ export interface ProfileInfo {
   onboardedAt: string | null
   /** kg or lb for gym weights (T-101). */
   weightUnit: WeightUnit
+  /** Their own plan for logging and for a missed day (T-147); null if skipped. */
+  logTime?: LogTime | null
+  slipPlan?: SlipPlan | null
 }
 
 export interface ProfileStore {

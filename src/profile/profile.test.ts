@@ -73,7 +73,11 @@ describe('profile basics', () => {
       ...asha,
       medical: {},
       otherHealth: '',
+      logTime: null,
+      slipPlan: null,
     })
+    // The two plan questions go both ways too (T-147).
+    expect(fromRow(toRow({ ...asha, logTime: 'night', slipPlan: 'next_day' }))).toMatchObject({ logTime: 'night', slipPlan: 'next_day' })
     expect(fromRow(row, { medical: { diabetes: true }, other_health: 'asthma' })).toMatchObject({ medical: { diabetes: true }, otherHealth: 'asthma' })
   })
 

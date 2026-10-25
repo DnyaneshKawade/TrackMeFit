@@ -1,7 +1,7 @@
 // Words for the signup answers, shared by the signup steps and the profile
 // summary (T-084).
 
-import type { Activity, DietPref, Equipment, Experience, GoalChoice } from './types'
+import type { Activity, DietPref, Equipment, Experience, GoalChoice, LogTime, SlipPlan } from './types'
 
 export const STEPS = ['About you', 'Health check', 'Training', 'Your goal', 'Food habits', 'Your usual day', 'Your plan']
 
@@ -32,6 +32,16 @@ export const DIETS: [DietPref, string][] = [
   ['nonveg', 'I eat everything (veg and non-veg)'],
   ['vegan', 'Vegan'],
   ['jain', 'Jain'],
+]
+export const LOG_TIMES: [LogTime, string][] = [
+  ['after_meals', 'Right after each meal'],
+  ['night', 'Once at night'],
+  ['morning', 'The next morning'],
+]
+export const SLIP_PLANS: [SlipPlan, string][] = [
+  ['next_meal', 'Log my next meal'],
+  ['next_day', 'Start fresh the next day'],
+  ['from_memory', 'Add the missed day from memory'],
 ]
 
 /** The lines of "Making your plan", one for each part of the answers. */

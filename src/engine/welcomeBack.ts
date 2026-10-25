@@ -3,6 +3,7 @@
 // birthday. Never a list of missed days, never lower targets. Pure, no I/O.
 
 import type { Win } from './wins'
+import type { SlipPlan } from '../profile/types'
 
 export interface WelcomeInput {
   today: string
@@ -15,6 +16,16 @@ export interface WelcomeInput {
   /** Monday of this week. */
   weekStart: string
   birthDate: string | null
+  /** Their own plan for a missed day, from setup (T-147). */
+  slipPlan?: SlipPlan | null
+}
+
+/** The kind note, in the person's own plan when they gave one (T-147). */
+const QUIET: Record<SlipPlan | 'none', string> = {
+  none: 'No stress. Log one thing today and you are back.',
+  next_meal: 'No stress. You said you would log your next meal.',
+  next_day: 'No stress. You said you would start fresh. Today is that day.',
+  from_memory: 'No stress. You said you would add the missed day from memory.',
 }
 
 /** Quiet days in a row before the kind note. */
@@ -34,7 +45,7 @@ export function welcomeBack(i: WelcomeInput): Win | null {
     return { id: `fresh-birthday-${i.today}`, message: 'Happy birthday! A new year is a fresh start. Log one thing today?' }
   if (i.today.endsWith('-01')) return { id: `fresh-month-${i.today}`, message: 'New month, fresh start. Want to begin again today?' }
   if (i.today === i.weekStart) return { id: `fresh-week-${i.today}`, message: 'New week, fresh start. Want to begin again today?' }
-  return { id: `quiet-${since}`, message: 'No stress. Log one thing today and you are back.' }
+  return { id: `quiet-${since}`, message: QUIET[i.slipPlan ?? 'none'] }
 }
 
 /** The last active day from food days and workout days, before today. */

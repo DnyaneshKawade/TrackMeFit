@@ -33,3 +33,12 @@ describe('T-151 welcome back', () => {
     expect(lastActiveDay('2026-10-22', [])).toBeNull()
   })
 })
+
+describe('T-147 the person\'s own plan', () => {
+  it('6. the kind note uses their plan for a missed day', () => {
+    expect(welcomeBack({ ...base, slipPlan: 'next_meal' })?.message).toBe('No stress. You said you would log your next meal.')
+    expect(welcomeBack({ ...base, slipPlan: 'next_day' })?.message).toBe('No stress. You said you would start fresh. Today is that day.')
+    expect(welcomeBack({ ...base, slipPlan: 'from_memory' })?.message).toBe('No stress. You said you would add the missed day from memory.')
+    expect(welcomeBack({ ...base, slipPlan: null })?.message).toBe('No stress. Log one thing today and you are back.')
+  })
+})
