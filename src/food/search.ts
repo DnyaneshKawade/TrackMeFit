@@ -22,12 +22,18 @@ export interface SearchIndex {
   entries: Entry[]
   /** Constant-time lookup by id; the first entry with an id wins. */
   byId: Map<string, Food>
+  /** Constant-time lookup by pack barcode (T-018c); the first food wins. */
+  byBarcode: Map<string, Food>
 }
 
 const indexOf = (entries: Entry[]): SearchIndex => {
   const byId = new Map<string, Food>()
-  for (const e of entries) if (!byId.has(e.food.id)) byId.set(e.food.id, e.food)
-  return { entries, byId }
+  const byBarcode = new Map<string, Food>()
+  for (const e of entries) {
+    if (!byId.has(e.food.id)) byId.set(e.food.id, e.food)
+    if (e.food.barcode && !byBarcode.has(e.food.barcode)) byBarcode.set(e.food.barcode, e.food)
+  }
+  return { entries, byId, byBarcode }
 }
 
 export function createSearchIndex(foods: Food[]): SearchIndex {

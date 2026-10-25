@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-018c scan a pack's barcode
+- Add food has a "Scan" button. It opens the camera on phones with a barcode reader.
+- Anyone can also type the number under the bars.
+- A known pack opens its amount screen. A typing mistake is caught.
+- A pack we don't have can be added as a new food. Its barcode is saved for next time.
+- New indexes make the lookup fast (`20261210000000_barcodes.sql`).
+- Batch-cooked food already works through "New recipe".
+- Tests: `src/food/barcode.test.ts` (3), `src/log/scanFood.test.tsx` (4).
+
 ## 2026-10-25: T-056 version and what's new
 - The Me page shows the app's version and a "What's new" link.
 - The version is the newest day in this log, plus how many changes it has.

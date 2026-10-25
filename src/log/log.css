@@ -206,3 +206,7 @@ button.goal-strip { cursor: pointer; }
 .plan-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .plan-chips > * { padding: 2px 10px; border-radius: 999px; background: var(--tint); color: var(--p-ink); font-size: 13px; font-weight: 600; }
 .today-plan .link.why, .planned .link.why { font-size: 13px; }
+/* Scan a pack (T-018c). */
+.scan { display: grid; gap: 10px; }
+.scan-video { width: 100%; max-height: 50vh; object-fit: cover; border-radius: 12px; background: #000; }
+.scan-type { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }

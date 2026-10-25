@@ -20,6 +20,8 @@ export interface RecipeInfo {
 export interface NewCustomFood {
   name: string
   brand?: string
+  /** The pack's barcode, so the next scan finds it (T-018c). */
+  barcode?: string
   state: FoodState
   per100g: Per100g
   portions: Portion[]
@@ -170,6 +172,7 @@ const toFood = (id: string, f: NewCustomFood): CustomFood => ({
   id,
   name: f.name,
   ...(f.brand ? { brand: f.brand } : {}),
+  ...(f.barcode ? { barcode: f.barcode } : {}),
   state: f.state,
   per100g: f.per100g,
   portions: f.portions,
@@ -201,6 +204,7 @@ export interface CustomFoodRow {
   id: string
   name: string
   brand: string | null
+  barcode?: string | null
   state: FoodState
   kcal: number | string
   protein_g: number | string
@@ -214,6 +218,7 @@ export const customFromRow = (r: CustomFoodRow): CustomFood =>
   toFood(`custom:${r.id}`, {
     name: r.name,
     ...(r.brand ? { brand: r.brand } : {}),
+    ...(r.barcode ? { barcode: r.barcode } : {}),
     state: r.state,
     per100g: { kcal: Number(r.kcal), proteinG: Number(r.protein_g), carbG: Number(r.carb_g), fatG: Number(r.fat_g) },
     portions: r.portions ?? [],
@@ -223,6 +228,7 @@ export const customFromRow = (r: CustomFoodRow): CustomFood =>
 export const customToRow = (f: NewCustomFood): Omit<CustomFoodRow, 'id'> => ({
   name: f.name,
   brand: f.brand ?? null,
+  barcode: f.barcode ?? null,
   state: f.state,
   kcal: f.per100g.kcal,
   protein_g: f.per100g.proteinG,
@@ -232,7 +238,7 @@ export const customToRow = (f: NewCustomFood): Omit<CustomFoodRow, 'id'> => ({
   recipe: f.recipe ?? null,
 })
 
-const COLUMNS = 'id, name, brand, state, kcal, protein_g, carb_g, fat_g, portions, recipe'
+const COLUMNS = 'id, name, brand, barcode, state, kcal, protein_g, carb_g, fat_g, portions, recipe'
 
 export function supabaseCustomFoodStore(sb: SupabaseClient, userId: string): CustomFoodStore {
   return {

@@ -4,15 +4,18 @@
 // never sent to the shared food tables.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { fromRow, type FoodRow } from './foodRows'
+import { FOOD_COLUMNS, fromRow, type FoodRow } from './foodRows'
 import { createSearchIndex, searchFoods, type SearchIndex } from './search'
 import type { Food } from './types'
+import { barcodeForms } from './barcode'
 
 export interface FoodFinder {
   /** Best matches first. */
   search(query: string, limit?: number): Promise<Food[]>
   /** Foods by id, for re-opening recent foods. Missing ids are left out. */
   byIds(ids: string[]): Promise<Map<string, Food>>
+  /** The food with this pack barcode, or null (T-018c). */
+  byBarcode(code: string): Promise<Food | null>
 }
 
 export function localFinder(index: SearchIndex): FoodFinder {
@@ -25,6 +28,13 @@ export function localFinder(index: SearchIndex): FoodFinder {
         if (f) out.set(id, f)
       }
       return out
+    },
+    byBarcode: async (code) => {
+      for (const c of barcodeForms(code)) {
+        const f = index.byBarcode.get(c)
+        if (f) return f
+      }
+      return null
     },
   }
 }
@@ -68,6 +78,18 @@ export function serverFinder(sb: SupabaseClient, fallback: () => Promise<FoodFin
       }
       return (await bundledFinder()).byIds(ids)
     },
+    async byBarcode(code) {
+      if (await serverReady()) {
+        try {
+          const { data, error } = await sb.from('food_search').select(FOOD_COLUMNS).in('barcode', barcodeForms(code)).order('source_rank').limit(1)
+          if (error) throw error
+          return data.length ? fromRow(data[0] as unknown as FoodRow) : null
+        } catch {
+          // Fall through to the bundled list.
+        }
+      }
+      return (await bundledFinder()).byBarcode(code)
+    },
   }
 }
 
@@ -85,6 +107,9 @@ export function withMine(finder: FoodFinder, mine: Food[]): FoodFinder {
     async byIds(ids) {
       const [a, b] = await Promise.all([own.byIds(ids), finder.byIds(ids.filter((id) => !index.byId.has(id)))])
       return new Map([...b, ...a])
+    },
+    async byBarcode(code) {
+      return (await own.byBarcode(code)) ?? finder.byBarcode(code)
     },
   }
 }
