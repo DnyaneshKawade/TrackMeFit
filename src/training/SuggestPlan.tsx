@@ -8,6 +8,7 @@ import type { Experience, Muscle } from '../engine/training'
 import { exerciseById, MUSCLE_NAMES } from './exercises'
 import { BUILD_MUSCLES, suggestPlan, type BuildMuscle, type StarterChoices, type Where } from './starterPlan'
 import type { Plan } from './types'
+import type { GoalChoice } from '../profile/types'
 
 /** The onboarding answers this uses; any of them may be missing. */
 export interface TrainingAnswers {
@@ -16,6 +17,8 @@ export interface TrainingAnswers {
   equipment: Where | null
   /** yyyy-mm-dd, for the 60-and-over defaults (T-082l). */
   birthDate?: string | null
+  /** For the chips on each plan (T-159). */
+  goal?: GoalChoice | null
 }
 
 const DAYS: [number, string][] = [2, 3, 4, 5, 6].map((n) => [n, String(n)])

@@ -29,7 +29,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | ID | Task | Tests planned |
 |---|---|---|
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
-| T-159 | Plans feel made for you: the person's name on plan headers, chips (goal, days, veg), "Why this?" links to the engine's reasons; a journey bar (Start, Learning your body, Steady progress, Goal) that moves with T-150 | Engine test for the journey stage; screen tests |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |
 | T-139 | AI help, parked (DK, 22 Oct 2026): start with a free smart food search over our own data; paid AI later only for open questions, with a daily limit and the key on the server | Search tests; function test with the key never in the app |
@@ -66,6 +65,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-159 | Plans feel made for you ([spec](../specs/T-159-made-for-you.md)): "Riya’s meal plan" and "Riya’s plans" with chips (goal, food choice, days, place); "Why this?" on each planned food; a journey bar under the greeting (Start, Learning your body, Steady progress, Goal) that moves when the burn is learned (T-150) | `src/engine/journey.test.ts` (3), `src/madeForYou.test.tsx` (4) |
 | T-158 | "Since you started" ([spec](../specs/T-158-since-you-started.md)): Progress opens with a story card (weight against the first weigh-in, waist, workouts, how long); photo compare can show one photo over the other with a slider | `src/engine/story.test.ts` (3), `src/progress/story.test.tsx` (3) |
 | T-163c | Clearer phone alert setup: [setup steps](../docs/phone-alerts-setup.md) rewritten click by click (what each key is, Vercel and Supabase screens, fixes); key page gets Copy buttons and fills in the timer SQL from the project ID; fixed the key page address | `src/pwa.test.ts` (test 19, unchanged) |
 | T-163b | Phone alerts server job ([spec](../specs/T-163-phone-alerts.md)): Edge Function `send-alerts` run hourly by `pg_cron`; one read (`alert_candidates`) for everyone, rules shared with the app, web push to every phone, logs to `alerts_sent`, drops dead phones; key maker page and [setup steps](../docs/phone-alerts-setup.md) | `src/engine/alertsCopy.test.ts` (1), `src/db/alertJob.test.ts` (1), `src/settings/alertJob.test.ts` (4), `src/pwa.test.ts` (1 new) |

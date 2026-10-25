@@ -3,7 +3,8 @@ import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
 import { remaining, type DietTarget, type TargetStore, type TargetValues } from '../targets/types'
 import { localDate, MEALS, repeatEntry, shiftDate, totals, type LogEntry, type LogStore, type Meal, type NewLogEntry } from './types'
-import { noAutoMealPlan, type DietPref } from '../profile/types'
+import { noAutoMealPlan, type DietPref, type GoalChoice } from '../profile/types'
+import { mealChips, owner } from '../profile/chips'
 import type { DietTag } from '../food/types'
 import type { MealPlanStore, SavedMealPlan } from '../profile/mealPlanStore'
 import { SyncNote } from '../sync/SyncNote'
@@ -38,6 +39,8 @@ export interface DietAnswers {
   currentDiet?: { counts: Record<string, number> } | null
   /** Health answers: some mean a doctor or coach should plan meals. */
   medical?: Record<string, boolean>
+  /** For the chips on the meal plan (T-159). */
+  goal?: GoalChoice | null
 }
 
 // "Make today a veg day" and "I’m eating non-veg today" are a per-device
@@ -151,6 +154,7 @@ export function FoodLog({
   firstStepsDone,
   alertAsk,
   turnOnAlerts,
+  name,
   hour = new Date().getHours(),
   today = localDate(),
 }: {
@@ -188,6 +192,8 @@ export function FoodLog({
   alertAsk?: () => Promise<boolean>
   /** Turns every alert on; gives a reason when it can't. */
   turnOnAlerts?: () => Promise<string | null>
+  /** The person's name, for "Riya’s meal plan" (T-159). */
+  name?: string
   /** The hour now, for the evening peek at tomorrow. */
   hour?: number
   today?: string
@@ -868,6 +874,8 @@ export function FoodLog({
               onAdd={openAdd}
               onChangePlan={mealPlans ? () => setPlanning(true) : undefined}
               byCoach={!!userId && !!saved.createdBy && saved.createdBy !== userId}
+              owner={owner(name)}
+              chips={diet ? mealChips({ goal: diet.goal ?? null, dietPref: diet.dietPref }) : []}
             />
           </Suspense>
         ) : (
