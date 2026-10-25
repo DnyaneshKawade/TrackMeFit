@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-166 error screen instead of a blank page
+- DK saw a blank page after #186. The new icons work in a real browser, so the cause wasn't found here.
+- A crash now shows "Something went wrong.", the error text and a Reload button.
+- When a new version removed a file the open page needs, the page reloads by itself once.
+- Tests: `src/errorScreen.test.tsx` (2).
+
 ## 2026-10-25: T-165 pen, copy and bin icons on every food
 - Every food row has a pen (amount), a copy icon (another meal, same day) and a bin.
 - On a plan day, "Why this?" and "Change amount" are gone (DK).
