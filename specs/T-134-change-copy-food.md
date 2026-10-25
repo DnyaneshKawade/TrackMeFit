@@ -8,11 +8,12 @@ A logged food could only be removed and added again. DK (22 Oct 2026) asked to c
 
 ## Acceptance criteria
 1. Given a logged food, when "Edit" is tapped and a new amount saved, then its calories, protein, carbs and fat change to match.
-2. Given a logged food, when "Copy to Lunch" is tapped, then the same food and amount is added to lunch, and the first stays.
-3. Given a quick add, when "Edit" is tapped, then there is no amount box, but it can still be copied.
+2. Given a logged food, when the copy icon and then "Lunch" are tapped, then the same food and amount is added to lunch, and the first stays.
+3. Given a quick add, then there is no "Edit", but it can still be copied, or deleted with the bin icon.
 4. Given a meal plan being changed, when "Copy to" picks another meal, then the same food and amount is added there.
 
 ## Rules and reasons
+- Each logged food shows a copy icon and a bin icon (DK, 25 Oct 2026). Copy goes to any other meal on the same day.
 - A new amount is saved as a new entry in place of the old one. So it works offline with the same outbox.
 - Amounts in the meal plan were already changeable in its grams box.
 - A copied plan food says "You copied this from Breakfast." as its reason.
