@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, SECTIONS, UPDATED, contactLines, type Section } from '..
 import { DELETE_SECTIONS } from '../src/legal/deleteAccount'
 import { TERMS_SECTIONS, TERMS_UPDATED } from '../src/legal/terms'
 
-const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+export const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 function linesHtml(lines: string[]): string {
   let out = ''
@@ -23,7 +23,7 @@ function linesHtml(lines: string[]): string {
 const sectionsHtml = (sections: Section[]) => sections.map((s) => `<h2>${escape(s.heading)}</h2>${linesHtml(s.lines)}`).join('\n')
 
 /** A plain page with no scripts, so it opens anywhere. */
-function page(title: string, intro: string, body: string): string {
+export function page(title: string, intro: string, body: string): string {
   return `<!doctype html>
 <html lang="en">
 <head>

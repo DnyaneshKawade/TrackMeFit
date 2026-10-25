@@ -54,13 +54,13 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-047 | Diet suggestion extras, all opt-in: "don't raise calories during a cut", weekly target split across training and rest days, stall options (ease the goal, maintenance break, end the diet) | Engine tests, each with its reason |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
 | T-054 | End-to-end tests in a real browser (Playwright) against the preview link: sign in, log food, log a set | E2E suite in CI |
-| T-056 | Versions and a changelog built from `tasks/LOG.md` | Release script test |
 | T-041c | Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-056 | Version and "What's new" ([spec](../specs/T-056-version-whats-new.md)): version from the newest log day (e.g. 2026.10.25.28) on the Me page, and /changes.html built from `tasks/LOG.md` titles | `build/changelog.test.ts` (4), `src/account/Account.test.tsx`, `src/pwa.test.ts` |
 | T-055 | Automatic screen reader and keyboard checks ([spec](../specs/T-055-a11y-checks.md)): jsx-a11y lint rules, axe on sign-in, food log, add food, workouts, plan editor and Me. Fixed tab rows and the QR code text | `src/a11y.test.tsx` (5), lint |
 | T-052 | Content security policy header ([spec](../specs/T-052-csp.md)): scripts only from our site (alert keys page by hash), data only to our site and Supabase, no frames or plugins. Checked in Chromium with the built pages | `src/csp.test.ts` (4) |
 | T-168 | Terms of use page at /terms.html ([spec](../specs/T-168-terms-of-use.md)): people own what they add, we only keep and show it in the app, no copying, how to report a copy, 18+, not a doctor. Linked from sign-up, Me and the privacy policy | `build/termsPage.test.ts` (3), `src/auth/SignIn.test.tsx` (+1), `src/account/Account.test.tsx`, `src/pwa.test.ts` |

@@ -19,6 +19,8 @@ describe('Account page (T-042a5)', () => {
     setup()
     expect(screen.getByRole('link', { name: 'Read our privacy policy' }).getAttribute('href')).toBe('/privacy.html')
     expect(screen.getByRole('link', { name: 'Terms of use' }).getAttribute('href')).toBe('/terms.html')
+    expect(screen.getByRole('link', { name: 'What’s new' }).getAttribute('href')).toBe('/changes.html')
+    expect(screen.getByText(/^Version \d{4}\.\d{2}\.\d{2}\.\d+/)).toBeTruthy()
   })
 
   it('1. "Download my data" saves one file with all of it', async () => {
