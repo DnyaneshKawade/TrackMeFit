@@ -1,6 +1,7 @@
 // Service worker: lets the app open without a connection and makes it
 // installable. Pages and built files are cached as they load; Supabase
-// requests (sign-in and data) always go to the network.
+// requests (sign-in and data) always go to the network. Phone alerts
+// (T-163) arrive as push messages and open the app when tapped.
 const CACHE = 'tmf-v1'
 
 self.addEventListener('install', () => self.skipWaiting())
@@ -44,5 +45,34 @@ self.addEventListener('fetch', (event) => {
           return res
         }),
     ),
+  )
+})
+
+self.addEventListener('push', (event) => {
+  let data = {}
+  try {
+    data = event.data ? event.data.json() : {}
+  } catch {
+    data = { body: event.data ? event.data.text() : '' }
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || 'Track Me Fit', {
+      body: data.body || '',
+      icon: '/icon-192.png',
+      badge: '/icon-192.png',
+      tag: data.kind || 'tmf',
+      data: { url: data.url || '/' },
+    }),
+  )
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  const url = (event.notification.data && event.notification.data.url) || '/'
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      const open = list.find((c) => 'focus' in c)
+      return open ? open.focus() : self.clients.openWindow(url)
+    }),
   )
 })

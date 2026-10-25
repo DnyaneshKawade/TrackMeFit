@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-163a phone alerts, part a
+- DK chose opt-in alerts with three kinds: food reminder, weekly check, coach messages.
+- Added the alert rules, three tables, the switches in Me and a one-time ask in the bell.
+- The service worker shows pushes and opens the app on tap.
+- Privacy policy now lists alerts. T-100 is replaced by T-163.
+- Part b, the hourly server job, is next.
+
 ## 2026-10-25: T-164 message panel
 - DK asked for the bell to open a side panel, like Instagram or Facebook.
 - The list now slides in from the right over the page, with a dark shade behind it.

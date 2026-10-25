@@ -3,7 +3,7 @@
 // signed out.
 
 /** Change this date whenever the words below change. */
-export const UPDATED = '19 October 2026'
+export const UPDATED = '25 October 2026'
 
 /** The email people can write to (T-089). Empty would point to "Ask for a
  * change" only. */
@@ -36,6 +36,7 @@ export const SECTIONS: Section[] = [
       '- Progress photos and coach certificates you add.',
       '- Messages between you and your coach.',
       '- Requests you send us, and our answers.',
+      '- Phone alerts you turn on, and your phone’s alert address.',
       'Your weight, food and photos are health data. We treat them with extra care.',
     ],
   },
@@ -72,6 +73,8 @@ export const SECTIONS: Section[] = [
       'Your data is kept with Supabase, in their Mumbai data centre.',
       'The app itself is served by Vercel.',
       'With Google sign-in, Google gives us your name and email.',
+      'Phone alerts pass through Google or Apple to reach your phone.',
+      'They see only the alert text.',
       'Data goes over a safe, locked connection.',
     ],
   },
