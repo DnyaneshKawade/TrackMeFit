@@ -1,10 +1,14 @@
 // Block controls (spec T-109): how many hard weeks a block has, ending a
 // block early, and starting the next block with optional exercise swaps.
+// Been sick? gives advice and the matching step (T-046a). Exercises with no
+// gains this block are ticked to swap (T-046a).
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { freshPicks } from '../engine/freshExercises'
+import { sickAdvice, type SickWhere } from '../engine/sickDays'
 import { shiftDate } from '../log/types'
 import { exerciseById } from './exercises'
-import { applySwaps, HARD_WEEK_CHOICES, isDeloadWeek, nextBlockSwaps, weekLabel } from './progression'
+import { applySwaps, blockBests, HARD_WEEK_CHOICES, isDeloadWeek, nextBlockSwaps, weekLabel } from './progression'
 import type { Plan, WorkoutStore } from './types'
 
 export function BlockView({ store, plan, today, week, onDone }: { store: WorkoutStore; plan: Plan; today: string; week: number; onDone: () => void }) {
@@ -13,7 +17,34 @@ export function BlockView({ store, plan, today, week, onDone }: { store: Workout
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   // Every plan exercise with a similar one to swap to, offered once each.
-  const options = nextBlockSwaps(plan, [...new Set(plan.days.flatMap((d) => d.exercises.map((e) => e.exerciseId)))])
+  const ids = [...new Set(plan.days.flatMap((d) => d.exercises.map((e) => e.exerciseId)))]
+  const options = nextBlockSwaps(plan, ids)
+  const [reasons, setReasons] = useState<Map<string, string>>(new Map())
+  const [sick, setSick] = useState<{ stillSick: boolean | null; where: SickWhere | null; days: string } | null>(null)
+  const light = isDeloadWeek(week, plan.hardWeeks ?? 4)
+  const advice =
+    sick && sick.stillSick !== null && sick.where && (sick.stillSick || sick.days.trim())
+      ? sickAdvice({ stillSick: sick.stillSick, where: sick.where, daysMissed: Number(sick.days) || 0, lightWeek: light })
+      : null
+
+  // One read of this block's workouts. Without it, nothing is ticked.
+  const idsKey = ids.join(',')
+  useEffect(() => {
+    let live = true
+    const from = plan.blockStartedOn ?? shiftDate(today, -42)
+    store
+      .sessionsBetween(from, today)
+      .then((sessions) => {
+        if (!live) return
+        const picks = freshPicks(blockBests(sessions, idsKey.split(',')))
+        setReasons(new Map(picks.map((p) => [p.id, p.reason])))
+        setPicked(new Set(picks.map((p) => p.id)))
+      })
+      .catch(() => {})
+    return () => {
+      live = false
+    }
+  }, [store, plan.blockStartedOn, today, idsKey])
 
   const act = async (fn: () => Promise<unknown>) => {
     setBusy(true)
@@ -56,7 +87,43 @@ export function BlockView({ store, plan, today, week, onDone }: { store: Workout
         </button>
       )}
 
-      {!isDeloadWeek(week, plan.hardWeeks ?? 4) && (
+      <h3>Been sick?</h3>
+      {!sick ? (
+        <button className="secondary" onClick={() => setSick({ stillSick: null, where: null, days: '' })}>I was sick</button>
+      ) : (
+        <section aria-label="Been sick">
+          <div className="choice" role="group" aria-label="Still sick today?">
+            <span>Still sick today?</span>
+            <button aria-pressed={sick.stillSick === true} onClick={() => setSick({ ...sick, stillSick: true })}>Yes</button>
+            <button aria-pressed={sick.stillSick === false} onClick={() => setSick({ ...sick, stillSick: false })}>No, I’m well</button>
+          </div>
+          <div className="choice" role="group" aria-label="What did you have?">
+            <span>What did you have?</span>
+            <button aria-pressed={sick.where === 'head'} onClick={() => setSick({ ...sick, where: 'head' })}>Only nose or throat</button>
+            <button aria-pressed={sick.where === 'body'} onClick={() => setSick({ ...sick, where: 'body' })}>Fever, cough, stomach or aches</button>
+          </div>
+          {sick.stillSick === false && (
+            <label className="field">
+              <span>Days of training missed</span>
+              <input aria-label="Days of training missed" inputMode="numeric" value={sick.days} onChange={(e) => setSick({ ...sick, days: e.target.value })} />
+            </label>
+          )}
+          {advice && (
+            <p className="info" role="status" aria-label="Sick advice">
+              {advice.reason}
+            </p>
+          )}
+          {advice?.action === 'light' && (
+            <button className="primary" disabled={busy} onClick={() => act(() => store.startBlock(plan.id!, shiftDate(today, 7)))}>
+              Light week now
+            </button>
+          )}
+          {advice?.action === 'restart' && <p className="muted">Use “Start next block” below.</p>}
+          <p className="muted">This is not medical advice. See a doctor if you feel very unwell.</p>
+        </section>
+      )}
+
+      {!light && (
         <>
           <h3>End this block early</h3>
           <p className="muted">Tired or sore for days? Take the light week now. The next block starts a week later.</p>
@@ -76,6 +143,7 @@ export function BlockView({ store, plan, today, week, onDone }: { store: Workout
                 <input type="checkbox" checked={picked.has(s.from)} onChange={(e) => toggle(s.from, e.target.checked)} /> Swap{' '}
                 {exerciseById.get(s.from)?.name} for {exerciseById.get(s.to!)?.name}
               </label>
+              {reasons.get(s.from) && <p className="muted">{reasons.get(s.from)}</p>}
             </li>
           ))}
         </ul>

@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-046a training after being sick, and fresh exercises
+- The block screen has "I was sick". It asks two short questions.
+- Still sick with fever or aches: rest. A head cold: an easy workout.
+- Well again: carry on, take a light week, or start a new block.
+- The light week button is right there.
+- Exercises with no gains this block are now ticked to swap, with a reason.
+- At most a third of the exercises change at once.
+- Left for later (T-046b): learned MEV and MRV, and "felt the muscle".
+- Tests: `src/engine/sickDays.test.ts` (3), `src/engine/freshExercises.test.ts` (2), `src/training/sickAndFresh.test.tsx` (2).
+
 ## 2026-10-25: T-045 bring in workouts from other apps
 - Workouts has a new button: "Bring in workouts from another app".
 - It reads CSV files from Strong, Hevy and FitNotes.
