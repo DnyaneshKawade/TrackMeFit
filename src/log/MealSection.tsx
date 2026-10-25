@@ -98,43 +98,70 @@ export interface EntryActions {
   onCopy: (meal: Meal) => Promise<void>
 }
 
-const COPY_ICON = <path d="M9 9h10v10H9zM5 15V5h10" />
-const BIN_ICON = <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" />
+/** What a food row can do: the pen changes the amount, the copy icon puts it
+ * in another meal of the same day, the bin removes it (DK, 25 Oct 2026). */
+export interface RowTools {
+  name: string
+  meal: Meal
+  /** The amount for the pen; null hides it (a quick add has none). */
+  grams: number | null
+  onAmount?: (grams: number) => Promise<void>
+  onCopy?: (meal: Meal) => Promise<void>
+  onRemove?: () => void
+}
 
-/** A logged food with a copy and a delete icon (DK, 25 Oct 2026). Copy picks
- * another meal on the same day. Edit changes the amount. */
-export function EntryRow({ entry, pending, onRemove, actions }: { entry: LogEntry; pending: boolean; onRemove: () => void; actions?: EntryActions }) {
+const ICONS = {
+  pen: <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" />,
+  copy: <path d="M9 9h10v10H9zM5 15V5h10" />,
+  bin: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3" />,
+}
+
+function IconButton({ icon, label, expanded, onClick }: { icon: keyof typeof ICONS; label: string; expanded?: boolean; onClick: () => void }) {
+  return (
+    <button className="icon" aria-label={label} aria-expanded={expanded} onClick={onClick}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">{ICONS[icon]}</svg>
+    </button>
+  )
+}
+
+/** One food in a meal: an optional tick box, what it is, and the three icons. */
+export function FoodRow({ className, tick, info, tools, children }: { className: string; tick?: ReactNode; info: ReactNode; tools: RowTools; children?: ReactNode }) {
   const [open, setOpen] = useState<'edit' | 'copy' | null>(null)
   const toggle = (what: 'edit' | 'copy') => setOpen(open === what ? null : what)
   return (
-    <li className={open ? 'entry open' : 'entry'}>
-      <EntryInfo entry={entry} pending={pending} />
+    <li className={open ? `${className} open` : className}>
+      {tick}
+      {info}
       <span className="entry-buttons">
-        {actions && entry.grams !== null && (
-          <button className="link" aria-label={`Change ${entry.foodName}`} aria-expanded={open === 'edit'} onClick={() => toggle('edit')}>
-            Edit
-          </button>
-        )}
-        {actions && (
-          <button className="icon" aria-label={`Copy ${entry.foodName}`} aria-expanded={open === 'copy'} onClick={() => toggle('copy')}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">{COPY_ICON}</svg>
-          </button>
-        )}
-        <button className="icon" aria-label={`Remove ${entry.foodName}`} onClick={onRemove}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">{BIN_ICON}</svg>
-        </button>
+        {tools.onAmount && tools.grams !== null && <IconButton icon="pen" label={`Change ${tools.name}`} expanded={open === 'edit'} onClick={() => toggle('edit')} />}
+        {tools.onCopy && <IconButton icon="copy" label={`Copy ${tools.name}`} expanded={open === 'copy'} onClick={() => toggle('copy')} />}
+        {tools.onRemove && <IconButton icon="bin" label={`Remove ${tools.name}`} onClick={tools.onRemove} />}
       </span>
-      {open && actions && <EntryEdit entry={entry} actions={actions} copy={open === 'copy'} onDone={() => setOpen(null)} />}
+      {children}
+      {open && <RowEdit tools={tools} copy={open === 'copy'} onDone={() => setOpen(null)} />}
     </li>
   )
 }
 
-function EntryEdit({ entry, actions, copy, onDone }: { entry: LogEntry; actions: EntryActions; copy: boolean; onDone: () => void }) {
-  const [typed, setTyped] = useState(entry.grams === null ? '' : String(entry.grams))
+/** A logged food on a day without a plan, or added by hand on a plan day
+ * (extra: shown like a plan food, with its name in italics). */
+export function EntryRow({ entry, pending, onRemove, actions, tick, extra = false }: { entry: LogEntry; pending: boolean; onRemove: () => void; actions?: EntryActions; tick?: ReactNode; extra?: boolean }) {
+  return (
+    <FoodRow
+      className={extra ? 'entry planned ticked extra' : 'entry'}
+      tick={tick}
+      info={<EntryInfo entry={entry} pending={pending} />}
+      tools={{ name: entry.foodName, meal: entry.meal, grams: entry.grams, onAmount: actions?.onAmount, onCopy: actions?.onCopy, onRemove }}
+    />
+  )
+}
+
+function RowEdit({ tools, copy, onDone }: { tools: RowTools; copy: boolean; onDone: () => void }) {
+  const [typed, setTyped] = useState(tools.grams === null ? '' : String(tools.grams))
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<string | null>(null)
   const g = Number(typed.replace(',', '.'))
-  const ok = g > 0 && g <= MAX_GRAMS && Math.round(g) !== entry.grams
+  const ok = g > 0 && g <= MAX_GRAMS && Math.round(g) !== tools.grams
   const run = async (work: () => Promise<void>, done: string | null) => {
     setBusy(true)
     try {
@@ -146,13 +173,13 @@ function EntryEdit({ entry, actions, copy, onDone }: { entry: LogEntry; actions:
     }
   }
   return (
-    <div className="entry-edit" role="group" aria-label={copy ? `Copy ${entry.foodName}` : `Change ${entry.foodName}`}>
-      {!copy && entry.grams !== null && (
+    <div className="entry-edit" role="group" aria-label={copy ? `Copy ${tools.name}` : `Change ${tools.name}`}>
+      {!copy && tools.onAmount && (
         <form
           className="set-row"
           onSubmit={(e) => {
             e.preventDefault()
-            if (ok) void run(() => actions.onAmount(Math.round(g)), null)
+            if (ok) void run(() => tools.onAmount!(Math.round(g)), null)
           }}
         >
           <label>
@@ -163,11 +190,11 @@ function EntryEdit({ entry, actions, copy, onDone }: { entry: LogEntry; actions:
           </button>
         </form>
       )}
-      {copy && (
+      {copy && tools.onCopy && (
         <div className="copy-to">
           <span className="muted">Copy to</span>
-          {MEALS.filter((m) => m !== entry.meal).map((m) => (
-            <button key={m} className="secondary" disabled={busy} aria-label={`Copy to ${MEAL_NAMES[m]}`} onClick={() => void run(() => actions.onCopy(m), `Copied to ${MEAL_NAMES[m]}.`)}>
+          {MEALS.filter((m) => m !== tools.meal).map((m) => (
+            <button key={m} className="secondary" disabled={busy} aria-label={`Copy to ${MEAL_NAMES[m]}`} onClick={() => void run(() => tools.onCopy!(m), `Copied to ${MEAL_NAMES[m]}.`)}>
               {MEAL_NAMES[m]}
             </button>
           ))}

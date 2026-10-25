@@ -102,9 +102,10 @@ describe('tick off the meal plan (T-060)', () => {
     const item = plan.meals[0].items[0]
     const region = planMeal(box, plan.meals[0].name)
     fireEvent.click(within(region).getAllByRole('checkbox', { name: `Ate ${item.name}` })[0])
-    fireEvent.click(await within(region).findByRole('button', { name: `Change amount of ${item.name}` }))
+    await waitFor(() => expect((within(region).getAllByRole('checkbox', { name: `Ate ${item.name}` })[0] as HTMLInputElement).checked).toBe(true))
+    fireEvent.click(within(region).getAllByRole('button', { name: `Change ${item.name}` })[0])
     const half = Math.round(item.grams / 2)
-    fireEvent.change(within(region).getByLabelText(`${item.name} amount eaten (g)`), { target: { value: String(half) } })
+    fireEvent.change(within(region).getByLabelText('Amount (g)'), { target: { value: String(half) } })
     fireEvent.click(within(region).getByRole('button', { name: 'Save' }))
     await waitFor(async () => expect((await store.listDay(WEDNESDAY)).map((e) => e.grams)).toEqual([half]))
     const [e] = await store.listDay(WEDNESDAY)

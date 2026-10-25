@@ -147,9 +147,10 @@ button.goal-strip { cursor: pointer; }
 .meal li.planned { justify-content: flex-start; flex-wrap: wrap; }
 .meal li.planned > div { flex: 1; }
 .meal li.planned:not(.ticked) > div { opacity: 0.6; }
+.meal li.extra > div > span:first-child { font-style: italic; color: var(--acc-ink); }
 .meal li.planned .reason { flex-basis: 100%; padding-left: 28px; }
-.meal li.planned .set-row { display: flex; gap: 6px; flex-basis: 100%; padding-left: 28px; }
-.meal li.planned .set-row input { width: 80px; }
+
+
 /* A message from Track Me Fit to a coach or client (T-042a3). */
 .note, .notice { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px; padding: 10px 12px; }
 .notice { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 16px 0; }
