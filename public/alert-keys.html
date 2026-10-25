@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Alert keys</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; background: #f5f6f8; color: #1b2430; }
+  textarea { width: 100%; box-sizing: border-box; font: 13px/1.4 ui-monospace, monospace; padding: 8px; border: 1px solid #c9d0da; border-radius: 8px; }
+  button { font: inherit; padding: 10px 18px; border: 0; border-radius: 10px; background: #1f5fad; color: #fff; cursor: pointer; }
+  label { display: block; font-weight: 600; margin: 16px 0 4px; }
+</style>
+</head>
+<body>
+<h1>Phone alert keys</h1>
+<p>For the app owner, once, when setting up phone alerts (spec T-163b).</p>
+<p>The keys are made on this phone or computer. Nothing is sent anywhere.</p>
+<p><button id="make">Make keys</button></p>
+<label for="public">Public key (VITE_VAPID_PUBLIC_KEY and VAPID_PUBLIC_KEY)</label>
+<textarea id="public" rows="3" readonly></textarea>
+<label for="private">Private key (VAPID_PRIVATE_KEY). Keep it secret.</label>
+<textarea id="private" rows="2" readonly></textarea>
+<label for="cron">Timer secret (CRON_SECRET). Keep it secret.</label>
+<textarea id="cron" rows="2" readonly></textarea>
+<script>
+  const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+  document.getElementById('make').addEventListener('click', async () => {
+    const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])
+    document.getElementById('public').value = b64url(await crypto.subtle.exportKey('raw', pair.publicKey))
+    document.getElementById('private').value = (await crypto.subtle.exportKey('jwk', pair.privateKey)).d
+    document.getElementById('cron').value = b64url(crypto.getRandomValues(new Uint8Array(32)))
+  })
+</script>
+</body>
+</html>

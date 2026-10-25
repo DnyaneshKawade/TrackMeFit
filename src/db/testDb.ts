@@ -12,6 +12,7 @@ const MIGRATIONS = Object.entries(import.meta.glob('../../supabase/migrations/*.
 const AUTH_STUB = `
   create role authenticated nologin;
   create role anon nologin;
+  create role service_role nologin bypassrls;
   create schema auth;
   create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}'::jsonb,
     raw_app_meta_data jsonb default '{"provider":"email"}'::jsonb, phone text, created_at timestamptz default clock_timestamp(),

@@ -121,3 +121,12 @@ describe('phone alerts in the service worker (T-163)', () => {
     expect(opened).toEqual(['/'])
   })
 })
+
+describe('alert keys page (T-163b)', () => {
+  it('19. makes keys on the device only: no outside scripts, no network, not indexed', () => {
+    const html = read('public/alert-keys.html').toString()
+    expect(html).toContain('<meta name="robots" content="noindex">')
+    expect(html).not.toMatch(/<script[^>]+src=|fetch\(|XMLHttpRequest|https?:\/\//)
+    expect(html).toContain("namedCurve: 'P-256'")
+  })
+})
