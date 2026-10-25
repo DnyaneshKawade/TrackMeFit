@@ -25,6 +25,9 @@ export function Photos({
   const [error, setError] = useState<string | null>(null)
   const [comparing, setComparing] = useState(false)
   const [pair, setPair] = useState<[string, string] | null>(null)
+  // One photo over the other, with a slider to wipe between them (T-158).
+  const [sliding, setSliding] = useState(false)
+  const [wipe, setWipe] = useState(50)
 
   const load = useCallback(async () => {
     try {
@@ -130,12 +133,27 @@ export function Photos({
                   >
                     {poseDates.map((d) => <option key={d} value={d}>{shortDate(d)}</option>)}
                   </select>
-                  <img src={photoOn(shown[i]).url} alt={`${poseLabel(pose)}, ${shortDate(shown[i])}`} />
+                  {!sliding && <img src={photoOn(shown[i]).url} alt={`${poseLabel(pose)}, ${shortDate(shown[i])}`} />}
                 </figure>
               ))}
             </div>
           ) : (
             <p className="muted">Two {pose} photos on different days are needed to compare.</p>
+          )}
+          {shown && sliding && (
+            <div className="photo-wipe">
+              <img src={photoOn(shown[0]).url} alt={`${poseLabel(pose)}, ${shortDate(shown[0])}`} />
+              <img src={photoOn(shown[1]).url} alt={`${poseLabel(pose)}, ${shortDate(shown[1])}`} style={{ clipPath: `inset(0 0 0 ${wipe}%)` }} />
+              <span className="wipe-line" style={{ left: `${wipe}%` }} aria-hidden="true" />
+            </div>
+          )}
+          {shown && sliding && (
+            <input type="range" min={0} max={100} value={wipe} aria-label="Slide between the two dates" onChange={(e) => setWipe(Number(e.target.value))} />
+          )}
+          {shown && (
+            <button className="link" aria-pressed={sliding} onClick={() => setSliding(!sliding)}>
+              {sliding ? 'Show side by side' : 'Show one over the other'}
+            </button>
           )}
         </div>
       ) : photos === null ? (

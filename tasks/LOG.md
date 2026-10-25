@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-25: T-158 since you started
+- Progress now opens with a "Since you started" card: weight, waist, workouts and how long.
+- It waits a week, and stays kind when weight goes the other way.
+- Photo compare can now show one photo over the other, with a slider.
+
 ## 2026-10-25: T-163c clearer phone alert setup
 - DK asked for simpler setup steps, mainly for the keys and Vercel settings.
 - Rewrote the steps click by click, with what each key is for and a fixes list.

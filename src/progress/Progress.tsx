@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { sinceYouStarted } from '../engine/story'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { localDate, shiftDate, type LogStore } from '../log/types'
 import { DietStats } from './DietStats'
@@ -197,6 +198,7 @@ export function Progress({
   coach,
   checkIns,
   chat,
+  workoutCount,
   today = localDate(),
 }: {
   store: ProgressStore
@@ -216,6 +218,8 @@ export function Progress({
   checkIns?: CheckInStore
   /** Messages with the coach (T-026f). */
   chat?: ChatStore
+  /** How many workouts so far, for "Since you started" (T-158). */
+  workoutCount?: () => Promise<number>
   today?: string
 }) {
   const [target, setTarget] = useState<DietTarget | null>(null)
@@ -252,6 +256,17 @@ export function Progress({
   useEffect(() => {
     void load()
   }, [load])
+  const [workouts, setWorkouts] = useState(0)
+  useEffect(() => {
+    let live = true
+    workoutCount?.().then(
+      (n) => live && setWorkouts(n),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [workoutCount])
 
   const saveWeight = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -309,11 +324,30 @@ export function Progress({
   const recent = [...weighIns].reverse().slice(0, 7)
   const hidden = later !== null && later > shiftDate(today, -14)
   const steady = profile && onSwitchPace && !hidden ? steadySwitch(profile, summary?.trendKg ?? null, target) : null
+  const story = sinceYouStarted({
+    weighIns,
+    waists: measurements.flatMap((m) => (m.waistCm ? [{ date: m.date, cm: m.waistCm }] : [])),
+    workouts,
+    goal,
+    today,
+  })
 
   return (
     <main className="log progress">
       <h2>Progress</h2>
       {loadError && <p className="error">{loadError}</p>}
+      {story && (
+        <section className="story" aria-label="Since you started">
+          <h3>
+            Since you started <span>· {story.since}</span>
+          </h3>
+          <ul>
+            {story.lines.map((l) => (
+              <li key={l}>{l}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <form className="weigh-in" onSubmit={saveWeight} noValidate>
         <label className="field">
