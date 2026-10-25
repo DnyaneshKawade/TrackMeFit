@@ -35,6 +35,8 @@ export default function TodayPlan({
   onAdd,
   onChangePlan,
   byCoach = false,
+  owner = 'Your',
+  chips = [],
 }: {
   saved: SavedMealPlan
   excluded: Set<DietTag>
@@ -56,6 +58,10 @@ export default function TodayPlan({
   onChangePlan?: () => void
   /** The person's coach saved this plan (T-078). */
   byCoach?: boolean
+  /** "Riya’s", for "Riya’s meal plan" (T-159). */
+  owner?: string
+  /** Small chips from the person's answers, such as "Lose fat" and "Veg". */
+  chips?: string[]
 }) {
   const plan = useMemo(() => {
     if (!vegWhy) return saved.plan
@@ -68,6 +74,8 @@ export default function TodayPlan({
   const ticked = useMemo(() => tickedEntries(entries), [entries])
   const [busy, setBusy] = useState(false)
   const [editing, setEditing] = useState<{ key: string; grams: string; problem?: string } | null>(null)
+  // The one "Why this?" reason open (T-159).
+  const [why, setWhy] = useState<string | null>(null)
 
   const run = async (add: NewLogEntry[], remove: string[]) => {
     if (!add.length && !remove.length) return
@@ -115,7 +123,19 @@ export default function TodayPlan({
             </span>
           </div>
         )}
-        {vegWhy && i.reason.startsWith(vegWhy) && <small className="muted reason">{i.reason}</small>}
+        {vegWhy && i.reason.startsWith(vegWhy) ? (
+          <small className="muted reason">{i.reason}</small>
+        ) : (
+          !logged &&
+          i.reason && (
+            <>
+              <button className="link why" aria-expanded={why === r.key} aria-label={`Why ${i.name}?`} onClick={() => setWhy(why === r.key ? null : r.key)}>
+                Why this?
+              </button>
+              {why === r.key && <small className="muted reason">{i.reason}</small>}
+            </>
+          )
+        )}
         {logged && editing?.key !== r.key && (
           <button className="link" aria-label={`Change amount of ${i.name}`} onClick={() => setEditing({ key: r.key, grams: String(logged.grams ?? '') })}>
             Change amount
@@ -138,13 +158,20 @@ export default function TodayPlan({
         <label className="tick">
           <TickBox label="Ate the whole plan" state={state(rows)} disabled={busy} onChange={(on) => void set(rows, on)} />
           <span>
-            <strong>Your meal plan{vegWhy ? ', veg today' : ''}</strong>{' '}
+            <strong>{owner} meal plan{vegWhy ? ', veg today' : ''}</strong>{' '}
             <span className="muted">
               about {plan.totals.kcal.toLocaleString('en-IN')} calories, {Math.round(plan.totals.proteinG)} g protein, {done} of {rows.length} eaten
               {byCoach && '. Changed by your coach'}
             </span>
           </span>
         </label>
+        {chips.length > 0 && (
+          <ul className="plan-chips" aria-label="Made for you">
+            {chips.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        )}
         {onChangePlan && (
           <button className="link change-plan" onClick={onChangePlan}>
             Change plan

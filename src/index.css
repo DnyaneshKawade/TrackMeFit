@@ -90,6 +90,14 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .topbar-hello span { font-size: 14px; color: var(--muted); }
 .topbar-hello strong { font-size: 26px; font-weight: 700; letter-spacing: -0.4px; line-height: 1.2; overflow-wrap: anywhere; }
 .topbar .avatar { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--tint); color: var(--p-ink); font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; }
+/* The journey bar (T-159): four steps, the current one in blue. */
+.journey { max-width: 520px; margin: 0 auto; padding: 0 20px 4px; box-sizing: border-box; font-family: var(--font); }
+.journey-bar { display: block; width: 100%; padding: 6px 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.journey-bar ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+.journey-bar li { padding-top: 6px; border-top: 4px solid var(--line); font-size: 12px; line-height: 1.25; color: var(--muted); }
+.journey-bar li.done { border-top-color: var(--p); }
+.journey-bar li.now { border-top-color: var(--p); color: var(--ink); font-weight: 600; }
+.journey-why { margin: 2px 0 0; font-size: 14px; }
 
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; margin: 12px auto 0; padding: 0 16px; gap: 6px; font-family: var(--font); }
 .tabs button { font: inherit; font-weight: 600; padding: 10px; border-radius: 12px; border: 0; background: var(--soft); color: var(--muted); cursor: pointer; min-height: 44px; }

@@ -17,6 +17,7 @@ import type { Plan, PlanDay, Session, SessionSummary, WorkoutStore } from './typ
 import { shiftDate } from '../log/types'
 import { ageOn } from '../profile/types'
 import { OLDER_AGE } from '../engine/training'
+import { owner, trainingChips } from '../profile/chips'
 import '../log/log.css'
 import './training.css'
 
@@ -49,6 +50,7 @@ export function Workouts({
   today = localDate(),
   answers,
   userId,
+  name,
 }: {
   store: WorkoutStore
   exercises?: ExerciseStore
@@ -57,6 +59,8 @@ export function Workouts({
   answers?: TrainingAnswers
   /** The signed-in person, to tell their own plan changes from their coach's (T-026d). */
   userId?: string
+  /** The person's name, for "Riya’s plans" (T-159). */
+  name?: string
 }) {
   const [plans, setPlans] = useState<Plan[] | null>(null)
   const [favourites, setFavourites] = useState<Set<string>>(new Set())
@@ -361,7 +365,7 @@ export function Workouts({
       <button className="primary" onClick={() => setView({ kind: 'start' })}>Start a workout</button>
       <button className="secondary records" onClick={() => setView({ kind: 'records' })}>Records and progress</button>
 
-      <h2 className="plans-head">My plans</h2>
+      <h2 className="plans-head">{name?.trim() ? `${owner(name)} plans` : 'My plans'}</h2>
       {plans === null && <p className="muted">Loading…</p>}
       {plans?.length === 0 && (
         <p className="muted">No plan yet. Let’s make one for you. It takes one minute. Not sure where to start? Get a suggested plan.</p>
@@ -373,6 +377,11 @@ export function Workouts({
             <li key={p.id} className="plan-card">
               <button className="day-button" onClick={() => setView({ kind: 'plan', plan: p })}>
                 <strong>{p.name}</strong>
+                <span className="plan-chips" aria-label="Made for you">
+                  {trainingChips(p.days.length, answers ?? null).map((c) => (
+                    <span key={c}>{c}</span>
+                  ))}
+                </span>
                 <span className="muted">{p.days.map((d) => d.name).join(' · ')}</span>
                 <span className="muted">{weekLabel(b.week, b.hardWeeks)}</span>
                 {nextOf(p) && <span className="muted">Next: {nextOf(p)!.name}</span>}

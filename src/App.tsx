@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { TabIcon } from './TabIcon'
 import { dayLine, greeting, initial } from './greeting'
+import type { Journey } from './engine/journey'
+import type { WeighIn } from './engine/diet'
 import { memoryChatStore, supabaseChatStore, type ChatStore } from './coach/chat'
 import { memoryCheckInStore, supabaseCheckInStore, type CheckInStore } from './coach/checkIns'
 import { createSupabaseAuth, supabaseFromEnv } from './auth/supabaseAuth'
@@ -9,7 +11,7 @@ import { memoryLogStore } from './log/memoryStore'
 import { supabaseLogStore } from './log/supabaseStore'
 import { offlineLogStore } from './log/offlineStore'
 import { browserStorage } from './sync/outbox'
-import type { LogStore } from './log/types'
+import type { LogEntry, LogStore } from './log/types'
 import { memoryTargetStore, supabaseTargetStore } from './targets/stores'
 import type { DietTarget, TargetStore } from './targets/types'
 import { memoryWorkoutStore } from './training/memoryStore'
@@ -28,6 +30,17 @@ import { ageOn, isOnboarded, type ProfileInfo, type ProfileStore } from './profi
 // Training and Progress load when their tab is first opened, to keep the first load small.
 // The Food tab opens first, so its code starts loading with the app (T-161),
 // but in its own file to keep the first download small.
+/** What small wins and the journey bar read (T-148, T-159). */
+interface BodyRead {
+  today: string
+  firstFoodOn: string | null
+  /** The last 3 weeks of food. */
+  food: LogEntry[]
+  weighIns: WeighIn[]
+  learnedBurn: number | null
+}
+
+const JourneyBar = lazy(() => import('./JourneyBar').then((m) => ({ default: m.JourneyBar })))
 const foodLog = import('./log/FoodLog')
 const FoodLog = lazy(() => foodLog.then((m) => ({ default: m.FoodLog })))
 const Workouts = lazy(() => import('./training/Workouts').then((m) => ({ default: m.Workouts })))
@@ -358,36 +371,65 @@ export function AppShell({
         : undefined,
     [workouts],
   )
-  // Small wins on the Food tab (T-148): a few small reads, all at once. The
-  // food read covers 3 weeks, to tell when the burn is first learned (T-150).
+  // Weight and 3 weeks of food, to tell when the burn is first learned
+  // (T-150). Small wins and the journey bar (T-159) both use it; calls made
+  // at the same time share one read.
+  const bodyRead = useMemo(() => {
+    if (!store) return undefined
+    let reading: Promise<BodyRead> | null = null
+    const read = async (): Promise<BodyRead> => {
+      const today = localDate()
+      const { bodyLearned, LEARN_DAYS } = await import('./profile/goal')
+      const [firstFoodOn, food, weighIns] = await Promise.all([
+        store.firstLoggedOn?.().catch(() => null) ?? null,
+        store.listRange?.(shiftDate(today, -LEARN_DAYS), today).catch(() => []) ?? [],
+        progress?.weighIns().catch(() => []) ?? [],
+      ])
+      const dayKcal = new Map<string, number>()
+      for (const e of food) dayKcal.set(e.loggedOn, (dayKcal.get(e.loggedOn) ?? 0) + e.kcal)
+      const latest = weighIns.reduce<(typeof weighIns)[number] | null>((a, w) => (!a || w.date > a.date ? w : a), null)
+      const learnedBurn = profile && latest ? bodyLearned(profile, latest.kg, today, weighIns, dayKcal) : null
+      return { today, firstFoodOn, food, weighIns, learnedBurn }
+    }
+    return () => (reading ??= read().finally(() => (reading = null)))
+  }, [store, progress, profile])
+  // Small wins on the Food tab (T-148): a few small reads, all at once.
   const wins = useMemo(
     () =>
-      store
+      bodyRead
         ? async () => {
-            const today = localDate()
-            const [{ earnedWins }, { weekStart }, { bodyLearned, LEARN_DAYS }] = await Promise.all([import('./engine/wins'), import('./log/week'), import('./profile/goal')])
-            const monday = weekStart(today)
-            const [firstFoodOn, food, count, weighIns, target] = await Promise.all([
-              store.firstLoggedOn?.().catch(() => null) ?? null,
-              store.listRange?.(shiftDate(today, -LEARN_DAYS), today).catch(() => []) ?? [],
+            const [{ earnedWins }, { weekStart }] = await Promise.all([import('./engine/wins'), import('./log/week')])
+            const [body, count, target] = await Promise.all([
+              bodyRead(),
               workouts?.countWorkouts?.().catch(() => null) ?? null,
-              progress?.weighIns().catch(() => []) ?? [],
-              targets?.forDate(today).catch(() => null) ?? null,
+              targets?.forDate(localDate()).catch(() => null) ?? null,
             ])
+            const { today, firstFoodOn, food, weighIns, learnedBurn } = body
+            const monday = weekStart(today)
             const weekProtein = new Map<string, number>()
-            const dayKcal = new Map<string, number>()
-            for (const e of food) {
-              dayKcal.set(e.loggedOn, (dayKcal.get(e.loggedOn) ?? 0) + e.kcal)
-              if (e.loggedOn >= monday) weekProtein.set(e.loggedOn, (weekProtein.get(e.loggedOn) ?? 0) + e.proteinG)
-            }
+            for (const e of food) if (e.loggedOn >= monday) weekProtein.set(e.loggedOn, (weekProtein.get(e.loggedOn) ?? 0) + e.proteinG)
             const goal = profile?.goal === 'lose' || profile?.goal === 'gain' ? profile.goal : null
-            const latest = weighIns.reduce<(typeof weighIns)[number] | null>((a, w) => (!a || w.date > a.date ? w : a), null)
-            const learnedBurn = profile && latest ? bodyLearned(profile, latest.kg, today, weighIns, dayKcal) : null
             return earnedWins({ today, weekStart: monday, firstFoodOn, weekProtein, proteinTarget: target?.proteinG ?? null, workouts: count, weighIns, goal, learnedBurn })
           }
         : undefined,
-    [store, workouts, progress, targets, profile],
+    [bodyRead, workouts, targets, profile],
   )
+  // The journey bar under the greeting (T-159), for a person with a plan.
+  const [journey, setJourney] = useState<Journey | null>(null)
+  useEffect(() => {
+    setJourney(null)
+    if (!bodyRead || !profile || !isOnboarded(profile)) return
+    let live = true
+    // A convenience: if it can't be worked out, the bar stays hidden.
+    Promise.all([bodyRead(), import('./engine/journey')]).then(
+      ([b, { journeyStage }]) =>
+        live && setJourney(journeyStage({ today: b.today, firstFoodOn: b.firstFoodOn, learnedBurn: b.learnedBurn, goal: profile.goal, targetKg: profile.targetWeightKg, weighIns: b.weighIns })),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [bodyRead, profile])
   // Set while the person changes their sign-up answers (T-070), from the
   // "Your details" page (T-084), which stays open while `details` is set.
   const [editing, setEditing] = useState<{ weightKg: number | null; step?: number } | null>(null)
@@ -561,6 +603,11 @@ export function AppShell({
           </button>
         )}
       </header>
+      {journey && !view && (
+        <Suspense fallback={null}>
+          <JourneyBar journey={journey} />
+        </Suspense>
+      )}
     </>
   )
 
@@ -719,13 +766,14 @@ export function AppShell({
             firstStepsDone={firstStepsDone}
             alertAsk={alertAsk}
             turnOnAlerts={turnOnAlerts}
+            name={account.name}
           />
         </Suspense>
       )}
       <Suspense fallback={<main className="log">Loading…</main>}>
         {tab === 'training' && (
           <UnitContext.Provider value={profile?.weightUnit ?? 'kg'}>
-            <Workouts store={workouts!} exercises={exerciseStore} answers={profile ?? undefined} userId={account.id} />
+            <Workouts store={workouts!} exercises={exerciseStore} answers={profile ?? undefined} userId={account.id} name={account.name} />
           </UnitContext.Provider>
         )}
         {tab === 'admin' && admin && adminLevel && <AdminTab access={admin} me={account.id} level={adminLevel} />}
