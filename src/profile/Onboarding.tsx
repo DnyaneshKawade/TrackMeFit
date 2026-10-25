@@ -27,7 +27,7 @@ import '../log/log.css'
 import '../training/training.css'
 import './profile.css'
 import { HowPlanWorks } from './HowPlanWorks'
-import { ACTIVITY, DIETS, EQUIPMENT, EXPERIENCE, GOALS, STEPS, makingLines } from './labels'
+import { ACTIVITY, DIETS, EQUIPMENT, EXPERIENCE, GOALS, LOG_TIMES, SLIP_PLANS, STEPS, makingLines } from './labels'
 
 export interface OnboardingResult {
   profile: ProfileInfo
@@ -529,6 +529,9 @@ export function Onboarding({
               patch({ allergies })
             }}
           />
+          {/* Your own plan makes logging easier to keep going (T-147). Both are optional. */}
+          <Choice label="When will you log your food?" options={LOG_TIMES} value={p.logTime ?? null} onChange={(logTime) => patch({ logTime })} />
+          <Choice label="If you miss a day, what will you do?" options={SLIP_PLANS} value={p.slipPlan ?? null} onChange={(slipPlan) => patch({ slipPlan })} />
         </>
       )}
 
