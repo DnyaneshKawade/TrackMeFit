@@ -214,6 +214,7 @@ export function Workouts({
       <main className="log">
         <PlanEditor
           library={library}
+          history={{ store, today }}
           initial={view.plan}
           onClose={() => setView({ kind: 'home' })}
           onSave={async (p) => {

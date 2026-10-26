@@ -10,7 +10,8 @@
 .plan-day .row { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-bottom: 8px; }
 .plan-ex { display: grid; grid-template-columns: 1fr 56px 110px auto; gap: 8px; align-items: end; padding: 8px 0; border-top: 1px solid var(--line); }
 .plan-ex label { display: grid; gap: 2px; font-size: 12px; }
-.plan-ex-name { font-weight: 600; align-self: center; }
+.plan-ex-name { font-weight: 600; align-self: center; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
+.plan-ex-name .history-link { font-weight: 400; font-size: 13px; }
 .plan-ex .reps { display: grid; grid-template-columns: 1fr auto 1fr; gap: 4px; align-items: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .danger { color: var(--danger) !important; display: block; margin: 16px auto 0; }
@@ -190,3 +191,14 @@
 .finish .finish-records { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; font-weight: 600; }
 .finish .finish-trend { margin: 8px 0; }
 .finish > .primary { width: 100%; margin-top: 12px; }
+
+/* Days take turns between two colours, so one day is easy to tell from the next (T-171). */
+.plan-day:nth-of-type(odd), .suggest-day:nth-of-type(odd), .start-plan .day-button:nth-of-type(odd) { background: var(--card); }
+.plan-day:nth-of-type(even), .suggest-day:nth-of-type(even), .start-plan .day-button:nth-of-type(even) { background: var(--tint); }
+.suggest-day { padding: 4px 12px 8px; border-radius: 12px; border: 1px solid var(--line); margin: 8px 0; }
+/* Tap the name to fold a card to one line (T-171). */
+.exercise h3 .fold { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.exercise h3 .fold::after { content: ' ▾'; color: var(--muted); font-size: 13px; }
+.exercise h3 .fold[aria-expanded='false']::after { content: ' ▸'; }
+.exercise header .fold-sets { font-size: 13px; }
+.exercise header .drag-handle { align-self: center; margin-left: -8px; }

@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
+import { DragHandle } from '../ui/DragHandle'
+import { moveItem } from '../engine/reorder'
 import { weeklyVolume } from '../engine/volume'
 import { exerciseById, MUSCLE_NAMES } from './exercises'
 import { weeklySets } from './progression'
 import { withPriority } from './priority'
 import type { Muscle, Priority } from '../engine/training'
 import { ExercisePicker, type ExerciseLibrary } from './ExercisePicker'
-import { checkPlan, copyDay, MAX_DAYS, nextDayIndex, type Plan, type PlanExercise } from './types'
+import { ExerciseDetail } from './ExerciseDetail'
+import { checkPlan, copyDay, MAX_DAYS, nextDayIndex, type Plan, type PlanExercise, type WorkoutStore } from './types'
 
 /** Above this many reps, a set takes long and adds little (T-082l). */
 const HIGH_REPS = 30
@@ -19,14 +22,18 @@ export function PlanEditor({
   onDelete,
   onClose,
   library,
+  history,
 }: {
   initial: Plan
   onSave: (p: Plan) => Promise<void>
   onDelete?: () => Promise<void>
   onClose: () => void
   library?: ExerciseLibrary
+  /** Past workouts, for each exercise's history and graph (T-171). */
+  history?: { store: WorkoutStore; today: string }
 }) {
   const [plan, setPlan] = useState<Plan>(initial)
+  const [detail, setDetail] = useState<string | null>(null)
   const [picking, setPicking] = useState<number | null>(null)
   const [copying, setCopying] = useState<number | null>(null)
   const [problems, setProblems] = useState<string[]>([])
@@ -36,6 +43,12 @@ export function PlanEditor({
     setPlan((p) => ({ ...p, days: p.days.map((d, j) => (j === i ? f(d) : d)) }))
   const setEx = (i: number, k: number, patch: Partial<PlanExercise>) =>
     setDay(i, (d) => ({ ...d, exercises: d.exercises.map((e, j) => (j === k ? { ...e, ...patch } : e)) }))
+  // A moved exercise leaves its supersets, so no pair changes by surprise (T-171).
+  const moveEx = (i: number, from: number, to: number) =>
+    setDay(i, (d) => {
+      const loose = new Set([from, from - 1, to < from ? to - 1 : to])
+      return { ...d, exercises: moveItem(d.exercises.map((e, j) => (loose.has(j) ? { ...e, supersetNext: false } : e)), from, to) }
+    })
 
   if (picking !== null) {
     return (
@@ -47,6 +60,15 @@ export function PlanEditor({
           setPicking(null)
         }}
       />
+    )
+  }
+
+  // The plan stays as typed while an exercise's history is open.
+  if (detail && history) {
+    return (
+      <section className="sheet records-view">
+        <ExerciseDetail store={history.store} exerciseId={detail} today={history.today} backLabel="← Back to plan" onBack={() => setDetail(null)} />
+      </section>
     )
   }
 
@@ -75,7 +97,7 @@ export function PlanEditor({
       </label>
 
       {plan.days.map((d, i) => (
-        <fieldset key={d.id ?? `new-${d.dayIndex}`} className="plan-day">
+        <fieldset key={d.id ?? `new-${d.dayIndex}`} className="plan-day" data-reorder>
           <legend className="sr-only">Day {i + 1}</legend>
           <div className="row">
             <input aria-label={`Day ${i + 1} name`} value={d.name} onChange={(e) => setDay(i, (x) => ({ ...x, name: e.target.value }))} placeholder={`Day ${i + 1}, e.g. Push`} />
@@ -102,8 +124,16 @@ export function PlanEditor({
           {d.exercises.map((e, k) => {
             const name = exerciseById.get(e.exerciseId)?.name ?? e.exerciseId
             return (
-              <div key={k} className="plan-ex">
-                <span className="plan-ex-name">{name}</span>
+              <div key={k} className="plan-ex" data-reorder-row>
+                <span className="plan-ex-name">
+                  <DragHandle label={name} index={k} count={d.exercises.length} onMove={(from, to) => moveEx(i, from, to)} />
+                  {name}
+                  {history && (
+                    <button className="link history-link" aria-label={`History and graph for ${name}`} onClick={() => setDetail(e.exerciseId)}>
+                      History
+                    </button>
+                  )}
+                </span>
                 <label>
                   <span className="muted">Sets</span>
                   <input aria-label={`${name} sets`} inputMode="numeric" value={Number.isNaN(e.sets) ? '' : e.sets} onChange={(ev) => setEx(i, k, { sets: num(ev.target.value) })} />
