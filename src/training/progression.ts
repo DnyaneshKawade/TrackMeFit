@@ -18,6 +18,7 @@ import {
   type SetDecision,
 } from '../engine/training'
 import { startOf } from '../engine/myo'
+import type { ExerciseBlock } from '../engine/freshExercises'
 import { exerciseById, MUSCLE_NAMES, similarExercise } from './exercises'
 import type { PastSession, Plan, PlanDay, SetLog } from './types'
 import type { Feedback } from './feedback'
@@ -85,6 +86,21 @@ export function nextBlockSwaps(plan: Plan, ids: string[]): Swap[] {
     if (!ex || !to) return []
     taken.add(to.id)
     return [{ from: id, to: to.id, why: `Swap ${ex.name} for ${to.name}.` }]
+  })
+}
+
+/** Each exercise's best at the start and end of a block, from its workouts
+ * newest first (T-046a): the best of its first two and of its last two. */
+export function blockBests(sessions: PastSession[], ids: string[]): ExerciseBlock[] {
+  const byId = new Map<string, number[]>(ids.map((id) => [id, []]))
+  for (const s of [...sessions].reverse()) {
+    const sets = new Map<string, SetLog[]>()
+    for (const x of s.sets) if (byId.has(x.exerciseId)) sets.set(x.exerciseId, [...(sets.get(x.exerciseId) ?? []), x])
+    for (const [id, list] of sets) byId.get(id)!.push(bestE1rm(list))
+  }
+  return ids.map((id) => {
+    const bests = byId.get(id)!
+    return { id, name: exerciseById.get(id)?.name ?? id, sessions: bests.length, firstBest: Math.max(0, ...bests.slice(0, 2)), lastBest: Math.max(0, ...bests.slice(-2)) }
   })
 }
 
