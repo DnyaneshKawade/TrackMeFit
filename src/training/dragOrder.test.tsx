@@ -104,6 +104,12 @@ describe('drag to change the order (T-171)', () => {
     expect(css).toMatch(/\.plan-day:nth-of-type\(even\)[^{]*\{ background: var\(--tint\); \}/)
   })
 
+  it('7. cards start folded, except the first one with sets still to do', async () => {
+    await startPush()
+    const open = (n: string) => within(screen.getByRole('region', { name: n })).getByRole('button', { name: n }).getAttribute('aria-expanded')
+    expect([open(BENCH), open(ROW), open(DIPS)]).toEqual(['true', 'false', 'false'])
+  })
+
   it('7. tapping a name folds the card to one line, and a second tap opens it', async () => {
     await startPush()
     const card = within(screen.getByRole('region', { name: BENCH }))
@@ -111,7 +117,7 @@ describe('drag to change the order (T-171)', () => {
     const fold = card.getByRole('button', { name: BENCH })
     fireEvent.click(fold)
     expect(fold.getAttribute('aria-expanded')).toBe('false')
-    expect(card.getByText('0 sets done')).toBeTruthy()
+    expect(card.getByText(/0 sets done/)).toBeTruthy()
     expect(card.getByLabelText(`${BENCH} weight (kg)`).closest('[hidden]')).toBeTruthy()
     fireEvent.click(fold)
     expect(card.getByLabelText(`${BENCH} weight (kg)`).closest('[hidden]')).toBeNull()

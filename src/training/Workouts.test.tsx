@@ -413,6 +413,8 @@ describe('logger (T-043b)', () => {
     await startUpper()
     click('Superset Bench press (barbell) with the next exercise')
     expect(screen.queryByRole('region', { name: /^Superset:/ })).toBeNull()
+    // Cards after the first start folded (T-171).
+    click('Lat pulldown')
     click('Superset Lat pulldown with the next exercise')
     expect(screen.getByRole('region', { name: 'Superset: Lat pulldown and Dumbbell curl' })).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'Superset Dumbbell curl with the next exercise' })).toBeNull()

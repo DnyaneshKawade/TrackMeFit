@@ -196,9 +196,12 @@
 .plan-day:nth-of-type(odd), .suggest-day:nth-of-type(odd), .start-plan .day-button:nth-of-type(odd) { background: var(--card); }
 .plan-day:nth-of-type(even), .suggest-day:nth-of-type(even), .start-plan .day-button:nth-of-type(even) { background: var(--tint); }
 .suggest-day { padding: 4px 12px 8px; border-radius: 12px; border: 1px solid var(--line); margin: 8px 0; }
-/* Tap the name to fold a card to one line (T-171). */
-.exercise h3 .fold { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
-.exercise h3 .fold::after { content: ' ▾'; color: var(--muted); font-size: 13px; }
+/* Tap the name to fold a card to one line (T-171). The name fills the free
+   space on the top line; the plan and sets done sit on a line under it. */
+.exercise header { flex-wrap: wrap; align-items: center; }
+.exercise header h3 { flex: 1; min-width: 0; }
+.exercise h3 .fold { display: block; width: 100%; min-height: 32px; font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+.exercise h3 .fold::after { content: ' ▾'; color: var(--p); font-size: 16px; }
 .exercise h3 .fold[aria-expanded='false']::after { content: ' ▸'; }
-.exercise header .fold-sets { font-size: 13px; }
+.exercise header .ex-sub { order: 10; flex-basis: 100%; font-size: 13px; }
 .exercise header .drag-handle { align-self: center; margin-left: -8px; }

@@ -16,7 +16,7 @@ and each exercise card in a workout is long.
 4. Given a meal in the meal plan, when a food is moved, then the saved plan keeps that order and the totals stay the same.
 5. Given the plan editor, when History is tapped for an exercise, then its history and graph open, and Back returns to the plan as it was typed.
 6. Given a plan with several days, then the days take turns between two colours from the theme.
-7. Given a workout, when an exercise's name is tapped, then its card folds to one line with its sets done, and a second tap opens it with typed boxes kept.
+7. Given a workout, when an exercise's name is tapped, then its card folds to one line with its sets done, and a second tap opens it with typed boxes kept. Cards start folded, except the first one with sets still to do, and one just added.
 
 ## Rules and reasons
 - A moved exercise leaves its superset, so no pair changes by surprise.

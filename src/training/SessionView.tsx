@@ -246,6 +246,12 @@ export function SessionView({
   // Cardio has its own cards after the strength exercises and is never in a superset.
   const strength = all.filter((id) => !cardioById.has(id))
   const ids = inOrder(strength, order)
+  // The first exercise with planned sets still to do starts open.
+  const firstOpen =
+    ids.find((id) => {
+      const done = session.sets.filter((s) => s.exerciseId === id).length
+      return done < (planned.find((p) => p.exerciseId === id)?.sets ?? 1)
+    }) ?? ids[0]
   // A moved exercise leaves its supersets, so no pair changes by surprise.
   // The ref keeps each step of one drag working from the step before.
   const moveExercise = (from: number, to: number) => {
@@ -341,6 +347,7 @@ export function SessionView({
                 }
                 others={ids}
                 current={now === exercise.id}
+                startOpen={exercise.id === firstOpen || extra.includes(exercise.id)}
                 superset={
                   next
                     ? {
@@ -467,6 +474,7 @@ function ExerciseLog({
   onChange,
   onDetail,
   onRemove,
+  startOpen = true,
   move,
   saveSetting,
   copied,
@@ -497,6 +505,8 @@ function ExerciseLog({
   onDetail: () => void
   /** Takes it out of this workout; absent once it has sets (T-130). */
   onRemove?: () => void
+  /** Cards start folded, except the first one with sets still to do (T-171). */
+  startOpen?: boolean
   /** Its place in the workout, to drag it up or down (T-171). */
   move?: { index: number; count: number; onMove: (from: number, to: number) => void }
   /** Saves own step, rest and notes; absent when they can't be saved (T-112). */
@@ -522,7 +532,11 @@ function ExerciseLog({
   const [mini, setMini] = useState('')
   const [settingsOpen, setSettingsOpen] = useState(false)
   // A folded card shows one line; typed boxes keep their values (T-171).
-  const [folded, setFolded] = useState(false)
+  const [folded, setFolded] = useState(!startOpen)
+  // The next exercise in a superset opens when its turn comes.
+  useEffect(() => {
+    if (current) setFolded(false)
+  }, [current])
   // The last set removed, so it can be put back (T-123).
   const [removed, setRemoved] = useState<SetLog | null>(null)
   /** Earlier days with this exercise, for "New record" (T-044b); null until loaded or offline. */
@@ -726,8 +740,13 @@ function ExerciseLog({
             {exercise.name}
           </button>
         </h3>
-        {plan && <span className="muted">{plan.sets} × {plan.repMin}–{plan.repMax}</span>}
-        {folded && <span className="muted fold-sets">{doneText(session.sets.filter((s) => s.exerciseId === exercise.id).length)}</span>}
+        {(plan || folded) && (
+          <span className="muted ex-sub">
+            {plan && `${plan.sets} × ${plan.repMin}–${plan.repMax}`}
+            {plan && folded && ' · '}
+            {folded && doneText(session.sets.filter((s) => s.exerciseId === exercise.id).length)}
+          </span>
+        )}
         <button className="link history-link" aria-label={`History and graph for ${exercise.name}`} onClick={onDetail}>
           History
         </button>
