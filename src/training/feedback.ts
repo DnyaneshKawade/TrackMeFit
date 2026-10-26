@@ -13,6 +13,8 @@ export interface Feedback {
   pump?: Pump
   /** The exercises that hurt (T-108). Older answers only have `pain`. */
   hurt?: string[]
+  /** Exercises not felt in this muscle, an optional answer (T-046b). */
+  notFelt?: string[]
   /** Times "still sore" was answered in the period read. */
   stillSoreTimes?: number
 }
@@ -25,6 +27,7 @@ export interface FeedbackRow {
   pain: boolean
   pump?: Pump | null
   hurt?: string[]
+  notFelt?: string[]
 }
 
 /** The latest answers per muscle from saved rows, oldest first: the latest
@@ -45,6 +48,8 @@ export function latestFeedback(rows: FeedbackRow[]): Feedback[] {
       else delete f.pump
       if (r.hurt?.length) f.hurt = r.hurt
       else delete f.hurt
+      if (r.notFelt?.length) f.notFelt = r.notFelt
+      else delete f.notFelt
     }
     out.set(r.muscle, f)
   }

@@ -11,6 +11,7 @@ import {
   MAX_SETS_PER_SESSION,
   nextWeekSets,
   shouldDeload,
+  type Landmarks,
   type LightWeek,
   type Muscle,
   type Performance,
@@ -18,7 +19,7 @@ import {
 } from '../engine/training'
 import { startOf } from '../engine/myo'
 import type { ExerciseBlock } from '../engine/freshExercises'
-import { exerciseById, similarExercise } from './exercises'
+import { exerciseById, MUSCLE_NAMES, similarExercise } from './exercises'
 import type { PastSession, Plan, PlanDay, SetLog } from './types'
 import type { Feedback } from './feedback'
 
@@ -200,6 +201,22 @@ export function painSwaps(plan: Plan, hurt: string[]): Swap[] {
   })
 }
 
+/** Exercises the person didn't feel in the muscle (T-046b): a similar one to
+ * try, not already in the plan. Sets don't change; something that hurt
+ * already gets its own swap. */
+export function notFeltSwaps(plan: Plan, notFelt: string[], muscle: Muscle, skip: ReadonlySet<string> = new Set()): Swap[] {
+  const taken = new Set([...plan.days.flatMap((d) => d.exercises.map((e) => e.exerciseId)), ...skip])
+  const where = MUSCLE_NAMES[muscle].toLowerCase()
+  return notFelt.flatMap((id): Swap[] => {
+    const ex = exerciseById.get(id)
+    if (!ex || skip.has(id) || !plan.days.some((d) => d.exercises.some((e) => e.exerciseId === id))) return []
+    const to = similarExercise(ex, taken)
+    if (!to) return [{ from: id, why: `You didn’t feel ${ex.name} in your ${where}. Check your form, or pick another.` }]
+    taken.add(to.id)
+    return [{ from: id, to: to.id, why: `You didn’t feel ${ex.name} in your ${where}. So try ${to.name}.` }]
+  })
+}
+
 export const applySwaps = (plan: Plan, swaps: Swap[]): Plan => {
   const to = new Map(swaps.flatMap((s) => (s.to ? [[s.from, s.to] as const] : [])))
   if (!to.size) return plan
@@ -226,6 +243,8 @@ export function reviewWeek(input: {
   runDown: boolean
   /** Beginners add one set at most (T-082g). */
   beginner?: boolean
+  /** The person's own set numbers, where learned (T-046b). */
+  landmarks?: Partial<Record<Muscle, Landmarks>>
 }): WeekReview {
   const volume = weeklySets(input.plan)
   const mainMuscles = [...new Set(input.plan.days.flatMap((d) => d.exercises.map((e) => exerciseById.get(e.exerciseId)?.primary)))].filter(
@@ -248,12 +267,13 @@ export function reviewWeek(input: {
       fb
         ? { ...perf, recovery: fb.recovery ?? null, effort: fb.effort ?? null, pain: fb.pain, pump: fb.pump ?? null, stillSoreTimes: fb.stillSoreTimes, beginner: input.beginner }
         : { ...perf, recovery: null, effort: null, pain: false },
-      LANDMARKS[muscle],
+      input.landmarks?.[muscle] ?? LANDMARKS[muscle],
       priority,
     )
     const whole = Math.round(decision.change)
     if (whole) proposed = applySetChange(proposed, muscle, whole)
-    const swaps = painSwaps(input.plan, fb?.hurt ?? [])
+    const hurt = fb?.hurt ?? []
+    const swaps = [...painSwaps(input.plan, hurt), ...notFeltSwaps(input.plan, fb?.notFelt ?? [], muscle, new Set([...hurt, ...pendingSwaps.flatMap((s) => (s.to ? [s.from, s.to] : [s.from]))]))]
     pendingSwaps.push(...swaps)
     return { muscle, sets, nextSets: sets + whole, decision, why: decision.why, swaps }
   })

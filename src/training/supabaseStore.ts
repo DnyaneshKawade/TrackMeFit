@@ -291,7 +291,7 @@ export function supabaseWorkoutStore(sb: SupabaseClient, userId: string, { templ
       // "how it healed" at the first set, the others after the workout (T-082g).
       const row = (f: Feedback) =>
         f.effort
-          ? { session_id: sessionId, muscle: f.muscle, effort: f.effort, pain: f.pain, pump: f.pump ?? null, hurt_exercises: f.hurt ?? [] }
+          ? { session_id: sessionId, muscle: f.muscle, effort: f.effort, pain: f.pain, pump: f.pump ?? null, hurt_exercises: f.hurt ?? [], not_felt_exercises: f.notFelt ?? [] }
           : { session_id: sessionId, muscle: f.muscle, recovery: f.recovery ?? null }
       for (const rows of [list.filter((f) => f.effort), list.filter((f) => !f.effort)].map((l) => l.map(row)))
         if (rows.length) check(await sb.from('muscle_feedback').upsert(rows, { onConflict: 'session_id,muscle' }))
@@ -300,13 +300,13 @@ export function supabaseWorkoutStore(sb: SupabaseClient, userId: string, { templ
       const rows = check(
         await sb
           .from('muscle_feedback')
-          .select('muscle, recovery, effort, pain, pump, hurt_exercises, created_at, workout_sessions!inner(performed_on, user_id)')
+          .select('muscle, recovery, effort, pain, pump, hurt_exercises, not_felt_exercises, created_at, workout_sessions!inner(performed_on, user_id)')
           .eq('workout_sessions.user_id', userId)
           .gte('workout_sessions.performed_on', date)
           .order('created_at'),
-      ) as unknown as (Omit<FeedbackRow, 'hurt'> & { hurt_exercises: string[] | null; created_at: string; workout_sessions: { performed_on: string } })[]
+      ) as unknown as (Omit<FeedbackRow, 'hurt' | 'notFelt'> & { hurt_exercises: string[] | null; not_felt_exercises?: string[] | null; created_at: string; workout_sessions: { performed_on: string } })[]
       const sorted = [...rows].sort((a, b) => a.workout_sessions.performed_on.localeCompare(b.workout_sessions.performed_on) || a.created_at.localeCompare(b.created_at))
-      return latestFeedback(sorted.map((r) => ({ muscle: r.muscle, recovery: r.recovery, effort: r.effort, pain: r.pain, pump: r.pump, hurt: r.hurt_exercises ?? [] })))
+      return latestFeedback(sorted.map((r) => ({ muscle: r.muscle, recovery: r.recovery, effort: r.effort, pain: r.pain, pump: r.pump, hurt: r.hurt_exercises ?? [], notFelt: r.not_felt_exercises ?? [] })))
     },
     async startBlock(planId, date, week = 1) {
       check(await sb.from('workout_plans').update({ block_started_on: date, block_start_week: week }).eq('id', planId))
