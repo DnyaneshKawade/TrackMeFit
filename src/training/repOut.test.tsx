@@ -40,7 +40,11 @@ async function start(sessions: Session[]) {
   render(<Workouts store={memoryWorkoutStore({ plans: [plan], sessions })} today={TODAY} />)
   fireEvent.click(await screen.findByRole('button', { name: 'Start a workout' }))
   fireEvent.click(screen.getByRole('button', { name: /^Upper A/ }))
-  return within(await screen.findByRole('region', { name: CURL }))
+  const card = within(await screen.findByRole('region', { name: CURL }))
+  // Cards after the first start folded (T-171); tap the name to open it.
+  const name = card.getByRole('button', { name: CURL })
+  if (name.getAttribute('aria-expanded') === 'false') fireEvent.click(name)
+  return card
 }
 async function logSet(card: ReturnType<typeof within>, reps: number, left?: number) {
   fireEvent.change(card.getByLabelText(`${CURL} weight (kg)`), { target: { value: '10' } })

@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-26: T-171b workout cards start folded
+- Workout cards now start folded to one line.
+- The first exercise with sets still to do starts open.
+- An exercise you add starts open too.
+- Tap anywhere on the name line to fold or open a card.
+- The plan and sets done sit on a line under the name.
+- Tests: `src/training/dragOrder.test.tsx` (7), with `repOut` and `Workouts` tests opening folded cards.
+
 ## 2026-10-26: T-171 drag to change the order
 - Drag ⠿ to move an exercise in a plan day or a workout.
 - Drag ⠿ to move a food within a meal in the meal plan.
