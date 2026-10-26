@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-26: T-082m how do you feel today?
+- Before the first set, an optional question asks how you feel: Good, OK or Tired.
+- Tired takes one set off each exercise today, never below one. Weights stay the same.
+- It is not asked in the light week, and it never changes next week's plan.
+- Tests: `src/engine/readiness.test.ts` (2), `src/training/readiness.test.tsx` (3).
+
 ## 2026-10-26: T-174 show what a soreness answer does
 - After a "How did it heal?" answer, a ✓ note now shows in its place.
 - It says what was saved and what it means for next week's sets.
