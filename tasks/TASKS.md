@@ -60,6 +60,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-170 | Tap a point on a workout graph ([spec](../specs/T-170-graph-points.md)): the value shows by the dot, with a button to open that day's workout | `src/training/graphPoints.test.tsx` (3) |
 | T-045 | Bring in workouts from Strong, Hevy and FitNotes ([spec](../specs/T-045-import-workouts.md)): reads their CSV files, matches exercise names, makes own exercises for the rest with a guessed muscle, and leaves out days that already have a workout | `src/training/importWorkouts.test.ts` (6), `src/training/importScreen.test.tsx` (2), `src/db/importWorkouts.test.ts` (1) |
 | T-018c | Scan a pack's barcode ([spec](../specs/T-018c-barcode-scan.md)): "Scan" in Add food uses the phone's barcode reader or a typed number; unknown packs are added with their barcode; own foods first; works offline for foods on the phone. Batch-cooked food was already covered by "New recipe" with the pot's cooked weight | `src/food/barcode.test.ts` (3), `src/log/scanFood.test.tsx` (4) |
 | T-056 | Version and "What's new" ([spec](../specs/T-056-version-whats-new.md)): version from the newest log day (e.g. 2026.10.25.28) on the Me page, and /changes.html built from `tasks/LOG.md` titles | `build/changelog.test.ts` (4), `src/account/Account.test.tsx`, `src/pwa.test.ts` |
