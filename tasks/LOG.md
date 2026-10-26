@@ -11,6 +11,15 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Database: new column `diet_targets.training_days`.
 - Tests: `src/engine/daySplit.test.ts` (3), `src/engine/stallOptions.test.ts` (2), `src/targets/dietExtras.test.tsx` (3), `src/db/trainingDays.test.ts` (1).
 
+## 2026-10-25: T-046b each person's own set numbers, and "didn't feel it"
+- The week review now learns each muscle's own top and lowest sets.
+- It reads six months of workouts, once. It needs 8 weeks first.
+- Numbers move at most 30%, and the review says why.
+- After a workout you can tick "Didn't feel it" for an exercise.
+- The review then suggests a similar exercise to try.
+- Database: new column `muscle_feedback.not_felt_exercises`.
+- Tests: `src/engine/learnedLandmarks.test.ts` (5), `src/training/notFelt.test.tsx` (3), `src/db/notFelt.test.ts` (1).
+
 ## 2026-10-25: T-170 tap a point on a workout graph
 - Tap a dot on a workout graph to see its number and date.
 - A button under it opens that day's workout.
