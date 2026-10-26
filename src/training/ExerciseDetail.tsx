@@ -21,7 +21,8 @@ import {
 import { ASSISTED_GRAPH_KINDS, assistedGraph, assistedHistory, assistedRecords, type AssistedGraphKind, type AssistedRecords } from '../engine/assisted'
 import { goalLine, goalProgress, type Goal } from '../engine/goal'
 import { exerciseById, techniqueSearchUrl } from './exercises'
-import type { WorkoutStore } from './types'
+import { GoToDay, HIT_R, PointLabel } from './GraphPoint'
+import type { Session, WorkoutStore } from './types'
 
 const CHART_W = 320
 const CHART_H = 120
@@ -151,7 +152,26 @@ function History({ sessions, unit, assisted }: { sessions: StrengthSession[]; un
   )
 }
 
-function Graph({ sessions, today, unit, noWeight, assisted, goal }: { sessions: StrengthSession[]; today: string; unit: WeightUnit; noWeight: boolean; assisted: boolean; goal?: Goal }) {
+function Graph({
+  sessions,
+  today,
+  unit,
+  noWeight,
+  assisted,
+  goal,
+  store,
+  onOpen,
+}: {
+  sessions: StrengthSession[]
+  today: string
+  unit: WeightUnit
+  noWeight: boolean
+  assisted: boolean
+  goal?: Goal
+  store: WorkoutStore
+  /** Opens a day's workout from a tapped point (T-170). */
+  onOpen?: (s: Session) => void
+}) {
   const [kind, setKind] = useState<GraphKind | AssistedGraphKind>(assisted ? 'help' : noWeight ? 'reps' : 'e1rm')
   const [range, setRange] = useState<GraphRange>('3m')
   const [picked, setPicked] = useState<number | null>(null)
@@ -199,12 +219,16 @@ function Graph({ sessions, today, unit, noWeight, assisted, goal }: { sessions: 
           {goalShown !== null && <line x1="0" y1={y(goalShown)} x2={CHART_W} y2={y(goalShown)} className="goal-line" aria-hidden="true" />}
           <polyline points={values.map((v, i) => `${x(i)},${y(v)}`).join(' ')} className="trend-line" />
           {points.map((p, i) => (
-            <circle key={p.date + i} cx={x(i)} cy={y(values[i])} r={i === picked ? 6 : 4} className={i === picked ? 'dot on' : 'dot'} onClick={() => pick(i)} />
+            <circle key={p.date + i} cx={x(i)} cy={y(values[i])} r={i === picked ? 6 : 4} className={i === picked ? 'dot on' : 'dot'} />
           ))}
+          {points.map((p, i) => (
+            <circle key={`hit${p.date}${i}`} cx={x(i)} cy={y(values[i])} r={HIT_R} className="hit" onClick={() => pick(i)} />
+          ))}
+          {picked !== null && points[picked] && <PointLabel x={x(picked)} y={y(values[picked])} width={CHART_W} text={`${show(values[picked])}, ${shortDate(points[picked].date)}`} />}
         </svg>
         <figcaption className="muted">
           {goalShown !== null && <>The dashed line is your goal, {show(goalShown)}. </>}
-          Lowest {show(Math.min(...values))}, highest {show(Math.max(...values))}. Tap a day below for its sets.
+          Lowest {show(Math.min(...values))}, highest {show(Math.max(...values))}. Tap a dot or a day for its sets.
         </figcaption>
       </figure>
     )
@@ -255,6 +279,7 @@ function Graph({ sessions, today, unit, noWeight, assisted, goal }: { sessions: 
                   {(byDay.get(p.date) ?? []).map((s) => setText(s, unit, assisted) + (s.tag ? ` (${TAG_WORDS[s.tag]})` : '')).join(', ')}
                 </p>
               )}
+              {i === picked && onOpen && <GoToDay store={store} date={p.date} label="Go to this workout" onOpen={onOpen} />}
             </li>
           ))}
         </ul>
@@ -270,12 +295,15 @@ export function ExerciseDetail({
   today,
   onBack,
   backLabel = '← All exercises',
+  onOpen,
 }: {
   store: WorkoutStore
   exerciseId: string
   today: string
   onBack: () => void
   backLabel?: string
+  /** Opens a day's workout from the graph (T-170). */
+  onOpen?: (s: Session) => void
 }) {
   const [sessions, setSessions] = useState<StrengthSession[] | null>(null)
   const [error, setError] = useState(false)
@@ -323,7 +351,7 @@ export function ExerciseDetail({
       )}
       {sessions && records && tab === 'records' && (helped ? <AssistedRecordsView records={helped} unit={unit} /> : <Records records={records} unit={unit} />)}
       {sessions && tab === 'history' && <History sessions={sessions} unit={unit} assisted={assisted} />}
-      {sessions && records && tab === 'graph' && <Graph sessions={sessions} today={today} unit={unit} noWeight={!records.heaviest} assisted={assisted} goal={goal} />}
+      {sessions && records && tab === 'graph' && <Graph sessions={sessions} today={today} unit={unit} noWeight={!records.heaviest} assisted={assisted} goal={goal} store={store} onOpen={onOpen} />}
     </section>
   )
 }

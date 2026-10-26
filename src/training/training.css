@@ -140,6 +140,10 @@
 .training-volume li.day-button { box-sizing: border-box; cursor: default; }
 .strength-chart .dot { cursor: pointer; }
 .strength-chart .dot.on { fill: var(--p); }
+/* Tapping a point (T-170): a big clear hit area and the value by the dot. */
+.strength-chart .hit { fill: transparent; cursor: pointer; }
+.strength-chart .dot-label { font-size: 12px; font-weight: 600; fill: var(--ink, currentColor); }
+.graph-days .go-to-day { margin: 0 0 8px; }
 .graph-days { list-style: none; padding: 0; margin: 8px 0; }
 .graph-days .day-button { display: flex; justify-content: space-between; width: 100%; padding: 10px 14px; margin-bottom: 6px; }
 .graph-days .day-button[aria-pressed='true'] { border-color: var(--p); }
