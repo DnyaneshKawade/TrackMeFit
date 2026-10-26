@@ -29,18 +29,44 @@ async function logOne(store: WorkoutStore) {
   return card
 }
 
+const box = (card: ReturnType<typeof within>, what: string) => card.getByLabelText(`${BENCH} ${what}`) as HTMLInputElement
+
 describe('change a logged set (T-173)', () => {
-  it('1. saves new weight, reps and reps left in the same place', async () => {
+  it('1. ✎ fills the boxes, and Save change keeps the set in its place', async () => {
     const store = memoryWorkoutStore({ plans: [plan] })
     const card = await logOne(store)
-    fireEvent.change(card.getByLabelText(`Weight for set 1 of ${BENCH}`), { target: { value: '62.5' } })
-    fireEvent.change(card.getByLabelText(`Reps for set 1 of ${BENCH}`), { target: { value: '7' } })
-    fireEvent.change(card.getByLabelText(`Reps left for set 1 of ${BENCH}`), { target: { value: '2' } })
-    fireEvent.click(card.getByRole('button', { name: 'Save' }))
+    expect(card.getByRole('status').textContent).toMatch(/Changing set 1/)
+    expect(box(card, 'weight (kg)').value).toBe('60')
+    expect(box(card, 'reps').value).toBe('8')
+    fireEvent.change(box(card, 'weight (kg)'), { target: { value: '62.5' } })
+    fireEvent.change(box(card, 'reps'), { target: { value: '7' } })
+    fireEvent.change(box(card, 'reps left'), { target: { value: '2' } })
+    fireEvent.click(card.getByRole('button', { name: 'Save change' }))
     expect(await card.findByText(/Set 1: 62.5 kg × 7 · 2 reps left/)).toBeTruthy()
+    expect(card.getByRole('button', { name: 'Log set' })).toBeTruthy()
     const [saved] = await store.sessionsOn(TODAY)
     expect(saved.sets).toHaveLength(1)
     expect(saved.sets[0]).toMatchObject({ setIndex: 0, weightKg: 62.5, reps: 7, rir: 2 })
+  })
+
+  it('1. a change can add a tag like warm-up, or myo-reps with mini-sets', async () => {
+    const store = memoryWorkoutStore({ plans: [plan] })
+    const card = await logOne(store)
+    fireEvent.click(card.getByRole('button', { name: 'Myo-reps' }))
+    fireEvent.change(card.getByLabelText(`${BENCH} mini-set reps`), { target: { value: '4 3' } })
+    fireEvent.click(card.getByRole('button', { name: 'Save change' }))
+    expect(await card.findByText(/Set 1: 60 kg × 15 · myo-reps/)).toBeTruthy()
+    // Opening it again shows the start set and mini-sets apart.
+    fireEvent.click(card.getByRole('button', { name: `Change set 1 of ${BENCH}` }))
+    expect(box(card, 'reps').value).toBe('8')
+    expect(box(card, 'mini-set reps').value).toBe('4 3')
+    fireEvent.click(card.getByRole('button', { name: 'Myo-reps' }))
+    fireEvent.click(card.getByRole('button', { name: 'Warm-up' }))
+    fireEvent.click(card.getByRole('button', { name: 'Save change' }))
+    expect(await card.findByText(/Set 1: 60 kg × 8 · warm-up/)).toBeTruthy()
+    const [saved] = await store.sessionsOn(TODAY)
+    expect(saved.sets[0]).toMatchObject({ reps: 8, tag: 'warmup' })
+    expect(saved.sets[0].miniReps).toBeUndefined()
   })
 
   it('2. a change that does not save keeps the old set', async () => {
@@ -57,11 +83,12 @@ describe('change a logged set (T-173)', () => {
       removeSet: async (id) => (id === first ? Promise.reject(new Error('offline')) : base.removeSet(id)),
     }
     const card = await logOne(store)
-    fireEvent.change(card.getByLabelText(`Reps for set 1 of ${BENCH}`), { target: { value: '9' } })
-    fireEvent.click(card.getByRole('button', { name: 'Save' }))
+    fireEvent.change(box(card, 'reps'), { target: { value: '9' } })
+    fireEvent.click(card.getByRole('button', { name: 'Save change' }))
     expect((await card.findByRole('alert')).textContent).toMatch(/Couldn’t change the set/)
     fireEvent.click(card.getByRole('button', { name: 'Cancel' }))
     expect(card.getByText(/Set 1: 60 kg × 8/)).toBeTruthy()
+    expect(card.getByRole('button', { name: 'Log set' })).toBeTruthy()
     const [saved] = await base.sessionsOn(TODAY)
     expect(saved.sets.map((s) => s.reps)).toEqual([8])
   })
@@ -69,8 +96,8 @@ describe('change a logged set (T-173)', () => {
   it('3. wrong values are not saved', async () => {
     const store = memoryWorkoutStore({ plans: [plan] })
     const card = await logOne(store)
-    fireEvent.change(card.getByLabelText(`Reps for set 1 of ${BENCH}`), { target: { value: '' } })
-    fireEvent.click(card.getByRole('button', { name: 'Save' }))
+    fireEvent.change(box(card, 'reps'), { target: { value: '' } })
+    fireEvent.click(card.getByRole('button', { name: 'Save change' }))
     expect((await card.findByRole('alert')).textContent).toBe('Enter weight and reps.')
     const [saved] = await store.sessionsOn(TODAY)
     expect(saved.sets[0].reps).toBe(8)
