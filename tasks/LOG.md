@@ -11,6 +11,13 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Database: new column `muscle_feedback.not_felt_exercises`.
 - Tests: `src/engine/learnedLandmarks.test.ts` (5), `src/training/notFelt.test.tsx` (3), `src/db/notFelt.test.ts` (1).
 
+## 2026-10-25: T-170 tap a point on a workout graph
+- Tap a dot on a workout graph to see its number and date.
+- A button under it opens that day's workout.
+- Weekly sets open the last workout of that week.
+- Dots are easier to hit with a finger now.
+- Tests: `src/training/graphPoints.test.tsx` (3).
+
 ## 2026-10-25: T-045 bring in workouts from other apps
 - Workouts has a new button: "Bring in workouts from another app".
 - It reads CSV files from Strong, Hevy and FitNotes.
