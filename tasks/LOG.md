@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-26: T-171 drag to change the order
+- Drag ⠿ to move an exercise in a plan day or a workout.
+- Drag ⠿ to move a food within a meal in the meal plan.
+- Arrow keys move one place too.
+- A moved exercise leaves its superset.
+- A workout's order stays on this phone. The plan keeps its own order.
+- Plan days take turns between white and light blue.
+- Tap an exercise name in a workout to fold or open its card.
+- The plan editor has History for each exercise.
+- Tests: `src/engine/reorder.test.ts` (2), `src/training/dragOrder.test.tsx` (6), `src/log/dragFoods.test.tsx` (2).
+
 ## 2026-10-25: T-047 diet extras
 - New opt-in in the targets form: "Eat more on training days".
 - Pick your days. They get 10% more, from carbs. Rest days get less.

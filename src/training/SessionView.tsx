@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { describePlates, gymFor, platesFor } from '../engine/plates'
 import { shownWeight, stepIn, toKg, weightText, type WeightUnit } from '../engine/units'
 import { useWeightUnit } from '../settings/units'
@@ -17,7 +17,9 @@ import { cardioById } from './cardio'
 import { CardioDetail, CardioLog, CardioPicker } from './CardioLog'
 import { ExerciseSettings } from './ExerciseSettings'
 import { WorkoutClock } from './WorkoutClock'
-import { readHidden, saveHidden } from './hiddenExercises'
+import { readHidden, readOrder, saveHidden, saveOrder } from './hiddenExercises'
+import { inOrder, moveItem } from '../engine/reorder'
+import { DragHandle } from '../ui/DragHandle'
 import { readLightLoad, saveLightLoad } from './lightLoad'
 import { ShareWorkout } from './ShareWorkout'
 import { FeedbackSheet } from './FeedbackSheet'
@@ -170,6 +172,12 @@ export function SessionView({
   // Exercises taken out of this workout only; the plan keeps them (T-130).
   const [hidden, setHidden] = useState(() => new Set(readHidden(initial.id)))
   const [lastHidden, setLastHidden] = useState<string | null>(null)
+  // The order exercises were dragged into, for this workout only (T-171).
+  const [order, setOrder] = useState(() => readOrder(initial.id))
+  const orderRef = useRef(order)
+  useEffect(() => {
+    orderRef.current = order
+  }, [order])
   const hide = (id: string, on: boolean) => {
     const next = new Set(hidden)
     if (on) next.add(id)
@@ -236,7 +244,22 @@ export function SessionView({
   // A removed exercise comes back if it has sets, so no logged set is ever hidden.
   const all = [...new Set([...planned.map((p) => p.exerciseId), ...logged, ...extra])].filter((id) => !hidden.has(id) || logged.has(id))
   // Cardio has its own cards after the strength exercises and is never in a superset.
-  const ids = all.filter((id) => !cardioById.has(id))
+  const strength = all.filter((id) => !cardioById.has(id))
+  const ids = inOrder(strength, order)
+  // A moved exercise leaves its supersets, so no pair changes by surprise.
+  // The ref keeps each step of one drag working from the step before.
+  const moveExercise = (from: number, to: number) => {
+    const now = inOrder(strength, orderRef.current)
+    const next = moveItem(now, from, to)
+    setLinked((l) => {
+      const copy = new Set(l)
+      for (const id of [now[from], now[from - 1], now[to < from ? to - 1 : to]]) if (id) copy.delete(id)
+      return copy
+    })
+    orderRef.current = next
+    setOrder(next)
+    saveOrder(session.id, next)
+  }
   const cardioIds = all.filter((id) => cardioById.has(id))
 
   if (picking) {
@@ -265,7 +288,7 @@ export function SessionView({
         </section>
       )}
       {/* Hidden, not closed, so typed weights and the rest timer stay. */}
-      <section className="session" aria-label={session.name} hidden={!!detail}>
+      <section className="session" aria-label={session.name} hidden={!!detail} data-reorder>
         <header className="sheet-head">
           <h2>{session.name}</h2>
           <button className="link" onClick={() => (trained.length && !past ? setFinishing(true) : onClose())}>Done</button>
@@ -335,6 +358,7 @@ export function SessionView({
                 onChange={setSession}
                 onDetail={() => setDetail(exercise.id)}
                 onRemove={logged.has(exercise.id) ? undefined : () => hide(exercise.id, true)}
+                move={{ index: ids.indexOf(exercise.id), count: ids.length, onMove: moveExercise }}
                 saveSetting={saveSetting}
                 copied={copied.get(exercise.id)}
                 onLogged={(set) => {
@@ -443,6 +467,7 @@ function ExerciseLog({
   onChange,
   onDetail,
   onRemove,
+  move,
   saveSetting,
   copied,
   onLogged,
@@ -472,6 +497,8 @@ function ExerciseLog({
   onDetail: () => void
   /** Takes it out of this workout; absent once it has sets (T-130). */
   onRemove?: () => void
+  /** Its place in the workout, to drag it up or down (T-171). */
+  move?: { index: number; count: number; onMove: (from: number, to: number) => void }
   /** Saves own step, rest and notes; absent when they can't be saved (T-112). */
   saveSetting?: (s: ExerciseSetting) => Promise<void>
   /** Sets copied from a past workout, to fill the boxes set by set (T-113). */
@@ -494,6 +521,8 @@ function ExerciseLog({
   // Myo-reps mini-sets, typed as "5 4 4" (T-111).
   const [mini, setMini] = useState('')
   const [settingsOpen, setSettingsOpen] = useState(false)
+  // A folded card shows one line; typed boxes keep their values (T-171).
+  const [folded, setFolded] = useState(false)
   // The last set removed, so it can be put back (T-123).
   const [removed, setRemoved] = useState<SetLog | null>(null)
   /** Earlier days with this exercise, for "New record" (T-044b); null until loaded or offline. */
@@ -689,10 +718,16 @@ function ExerciseLog({
   }
 
   return (
-    <section className={current ? 'exercise current' : 'exercise'} aria-label={exercise.name}>
+    <section className={current ? 'exercise current' : 'exercise'} aria-label={exercise.name} data-reorder-row>
       <header>
-        <h3>{exercise.name}</h3>
+        {move && <DragHandle label={exercise.name} index={move.index} count={move.count} onMove={move.onMove} />}
+        <h3>
+          <button className="fold" aria-expanded={!folded} onClick={() => setFolded(!folded)}>
+            {exercise.name}
+          </button>
+        </h3>
         {plan && <span className="muted">{plan.sets} × {plan.repMin}–{plan.repMax}</span>}
+        {folded && <span className="muted fold-sets">{doneText(session.sets.filter((s) => s.exerciseId === exercise.id).length)}</span>}
         <button className="link history-link" aria-label={`History and graph for ${exercise.name}`} onClick={onDetail}>
           History
         </button>
@@ -707,123 +742,127 @@ function ExerciseLog({
           </button>
         )}
       </header>
-      {settingsOpen && saveSetting && <ExerciseSettings exerciseId={exercise.id} onSave={saveSetting} onClose={() => setSettingsOpen(false)} />}
-      {exercise.setupNote && <p className="muted setup-note">Setup: {exercise.setupNote}</p>}
-      <a className="link watch-how" href={techniqueSearchUrl(exercise.name)} target="_blank" rel="noopener noreferrer" aria-label={`Watch how to do ${exercise.name} on YouTube`}>
-        Watch how ↗
-      </a>
-      {exercise.assisted && <p className="muted">The weight here is help. Less help is progress.</p>}
-      {copied && <p className="muted">Copied from {new Date(copied.from + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}: {describeSets(copied.sets, unit, exercise.assisted)}</p>}
-      {superset && (
-        <button className="chip superset-link" aria-label={`Superset ${exercise.name} with the next exercise`} aria-pressed={superset.on} onClick={superset.toggle}>
-          {superset.on ? 'End superset' : 'Superset with next'}
-        </button>
-      )}
-      {askHealed && history && history.length > 0 && <HealedQuestion muscle={exercise.primary} onAnswer={askHealed} />}
-      {history && history[0] && workingSets(history[0].sets).length > 0 && <p className="muted">Last time: {describeSets(workingSets(history[0].sets), unit, exercise.assisted)}</p>}
-      {deload && plan && <p className="suggest">{deloadAdvice(plan.sets, exercise.primary, light(history) ?? undefined)}</p>}
-      {block && !deload && (
-        <p className="muted">
-          {(() => {
-            const rir = targetRir(block.week, block.hardWeeks, exercise.isolation, false, block.older)
-            return rir === 0 ? 'Last hard week: take the final set close to failure.' : `Stop each set about ${rir} rep${rir > 1 ? 's' : ''} short of failure.`
-          })()}
-        </p>
-      )}
-      {outNow && (
-        <p className="suggest rep-out">
-          Last set: do as many good reps as you can. <span className="muted">This checks your reps left.</span>{' '}
-          {tag !== 'failure' && <button className="link" onClick={() => setTag('failure')}>Mark it to failure</button>}
-        </p>
-      )}
-      {outResult && <p className="suggest" role="status">{outResult.why}</p>}
-      {suggestion && (
-        <p className="suggest">
-          Try {weightText(suggestion.weight, unit)}{exercise.assisted ? ' help' : ''} × {suggestion.targetReps}. <span className="muted">{suggestion.why}</span>
-        </p>
-      )}
-      {plateauNote && <p className="muted plateau">{plateauNote}</p>}
-      {warmup && warmup.sets.length > 0 && (
-        <div className="warmups">
-          <p className="muted">Warm-up first. {warmup.why}</p>
-          {warmup.sets.map((w, i) => (
-            <button
-              key={i}
-              className="chip"
-              aria-label={`Warm-up ${i + 1} for ${exercise.name}: ${weightText(w.weight, unit)} × ${w.reps}`}
-              onClick={() => {
-                setWeight(show(w.weight))
-                setReps(String(w.reps))
-                setTag('warmup')
-              }}
-            >
-              {weightText(w.weight, unit)} × {w.reps}
+      <div className="exercise-body" hidden={folded}>
+        {settingsOpen && saveSetting && <ExerciseSettings exerciseId={exercise.id} onSave={saveSetting} onClose={() => setSettingsOpen(false)} />}
+        {exercise.setupNote && <p className="muted setup-note">Setup: {exercise.setupNote}</p>}
+        <a className="link watch-how" href={techniqueSearchUrl(exercise.name)} target="_blank" rel="noopener noreferrer" aria-label={`Watch how to do ${exercise.name} on YouTube`}>
+          Watch how ↗
+        </a>
+        {exercise.assisted && <p className="muted">The weight here is help. Less help is progress.</p>}
+        {copied && <p className="muted">Copied from {new Date(copied.from + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}: {describeSets(copied.sets, unit, exercise.assisted)}</p>}
+        {superset && (
+          <button className="chip superset-link" aria-label={`Superset ${exercise.name} with the next exercise`} aria-pressed={superset.on} onClick={superset.toggle}>
+            {superset.on ? 'End superset' : 'Superset with next'}
+          </button>
+        )}
+        {askHealed && history && history.length > 0 && <HealedQuestion muscle={exercise.primary} onAnswer={askHealed} />}
+        {history && history[0] && workingSets(history[0].sets).length > 0 && <p className="muted">Last time: {describeSets(workingSets(history[0].sets), unit, exercise.assisted)}</p>}
+        {deload && plan && <p className="suggest">{deloadAdvice(plan.sets, exercise.primary, light(history) ?? undefined)}</p>}
+        {block && !deload && (
+          <p className="muted">
+            {(() => {
+              const rir = targetRir(block.week, block.hardWeeks, exercise.isolation, false, block.older)
+              return rir === 0 ? 'Last hard week: take the final set close to failure.' : `Stop each set about ${rir} rep${rir > 1 ? 's' : ''} short of failure.`
+            })()}
+          </p>
+        )}
+        {outNow && (
+          <p className="suggest rep-out">
+            Last set: do as many good reps as you can. <span className="muted">This checks your reps left.</span>{' '}
+            {tag !== 'failure' && <button className="link" onClick={() => setTag('failure')}>Mark it to failure</button>}
+          </p>
+        )}
+        {outResult && <p className="suggest" role="status">{outResult.why}</p>}
+        {suggestion && (
+          <p className="suggest">
+            Try {weightText(suggestion.weight, unit)}{exercise.assisted ? ' help' : ''} × {suggestion.targetReps}. <span className="muted">{suggestion.why}</span>
+          </p>
+        )}
+        {plateauNote && <p className="muted plateau">{plateauNote}</p>}
+        {warmup && warmup.sets.length > 0 && (
+          <div className="warmups">
+            <p className="muted">Warm-up first. {warmup.why}</p>
+            {warmup.sets.map((w, i) => (
+              <button
+                key={i}
+                className="chip"
+                aria-label={`Warm-up ${i + 1} for ${exercise.name}: ${weightText(w.weight, unit)} × ${w.reps}`}
+                onClick={() => {
+                  setWeight(show(w.weight))
+                  setReps(String(w.reps))
+                  setTag('warmup')
+                }}
+              >
+                {weightText(w.weight, unit)} × {w.reps}
+              </button>
+            ))}
+          </div>
+        )}
+        <ol className="sets">
+          {done.map((s, i) => (
+            <li key={s.id}>
+              <span>
+                Set {i + 1}: {weightText(s.weightKg, unit)}{exercise.assisted ? ' help' : ''} × {s.reps}{s.rir !== null ? ` · ${s.rir} reps left` : ''}
+                {s.tag ? ` · ${SET_TAGS.find((t) => t.tag === s.tag)!.shown}` : ''}
+                {myoText(s) ? ` (${myoText(s)})` : ''}
+                {pending.has(s.id) && <span className="muted"> · Waiting for internet</span>}
+                {s.note && <small className="muted set-note">{s.note}</small>}
+              </span>
+              <button className="link" aria-label={`Remove set ${i + 1} of ${exercise.name}`} onClick={() => void remove(s.id)}>✕</button>
+            </li>
+          ))}
+        </ol>
+        {removed && (
+          <p className="undo-row" role="status">
+            Set removed.{' '}
+            <button className="link" onClick={() => void putBack()}>Undo</button>
+          </p>
+        )}
+        <div className="set-row">
+          <span className="stepper">
+            <button className="step" aria-label={`Less weight for ${exercise.name}`} onClick={() => step(weight, -stepIn(exercise.increment, unit), setWeight)}>−</button>
+            <input aria-label={`${exercise.name} weight (${unit})`} placeholder={unit} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
+            <button className="step" aria-label={`More weight for ${exercise.name}`} onClick={() => step(weight, stepIn(exercise.increment, unit), setWeight)}>+</button>
+          </span>
+          <span className="stepper">
+            <button className="step" aria-label={`Fewer reps for ${exercise.name}`} onClick={() => step(reps, -1, setReps)}>−</button>
+            <input aria-label={`${exercise.name} reps`} placeholder="reps" inputMode="numeric" value={reps} onChange={(e) => setReps(e.target.value)} />
+            <button className="step" aria-label={`More reps for ${exercise.name}`} onClick={() => step(reps, 1, setReps)}>+</button>
+          </span>
+          <input aria-label={`${exercise.name} reps left`} placeholder="Left" inputMode="numeric" value={rir} onChange={(e) => setRir(e.target.value)} />
+          <button className="primary" disabled={busy} onClick={log}>Log set</button>
+        </div>
+        {record && (
+          <p className="record" role="status">
+            🏆 {record.text}
+          </p>
+        )}
+        {exercise.equipment === 'barbell' && <PlateHint weight={weight} unit={unit} />}
+        <div className="set-extras">
+          {SET_TAGS.map((t) => (
+            <button key={t.tag} className="chip" aria-pressed={tag === t.tag} onClick={() => setTag(tag === t.tag ? null : t.tag)}>
+              {t.label}
             </button>
           ))}
+          {note === null ? (
+            <button className="link" onClick={() => setNote('')}>+ Note</button>
+          ) : (
+            <input aria-label={`${exercise.name} set note`} placeholder="Note for this set" maxLength={MAX_SET_NOTE} value={note} onChange={(e) => setNote(e.target.value)} />
+          )}
         </div>
-      )}
-      <ol className="sets">
-        {done.map((s, i) => (
-          <li key={s.id}>
-            <span>
-              Set {i + 1}: {weightText(s.weightKg, unit)}{exercise.assisted ? ' help' : ''} × {s.reps}{s.rir !== null ? ` · ${s.rir} reps left` : ''}
-              {s.tag ? ` · ${SET_TAGS.find((t) => t.tag === s.tag)!.shown}` : ''}
-              {myoText(s) ? ` (${myoText(s)})` : ''}
-              {pending.has(s.id) && <span className="muted"> · Waiting for internet</span>}
-              {s.note && <small className="muted set-note">{s.note}</small>}
-            </span>
-            <button className="link" aria-label={`Remove set ${i + 1} of ${exercise.name}`} onClick={() => void remove(s.id)}>✕</button>
-          </li>
-        ))}
-      </ol>
-      {removed && (
-        <p className="undo-row" role="status">
-          Set removed.{' '}
-          <button className="link" onClick={() => void putBack()}>Undo</button>
-        </p>
-      )}
-      <div className="set-row">
-        <span className="stepper">
-          <button className="step" aria-label={`Less weight for ${exercise.name}`} onClick={() => step(weight, -stepIn(exercise.increment, unit), setWeight)}>−</button>
-          <input aria-label={`${exercise.name} weight (${unit})`} placeholder={unit} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
-          <button className="step" aria-label={`More weight for ${exercise.name}`} onClick={() => step(weight, stepIn(exercise.increment, unit), setWeight)}>+</button>
-        </span>
-        <span className="stepper">
-          <button className="step" aria-label={`Fewer reps for ${exercise.name}`} onClick={() => step(reps, -1, setReps)}>−</button>
-          <input aria-label={`${exercise.name} reps`} placeholder="reps" inputMode="numeric" value={reps} onChange={(e) => setReps(e.target.value)} />
-          <button className="step" aria-label={`More reps for ${exercise.name}`} onClick={() => step(reps, 1, setReps)}>+</button>
-        </span>
-        <input aria-label={`${exercise.name} reps left`} placeholder="Left" inputMode="numeric" value={rir} onChange={(e) => setRir(e.target.value)} />
-        <button className="primary" disabled={busy} onClick={log}>Log set</button>
-      </div>
-      {record && (
-        <p className="record" role="status">
-          🏆 {record.text}
-        </p>
-      )}
-      {exercise.equipment === 'barbell' && <PlateHint weight={weight} unit={unit} />}
-      <div className="set-extras">
-        {SET_TAGS.map((t) => (
-          <button key={t.tag} className="chip" aria-pressed={tag === t.tag} onClick={() => setTag(tag === t.tag ? null : t.tag)}>
-            {t.label}
-          </button>
-        ))}
-        {note === null ? (
-          <button className="link" onClick={() => setNote('')}>+ Note</button>
-        ) : (
-          <input aria-label={`${exercise.name} set note`} placeholder="Note for this set" maxLength={MAX_SET_NOTE} value={note} onChange={(e) => setNote(e.target.value)} />
+        {tag === 'myo' && (
+          <div className="myo">
+            <p className="muted">Myo-reps: one hard start set, then mini-sets of 3 to 5 reps. Rest about 5 deep breaths between them. Put the start set in reps above.</p>
+            <input aria-label={`${exercise.name} mini-set reps`} placeholder="Mini-sets, like 5 4 4" value={mini} onChange={(e) => setMini(e.target.value)} />
+          </div>
         )}
+        {error && <p className="error" role="alert">{error}</p>}
       </div>
-      {tag === 'myo' && (
-        <div className="myo">
-          <p className="muted">Myo-reps: one hard start set, then mini-sets of 3 to 5 reps. Rest about 5 deep breaths between them. Put the start set in reps above.</p>
-          <input aria-label={`${exercise.name} mini-set reps`} placeholder="Mini-sets, like 5 4 4" value={mini} onChange={(e) => setMini(e.target.value)} />
-        </div>
-      )}
-      {error && <p className="error" role="alert">{error}</p>}
     </section>
   )
 }
+
+const doneText = (n: number) => (n === 1 ? '1 set done' : `${n} sets done`)
 
 /** Plates for each side of a 20 kg (or 45 lb) bar, under a barbell exercise (T-044). */
 function PlateHint({ weight, unit }: { weight: string; unit: WeightUnit }) {

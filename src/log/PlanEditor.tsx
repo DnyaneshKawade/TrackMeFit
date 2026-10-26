@@ -5,6 +5,7 @@
 
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import type { Macros } from '../engine/diet'
+import { moveMealItem } from '../engine/mealPlanMove'
 import { MEALS, addFoundItem, copyItem, emptyPlan, planCheck, removeItem, setItemGrams, swapItem, swapOptions, tidyPlan, type MealName, type MealPlan } from '../engine/mealPlan'
 import type { DietTag } from '../food/types'
 import type { CustomFood, NewCustomFood } from '../food/custom'
@@ -14,6 +15,7 @@ import type { AcceptedMealPlan } from '../profile/MealPlanStep'
 import type { SavedMealPlan } from '../profile/mealPlanStore'
 import { PLAN_FOODS_BY_ID, planFoodsFor } from '../profile/planFoods'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
+import { DragHandle } from '../ui/DragHandle'
 import { AddFood } from './AddFood'
 import { PLAN_MEAL } from './planTicks'
 import type { LogEntry, NewLogEntry } from './types'
@@ -137,6 +139,7 @@ export default function PlanEditor({
           foods={foods}
           goal={targets ?? plan.targets}
           onChange={setPlan}
+          onMove={(meal, from, to) => setPlan((p) => p && moveMealItem(p, meal, from, to))}
           onAdd={(meal) => {
             search.prepare()
             setAdding(meal)
@@ -217,12 +220,15 @@ function EditPlan({
   foods,
   goal,
   onChange,
+  onMove,
   onAdd,
 }: {
   plan: MealPlan
   foods: ReturnType<typeof planFoodsFor>
   goal: Macros
   onChange: (p: MealPlan) => void
+  /** Moves a food up or down its meal; works from the newest plan while dragging. */
+  onMove: (meal: MealName, from: number, to: number) => void
   onAdd: (meal: MealName) => void
 }) {
   const [amounts, setAmounts] = useState<Record<string, string>>({})
@@ -237,7 +243,7 @@ function EditPlan({
         return (
           <section key={name} className="plan-meal" aria-label={name}>
             <h3>{name}</h3>
-            <ul className="plan-items">
+            <ul className="plan-items" data-reorder>
               {items.map((i, index) => {
                 const f = PLAN_FOODS_BY_ID.get(i.foodId)
                 const key = `${name}:${index}:${i.foodId}`
@@ -253,8 +259,9 @@ function EditPlan({
                 }
                 const options = f ? swapOptions(f, foods) : []
                 return (
-                  <li key={key}>
-                    <span>
+                  <li key={key} data-reorder-row>
+                    <DragHandle label={`${i.name} in ${name}`} index={index} count={items.length} onMove={(from, to) => onMove(name, from, to)} />
+                    <span className="item-main">
                       <strong>{i.name}</strong>{' '}
                       <input
                         className="grams"
