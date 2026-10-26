@@ -59,7 +59,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
-| T-173 | Change a logged set ([spec](../specs/T-173-change-a-set.md)): "Change" next to ✕ fixes weight, reps or reps left in place; saved before the old set goes, so a failed change loses nothing | `src/training/changeSet.test.tsx` (3) |
+| T-173 | Change a logged set ([spec](../specs/T-173-change-a-set.md)): a ✎ pen next to ✕ fills the usual boxes (tags, mini-sets and note too) to change a set in place; saved before the old set goes, so a failed change loses nothing | `src/training/changeSet.test.tsx` (4) |
 | T-171b | Workout cards start folded ([spec](../specs/T-171-drag-order.md)): only the first exercise with sets to do (or one just added) starts open; the whole name line folds or opens a card | `src/training/dragOrder.test.tsx` (7) |
 | T-171 | Drag to change the order ([spec](../specs/T-171-drag-order.md)): drag exercises in a plan day and in a workout, and foods in a meal; days take turns between two colours; a workout card folds on its name; History in the plan editor | `src/engine/reorder.test.ts` (2), `src/training/dragOrder.test.tsx` (6), `src/log/dragFoods.test.tsx` (2) |
 | T-047 | Diet extras ([spec](../specs/T-047-diet-extras.md)): opt-in more calories on training days (the week adds up the same), "Eat a bit more" or "Stop the diet" when stuck, and a test that a cut never raises calories on its own | `src/engine/daySplit.test.ts` (3), `src/engine/stallOptions.test.ts` (2), `src/targets/dietExtras.test.tsx` (3), `src/db/trainingDays.test.ts` (1) |

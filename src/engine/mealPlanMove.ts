@@ -2,9 +2,16 @@
 // plan engine so only the plan editor loads it. Pure, no I/O.
 
 import type { MealName, MealPlan } from './mealPlan'
-import { moveItem } from './reorder'
 
 /** A food moved up or down its meal; amounts and totals stay the same. */
 export function moveMealItem(plan: MealPlan, meal: MealName, from: number, to: number): MealPlan {
-  return { ...plan, meals: plan.meals.map((m) => (m.name === meal ? { ...m, items: moveItem(m.items, from, to) } : m)) }
+  return {
+    ...plan,
+    meals: plan.meals.map((m) => {
+      if (m.name !== meal || from === to || from < 0 || to < 0 || from >= m.items.length || to >= m.items.length) return m
+      const items = [...m.items]
+      items.splice(to, 0, ...items.splice(from, 1))
+      return { ...m, items }
+    }),
+  }
 }
