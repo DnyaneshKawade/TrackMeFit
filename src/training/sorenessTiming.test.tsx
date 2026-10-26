@@ -62,6 +62,17 @@ describe('soreness timing (T-082g)', () => {
     expect(await store.feedbackSince(TODAY)).toEqual([{ muscle: 'chest', recovery: 'stillSore', pain: false, stillSoreTimes: 1 }])
   })
 
+  it('T-174. shows what the answer does, and still sore means one set less today', async () => {
+    await start()
+    const bench = within(await screen.findByRole('region', { name: 'Bench press (barbell)' }))
+    expect(bench.getByText('3 × 6–10')).toBeTruthy()
+    fireEvent.click(within(await screen.findByRole('group', { name: HEAL })).getByRole('button', { name: 'Still sore' }))
+    expect(bench.getByRole('status').textContent).toBe('✓ Saved: still sore. So one set less today, and next week’s sets won’t go up.')
+    expect(bench.getByText('2 × 6–10')).toBeTruthy() // one set less today
+    expect(within(screen.getByRole('region', { name: 'Incline dumbbell press' })).getByText(/^3 × 8–12/)).toBeTruthy() // only the first exercise
+    expect(within(screen.getByRole('region', { name: 'Incline dumbbell press' })).queryByText(/Saved:/)).toBeNull()
+  })
+
   it('8. the after-workout sheet asks effort and an optional pump, and both answers merge', async () => {
     const store = await start()
     fireEvent.click(within(await screen.findByRole('group', { name: HEAL })).getByRole('button', { name: 'Healed a while ago' }))

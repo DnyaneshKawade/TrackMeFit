@@ -5,6 +5,7 @@ import { useWeightUnit } from '../settings/units'
 import { myoText, newRecord, type StrengthSession } from '../engine/strength'
 import { assistedNewRecord } from '../engine/assisted'
 import { PLATEAU_SESSIONS, plateauCheck } from '../engine/plateau'
+import { suggestNext } from './suggestNext'
 import { LANDMARKS, lightWeek, targetRir, type LightLoad, type Muscle, type Recovery } from '../engine/training'
 import { warmupSets } from '../engine/warmup'
 import { exerciseById, MUSCLE_NAMES, similarExercise, techniqueSearchUrl, type Exercise, type ExerciseSetting } from './exercises'
@@ -35,7 +36,6 @@ import {
   parseMiniReps,
   MAX_WORKOUT_NOTE,
   SET_TAGS,
-  suggestNext,
   workingSets,
   type PastSession,
   type PlanExercise,
@@ -246,11 +246,23 @@ export function SessionView({
   // Cardio has its own cards after the strength exercises and is never in a superset.
   const strength = all.filter((id) => !cardioById.has(id))
   const ids = inOrder(strength, order)
+  // Each muscle's first exercise today, where its soreness is asked (T-082g).
+  const firstOf = new Map<Muscle, string>()
+  for (const id of ids) {
+    const m = exerciseById.get(id)?.primary
+    if (m && !firstOf.has(m)) firstOf.set(m, id)
+  }
+  // Still sore: one set less on that first exercise today (T-174).
+  const planFor = (id: string) => {
+    const p = planned.find((x) => x.exerciseId === id)
+    const m = exerciseById.get(id)?.primary
+    return p && m && firstOf.get(m) === id && healed.get(m) === 'stillSore' && p.sets > 1 ? { ...p, sets: p.sets - 1 } : p
+  }
   // The first exercise with planned sets still to do starts open.
   const firstOpen =
     ids.find((id) => {
       const done = session.sets.filter((s) => s.exerciseId === id).length
-      return done < (planned.find((p) => p.exerciseId === id)?.sets ?? 1)
+      return done < (planFor(id)?.sets ?? 1)
     }) ?? ids[0]
   // A moved exercise leaves its supersets, so no pair changes by surprise.
   // The ref keeps each step of one drag working from the step before.
@@ -332,7 +344,7 @@ export function SessionView({
                 store={store}
                 session={session}
                 exercise={exercise}
-                plan={planned.find((p) => p.exerciseId === exercise.id)}
+                plan={planFor(exercise.id)}
                 block={block}
                 lightLoad={lightLoad}
                 warm={ids.slice(0, ids.indexOf(exercise.id)).some((id) => exerciseById.get(id)?.primary === exercise.primary)}
@@ -340,11 +352,12 @@ export function SessionView({
                 weekly={weekly?.[exercise.primary]}
                 askHealed={
                   // At the muscle's first exercise, before any of its sets (T-082g).
-                  !past && !healed.has(exercise.primary) && ids.find((id) => exerciseById.get(id)?.primary === exercise.primary) === exercise.id &&
+                  !past && !healed.has(exercise.primary) && firstOf.get(exercise.primary) === exercise.id &&
                   !session.sets.some((x) => exerciseById.get(x.exerciseId)?.primary === exercise.primary)
                     ? (r) => void answerHealed(exercise.primary, r)
                     : undefined
                 }
+                healed={firstOf.get(exercise.primary) === exercise.id ? healed.get(exercise.primary) : undefined}
                 others={ids}
                 current={now === exercise.id}
                 startOpen={exercise.id === firstOpen || extra.includes(exercise.id)}
@@ -423,6 +436,14 @@ export function SessionView({
   )
 }
 
+/** What a soreness answer does, shown once it is saved (T-174). */
+const HEALED_SAVED: Record<Recovery, string> = {
+  never: 'Saved: never got sore. If you get stronger today, next week can add sets.',
+  healedEarly: 'Saved: healed a while ago. If you get stronger today, next week can add sets.',
+  onTime: 'Saved: healed just in time. That is the right amount of work.',
+  stillSore: 'Saved: still sore. So one set less today, and next week’s sets won’t go up.',
+}
+
 const HEALED: [Recovery, string][] = [
   ['never', 'Never got sore'],
   ['healedEarly', 'Healed a while ago'],
@@ -468,6 +489,7 @@ function ExerciseLog({
   firstIsolation,
   weekly,
   askHealed,
+  healed,
   others,
   current,
   superset,
@@ -495,6 +517,8 @@ function ExerciseLog({
   weekly?: number
   /** Asks how the muscle healed since last time; absent when not to ask (T-082g). */
   askHealed?: (r: Recovery) => void
+  /** The soreness answer given today, shown as a saved note (T-174). */
+  healed?: Recovery
   others: string[]
   /** The exercise to do now in a superset. */
   current?: boolean
@@ -834,6 +858,7 @@ function ExerciseLog({
           </button>
         )}
         {askHealed && history && history.length > 0 && <HealedQuestion muscle={exercise.primary} onAnswer={askHealed} />}
+        {healed && <p className="muted healed-saved" role="status">✓ {HEALED_SAVED[healed]}</p>}
         {history && history[0] && workingSets(history[0].sets).length > 0 && <p className="muted">Last time: {describeSets(workingSets(history[0].sets), unit, exercise.assisted)}</p>}
         {deload && plan && <p className="suggest">{deloadAdvice(plan.sets, exercise.primary, light(history) ?? undefined)}</p>}
         {block && !deload && (

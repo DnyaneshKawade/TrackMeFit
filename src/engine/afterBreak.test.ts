@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { afterBreak, breakLoad } from './training'
-import { daysBetween, suggestNext, type PastSession } from '../training/types'
+import { daysBetween, type PastSession } from '../training/types'
+import { suggestNext } from '../training/suggestNext'
 import { exerciseById } from '../training/exercises'
 
 // Back after a break (spec T-082f).
