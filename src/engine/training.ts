@@ -72,12 +72,8 @@ export type Effort = 'easy' | 'right' | 'hard'
 /** The pump at the end of the workout; optional (T-082g). */
 export type Pump = 'low' | 'some' | 'great'
 
-/** Answers saved before T-082g: "fresh", "a bit sore", "very sore". */
-const OLD_RECOVERY: Record<string, Recovery> = { fresh: 'healedEarly', bitSore: 'onTime', verySore: 'stillSore' }
-const RECOVERIES = new Set<string>(['never', 'healedEarly', 'onTime', 'stillSore'])
-/** A saved answer, old or new, as today's soreness timing; null when there is none. */
-export const toRecovery = (v: string | null | undefined): Recovery | null =>
-  v ? (RECOVERIES.has(v) ? (v as Recovery) : (OLD_RECOVERY[v] ?? null)) : null
+// Kept in its own file so the main download does not carry this engine.
+export { toRecovery } from './recovery'
 
 export interface MuscleFeedback {
   /** Calculated from logs: reps or load at the same effort versus last time. */

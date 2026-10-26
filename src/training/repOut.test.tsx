@@ -5,7 +5,8 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { Workouts } from './Workouts'
 import { memoryWorkoutStore } from './memoryStore'
 import { exerciseById } from './exercises'
-import { suggestNext, type Plan, type Session } from './types'
+import { suggestNext } from './suggestNext'
+import type { Plan, Session } from './types'
 
 afterEach(cleanup)
 

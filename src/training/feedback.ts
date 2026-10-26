@@ -1,7 +1,8 @@
 // Saved answers about each muscle, joined into the latest per muscle (T-082g).
 // Kept apart from the review so the stores load without the exercise list.
 
-import { toRecovery, type Effort, type Muscle, type Pump, type Recovery } from '../engine/training'
+import { toRecovery } from '../engine/recovery'
+import type { Effort, Muscle, Pump, Recovery } from '../engine/training'
 
 /** Answers for one muscle. After a workout: effort, pain and pump. At the
  * muscle's first set next time: how it healed (T-082g). */

@@ -50,7 +50,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c4 | Safety alerts: coach-set targets under 1,200 kcal, loss faster than 1% a week for 3 weeks, sign-ups under 18; contact or pause a coach | Alert rules tests, shared with the coach attention list |
 | T-042c5 | Complaints queue with the 90-day clock; feature switches (new sign-ups, food submissions, maintenance) and banners | A switched-off feature hides; a complaint past its date shows first |
 | T-045b | Export food, workouts and body data as CSV and JSON, and bring in body data from other apps | Round-trip export and import tests |
-| T-172 | Make room in the main download: it is at its 140 KB limit (9 bytes left on 26 Oct). Load the Supabase sign-in, storage and live parts only when needed | `npm run size` passes with 10 KB to spare |
+| T-172 | Make room in the main download: it was at its 140 KB limit (T-174 freed 3 KB by moving the training engine out). Load the Supabase sign-in, storage and live parts only when needed | `npm run size` passes with 10 KB to spare |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
 | T-054 | End-to-end tests in a real browser (Playwright) against the preview link: sign in, log food, log a set | E2E suite in CI |
 | T-041c | Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
@@ -59,6 +59,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-174 | Show what a soreness answer does ([spec](../specs/T-174-soreness-saved.md)): after "How did it heal?" a ✓ note says what was saved and what it means; "Still sore" adds a tip to stop one set early if sets feel weak | `src/training/sorenessTiming.test.tsx` (4) |
 | T-173 | Change a logged set ([spec](../specs/T-173-change-a-set.md)): a ✎ pen next to ✕ fills the usual boxes (tags, mini-sets and note too) to change a set in place; saved before the old set goes, so a failed change loses nothing | `src/training/changeSet.test.tsx` (4) |
 | T-171b | Workout cards start folded ([spec](../specs/T-171-drag-order.md)): only the first exercise with sets to do (or one just added) starts open; the whole name line folds or opens a card | `src/training/dragOrder.test.tsx` (7) |
 | T-171 | Drag to change the order ([spec](../specs/T-171-drag-order.md)): drag exercises in a plan day and in a workout, and foods in a meal; days take turns between two colours; a workout card folds on its name; History in the plan editor | `src/engine/reorder.test.ts` (2), `src/training/dragOrder.test.tsx` (6), `src/log/dragFoods.test.tsx` (2) |

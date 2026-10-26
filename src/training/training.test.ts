@@ -4,7 +4,8 @@ import { EXERCISES, allExercises, checkNewExercise, customExercise, exerciseById
 import { customFromRow, memoryExerciseStore } from './exerciseStore'
 import { memoryWorkoutStore } from './memoryStore'
 import { planFromRow, summaryFromRow } from './supabaseStore'
-import { checkPlan, checkSet, describeSets, nextDayIndex, suggestNext, workingSets, type Plan, type SetLog } from './types'
+import { checkPlan, checkSet, describeSets, nextDayIndex, workingSets, type Plan, type SetLog } from './types'
+import { suggestNext } from './suggestNext'
 
 const set = (setIndex: number, weightKg: number, reps: number): SetLog => ({ id: String(setIndex), exerciseId: 'bench-press', setIndex, weightKg, reps, rir: null })
 const bench = exerciseById.get('bench-press')!

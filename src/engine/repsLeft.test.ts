@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { nextLoad, type LoadInput } from './training'
-import { suggestNext } from '../training/types'
+import { suggestNext } from '../training/suggestNext'
 import { exerciseById } from '../training/exercises'
 
 // Weight steps that use the reps left (spec T-082b).

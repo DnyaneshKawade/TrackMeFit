@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-26: T-174 show what a soreness answer does
+- After a "How did it heal?" answer, a ✓ note now shows in its place.
+- It says what was saved and what it means for next week's sets.
+- "Still sore" adds a tip to stop one set early if sets feel weak. Today's sets stay as planned.
+- The main download was 8 bytes over its limit. The training engine moved out of it, which freed 3 KB.
+- Before, the question just went away, so it looked like nothing happened.
+- Tests: `src/training/sorenessTiming.test.tsx` (4).
+
 ## 2026-10-26: T-173 change a logged set
 - Each logged set has a ✎ pen next to ✕.
 - It fills the usual boxes, tags included, with a note that the set is being changed. Save change puts it back in place.
