@@ -537,6 +537,8 @@ function ExerciseLog({
   useEffect(() => {
     if (current) setFolded(false)
   }, [current])
+  // The logged set being changed, if any (T-173).
+  const [editing, setEditing] = useState<string | null>(null)
   // The last set removed, so it can be put back (T-123).
   const [removed, setRemoved] = useState<SetLog | null>(null)
   /** Earlier days with this exercise, for "New record" (T-044b); null until loaded or offline. */
@@ -707,6 +709,22 @@ function ExerciseLog({
     set(String(Math.max(0, Math.round((n + by) * 100) / 100)))
   }
 
+  // A changed set is saved as a new one in the same place, then the old one goes.
+  // Saving first means a failed change never loses the set (T-173).
+  const change = async (old: SetLog, patch: Pick<SetLog, 'weightKg' | 'reps' | 'rir'>) => {
+    const { id, ...rest } = old
+    const saved = await store.addSet(session.id, { ...rest, ...patch })
+    try {
+      await store.removeSet(id)
+    } catch (e) {
+      await store.removeSet(saved.id).catch(() => {})
+      throw e
+    }
+    onChange({ ...session, sets: session.sets.map((s) => (s.id === id ? saved : s)) })
+    if (record?.setId === id) setRecord(null)
+    setEditing(null)
+  }
+
   const remove = async (id: string) => {
     try {
       await store.removeSet(id)
@@ -818,7 +836,18 @@ function ExerciseLog({
           </div>
         )}
         <ol className="sets">
-          {done.map((s, i) => (
+          {done.map((s, i) =>
+            editing === s.id ? (
+              <li key={s.id} className="set-edit">
+                <EditSet
+                  set={s}
+                  label={`set ${i + 1} of ${exercise.name}`}
+                  unit={unit}
+                  onSave={(patch) => change(s, patch)}
+                  onCancel={() => setEditing(null)}
+                />
+              </li>
+            ) : (
             <li key={s.id}>
               <span>
                 Set {i + 1}: {weightText(s.weightKg, unit)}{exercise.assisted ? ' help' : ''} × {s.reps}{s.rir !== null ? ` · ${s.rir} reps left` : ''}
@@ -827,9 +856,15 @@ function ExerciseLog({
                 {pending.has(s.id) && <span className="muted"> · Waiting for internet</span>}
                 {s.note && <small className="muted set-note">{s.note}</small>}
               </span>
-              <button className="link" aria-label={`Remove set ${i + 1} of ${exercise.name}`} onClick={() => void remove(s.id)}>✕</button>
+              <span className="set-actions">
+                <button className="link" aria-label={`Change set ${i + 1} of ${exercise.name}`} onClick={() => setEditing(s.id)}>
+                  Change
+                </button>
+                <button className="link" aria-label={`Remove set ${i + 1} of ${exercise.name}`} onClick={() => void remove(s.id)}>✕</button>
+              </span>
             </li>
-          ))}
+            ),
+          )}
         </ol>
         {removed && (
           <p className="undo-row" role="status">
@@ -878,6 +913,72 @@ function ExerciseLog({
         {error && <p className="error" role="alert">{error}</p>}
       </div>
     </section>
+  )
+}
+
+/** Weight, reps and reps left of a logged set, changed in place (T-173). Myo-reps
+ * keep their reps, since those are the start set and mini-sets together. */
+function EditSet({
+  set,
+  label,
+  unit,
+  onSave,
+  onCancel,
+}: {
+  set: SetLog
+  label: string
+  unit: WeightUnit
+  onSave: (patch: Pick<SetLog, 'weightKg' | 'reps' | 'rir'>) => Promise<void>
+  onCancel: () => void
+}) {
+  const [weight, setWeight] = useState(String(shownWeight(set.weightKg, unit)))
+  const [reps, setReps] = useState(String(set.reps))
+  const [rir, setRir] = useState(set.rir === null ? '' : String(set.rir))
+  const [error, setError] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  const myo = !!set.miniReps?.length
+  const save = async () => {
+    const w = toKg(Number(weight.replace(',', '.')), unit)
+    const r = Number(reps)
+    const x = rir.trim() === '' ? null : Number(rir)
+    const problem = weight.trim() === '' || reps.trim() === '' ? 'Enter weight and reps.' : checkSet(w, r, x)
+    setError(problem)
+    if (problem) return
+    setBusy(true)
+    try {
+      await onSave({ weightKg: w, reps: r, rir: x })
+    } catch {
+      setError('Couldn’t change the set. Check your connection and try again.')
+      setBusy(false)
+    }
+  }
+  return (
+    <form
+      className="edit-set"
+      aria-label={`Change ${label}`}
+      onSubmit={(e) => {
+        e.preventDefault()
+        void save()
+      }}
+    >
+      <label>
+        <span className="muted">Weight ({unit})</span>
+        <input aria-label={`Weight for ${label}`} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
+      </label>
+      {!myo && (
+        <label>
+          <span className="muted">Reps</span>
+          <input aria-label={`Reps for ${label}`} inputMode="numeric" value={reps} onChange={(e) => setReps(e.target.value)} />
+        </label>
+      )}
+      <label>
+        <span className="muted">Left</span>
+        <input aria-label={`Reps left for ${label}`} inputMode="numeric" value={rir} onChange={(e) => setRir(e.target.value)} />
+      </label>
+      <button className="primary" disabled={busy}>Save</button>
+      <button type="button" className="link" onClick={onCancel}>Cancel</button>
+      {error && <p className="error" role="alert">{error}</p>}
+    </form>
   )
 }
 

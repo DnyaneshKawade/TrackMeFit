@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-26: T-173 change a logged set
+- Each logged set has "Change" next to ✕.
+- Fix the weight, reps or reps left, then Save.
+- The new set is saved before the old one goes, so a failed change loses nothing.
+- Myo-reps keep their reps; weight and reps left can change.
+- Tests: `src/training/changeSet.test.tsx` (3).
+
 ## 2026-10-26: T-171b workout cards start folded
 - Workout cards now start folded to one line.
 - The first exercise with sets still to do starts open.
