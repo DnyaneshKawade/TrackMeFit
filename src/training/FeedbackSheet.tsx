@@ -25,6 +25,15 @@ export function FeedbackSheet({
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [hurt, setHurt] = useState<Set<string>>(new Set())
+  // Optional (T-046b): an exercise not felt in its muscle gets a swap to try.
+  const [notFelt, setNotFelt] = useState<Set<string>>(new Set())
+  const flip = (id: string, on: boolean) =>
+    setNotFelt((h) => {
+      const next = new Set(h)
+      if (on) next.add(id)
+      else next.delete(id)
+      return next
+    })
   const set = (m: Muscle, patch: Partial<Feedback>) => setAnswers((a) => ({ ...a, [m]: { ...a[m], ...patch } }))
   const toggle = (id: string, on: boolean) =>
     setHurt((h) => {
@@ -39,7 +48,8 @@ export function FeedbackSheet({
     const done = muscles
       .map((m) => {
         const ids = doneFor(m).filter((id) => hurt.has(id))
-        return { muscle: m, ...answers[m], pain: ids.length > 0, ...(ids.length ? { hurt: ids } : {}) }
+        const missed = doneFor(m).filter((id) => notFelt.has(id) && !hurt.has(id))
+        return { muscle: m, ...answers[m], pain: ids.length > 0, ...(ids.length ? { hurt: ids } : {}), ...(missed.length ? { notFelt: missed } : {}) }
       })
       .filter((f): f is Feedback => !!f.effort)
     setBusy(true)
@@ -77,10 +87,16 @@ export function FeedbackSheet({
               ))}
             </div>
             {doneFor(m).map((id) => (
-              <label key={id} className="pain">
-                <input type="checkbox" checked={hurt.has(id)} onChange={(e) => toggle(id, e.target.checked)} /> Something hurt in{' '}
-                {exerciseById.get(id)?.name.toLowerCase()}
-              </label>
+              <div key={id}>
+                <label className="pain">
+                  <input type="checkbox" checked={hurt.has(id)} onChange={(e) => toggle(id, e.target.checked)} /> Something hurt in{' '}
+                  {exerciseById.get(id)?.name.toLowerCase()}
+                </label>
+                <label className="pain">
+                  <input type="checkbox" checked={notFelt.has(id)} onChange={(e) => flip(id, e.target.checked)} /> Didn’t feel{' '}
+                  {exerciseById.get(id)?.name.toLowerCase()} in my {name.toLowerCase()}
+                </label>
+              </div>
             ))}
           </fieldset>
         )
