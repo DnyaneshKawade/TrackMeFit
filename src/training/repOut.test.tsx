@@ -64,7 +64,7 @@ describe('reps left check (T-082k)', () => {
     expect(screen.queryAllByText(/Last set: do as many/)).toHaveLength(1) // not on the bench press
     await logSet(card, 17)
     expect(await card.findByText('You had more left than you thought. Try a little closer to failure.')).toBeTruthy()
-    expect(card.getAllByRole('listitem').map((li) => li.textContent)).toContain('Set 2: 10 kg × 17 · 0 reps left · to failure✕')
+    expect(card.getAllByRole('listitem').map((li) => li.textContent)).toContain('Set 2: 10 kg × 17 · 0 reps left · to failureChange✕')
   })
 
   it('4. not again once done in this block', async () => {
