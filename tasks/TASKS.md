@@ -59,7 +59,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
-| T-174 | Show what a soreness answer does ([spec](../specs/T-174-soreness-saved.md)): after "How did it heal?" a ✓ note says what was saved and what it means; "Still sore" also takes one set off that muscle's first exercise today | `src/training/sorenessTiming.test.tsx` (4) |
+| T-174 | Show what a soreness answer does ([spec](../specs/T-174-soreness-saved.md)): after "How did it heal?" a ✓ note says what was saved and what it means; "Still sore" adds a tip to stop one set early if sets feel weak | `src/training/sorenessTiming.test.tsx` (4) |
 | T-173 | Change a logged set ([spec](../specs/T-173-change-a-set.md)): a ✎ pen next to ✕ fills the usual boxes (tags, mini-sets and note too) to change a set in place; saved before the old set goes, so a failed change loses nothing | `src/training/changeSet.test.tsx` (4) |
 | T-171b | Workout cards start folded ([spec](../specs/T-171-drag-order.md)): only the first exercise with sets to do (or one just added) starts open; the whole name line folds or opens a card | `src/training/dragOrder.test.tsx` (7) |
 | T-171 | Drag to change the order ([spec](../specs/T-171-drag-order.md)): drag exercises in a plan day and in a workout, and foods in a meal; days take turns between two colours; a workout card folds on its name; History in the plan editor | `src/engine/reorder.test.ts` (2), `src/training/dragOrder.test.tsx` (6), `src/log/dragFoods.test.tsx` (2) |

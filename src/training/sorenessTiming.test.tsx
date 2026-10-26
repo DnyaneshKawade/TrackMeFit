@@ -62,14 +62,13 @@ describe('soreness timing (T-082g)', () => {
     expect(await store.feedbackSince(TODAY)).toEqual([{ muscle: 'chest', recovery: 'stillSore', pain: false, stillSoreTimes: 1 }])
   })
 
-  it('T-174. shows what the answer does, and still sore means one set less today', async () => {
+  it('T-174. shows what the answer does, and still sore gives a tip but keeps today’s sets', async () => {
     await start()
     const bench = within(await screen.findByRole('region', { name: 'Bench press (barbell)' }))
     expect(bench.getByText('3 × 6–10')).toBeTruthy()
     fireEvent.click(within(await screen.findByRole('group', { name: HEAL })).getByRole('button', { name: 'Still sore' }))
-    expect(bench.getByRole('status').textContent).toBe('✓ Saved: still sore. So one set less today, and next week’s sets won’t go up.')
-    expect(bench.getByText('2 × 6–10')).toBeTruthy() // one set less today
-    expect(within(screen.getByRole('region', { name: 'Incline dumbbell press' })).getByText(/^3 × 8–12/)).toBeTruthy() // only the first exercise
+    expect(bench.getByRole('status').textContent).toBe('✓ Saved: still sore. Warm up well. If your sets feel weak, stop one set early. Next week’s sets won’t go up.')
+    expect(bench.getByText('3 × 6–10')).toBeTruthy() // today's sets stay
     expect(within(screen.getByRole('region', { name: 'Incline dumbbell press' })).queryByText(/Saved:/)).toBeNull()
   })
 

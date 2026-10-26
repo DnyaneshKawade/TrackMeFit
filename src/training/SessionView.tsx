@@ -252,17 +252,11 @@ export function SessionView({
     const m = exerciseById.get(id)?.primary
     if (m && !firstOf.has(m)) firstOf.set(m, id)
   }
-  // Still sore: one set less on that first exercise today (T-174).
-  const planFor = (id: string) => {
-    const p = planned.find((x) => x.exerciseId === id)
-    const m = exerciseById.get(id)?.primary
-    return p && m && firstOf.get(m) === id && healed.get(m) === 'stillSore' && p.sets > 1 ? { ...p, sets: p.sets - 1 } : p
-  }
   // The first exercise with planned sets still to do starts open.
   const firstOpen =
     ids.find((id) => {
       const done = session.sets.filter((s) => s.exerciseId === id).length
-      return done < (planFor(id)?.sets ?? 1)
+      return done < (planned.find((p) => p.exerciseId === id)?.sets ?? 1)
     }) ?? ids[0]
   // A moved exercise leaves its supersets, so no pair changes by surprise.
   // The ref keeps each step of one drag working from the step before.
@@ -344,7 +338,7 @@ export function SessionView({
                 store={store}
                 session={session}
                 exercise={exercise}
-                plan={planFor(exercise.id)}
+                plan={planned.find((p) => p.exerciseId === exercise.id)}
                 block={block}
                 lightLoad={lightLoad}
                 warm={ids.slice(0, ids.indexOf(exercise.id)).some((id) => exerciseById.get(id)?.primary === exercise.primary)}
@@ -441,7 +435,7 @@ const HEALED_SAVED: Record<Recovery, string> = {
   never: 'Saved: never got sore. If you get stronger today, next week can add sets.',
   healedEarly: 'Saved: healed a while ago. If you get stronger today, next week can add sets.',
   onTime: 'Saved: healed just in time. That is the right amount of work.',
-  stillSore: 'Saved: still sore. So one set less today, and next week’s sets won’t go up.',
+  stillSore: 'Saved: still sore. Warm up well. If your sets feel weak, stop one set early. Next week’s sets won’t go up.',
 }
 
 const HEALED: [Recovery, string][] = [
