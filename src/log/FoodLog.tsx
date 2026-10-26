@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
-import { remaining, type DietTarget, type TargetStore, type TargetValues } from '../targets/types'
+import { remaining, type DietTarget, type MacroKey, type TargetStore, type TargetValues } from '../targets/types'
 import { localDate, MEALS, repeatEntry, shiftDate, totals, type LogEntry, type LogStore, type Meal, type NewLogEntry } from './types'
 import { noAutoMealPlan, type DietPref, type GoalChoice } from '../profile/types'
 import { mealChips, owner } from '../profile/chips'
@@ -16,7 +16,8 @@ import { kindWeek, mealNow, weekStart, type KindWeek } from './week'
 import { readWeekCount } from '../settings/weekCount'
 import { goalWeight, type GoalWeight } from '../engine/goalWeight'
 import { todayChecks, tomorrowPeek, type TodayChecks, type WorkoutToday } from '../engine/today'
-import type { WeighIn } from '../engine/diet'
+import type { Sex, WeighIn } from '../engine/diet'
+import { splitDay } from '../engine/daySplit'
 import { winToShow, type Win } from '../engine/wins'
 import type { PeriodCard } from '../engine/weekCard'
 import { firstSteps, type FirstStepsDone } from '../engine/firstSteps'
@@ -41,6 +42,8 @@ export interface DietAnswers {
   medical?: Record<string, boolean>
   /** For the chips on the meal plan (T-159). */
   goal?: GoalChoice | null
+  /** For the lowest safe calories on rest days (T-047). */
+  sex?: Sex | null
 }
 
 // "Make today a veg day" and "I’m eating non-veg today" are a per-device
@@ -124,6 +127,8 @@ export interface StepOffer {
   checks?: string[]
   /** An optional 2-week break at the burn level. */
   breakValues?: TargetValues
+  /** Stuck: eat a little more, or stop the diet (T-047). */
+  stallChoices?: { kind: 'ease' | 'end'; values: TargetValues; reason: string }[]
 }
 
 /** How far back "Copy from" looks for the last day with food. */
@@ -461,16 +466,28 @@ export function FoodLog({
       ),
     })
   const [bellOpen, setBellOpen] = useState(false)
+  // More on training days, less on rest days, when the person turned it on (T-047).
+  const byCoach = !!userId && !!target && target.setBy !== userId
+  const split = target?.trainingDays?.length ? splitDay(target, date, target.trainingDays, diet?.sex ?? 'female', byCoach) : null
+  const dayTarget = split && split.kind !== 'same' ? { ...target!, ...split.values } : null
 
+  // A new target keeps the person's training days (T-047).
+  const keepDays = (v: TargetValues): TargetValues => (target?.trainingDays?.length ? { ...v, trainingDays: target.trainingDays } : v)
   const takeStep = async () => {
     if (!offer) return
-    const saved = await targets!.save(offer.values, today, 'suggested')
+    const saved = await targets!.save(keepDays(offer.values), today, 'suggested')
     setOffer(null)
     setTarget(saved)
   }
   const takeBreak = async () => {
     if (!offer?.breakValues) return
-    const saved = await targets!.save(offer.breakValues, today, 'suggested')
+    const saved = await targets!.save(keepDays(offer.breakValues), today, 'suggested')
+    setOffer(null)
+    setTarget(saved)
+  }
+  // Their own choice, so the weekly steps stop (T-047).
+  const takeChoice = async (v: TargetValues) => {
+    const saved = await targets!.save(keepDays(v), today, 'manual')
     setOffer(null)
     setTarget(saved)
   }
@@ -802,7 +819,8 @@ export function FoodLog({
         <div><dt>Fat</dt><dd>{day.fatG} g</dd></div>
       </dl>
 
-      {targets && target && <LeftToday target={target} eaten={day} checks={checks} byCoach={!!userId && target.setBy !== userId} onEdit={() => setEditingTargets(true)} />}
+      {targets && target && <LeftToday target={dayTarget ?? target} eaten={day} checks={checks} byCoach={byCoach} onEdit={() => setEditingTargets(true)} />}
+      {split && split.kind !== 'same' && <p className="muted day-split">{split.reason}</p>}
       {checks && <TodayList checks={checks} week={week?.days.some((d) => d.mark === 'done') ? week : null} />}
       {peek && <p className="peek muted">{peek}</p>}
       {!bellOpen && messages[0]?.node}
@@ -815,6 +833,19 @@ export function FoodLog({
               <li key={c}>{c}</li>
             ))}
           </ul>
+          {offer.stallChoices?.length ? (
+            <>
+              <p>Or pick another way:</p>
+              <ul>
+                {offer.stallChoices.map((c) => (
+                  <li key={c.kind}>
+                    {c.reason}{' '}
+                    <button className="link" onClick={() => void takeChoice(c.values)}>{c.kind === 'ease' ? 'Eat a bit more' : 'Stop the diet'}</button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
           {offer.breakValues ? (
             <>
               <button className="link" onClick={() => void takeBreak()}>Take a 2-week break</button>{' '}
@@ -1002,9 +1033,9 @@ function LeftToday({
 }) {
   const left = remaining(target, eaten)
   // What is eaten, then how far it is from the target (T-133).
-  const gap = (key: keyof TargetValues, unit: string) =>
+  const gap = (key: MacroKey, unit: string) =>
     `${num(Math.abs(left[key]))}${unit} ${left[key] >= 0 ? 'left' : 'over'} of ${num(target[key])}${unit}`
-  const bars: [string, keyof TargetValues][] = [
+  const bars: [string, MacroKey][] = [
     ['Protein', 'proteinG'],
     ['Carbs', 'carbG'],
     ['Fat', 'fatG'],

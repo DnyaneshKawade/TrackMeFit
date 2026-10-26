@@ -1,13 +1,15 @@
 import { useState } from 'react'
-import { carbsFromRest, checkTarget, macroMismatch, type TargetValues } from './types'
+import { carbsFromRest, checkTarget, macroMismatch, type MacroKey, type TargetValues } from './types'
 
-type Field = keyof TargetValues
+type Field = MacroKey
 const FIELDS: { key: Field; label: string; unit: string }[] = [
   { key: 'kcal', label: 'Calories', unit: '' },
   { key: 'proteinG', label: 'Protein', unit: 'g' },
   { key: 'carbG', label: 'Carbs', unit: 'g' },
   { key: 'fatG', label: 'Fat', unit: 'g' },
 ]
+
+const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 const toNum = (s: string) => (s.trim() === '' ? undefined : Number(s))
 
@@ -26,6 +28,16 @@ export function TargetsForm({
     carbG: initial ? String(initial.carbG) : '',
     fatG: initial ? String(initial.fatG) : '',
   }))
+  // Opt-in (T-047): more on training days, less on rest days.
+  const [days, setDays] = useState<Set<number>>(() => new Set(initial?.trainingDays ?? []))
+  const [split, setSplit] = useState(() => !!initial?.trainingDays?.length)
+  const flipDay = (d: number) =>
+    setDays((now) => {
+      const next = new Set(now)
+      if (next.has(d)) next.delete(d)
+      else next.add(d)
+      return next
+    })
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -43,7 +55,8 @@ export function TargetsForm({
     setBusy(true)
     setFormError(null)
     try {
-      await onSave(values as TargetValues)
+      const trainingDays = split ? [...days].sort() : []
+      await onSave({ ...(values as TargetValues), ...(trainingDays.length ? { trainingDays } : {}) })
     } catch {
       setFormError('Couldn’t save. Check your connection and try again.')
       setBusy(false)
@@ -81,6 +94,19 @@ export function TargetsForm({
         Fill carbs from the calories left
       </button>
       {note && <p className="muted" role="note">{note}</p>}
+      <label className="pain">
+        <input type="checkbox" checked={split} onChange={(e) => setSplit(e.target.checked)} /> Eat more on training days
+      </label>
+      {split && (
+        <>
+          <div className="choice" role="group" aria-label="Training days">
+            {WEEKDAYS.map((d, i) => (
+              <button key={d} type="button" aria-pressed={days.has(i)} onClick={() => flipDay(i)}>{d}</button>
+            ))}
+          </div>
+          <p className="muted">Training days get 10% more calories, from carbs. Rest days get a bit less. Your week adds up the same.</p>
+        </>
+      )}
       {formError && <p className="error" role="alert">{formError}</p>}
       <button className="primary" type="submit" disabled={busy}>Save targets</button>
     </form>

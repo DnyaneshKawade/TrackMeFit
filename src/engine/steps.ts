@@ -129,6 +129,30 @@ export interface StepCheck {
   checks?: string[]
   /** Stuck after weeks of cutting: an optional break at the burn level. */
   breakKcal?: number
+  /** Stuck: other ways forward the person can pick (T-047). */
+  options?: StallOption[]
+}
+
+/** Ways forward when weight stops moving at the lowest safe level (T-047).
+ * Ease: eat a little more and lose slower. End: stop the diet at the burn. */
+export interface StallOption {
+  kind: 'ease' | 'end'
+  kcal: number
+  reason: string
+}
+
+/** How much more "ease the goal" eats, like one step back up. */
+export const EASE_KCAL = 150
+
+/** The ease and end choices; none when calories are already at the burn. */
+export function stallOptions(currentKcal: number, burn: number): StallOption[] {
+  const top = round10(burn)
+  if (top <= currentKcal) return []
+  const ease = Math.min(top, currentKcal + EASE_KCAL)
+  const out: StallOption[] = []
+  if (ease < top) out.push({ kind: 'ease', kcal: ease, reason: `Eat ${fmt(ease)} calories a day. You lose slower, but it is easier.` })
+  out.push({ kind: 'end', kcal: top, reason: `Stop the diet. Eat ${fmt(top)} calories a day to keep your new weight.` })
+  return out
 }
 
 /** A diet break lasts this long (Byrne 2018, Peos 2021: 1-2 weeks). */
@@ -227,5 +251,6 @@ function stuckCheck(i: CheckInput, goalKcal: number, learnedBurn: number | null,
     reason: 'Your weight has not moved much in 2 weeks. You are at the lowest safe calories.',
     checks,
     ...(canBreak && { breakKcal: round10(burn) }),
+    options: stallOptions(i.currentKcal, burn),
   }
 }

@@ -50,6 +50,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c4 | Safety alerts: coach-set targets under 1,200 kcal, loss faster than 1% a week for 3 weeks, sign-ups under 18; contact or pause a coach | Alert rules tests, shared with the coach attention list |
 | T-042c5 | Complaints queue with the 90-day clock; feature switches (new sign-ups, food submissions, maintenance) and banners | A switched-off feature hides; a complaint past its date shows first |
 | T-045b | Export food, workouts and body data as CSV and JSON, and bring in body data from other apps | Round-trip export and import tests |
+| T-046 | Training engine extras: illness advice (restart, deload or continue), learned MEV and MRV per person, fresh exercises at a new block, optional "felt the muscle" tie-breaker | Engine tests, each with its reason |
 | T-046b | Training engine extras: learned MEV and MRV per person, optional "felt the muscle" tie-breaker | Engine tests, each with its reason |
 | T-047 | Diet suggestion extras, all opt-in: "don't raise calories during a cut", weekly target split across training and rest days, stall options (ease the goal, maintenance break, end the diet) | Engine tests, each with its reason |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
@@ -60,6 +61,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-047 | Diet extras ([spec](../specs/T-047-diet-extras.md)): opt-in more calories on training days (the week adds up the same), "Eat a bit more" or "Stop the diet" when stuck, and a test that a cut never raises calories on its own | `src/engine/daySplit.test.ts` (3), `src/engine/stallOptions.test.ts` (2), `src/targets/dietExtras.test.tsx` (3), `src/db/trainingDays.test.ts` (1) |
 | T-046a | Training after being sick, and fresh exercises at a new block ([spec](../specs/T-046a-sick-and-fresh.md)): rest, easy, carry on, light week or new block, with reasons; exercises with no gains this block are ticked to swap | `src/engine/sickDays.test.ts` (3), `src/engine/freshExercises.test.ts` (2), `src/training/sickAndFresh.test.tsx` (2) |
 | T-046b | Each person's own set numbers and "didn't feel it" ([spec](../specs/T-046b-learned-and-felt.md)): the review learns each muscle's top and lowest sets from six months of workouts, and suggests a swap for an exercise not felt in its muscle | `src/engine/learnedLandmarks.test.ts` (5), `src/training/notFelt.test.tsx` (3), `src/db/notFelt.test.ts` (1) |
 | T-170 | Tap a point on a workout graph ([spec](../specs/T-170-graph-points.md)): the value shows by the dot, with a button to open that day's workout | `src/training/graphPoints.test.tsx` (3) |
