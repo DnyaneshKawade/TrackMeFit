@@ -6,6 +6,7 @@ import { myoText, newRecord, type StrengthSession } from '../engine/strength'
 import { assistedNewRecord } from '../engine/assisted'
 import { PLATEAU_SESSIONS, plateauCheck } from '../engine/plateau'
 import { suggestNext } from './suggestNext'
+import { FEELS, feelNote, setsToday, toFeel, type Feel } from '../engine/readiness'
 import { LANDMARKS, lightWeek, targetRir, type LightLoad, type Muscle, type Recovery } from '../engine/training'
 import { warmupSets } from '../engine/warmup'
 import { exerciseById, MUSCLE_NAMES, similarExercise, techniqueSearchUrl, type Exercise, type ExerciseSetting } from './exercises'
@@ -18,7 +19,7 @@ import { cardioById } from './cardio'
 import { CardioDetail, CardioLog, CardioPicker } from './CardioLog'
 import { ExerciseSettings } from './ExerciseSettings'
 import { WorkoutClock } from './WorkoutClock'
-import { readHidden, readOrder, saveHidden, saveOrder } from './hiddenExercises'
+import { readFeel, readHidden, readOrder, saveFeel, saveHidden, saveOrder } from './hiddenExercises'
 import { inOrder, moveItem } from '../engine/reorder'
 import { DragHandle } from '../ui/DragHandle'
 import { readLightLoad, saveLightLoad } from './lightLoad'
@@ -186,6 +187,12 @@ export function SessionView({
     setLastHidden(on ? id : null)
     saveHidden(session.id, [...next])
   }
+  // "How do you feel today?" before the first set, kept on the phone (T-082m).
+  const [feel, setFeel] = useState(() => toFeel(readFeel(initial.id)))
+  const answerFeel = (f: Feel | null) => {
+    setFeel(f)
+    saveFeel(session.id, f)
+  }
   const [lightLoad, setLightLoad] = useState(readLightLoad)
   const pickLight = (l: LightLoad) => {
     setLightLoad(l)
@@ -252,11 +259,17 @@ export function SessionView({
     const m = exerciseById.get(id)?.primary
     if (m && !firstOf.has(m)) firstOf.set(m, id)
   }
+  // Tired: one set less on each exercise today, not in the light week (T-082m).
+  const lightWeekNow = !!block && isDeloadWeek(block.week, block.hardWeeks)
+  const planFor = (id: string) => {
+    const p = planned.find((x) => x.exerciseId === id)
+    return p && feel && !lightWeekNow ? { ...p, sets: setsToday(p.sets, feel) } : p
+  }
   // The first exercise with planned sets still to do starts open.
   const firstOpen =
     ids.find((id) => {
       const done = session.sets.filter((s) => s.exerciseId === id).length
-      return done < (planned.find((p) => p.exerciseId === id)?.sets ?? 1)
+      return done < (planFor(id)?.sets ?? 1)
     }) ?? ids[0]
   // A moved exercise leaves its supersets, so no pair changes by surprise.
   // The ref keeps each step of one drag working from the step before.
@@ -320,6 +333,20 @@ export function SessionView({
         ) : (
           <WorkoutClock sessionId={session.id} setCount={session.sets.length} startedEmpty={initial.sets.length === 0} />
         )}
+        {!past && !lightWeekNow && planned.length > 0 && (feel ? (
+          <p className="muted feel-note" role="status">
+            ✓ {feelNote(feel)} <button className="link" onClick={() => answerFeel(null)}>Change</button>
+          </p>
+        ) : session.sets.length === 0 && (
+          <div className="choice" role="group" aria-label="How do you feel today?">
+            <span className="muted">How do you feel today?</span>
+            {FEELS.map(([f, label]) => (
+              <button key={f} className="chip" onClick={() => answerFeel(f)}>
+                {label}
+              </button>
+            ))}
+          </div>
+        ))}
         {!past && restEnds !== null && <RestTimer key={restEnds} endsAt={restEnds} onChange={setRestEnds} />}
         <SyncNote sync={store.sync} noun={['workout entry', 'workout entries']} />
         {lastHidden && hidden.has(lastHidden) && (
@@ -338,7 +365,7 @@ export function SessionView({
                 store={store}
                 session={session}
                 exercise={exercise}
-                plan={planned.find((p) => p.exerciseId === exercise.id)}
+                plan={planFor(exercise.id)}
                 block={block}
                 lightLoad={lightLoad}
                 warm={ids.slice(0, ids.indexOf(exercise.id)).some((id) => exerciseById.get(id)?.primary === exercise.primary)}

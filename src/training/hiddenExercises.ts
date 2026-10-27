@@ -4,6 +4,8 @@
 const KEY = 'tmf:hidden-exercises'
 /** The order exercises were dragged into, per workout (T-171). */
 const ORDER_KEY = 'tmf:exercise-order'
+/** How the person felt before each workout (T-082m). */
+const FEEL_KEY = 'tmf:readiness'
 /** Workouts whose removed exercises are kept; older ones are dropped. */
 export const KEEP_WORKOUTS = 10
 
@@ -36,6 +38,16 @@ export function readOrder(sessionId: string): string[] {
 /** Keeps this workout's exercise order on this device. */
 export function saveOrder(sessionId: string, ids: string[]): void {
   saveFor(ORDER_KEY, sessionId, ids)
+}
+
+/** How the person felt before this workout (T-082m); empty when not answered. */
+export function readFeel(sessionId: string): string | undefined {
+  return readAll(FEEL_KEY).find(([id]) => id === sessionId)?.[1][0]
+}
+
+/** Keeps this workout's answer on this device; empty clears it. */
+export function saveFeel(sessionId: string, feel: string | null): void {
+  saveFor(FEEL_KEY, sessionId, feel ? [feel] : [])
 }
 
 function saveFor(key: string, sessionId: string, ids: string[]): void {

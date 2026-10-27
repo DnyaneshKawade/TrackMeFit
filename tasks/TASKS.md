@@ -41,7 +41,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
-| T-082m | Optional readiness question before a session (4.14, later) | Engine tests |
 | T-080 | A coach makes a new exercise while editing a client's plan, saved so the client can see it (needs a database change: today a coach's own exercises are private to the coach) | RLS test; component test on the client page |
 | T-042b | Admin phase 2, food and content (after T-038): food editor, review queue for user-submitted foods, wrong-food reports, searches that found nothing, exercise library and popular own exercises | Approved foods public with reviewer recorded; rejected stay private |
 | T-042c1 | Today page and a daily summary email: sign-ups, active people, coaches waiting, open requests, errors, storage against the free plan | Numbers match a seeded database |
@@ -59,6 +58,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-082m | How do you feel today? ([spec](../specs/T-082m-readiness.md)): an optional Good, OK or Tired before the first set; Tired takes one set off each exercise today, never below one, weights the same; not asked in the light week; kept on the phone | `src/engine/readiness.test.ts` (2), `src/training/readiness.test.tsx` (3) |
 | T-174 | Show what a soreness answer does ([spec](../specs/T-174-soreness-saved.md)): after "How did it heal?" a ✓ note says what was saved and what it means; "Still sore" adds a tip to stop one set early if sets feel weak | `src/training/sorenessTiming.test.tsx` (4) |
 | T-173 | Change a logged set ([spec](../specs/T-173-change-a-set.md)): a ✎ pen next to ✕ fills the usual boxes (tags, mini-sets and note too) to change a set in place; saved before the old set goes, so a failed change loses nothing | `src/training/changeSet.test.tsx` (4) |
 | T-171b | Workout cards start folded ([spec](../specs/T-171-drag-order.md)): only the first exercise with sets to do (or one just added) starts open; the whole name line folds or opens a card | `src/training/dragOrder.test.tsx` (7) |
