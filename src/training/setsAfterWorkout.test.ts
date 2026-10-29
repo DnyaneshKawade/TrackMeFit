@@ -57,7 +57,7 @@ describe('the week review once sets change after each workout (T-177)', () => {
     expect(chest.nextSets).toBeLessThan(10)
   })
   it('6. still suggests a different exercise when something hurt', () => {
-    const r = reviewWeek({ ...base, histories: {}, feedback: [{ muscle: 'chest', recovery: 'fresh', effort: 'right', pain: true }] })
+    const r = reviewWeek({ ...base, histories: {}, feedback: [{ muscle: 'chest', effort: 'right', pain: true }] })
     expect(r.muscles.find((m) => m.muscle === 'chest')!.decision?.swapExercise).toBe(true)
   })
   it('7. still calls the light week', () => {
