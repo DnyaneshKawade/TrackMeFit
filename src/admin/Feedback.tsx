@@ -70,7 +70,7 @@ export function Feedback({ service }: { service: AdminService }) {
       <section aria-label="Set rules">
         <h3>Set rules</h3>
         <p className="muted">Which rule changed sets after each workout, in the last 90 days. Counts only.</p>
-        <p className="muted">Stronger, same or weaker is that muscle’s next workout, after an applied change.</p>
+        <p className="muted">Stronger, same and weaker show the next workout after an applied change.</p>
         {rules === null ? (
           <p className="muted">Loading…</p>
         ) : rules.length === 0 ? (
