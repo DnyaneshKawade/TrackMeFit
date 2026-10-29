@@ -258,7 +258,7 @@ export function SessionView({
 
   // Set changes for the muscles just trained, once the answers are saved (T-177).
   if (reviewing && nextTime) {
-    return <NextTimeView store={store} plan={nextTime.plan} today={session.performedOn} trained={trained} beginner={nextTime.beginner} onDone={onClose} />
+    return <NextTimeView store={store} plan={nextTime.plan} today={session.performedOn} trained={trained} beginner={nextTime.beginner} sessionId={session.id} onDone={onClose} />
   }
 
   if (askFeedback) {

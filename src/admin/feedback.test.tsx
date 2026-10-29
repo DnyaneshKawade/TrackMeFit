@@ -48,7 +48,7 @@ describe('feedback (T-140a)', () => {
       ],
     })
     render(<Feedback service={service} />)
-    const table = await screen.findByRole('table')
+    const table = await within(screen.getByRole('region', { name: 'Who comes back' })).findByRole('table')
     const rows = within(table).getAllByRole('row').slice(1).map((r) => within(r).getAllByRole('cell').map((c) => c.textContent))
     expect(rows).toEqual([
       ['19 Oct 2026', '4', 'Not yet', 'Not yet'],

@@ -174,6 +174,8 @@ export interface MuscleReview {
   sets: number
   nextSets: number
   decision: SetDecision | null
+  /** Stronger, the same or weaker than last time, from the logs (T-178). */
+  performance: Performance
   why: string
   /** Exercises that hurt and what to do instead (T-108). `to` is set only for a
    * plan exercise with a similar one to move to. */
@@ -267,14 +269,14 @@ export function reviewWeek(input: {
     const fb = input.feedback.find((f) => f.muscle === muscle)
     const priority = input.plan.priorities?.[muscle] ?? 'grow'
     // A kept muscle comes down to its holding sets even with no answers (T-082h).
-    if (!fb && priority !== 'keep') return { muscle, sets, nextSets: sets, decision: null, why: 'No feedback after training yet, so sets stay the same.', swaps: [] }
+    if (!fb && priority !== 'keep') return { muscle, sets, nextSets: sets, decision: null, performance: perf.performance, why: 'No feedback after training yet, so sets stay the same.', swaps: [] }
     if (input.setsAfterWorkout && priority !== 'keep') {
       const hurt = fb?.hurt ?? []
       const swaps = [...painSwaps(input.plan, hurt), ...notFeltSwaps(input.plan, fb?.notFelt ?? [], muscle, new Set([...hurt, ...pendingSwaps.flatMap((s) => (s.to ? [s.from, s.to] : [s.from]))]))]
       pendingSwaps.push(...swaps)
       const why = 'Sets now change after each workout, so they stay here.'
       // Pain with no lift named still points to a different exercise (T-108).
-      return { muscle, sets, nextSets: sets, decision: fb?.pain ? { sets, change: 0, recoverySession: false, swapExercise: true, why } : null, why, swaps }
+      return { muscle, sets, nextSets: sets, performance: perf.performance, decision: fb?.pain ? { sets, change: 0, recoverySession: false, swapExercise: true, why, rule: 'pain' } : null, why, swaps }
     }
     // One workout moves a muscle by one set at most, like a beginner's week.
     const decision = nextWeekSets(
@@ -290,7 +292,7 @@ export function reviewWeek(input: {
     const hurt = fb?.hurt ?? []
     const swaps = [...painSwaps(input.plan, hurt), ...notFeltSwaps(input.plan, fb?.notFelt ?? [], muscle, new Set([...hurt, ...pendingSwaps.flatMap((s) => (s.to ? [s.from, s.to] : [s.from]))]))]
     pendingSwaps.push(...swaps)
-    return { muscle, sets, nextSets: sets + whole, decision, why: decision.why, swaps }
+    return { muscle, sets, nextSets: sets + whole, decision, performance: perf.performance, why: decision.why, swaps }
   })
 
   if (input.after) return { week: input.week, deload: false, why: 'Changes for your next workout.', muscles, proposed: applySwaps(proposed, pendingSwaps) }

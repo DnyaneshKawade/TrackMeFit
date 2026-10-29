@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 // Set changes right after a workout (spec T-177).
 import { afterEach, describe, expect, it } from 'vitest'
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { Workouts } from './Workouts'
 import { memoryWorkoutStore } from './memoryStore'
-import type { Plan, Session } from './types'
+import type { Plan, RuleEvent, Session } from './types'
 
 afterEach(cleanup)
 
@@ -26,8 +26,8 @@ const lastTime: Session = {
 }
 
 /** Logs one bench set at this weight and answers the questions after it. */
-async function workout(weight: string) {
-  const store = memoryWorkoutStore({ plans: [plan], sessions: [lastTime] })
+async function workout(weight: string, ruleEvents: (RuleEvent & { sessionId: string })[] = []) {
+  const store = memoryWorkoutStore({ plans: [plan], sessions: [lastTime], ruleEvents })
   render(<Workouts store={store} today={TODAY} />)
   fireEvent.click(await screen.findByRole('button', { name: 'Start a workout' }))
   click(/^Upper A/)
@@ -66,5 +66,27 @@ describe('changes right after a workout (T-177)', () => {
     await workout('60')
     await screen.findByText('Today’s training')
     expect(screen.queryByRole('region', { name: 'Changes for next time' })).toBeNull()
+  })
+
+  it('4. saves which rule decided, with whether it was applied (T-178)', async () => {
+    const applied: (RuleEvent & { sessionId: string })[] = []
+    await workout('62.5', applied)
+    fireEvent.click(await screen.findByRole('button', { name: 'Apply these changes' }))
+    await screen.findByText('Today’s training')
+    expect(applied).toEqual([{ sessionId: expect.any(String), muscle: 'chest', rule: 'noSoreAnswer', setsBefore: 3, change: 1, performance: 'up', applied: true }])
+    cleanup()
+
+    const kept: (RuleEvent & { sessionId: string })[] = []
+    await workout('62.5', kept)
+    fireEvent.click(await screen.findByRole('button', { name: 'Keep my plan as it is' }))
+    await screen.findByText('Today’s training')
+    expect(kept).toMatchObject([{ rule: 'noSoreAnswer', change: 1, applied: false }])
+    cleanup()
+
+    // Nothing to change: the rule that held sets is still saved.
+    const held: (RuleEvent & { sessionId: string })[] = []
+    await workout('60', held)
+    await screen.findByText('Today’s training')
+    await waitFor(() => expect(held).toMatchObject([{ rule: 'noSoreAnswer', change: 0, performance: 'same', applied: true }]))
   })
 })

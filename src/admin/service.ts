@@ -117,6 +117,17 @@ export interface ComeBackWeek {
   back4: number
 }
 
+/** How one set rule did in the last 90 days, counts only (T-178). */
+export interface RuleCount {
+  rule: string
+  fired: number
+  applied: number
+  /** For applied changes with a later workout: stronger, same or weaker then. */
+  nextUp: number
+  nextSame: number
+  nextDown: number
+}
+
 export interface NewFactor {
   factorId: string
   /** A picture to scan, as an image link. */
@@ -163,6 +174,7 @@ export interface AdminService {
   feedback(after?: FeedbackRow): Promise<FeedbackRow[]>
   /** The last 8 weeks of people joining, newest first, with week 2 and 4 return counts. */
   comeBack(): Promise<ComeBackWeek[]>
+  rules(): Promise<RuleCount[]>
 }
 
 /** Database errors in plain words. */
@@ -220,6 +232,7 @@ export function memoryAdmin(opts: {
   requests?: RequestRow[]
   feedback?: FeedbackRow[]
   comeBack?: ComeBackWeek[]
+  rules?: RuleCount[]
 }): AdminService & { log: string[] } {
   let step: SecondStep = opts.step ?? 'not set up'
   const team = new Map((opts.team ?? []).map((m) => [m.userId, { ...m }]))
@@ -260,6 +273,10 @@ export function memoryAdmin(opts: {
     async comeBack() {
       need('x')
       return [...(opts.comeBack ?? [])]
+    },
+    async rules() {
+      need('x')
+      return [...(opts.rules ?? [])]
     },
     async requests(status, after) {
       need('x')
