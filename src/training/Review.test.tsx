@@ -51,7 +51,7 @@ describe('feedback after a workout', () => {
 })
 
 describe('week review', () => {
-  it('suggests set changes with reasons and applies them only when accepted', async () => {
+  it('keeps sets in the week review, since they change after each workout (T-177)', async () => {
     const store = memoryWorkoutStore({
       plans: [plan('2026-10-05')],
       sessions: [benchSession('s1', '2026-10-05', 60), benchSession('s2', '2026-10-09', 62.5)],
@@ -59,13 +59,10 @@ describe('week review', () => {
     })
     render(<Workouts store={store} today={TODAY} />)
     fireEvent.click(await screen.findByRole('button', { name: 'Review week for Upper' }))
-    expect(await screen.findByText('Chest: 3 → 5 sets')).toBeTruthy()
-    expect(screen.getByText('You’re getting stronger and healing early! So two more sets.')).toBeTruthy()
-    expect(screen.getByText(/Back: 3 sets/)).toBeTruthy()
+    expect(await screen.findByText('Sets now change after each workout, so they stay here.')).toBeTruthy()
+    expect(screen.queryByText(/Chest: 3 → /)).toBeNull()
+    expect(screen.getByText('All good! Your plan stays the same this week.')).toBeTruthy()
     expect((await store.plans())[0].days[0].exercises[0].sets).toBe(3)
-    click('Apply these changes')
-    await screen.findByText('Today’s training')
-    expect((await store.plans())[0].days[0].exercises[0].sets).toBe(5)
   })
 
   it('calls a deload when run down and starts the new block after it', async () => {

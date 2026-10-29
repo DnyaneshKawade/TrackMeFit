@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-29: T-177 sets change after every workout
+- Right after a plan workout, a "Changes for next time" screen shows set changes for the muscles just trained.
+- One workout adds one set at most. Nothing changes until "Apply these changes" is tapped.
+- If nothing would change, no screen shows.
+- The weekly review now keeps sets as they are, so changes aren't counted twice. It still handles Keep, swaps and the light week.
+- Tests: `src/training/setsAfterWorkout.test.ts` (7), `src/training/nextTime.test.tsx` (3), `src/training/Review.test.tsx` (1 changed).
+
 ## 2026-10-29: T-176 when was this muscle last trained?
 - In a workout's exercise list, picking a muscle now says how many days ago it was trained.
 - It is only a hint, like Fitbod's recovery view. It never changes the plan.
