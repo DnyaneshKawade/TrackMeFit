@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { lastTrainedText } from '../engine/lastTrained'
 import { LANDMARKS, type Muscle } from '../engine/training'
 import { BROWSE_ORDER, EQUIPMENT_NAMES, MUSCLE_NAMES, checkNewExercise, countByMuscle, customExercises, searchExercises, type Equipment, type Exercise, type ExerciseSetting, type NewExercise } from './exercises'
 
@@ -150,7 +151,18 @@ function ExerciseForm({
   )
 }
 
-export function ExercisePicker({ onPick, onClose, library }: { onPick: (e: Exercise) => void; onClose: () => void; library?: ExerciseLibrary }) {
+export function ExercisePicker({
+  onPick,
+  onClose,
+  library,
+  lastTrained,
+}: {
+  onPick: (e: Exercise) => void
+  onClose: () => void
+  library?: ExerciseLibrary
+  /** Days since each muscle was trained, read over `period` days (T-176). */
+  lastTrained?: { days: Map<Muscle, number>; period: number }
+}) {
   const [q, setQ] = useState('')
   // 'new' adds an exercise; an Exercise is one of the person's own being edited.
   const [form, setForm] = useState<'new' | Exercise | null>(null)
@@ -206,6 +218,11 @@ export function ExercisePicker({ onPick, onClose, library }: { onPick: (e: Exerc
               </button>
             ))}
           </div>
+          {muscle && lastTrained && (
+            <p className="muted" role="status">
+              {lastTrainedText(MUSCLE_NAMES[muscle].toLowerCase(), lastTrained.days.get(muscle), lastTrained.period)}
+            </p>
+          )}
           {library && (
             <div className="shortcuts">
               <button className="chip" onClick={() => setForm('new')}>+ New exercise</button>

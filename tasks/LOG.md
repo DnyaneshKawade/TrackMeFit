@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-29: T-176 when was this muscle last trained?
+- In a workout's exercise list, picking a muscle now says how many days ago it was trained.
+- It is only a hint, like Fitbod's recovery view. It never changes the plan.
+- Tests: `src/engine/lastTrained.test.ts` (2), `src/training/lastTrained.test.tsx` (1).
+
 ## 2026-10-29: T-175 how hard, right after a muscle's last set
 - Once all a muscle's planned sets are done, its last exercise asks how hard it was, and an optional pump.
 - The end sheet starts with those answers filled in. Skipping the sheet still saves them.
