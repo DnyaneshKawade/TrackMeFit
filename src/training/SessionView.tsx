@@ -6,6 +6,8 @@ import { myoText, newRecord, type StrengthSession } from '../engine/strength'
 import { assistedNewRecord } from '../engine/assisted'
 import { PLATEAU_SESSIONS, plateauCheck } from '../engine/plateau'
 import { suggestNext } from './suggestNext'
+import { daysSinceTrained } from '../engine/lastTrained'
+import { shiftDate } from '../log/types'
 import { FEELS, feelNote, setsToday, toFeel, type Feel } from '../engine/readiness'
 import { LANDMARKS, lightWeek, targetRir, type LightLoad, type Muscle, type Recovery } from '../engine/training'
 import { warmupSets } from '../engine/warmup'
@@ -202,6 +204,20 @@ export function SessionView({
     saveLightLoad(l)
   }
   const [picking, setPicking] = useState(false)
+  // Days since each muscle was trained, read when the picker opens (T-176).
+  const [lastTrained, setLastTrained] = useState<{ days: Map<Muscle, number>; period: number } | null>(null)
+  useEffect(() => {
+    if (!picking || past) return
+    let live = true
+    const day = session.performedOn
+    store.summaries(shiftDate(day, -LAST_TRAINED_DAYS), day).then(
+      (list) => live && setLastTrained({ days: daysSinceTrained(list, (id) => exerciseById.get(id)?.primary, day), period: LAST_TRAINED_DAYS }),
+      () => {},
+    )
+    return () => {
+      live = false
+    }
+  }, [picking, past, store, session.performedOn])
   const [askFeedback, setAskFeedback] = useState(false)
   // The finish screen comes before the feedback questions (T-155).
   const [finishing, setFinishing] = useState(false)
@@ -313,6 +329,7 @@ export function SessionView({
     return (
       <ExercisePicker
         library={library}
+        lastTrained={lastTrained ?? undefined}
         onClose={() => setPicking(false)}
         onPick={(e) => {
           setExtra((x) => [...x, e.id])
@@ -520,6 +537,9 @@ const LIGHT_LOADS: [LightLoad, string][] = [
   ['week1', 'Week-1 weights'],
   ['same', 'Same weight, 3 reps left'],
 ]
+
+/** Days of workouts read for the "last trained" hint in the picker (T-176). */
+const LAST_TRAINED_DAYS = 14
 
 /** Past sessions read per exercise: enough for the plateau check (T-082e). */
 const HISTORY_SESSIONS = PLATEAU_SESSIONS + 3
