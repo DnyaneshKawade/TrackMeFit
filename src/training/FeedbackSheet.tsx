@@ -3,8 +3,11 @@ import type { Effort, Muscle, Pump } from '../engine/training'
 import { exerciseById, MUSCLE_NAMES } from './exercises'
 import type { Feedback } from './progression'
 
-const PUMP: [Pump, string][] = [['low', 'Low'], ['some', 'Some'], ['great', 'Great']]
-const EFFORT: [Effort, string][] = [['easy', 'Easy'], ['right', 'Just right'], ['hard', 'Too hard']]
+export const PUMP: [Pump, string][] = [['low', 'Low'], ['some', 'Some'], ['great', 'Great']]
+export const EFFORT: [Effort, string][] = [['easy', 'Easy'], ['right', 'Just right'], ['hard', 'Too hard']]
+
+/** How hard and pump for one muscle, asked at its last set (T-175). */
+export type QuickAnswer = { effort?: Effort; pump?: Pump }
 
 /** Quick questions per muscle trained, used for next week's sets. How it
  * healed is asked at its first set next time instead (T-082g).
@@ -12,16 +15,19 @@ const EFFORT: [Effort, string][] = [['easy', 'Easy'], ['right', 'Just right'], [
 export function FeedbackSheet({
   muscles,
   exercises = [],
+  initial = {},
   onSave,
   onSkip,
 }: {
   muscles: Muscle[]
   /** The exercises done, each asked about under its main muscle. */
   exercises?: string[]
+  /** Answers given at each muscle's last set, already filled in (T-175). */
+  initial?: Partial<Record<Muscle, QuickAnswer>>
   onSave: (f: Feedback[]) => Promise<void>
   onSkip: () => void
 }) {
-  const [answers, setAnswers] = useState<Record<string, Partial<Feedback>>>({})
+  const [answers, setAnswers] = useState<Record<string, Partial<Feedback>>>(initial)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
   const [hurt, setHurt] = useState<Set<string>>(new Set())
