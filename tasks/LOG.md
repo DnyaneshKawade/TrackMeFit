@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-29: T-175 how hard, right after a muscle's last set
+- Once all a muscle's planned sets are done, its last exercise asks how hard it was, and an optional pump.
+- The end sheet starts with those answers filled in. Skipping the sheet still saves them.
+- Tests: `src/training/quickFeedback.test.tsx` (2).
+
 ## 2026-10-26: T-082m how do you feel today?
 - Before the first set, an optional question asks how you feel: Good, OK or Tired.
 - Tired takes one set off each exercise today, never below one. Weights stay the same.

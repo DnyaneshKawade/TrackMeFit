@@ -24,7 +24,7 @@ import { inOrder, moveItem } from '../engine/reorder'
 import { DragHandle } from '../ui/DragHandle'
 import { readLightLoad, saveLightLoad } from './lightLoad'
 import { ShareWorkout } from './ShareWorkout'
-import { FeedbackSheet } from './FeedbackSheet'
+import { EFFORT, FeedbackSheet, PUMP, type QuickAnswer } from './FeedbackSheet'
 import { FinishView } from './FinishView'
 import { repOutCheck, repOutDue } from '../engine/repOut'
 import { buzzForWin } from '../settings/motion'
@@ -187,6 +187,9 @@ export function SessionView({
     setLastHidden(on ? id : null)
     saveHidden(session.id, [...next])
   }
+  // How hard and pump, asked at each muscle's last planned set (T-175).
+  const [quick, setQuick] = useState<Partial<Record<Muscle, QuickAnswer>>>({})
+  const answerQuick = (m: Muscle, patch: QuickAnswer) => setQuick((q) => ({ ...q, [m]: { ...q[m], ...patch } }))
   // "How do you feel today?" before the first set, kept on the phone (T-082m).
   const [feel, setFeel] = useState(() => toFeel(readFeel(initial.id)))
   const answerFeel = (f: Feel | null) => {
@@ -236,7 +239,17 @@ export function SessionView({
       <FeedbackSheet
         muscles={trained}
         exercises={[...new Set(session.sets.map((s) => s.exerciseId))]}
-        onSkip={onClose}
+        initial={quick}
+        onSkip={async () => {
+          // Answers given at the last set are kept even when the sheet is skipped.
+          const given = trained.flatMap((m) => (quick[m]?.effort ? [{ muscle: m, ...quick[m], pain: false }] : []))
+          try {
+            if (given.length) await store.saveFeedback(session.id, given)
+          } catch {
+            // A missed answer only means sets stay the same next week.
+          }
+          onClose()
+        }}
         onSave={async (f) => {
           await store.saveFeedback(session.id, f)
           onClose()
@@ -265,6 +278,15 @@ export function SessionView({
     const p = planned.find((x) => x.exerciseId === id)
     return p && feel && !lightWeekNow ? { ...p, sets: setsToday(p.sets, feel) } : p
   }
+  // A muscle is done when all its planned exercises today have their sets.
+  // Its last one asks how hard it was, while it is fresh (T-175).
+  const workingDone = (id: string) => session.sets.filter((x) => x.exerciseId === id && x.tag !== 'warmup' && x.tag !== 'drop').length
+  const lastOf = new Map<Muscle, string>()
+  for (const id of ids) {
+    const m = exerciseById.get(id)?.primary
+    if (m && planned.some((p) => p.exerciseId === id)) lastOf.set(m, id)
+  }
+  const muscleDone = (m: Muscle) => ids.every((id) => exerciseById.get(id)?.primary !== m || !planned.some((p) => p.exerciseId === id) || workingDone(id) >= (planFor(id)?.sets ?? 1))
   // The first exercise with planned sets still to do starts open.
   const firstOpen =
     ids.find((id) => {
@@ -396,6 +418,11 @@ export function SessionView({
                       }
                     : undefined
                 }
+                quick={
+                  !past && lastOf.get(exercise.primary) === exercise.id && muscleDone(exercise.primary)
+                    ? { answer: quick[exercise.primary] ?? {}, onAnswer: (a) => answerQuick(exercise.primary, a) }
+                    : undefined
+                }
                 onChange={setSession}
                 onDetail={() => setDetail(exercise.id)}
                 onRemove={logged.has(exercise.id) ? undefined : () => hide(exercise.id, true)}
@@ -511,6 +538,7 @@ function ExerciseLog({
   weekly,
   askHealed,
   healed,
+  quick,
   others,
   current,
   superset,
@@ -540,6 +568,8 @@ function ExerciseLog({
   askHealed?: (r: Recovery) => void
   /** The soreness answer given today, shown as a saved note (T-174). */
   healed?: Recovery
+  /** How hard and pump for the muscle, at its last planned set (T-175). */
+  quick?: { answer: QuickAnswer; onAnswer: (a: QuickAnswer) => void }
   others: string[]
   /** The exercise to do now in a superset. */
   current?: boolean
@@ -991,9 +1021,36 @@ function ExerciseLog({
             <input aria-label={`${exercise.name} mini-set reps`} placeholder="Mini-sets, like 5 4 4" value={mini} onChange={(e) => setMini(e.target.value)} />
           </div>
         )}
+        {quick && <QuickFeedback muscle={exercise.primary} {...quick} />}
         {error && <p className="error" role="alert">{error}</p>}
       </div>
     </section>
+  )
+}
+
+/** "How hard was your chest?" and pump, right after its last set (T-175, as
+ * in RP). Kept until the end sheet, where the answers are already filled in. */
+function QuickFeedback({ muscle, answer, onAnswer }: { muscle: Muscle; answer: QuickAnswer; onAnswer: (a: QuickAnswer) => void }) {
+  const name = MUSCLE_NAMES[muscle]
+  return (
+    <div className="quick-feedback">
+      <div className="choice" role="group" aria-label={`${name} done: how hard?`}>
+        <span className="muted">{name} done. How hard was it?</span>
+        {EFFORT.map(([v, label]) => (
+          <button key={v} className="chip" aria-pressed={answer.effort === v} onClick={() => onAnswer({ effort: v })}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="choice" role="group" aria-label={`${name} done: pump?`}>
+        <span className="muted">Pump? (you can skip this)</span>
+        {PUMP.map(([v, label]) => (
+          <button key={v} className="chip" aria-pressed={answer.pump === v} onClick={() => onAnswer({ pump: answer.pump === v ? undefined : v })}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }
 

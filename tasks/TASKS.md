@@ -58,6 +58,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-175 | How hard, right after a muscle's last set ([spec](../specs/T-175-feedback-at-last-set.md)): once all a muscle's planned sets are done, its last exercise asks how hard and pump (RP); the end sheet starts filled in, and a skipped sheet still saves them | `src/training/quickFeedback.test.tsx` (2) |
 | T-082m | How do you feel today? ([spec](../specs/T-082m-readiness.md)): an optional Good, OK or Tired before the first set; Tired takes one set off each exercise today, never below one, weights the same; not asked in the light week; kept on the phone | `src/engine/readiness.test.ts` (2), `src/training/readiness.test.tsx` (3) |
 | T-174 | Show what a soreness answer does ([spec](../specs/T-174-soreness-saved.md)): after "How did it heal?" a ✓ note says what was saved and what it means; "Still sore" adds a tip to stop one set early if sets feel weak | `src/training/sorenessTiming.test.tsx` (4) |
 | T-173 | Change a logged set ([spec](../specs/T-173-change-a-set.md)): a ✎ pen next to ✕ fills the usual boxes (tags, mini-sets and note too) to change a set in place; saved before the old set goes, so a failed change loses nothing | `src/training/changeSet.test.tsx` (4) |
