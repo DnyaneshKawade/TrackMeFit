@@ -26,6 +26,7 @@ import { inOrder, moveItem } from '../engine/reorder'
 import { DragHandle } from '../ui/DragHandle'
 import { readLightLoad, saveLightLoad } from './lightLoad'
 import { ShareWorkout } from './ShareWorkout'
+import { NextTimeView } from './ReviewView'
 import { EFFORT, FeedbackSheet, PUMP, type QuickAnswer } from './FeedbackSheet'
 import { FinishView } from './FinishView'
 import { repOutCheck, repOutDue } from '../engine/repOut'
@@ -41,6 +42,7 @@ import {
   SET_TAGS,
   workingSets,
   type PastSession,
+  type Plan,
   type PlanExercise,
   type NewSet,
   type Session,
@@ -150,6 +152,7 @@ export function SessionView({
   library,
   past = false,
   next,
+  nextTime,
   onClose,
 }: {
   store: WorkoutStore
@@ -164,6 +167,8 @@ export function SessionView({
   past?: boolean
   /** The plan's next workout, for the finish screen (T-155). */
   next?: string
+  /** The plan this workout follows, for set changes right after it (T-177). */
+  nextTime?: { plan: Plan; beginner?: boolean }
   onClose: () => void
 }) {
   const [session, setSession] = useState(initial)
@@ -219,6 +224,7 @@ export function SessionView({
     }
   }, [picking, past, store, session.performedOn])
   const [askFeedback, setAskFeedback] = useState(false)
+  const [reviewing, setReviewing] = useState(false)
   // The finish screen comes before the feedback questions (T-155).
   const [finishing, setFinishing] = useState(false)
   // "How did it heal?" answers given in this workout, per muscle (T-082g).
@@ -250,6 +256,11 @@ export function SessionView({
 
   const trained = [...new Set(session.sets.map((s) => exerciseById.get(s.exerciseId)?.primary).filter((m) => m !== undefined))]
 
+  // Set changes for the muscles just trained, once the answers are saved (T-177).
+  if (reviewing && nextTime) {
+    return <NextTimeView store={store} plan={nextTime.plan} today={session.performedOn} trained={trained} beginner={nextTime.beginner} onDone={onClose} />
+  }
+
   if (askFeedback) {
     return (
       <FeedbackSheet
@@ -260,7 +271,10 @@ export function SessionView({
           // Answers given at the last set are kept even when the sheet is skipped.
           const given = trained.flatMap((m) => (quick[m]?.effort ? [{ muscle: m, ...quick[m], pain: false }] : []))
           try {
-            if (given.length) await store.saveFeedback(session.id, given)
+            if (given.length) {
+              await store.saveFeedback(session.id, given)
+              if (nextTime) return setReviewing(true)
+            }
           } catch {
             // A missed answer only means sets stay the same next week.
           }
@@ -268,7 +282,8 @@ export function SessionView({
         }}
         onSave={async (f) => {
           await store.saveFeedback(session.id, f)
-          onClose()
+          if (nextTime && f.length) setReviewing(true)
+          else onClose()
         }}
       />
     )

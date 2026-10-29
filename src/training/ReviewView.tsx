@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { shiftDate } from '../log/types'
 import { learnLandmarks, muscleWeeks } from '../engine/learnedLandmarks'
 import { LANDMARKS, type Landmarks, type Muscle } from '../engine/training'
@@ -13,6 +13,37 @@ const LEARN_DAYS = 182
 const info: ExerciseInfo = (id) => {
   const e = exerciseById.get(id)
   return e ? { primary: e.primary, secondary: e.secondary, load: !e.assisted } : null
+}
+
+type ReviewData = { histories: Record<string, PastSession[]>; feedback: Feedback[]; learned: Map<Muscle, { landmarks: Landmarks; reasons: string[] }> }
+
+/** What a review reads: recent history per exercise, the last 7 days of
+ * answers and six months of workouts for the person's own set numbers. */
+function useReviewData(store: WorkoutStore, plan: Plan, today: string) {
+  const [data, setData] = useState<ReviewData | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    let live = true
+    const ids = [...new Set(plan.days.flatMap((d) => d.exercises.map((e) => e.exerciseId)))]
+    // Answers from the last 7 days, so a review on any day covers a full week.
+    // Six months in one read, for the person's own set numbers. Without it, the usual numbers apply.
+    const past = store.sessionsBetween(shiftDate(today, -LEARN_DAYS), today).catch(() => [] as PastSession[])
+    const muscles = [...new Set(ids.map((id) => exerciseById.get(id)?.primary).filter((m): m is Muscle => !!m))]
+    Promise.all([Promise.all(ids.map((id) => store.history(id, shiftDate(today, 1), 3))), store.feedbackSince(shiftDate(today, -6)), past]).then(
+      ([hs, feedback, sessions]) => {
+        if (!live) return
+        const oldestFirst = [...sessions].reverse()
+        const learned = new Map(muscles.map((m) => [m, learnLandmarks(MUSCLE_NAMES[m].toLowerCase(), muscleWeeks(oldestFirst, m, info), LANDMARKS[m])] as const))
+        setData({ histories: Object.fromEntries(ids.map((id, i) => [id, hs[i]])), feedback, learned })
+      },
+      () => live && setError('Couldn’t load your training. Check your connection.'),
+    )
+    return () => {
+      live = false
+    }
+  }, [store, plan, today])
+  return { data, error, setError }
 }
 
 /** Suggested changes for next week. Nothing changes until the person taps Apply. */
@@ -37,33 +68,11 @@ export function ReviewView({
 }) {
   const hardWeeks = plan.hardWeeks ?? 4
   const started = plan.blockStartedOn ?? today
-  const [data, setData] = useState<{ histories: Record<string, PastSession[]>; feedback: Feedback[]; learned: Map<Muscle, { landmarks: Landmarks; reasons: string[] }> } | null>(null)
   const [runDown, setRunDown] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    let live = true
-    const ids = [...new Set(plan.days.flatMap((d) => d.exercises.map((e) => e.exerciseId)))]
-    // Answers from the last 7 days, so a review on any day covers a full week.
-    // Six months in one read, for the person's own set numbers. Without it, the usual numbers apply.
-    const past = store.sessionsBetween(shiftDate(today, -LEARN_DAYS), today).catch(() => [] as PastSession[])
-    const muscles = [...new Set(ids.map((id) => exerciseById.get(id)?.primary).filter((m): m is Muscle => !!m))]
-    Promise.all([Promise.all(ids.map((id) => store.history(id, shiftDate(today, 1), 3))), store.feedbackSince(shiftDate(today, -6)), past]).then(
-      ([hs, feedback, sessions]) => {
-        if (!live) return
-        const oldestFirst = [...sessions].reverse()
-        const learned = new Map(muscles.map((m) => [m, learnLandmarks(MUSCLE_NAMES[m].toLowerCase(), muscleWeeks(oldestFirst, m, info), LANDMARKS[m])] as const))
-        setData({ histories: Object.fromEntries(ids.map((id, i) => [id, hs[i]])), feedback, learned })
-      },
-      () => live && setError('Couldn’t load your training. Check your connection.'),
-    )
-    return () => {
-      live = false
-    }
-  }, [store, plan, today])
+  const { data, error, setError } = useReviewData(store, plan, today)
 
   const landmarks = data ? Object.fromEntries([...data.learned].map(([m, l]) => [m, l.landmarks])) : undefined
-  const review: WeekReview | null = data ? reviewWeek({ plan, week, hardWeeks, histories: data.histories, feedback: data.feedback, runDown, beginner, landmarks }) : null
+  const review: WeekReview | null = data ? reviewWeek({ plan, week, hardWeeks, histories: data.histories, feedback: data.feedback, runDown, beginner, landmarks, setsAfterWorkout: true }) : null
   const changes = review ? review.muscles.filter((m) => m.nextSets !== m.sets || m.swaps.some((s) => s.to)) : []
 
   const act = async (fn: () => Promise<unknown>) => {
@@ -130,6 +139,80 @@ export function ReviewView({
               )}
             </>
           )}
+        </>
+      )}
+    </section>
+  )
+}
+
+/** Set changes right after a workout, for the muscles it trained (T-177, as
+ * in RP). Nothing changes until the person taps Apply. */
+export function NextTimeView({
+  store,
+  plan,
+  today,
+  trained,
+  beginner,
+  onDone,
+}: {
+  store: WorkoutStore
+  plan: Plan
+  today: string
+  trained: Muscle[]
+  beginner?: boolean
+  onDone: () => void
+}) {
+  const { data, error, setError } = useReviewData(store, plan, today)
+  const landmarks = data ? Object.fromEntries([...data.learned].map(([m, l]) => [m, l.landmarks])) : undefined
+  const review = data
+    ? reviewWeek({ plan, week: 1, hardWeeks: plan.hardWeeks ?? 4, histories: data.histories, feedback: data.feedback, runDown: false, beginner, landmarks, after: new Set(trained) })
+    : null
+  const changes = review ? review.muscles.filter((m) => m.nextSets !== m.sets || m.swaps.some((s) => s.to)) : []
+  // Nothing to change: no extra screen after the workout.
+  const nothing = !!review && changes.length === 0
+  // Called once only: onDone may be a new function on every render.
+  const closed = useRef(false)
+  useEffect(() => {
+    if (nothing && !closed.current) {
+      closed.current = true
+      onDone()
+    }
+  }, [nothing, onDone])
+
+  const apply = async () => {
+    try {
+      await store.savePlan(review!.proposed)
+      onDone()
+    } catch {
+      setError('Couldn’t save. Check your connection and try again.')
+    }
+  }
+
+  return (
+    <section className="sheet review" aria-label="Changes for next time">
+      <header className="sheet-head">
+        <h2>Changes for next time</h2>
+        <button className="link" onClick={onDone}>Close</button>
+      </header>
+      {error && <p className="error" role="alert">{error}</p>}
+      {!review && !error && <p className="muted">Loading…</p>}
+      {review && !nothing && (
+        <>
+          <ul className="review-list">
+            {review.muscles.map((m) => (
+              <li key={m.muscle}>
+                <strong>
+                  {MUSCLE_NAMES[m.muscle]}: {m.sets === m.nextSets ? `${m.sets} sets a week` : `${m.sets} → ${m.nextSets} sets a week`}
+                </strong>
+                <span className="muted">{m.why}</span>
+                {m.swaps.map((s) => (
+                  <span key={s.from} className="muted">{s.why}</span>
+                ))}
+              </li>
+            ))}
+          </ul>
+          <button className="primary" onClick={() => void apply()}>Apply these changes</button>
+          <button className="link" onClick={onDone}>Keep my plan as it is</button>
         </>
       )}
     </section>

@@ -45,6 +45,9 @@ describe('something hurt, per exercise (T-108)', () => {
     const back = within(screen.getByRole('group', { name: 'Back' }))
     fireEvent.click(back.getByRole('button', { name: 'Just right' }))
     click('Save')
+    // Right after the workout, the hurt lift gets a swap to accept or skip (T-177).
+    await screen.findByRole('region', { name: 'Changes for next time' })
+    click('Keep my plan as it is')
     await screen.findByText('Today’s training')
     const saved = await store.feedbackSince(TODAY)
     expect(saved.find((f) => f.muscle === 'chest')).toEqual({ muscle: 'chest', effort: 'right', pain: true, hurt: [BENCH] })

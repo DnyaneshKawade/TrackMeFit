@@ -313,6 +313,10 @@ export function Workouts({
           library={library}
           past={view.session.performedOn < today}
           next={nextAfter(view.session.planDayId)}
+          nextTime={(() => {
+            const p = planOf(view.session.planDayId)
+            return p?.id && view.session.performedOn === today ? { plan: p, beginner: answers?.experience === 'beginner' } : undefined
+          })()}
           onClose={view.fromRecords ? () => setView({ kind: 'records' }) : back}
         />
       </main>

@@ -245,10 +245,16 @@ export function reviewWeek(input: {
   beginner?: boolean
   /** The person's own set numbers, where learned (T-046b). */
   landmarks?: Partial<Record<Muscle, Landmarks>>
+  /** After one workout (T-177): only these muscles, one set more at most, and
+   * no light-week check. */
+  after?: ReadonlySet<Muscle>
+  /** Sets change after each workout instead (T-177): the week review keeps the
+   * light week, Keep and swaps, but no longer adds or cuts sets from answers. */
+  setsAfterWorkout?: boolean
 }): WeekReview {
   const volume = weeklySets(input.plan)
   const mainMuscles = [...new Set(input.plan.days.flatMap((d) => d.exercises.map((e) => exerciseById.get(e.exerciseId)?.primary)))].filter(
-    (m): m is Muscle => !!m,
+    (m): m is Muscle => !!m && (!input.after || input.after.has(m)),
   )
   let proposed = input.plan
   const pendingSwaps: Swap[] = []
@@ -262,10 +268,19 @@ export function reviewWeek(input: {
     const priority = input.plan.priorities?.[muscle] ?? 'grow'
     // A kept muscle comes down to its holding sets even with no answers (T-082h).
     if (!fb && priority !== 'keep') return { muscle, sets, nextSets: sets, decision: null, why: 'No feedback after training yet, so sets stay the same.', swaps: [] }
+    if (input.setsAfterWorkout && priority !== 'keep') {
+      const hurt = fb?.hurt ?? []
+      const swaps = [...painSwaps(input.plan, hurt), ...notFeltSwaps(input.plan, fb?.notFelt ?? [], muscle, new Set([...hurt, ...pendingSwaps.flatMap((s) => (s.to ? [s.from, s.to] : [s.from]))]))]
+      pendingSwaps.push(...swaps)
+      const why = 'Sets now change after each workout, so they stay here.'
+      // Pain with no lift named still points to a different exercise (T-108).
+      return { muscle, sets, nextSets: sets, decision: fb?.pain ? { sets, change: 0, recoverySession: false, swapExercise: true, why } : null, why, swaps }
+    }
+    // One workout moves a muscle by one set at most, like a beginner's week.
     const decision = nextWeekSets(
       sets,
       fb
-        ? { ...perf, recovery: fb.recovery ?? null, effort: fb.effort ?? null, pain: fb.pain, pump: fb.pump ?? null, stillSoreTimes: fb.stillSoreTimes, beginner: input.beginner }
+        ? { ...perf, recovery: fb.recovery ?? null, effort: fb.effort ?? null, pain: fb.pain, pump: fb.pump ?? null, stillSoreTimes: fb.stillSoreTimes, beginner: input.beginner || !!input.after }
         : { ...perf, recovery: null, effort: null, pain: false },
       input.landmarks?.[muscle] ?? LANDMARKS[muscle],
       priority,
@@ -278,6 +293,7 @@ export function reviewWeek(input: {
     return { muscle, sets, nextSets: sets + whole, decision, why: decision.why, swaps }
   })
 
+  if (input.after) return { week: input.week, deload: false, why: 'Changes for your next workout.', muscles, proposed: applySwaps(proposed, pendingSwaps) }
   const deload = shouldDeload({ week: input.week, plannedHardWeeks: input.hardWeeks, musclesDown: down, musclesTrained: mainMuscles.length, userRunDown: input.runDown })
   if (deload) {
     const why =
