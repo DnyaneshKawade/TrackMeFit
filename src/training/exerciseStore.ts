@@ -117,7 +117,7 @@ export function supabaseExerciseStore(sb: SupabaseClient, userId: string): Exerc
       const row = check(
         await sb
           .from('custom_exercises')
-          .insert({ name: e.name.trim(), primary_muscle: e.primary, equipment: e.equipment, isolation: e.isolation })
+          .insert({ owner_id: userId, name: e.name.trim(), primary_muscle: e.primary, equipment: e.equipment, isolation: e.isolation })
           .select(COLUMNS)
           .single(),
       )
@@ -128,7 +128,7 @@ export function supabaseExerciseStore(sb: SupabaseClient, userId: string): Exerc
       const rows = check(
         await sb
           .from('custom_exercises')
-          .insert(list.map((e) => ({ name: e.name.trim(), primary_muscle: e.primary, equipment: e.equipment, isolation: e.isolation })))
+          .insert(list.map((e) => ({ owner_id: userId, name: e.name.trim(), primary_muscle: e.primary, equipment: e.equipment, isolation: e.isolation })))
           .select(COLUMNS),
       ) as CustomExerciseRow[]
       // Matched back by name, since the answer's order isn't promised.

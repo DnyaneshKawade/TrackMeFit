@@ -211,6 +211,26 @@ describe('a coach edits a client’s plan (T-026d)', () => {
   })
 })
 
+describe('coach makes an exercise for a client (T-080)', () => {
+  it('4. a new exercise made in the client’s plan goes in the client’s own list and into the plan', async () => {
+    const upper: Plan = { id: 'p1', name: 'Upper Lower', days: [{ id: 'd1', dayIndex: 0, name: 'Upper', exercises: [] }] }
+    const stores = setup({ workouts: coachWorkouts([upper]), exercises: memoryExerciseStore() })
+    fireEvent.click(await screen.findByRole('button', { name: 'Asha Rao' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit Upper Lower' }))
+    fireEvent.click(screen.getAllByRole('button', { name: '+ Add exercise' })[0])
+    fireEvent.change(screen.getByLabelText('Search exercises'), { target: { value: 'Banded pull apart' } })
+    fireEvent.click(screen.getByRole('button', { name: '+ New exercise' }))
+    expect(screen.getByText('It goes in Asha’s own exercises, so Asha can see it.')).toBeTruthy()
+    fireEvent.change(screen.getByLabelText('Main muscle'), { target: { value: 'rearDelts' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save exercise' }))
+    expect(await screen.findByText('Banded pull apart')).toBeTruthy()
+    const [made] = await stores.exercises.custom()
+    expect(made).toMatchObject({ name: 'Banded pull apart', primary: 'rearDelts' })
+    fireEvent.click(screen.getByRole('button', { name: 'Save plan' }))
+    await waitFor(async () => expect((await stores.workouts.plans())[0].days[0].exercises.map((e) => e.exerciseId)).toEqual([made.id]))
+  })
+})
+
 describe('check-ins on the client page (T-026e)', () => {
   it('4. the coach reads a check-in with the week’s weight and replies once', async () => {
     const checkIns = memoryCheckInStore(
@@ -259,7 +279,8 @@ describe('program templates (T-026g)', () => {
     expect((await templates.plans()).map((p) => p.name)).toEqual(['Beginner 3 day'])
   })
 
-  it('3. the coach adds a template to a client at week 3, and their own exercises are left out', async () => {
+  it('3. the coach adds a template to a client at week 3, and their own exercises are copied to the client (T-080)', async () => {
+    setCustomExercises([{ id: 'custom:mine', name: 'Coach move', aliases: [], primary: 'chest', secondary: [], equipment: 'cable', isolation: true, increment: 2.5 }])
     const stores = setup({ workouts: coachWorkouts([]) }, undefined, memoryWorkoutStore({ plans: [ppl] }))
     fireEvent.click(await screen.findByRole('button', { name: 'Asha Rao' }))
     const plans = screen.getByRole('region', { name: 'Workout plans' })
@@ -268,7 +289,7 @@ describe('program templates (T-026g)', () => {
     expect(within(plans).getByText('Asha joins in week 3 of 4. The light week comes after week 4, as for others on it.')).toBeTruthy()
     fireEvent.click(within(plans).getByRole('button', { name: 'Add to Asha’s plans' }))
     expect((await within(plans).findByRole('status')).textContent).toBe(
-      'Added Push Pull Legs. Asha joins in week 3 of 4. The light week comes after week 4, as for others on it. 1 of your own exercises was left out, because Asha can’t see them.',
+      'Added Push Pull Legs. Asha joins in week 3 of 4. The light week comes after week 4, as for others on it. 1 of your own exercises was added to Asha’s list.',
     )
     expect(await within(plans).findByText('Push · Legs')).toBeTruthy()
     const [copy] = await stores.workouts.plans()
@@ -276,7 +297,11 @@ describe('program templates (T-026g)', () => {
     // Starts today at week 3; later weeks count the workouts done (T-107).
     expect(copy.blockStartedOn).toBe('2026-10-15')
     expect(copy.blockStartWeek).toBe(3)
-    expect(copy.days[0].exercises.map((e) => e.exerciseId)).toEqual(['bench-press'])
+    const [made] = await stores.exercises.custom()
+    expect(made).toMatchObject({ name: 'Coach move', primary: 'chest' })
+    expect(copy.days[0].exercises.map((e) => e.exerciseId)).toEqual(['bench-press', made.id])
+    cleanup()
+    setCustomExercises([])
   })
 })
 

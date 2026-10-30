@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Flag } from '../engine/attention'
 import { shiftDate, type LogStore } from '../log/types'
 import { DietStats } from '../progress/DietStats'
@@ -9,7 +9,7 @@ import { weightSummary, type ProgressStore, type WeighIn } from '../progress/typ
 import { TargetsForm } from '../targets/TargetsForm'
 import { describeTarget, type DietTarget, type TargetStore, type TargetValues } from '../targets/types'
 import type { ExerciseStore } from '../training/exerciseStore'
-import { customExercise, customExercises, setCustomExercises } from '../training/exercises'
+import { customExercise, customExercises, setCustomExercises, type Exercise, type NewExercise } from '../training/exercises'
 import { PlanEditor } from '../training/PlanEditor'
 import type { Plan, SessionSummary, WorkoutStore } from '../training/types'
 import type { FoodFinder } from '../food/finder'
@@ -22,7 +22,7 @@ import type { ChatStore } from './chat'
 import { ClientCheckIns } from './CheckIn'
 import type { CheckInStore } from './checkIns'
 import type { ClientRow, Shares } from './store'
-import { copyTemplate, joinText } from './templates'
+import { coachOnlyExercises, copyTemplate, joinText, swapExercises } from './templates'
 
 /** A client's data as their coach sees it; row-level security allows the reads and target changes. */
 export interface ClientStores {
@@ -82,8 +82,9 @@ export function ClientView({
   const [programId, setProgramId] = useState('')
   const [week, setWeek] = useState(1)
   const [added, setAdded] = useState<string | null>(null)
-  // The client's own exercise ids; the coach's own can't be copied to them.
+  // The client's own exercise ids. The coach's own are copied into the client's list when used (T-080).
   const [clientOwn, setClientOwn] = useState<Set<string>>(new Set())
+  const coachOwn = useRef<Exercise[]>([])
   const [shares, setShares] = useState<Shares | null>(null)
 
   useEffect(() => {
@@ -101,6 +102,7 @@ export function ClientView({
   // show their names and the coach can pick them. The coach's own come back after.
   useEffect(() => {
     const own = customExercises()
+    coachOwn.current = own
     let live = true
     stores.exercises.custom().then(
       (list) => {
@@ -124,11 +126,46 @@ export function ClientView({
 
   const program = programs.find((p) => p.id === programId) ?? programs[0]
 
+  // A new exercise made while editing the plan goes in the client's own list (T-080).
+  const createExercise = async (e: NewExercise): Promise<Exercise> => {
+    const row = await stores.exercises.addCustom(e)
+    const saved = customExercise(row.id, row)
+    setCustomExercises([saved, ...customExercises()])
+    setClientOwn((s) => new Set([...s, saved.id]))
+    return saved
+  }
+
+  // The coach's own exercises in a template are copied to the client's list,
+  // or matched to one of the client's with the same name (T-080).
+  const copyForClient = async (template: Plan): Promise<{ plan: Plan; copied: number }> => {
+    const needed = coachOnlyExercises(template, (id) => clientOwn.has(id))
+    const coachById = new Map(coachOwn.current.map((x) => [x.id, x]))
+    const clientByName = new Map(customExercises().map((x) => [x.name.trim().toLowerCase(), x.id]))
+    const to = new Map<string, string>()
+    const make: { from: string; e: NewExercise }[] = []
+    for (const id of needed) {
+      const x = coachById.get(id)
+      if (!x) continue
+      const same = clientByName.get(x.name.trim().toLowerCase())
+      if (same) to.set(id, same)
+      else make.push({ from: id, e: { name: x.name, primary: x.primary, equipment: x.equipment, isolation: x.isolation } })
+    }
+    if (make.length) {
+      const rows = stores.exercises.addCustomMany ? await stores.exercises.addCustomMany(make.map((m) => m.e)) : await Promise.all(make.map((m) => stores.exercises.addCustom(m.e)))
+      const saved = rows.map((row) => customExercise(row.id, row))
+      setCustomExercises([...saved, ...customExercises()])
+      setClientOwn((s) => new Set([...s, ...saved.map((x) => x.id)]))
+      make.forEach((m, i) => to.set(m.from, saved[i].id))
+    }
+    return { plan: swapExercises(template, to), copied: make.length }
+  }
+
   const addProgram = async () => {
     if (!program) return
-    const { plan: copy, dropped } = copyTemplate(program, (id) => clientOwn.has(id))
-    if (!copy.days.length) return setError('This template only has your own exercises. Add exercises from the library first.')
     try {
+      const { plan: swapped, copied } = await copyForClient(program)
+      const { plan: copy, dropped } = copyTemplate(swapped, (id) => clientOwn.has(id) || customExercises().some((x) => x.id === id))
+      if (!copy.days.length) return setError('This template has no exercises yet.')
       const saved = await stores.workouts.savePlan(copy)
       await stores.workouts.startBlock(saved.id!, today, week)
       setPlans(await stores.workouts.plans())
@@ -137,7 +174,8 @@ export function ClientView({
       setError(null)
       setAdded(
         `Added ${copy.name}. ${joinText(first, week, copy.hardWeeks ?? 4)}` +
-          (dropped ? ` ${dropped === 1 ? '1 of your own exercises was' : `${dropped} of your own exercises were`} left out, because ${first} can’t see them.` : ''),
+          (copied ? ` ${copied === 1 ? '1 of your own exercises was' : `${copied} of your own exercises were`} added to ${first}’s list.` : '') +
+          (dropped ? ` ${dropped === 1 ? '1 exercise was' : `${dropped} exercises were`} left out, because it couldn’t be found.` : ''),
       )
     } catch {
       setError('Couldn’t add the program. Check your connection.')
@@ -155,7 +193,7 @@ export function ClientView({
   if (plan) {
     return (
       <main className="log client-view">
-        <PlanEditor initial={plan} onSave={savePlan} onClose={() => setPlan(null)} />
+        <PlanEditor initial={plan} onSave={savePlan} onClose={() => setPlan(null)} createFor={{ name: first, add: createExercise }} />
       </main>
     )
   }

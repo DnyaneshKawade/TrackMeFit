@@ -27,7 +27,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 ## To do
 
 | ID | Task | Tests planned |
-| T-018e | A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
+| T-018e | (Parked by DK, 30 Oct 2026, for later) A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 |---|---|---|
 | T-179 | Start intermediate and advanced lifters at 10 or more sets a week for chest, back, quads and hamstrings (ACSM 2026, Pelland 2025); beginners keep the lower start. Review: `reviews/engine-vs-evidence.md` | Plan maker test: week-1 sets per muscle for 2 to 6 days |
 | T-180 | People 60 and over: suggest 3 days but allow 4 when they ask; gentler reps, reps left and rest stay | Plan maker tests |
@@ -44,7 +44,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
-| T-080 | A coach makes a new exercise while editing a client's plan, saved so the client can see it (needs a database change: today a coach's own exercises are private to the coach) | RLS test; component test on the client page |
 | T-042b | Admin phase 2, food and content (after T-038): food editor, review queue for user-submitted foods, wrong-food reports, searches that found nothing, exercise library and popular own exercises | Approved foods public with reviewer recorded; rejected stay private |
 | T-042c1 | Today page and a daily summary email: sign-ups, active people, coaches waiting, open requests, errors, storage against the free plan | Numbers match a seeded database |
 | T-042c2 | Growth page: steps from sign-up to day-7 return, weekly groups who stay, use of meal plans, photos and coaches; counts only | Numbers match a seeded database; no single person shown |
@@ -61,6 +60,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-080 | A coach makes a new exercise for a client ([spec](../specs/T-080-coach-exercises.md)): "+ New exercise" in a client's plan saves it in the client's own list; templates copy the coach's own exercises instead of dropping them | `src/db/coachExercises.test.ts` (2), `src/coach/ClientView.test.tsx` (2) |
 | T-018d | Look up packs we don't have on Open Food Facts ([spec](../specs/T-018d-pack-lookup.md)): a scan of a missing pack asks the `food-pack` server function, which keeps each pack in `off_products` and notes misses for 7 days | `src/food/packLookup.test.ts` (6), `src/log/packLookup.test.tsx` (2), `src/db/packLookup.test.ts` (1) |
 | T-178 | Measure our own set rules ([spec](../specs/T-178-measure-rules.md)): each set change after a workout saves its rule, whether it was applied and how the next workout went; owners see counts per rule on the Feedback page | `src/engine/setRules.test.ts` (2), `src/training/nextTime.test.tsx` (1), `src/db/ruleEvents.test.ts` (2), `src/admin/ruleCounts.test.tsx` (2) |
 | T-177 | Sets change after every workout ([spec](../specs/T-177-sets-after-workout.md)): right after a plan workout, a screen shows set changes for the muscles trained, one set at most, applied only on tap. The weekly review keeps Keep, swaps and the light week (RP) | `src/training/setsAfterWorkout.test.ts` (7), `src/training/nextTime.test.tsx` (3), `src/training/Review.test.tsx` (1) |

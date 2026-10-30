@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ComponentProps } from 'react'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { DragHandle } from '../ui/DragHandle'
 import { moveItem } from '../engine/reorder'
@@ -23,6 +23,7 @@ export function PlanEditor({
   onClose,
   library,
   history,
+  createFor,
 }: {
   initial: Plan
   onSave: (p: Plan) => Promise<void>
@@ -31,6 +32,8 @@ export function PlanEditor({
   library?: ExerciseLibrary
   /** Past workouts, for each exercise's history and graph (T-171). */
   history?: { store: WorkoutStore; today: string }
+  /** A coach adds new exercises to the client's own list (T-080). */
+  createFor?: ComponentProps<typeof ExercisePicker>['createFor']
 }) {
   const [plan, setPlan] = useState<Plan>(initial)
   const [detail, setDetail] = useState<string | null>(null)
@@ -54,6 +57,7 @@ export function PlanEditor({
     return (
       <ExercisePicker
         library={library}
+        createFor={createFor}
         onClose={() => setPicking(null)}
         onPick={(e) => {
           setDay(picking, (d) => ({ ...d, exercises: [...d.exercises, { exerciseId: e.id, sets: 3, repMin: e.isolation ? 10 : 6, repMax: e.isolation ? 15 : 10 }] }))
