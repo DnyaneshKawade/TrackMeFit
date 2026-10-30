@@ -16,6 +16,9 @@ export interface FoodFinder {
   byIds(ids: string[]): Promise<Map<string, Food>>
   /** The food with this pack barcode, or null (T-018c). */
   byBarcode(code: string): Promise<Food | null>
+  /** A pack we don't have, looked up live on Open Food Facts and kept for next
+   * time (T-018d). Needs a connection and a sign-in; null when nobody has it. */
+  lookupPack?(code: string): Promise<Food | null>
 }
 
 export function localFinder(index: SearchIndex): FoodFinder {
@@ -90,6 +93,12 @@ export function serverFinder(sb: SupabaseClient, fallback: () => Promise<FoodFin
       }
       return (await bundledFinder()).byBarcode(code)
     },
+    async lookupPack(code) {
+      const { data, error } = await sb.functions.invoke('food-pack', { body: { barcode: code } })
+      if (error) throw error
+      const row = (data as { food: FoodRow | null } | null)?.food
+      return row ? fromRow(row) : null
+    },
   }
 }
 
@@ -111,5 +120,6 @@ export function withMine(finder: FoodFinder, mine: Food[]): FoodFinder {
     async byBarcode(code) {
       return (await own.byBarcode(code)) ?? finder.byBarcode(code)
     },
+    lookupPack: finder.lookupPack && ((code) => finder.lookupPack!(code)),
   }
 }

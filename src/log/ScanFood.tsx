@@ -1,6 +1,7 @@
 // Scan a pack's barcode to find it (spec T-018c). The phone's own barcode
 // reader is used where the browser has one (Chrome on Android); everyone can
-// also type the number printed under the bars.
+// also type the number printed under the bars. A pack we don't have is looked
+// up on Open Food Facts (T-018d).
 
 import { useEffect, useRef, useState } from 'react'
 import { cleanBarcode } from '../food/barcode'
@@ -32,23 +33,31 @@ export function ScanFood({
   const [typed, setTyped] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [missing, setMissing] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState<false | 'ours' | 'off'>(false)
   const canScan = detectorClass() !== null && !!navigator.mediaDevices?.getUserMedia
   const [camera, setCamera] = useState<'off' | 'on' | 'blocked'>('off')
   const video = useRef<HTMLVideoElement>(null)
 
   const look = async (code: string) => {
     if (!finder) return
-    setBusy(true)
+    setBusy('ours')
     setError(null)
+    setMissing(null)
+    let food: Food | null
     try {
-      const food = await finder.byBarcode(code)
-      if (food) onFound(food)
-      else setMissing(code)
+      food = await finder.byBarcode(code)
     } catch {
-      setError('Couldn’t look it up. Check your connection and try again.')
+      setBusy(false)
+      return setError('Couldn’t look it up. Check your connection and try again.')
+    }
+    if (!food && finder.lookupPack) {
+      setBusy('off')
+      // Not found or not reachable: either way the person can add it.
+      food = await finder.lookupPack(code).catch(() => null)
     }
     setBusy(false)
+    if (food) onFound(food)
+    else setMissing(code)
   }
 
   // While the camera is on, read a frame about 4 times a second.
@@ -117,8 +126,9 @@ export function ScanFood({
           <span>Barcode number</span>
           <input inputMode="numeric" value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="e.g. 8901063010321" />
         </label>
-        <button type="submit" disabled={busy || !finder}>Find</button>
+        <button type="submit" disabled={!!busy || !finder}>Find</button>
       </form>
+      {busy === 'off' && <p className="muted" role="status">Looking for it on Open Food Facts…</p>}
       {error && <p className="error" role="alert">{error}</p>}
       {missing && (
         <div className="not-found" role="status">

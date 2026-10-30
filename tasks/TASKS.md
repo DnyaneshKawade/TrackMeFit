@@ -27,7 +27,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 ## To do
 
 | ID | Task | Tests planned |
-| T-018d | Live Open Food Facts lookup for packs we don't have, through a server function that caches each pack (ODbL kept separate); a scanning library for iPhone | Function test; scan test |
+| T-018e | A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 |---|---|---|
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
@@ -58,6 +58,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-018d | Look up packs we don't have on Open Food Facts ([spec](../specs/T-018d-pack-lookup.md)): a scan of a missing pack asks the `food-pack` server function, which keeps each pack in `off_products` and notes misses for 7 days | `src/food/packLookup.test.ts` (6), `src/log/packLookup.test.tsx` (2), `src/db/packLookup.test.ts` (1) |
 | T-178 | Measure our own set rules ([spec](../specs/T-178-measure-rules.md)): each set change after a workout saves its rule, whether it was applied and how the next workout went; owners see counts per rule on the Feedback page | `src/engine/setRules.test.ts` (2), `src/training/nextTime.test.tsx` (1), `src/db/ruleEvents.test.ts` (2), `src/admin/ruleCounts.test.tsx` (2) |
 | T-177 | Sets change after every workout ([spec](../specs/T-177-sets-after-workout.md)): right after a plan workout, a screen shows set changes for the muscles trained, one set at most, applied only on tap. The weekly review keeps Keep, swaps and the light week (RP) | `src/training/setsAfterWorkout.test.ts` (7), `src/training/nextTime.test.tsx` (3), `src/training/Review.test.tsx` (1) |
 | T-176 | When was this muscle last trained? ([spec](../specs/T-176-last-trained.md)): picking a muscle in a workout's exercise list says how many days ago it was trained, as a hint only (Fitbod) | `src/engine/lastTrained.test.ts` (2), `src/training/lastTrained.test.tsx` (1) |
