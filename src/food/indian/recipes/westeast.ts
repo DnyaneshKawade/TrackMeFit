@@ -555,7 +555,7 @@ export const RECIPES_WESTEAST: IndianRecipe[] = [
   r('pui-shak', 'Pui shak (malabar spinach with pumpkin)', ['pui shaak', 'pui chorchori', 'basella greens'],
     [u('malabar', 300), u('pumpkin', 100), ing('potato', 80), ing('oil', 15)], 400, [KATORI]),
   r('pat-shak', 'Pat shak bhaja (jute leaves)', ['pat shaak', 'jute leaves', 'nalita'],
-    [u('jute', 200), ing('oil', 20)], 150, [piece('1 serving (75 g)', 75), KATORI]),
+    [u('jute', 200), ing('oil', 12)], 142, [piece('1 serving (75 g)', 75), KATORI]),
   r('kumro-phool-bhaja', 'Kumro phool bhaja (pumpkin flower fritters)', ['kumro phool bora', 'kakharu phula bhaja', 'pumpkin flower fry'],
     [u('pumpkinFlowers', 100), ing('besan', 50), u('riceFlour', 15), ing('water', 70), ing('oil', 30)], 220, [piece('1 piece', 20)]),
   r('bok-phool-bhaja', 'Bok phool bhaja (sesbania flower fritters)', ['bakful bhaja', 'bok phool bora', 'agathi flower fry'],
