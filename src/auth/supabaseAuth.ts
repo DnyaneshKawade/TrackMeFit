@@ -39,6 +39,11 @@ export function createSupabaseAuth(sb: SupabaseClient): AuthService {
       if (error) throw error
       return { needsEmailConfirm: !data.session }
     },
+    async notice() {
+      const { data } = await sb.from('app_settings').select('key, value').in('key', ['new sign-ups', 'banner'])
+      const value = new Map((data ?? []).map((r: { key: string; value: unknown }) => [r.key, r.value]))
+      return { signUpsOpen: value.get('new sign-ups') !== false, banner: typeof value.get('banner') === 'string' ? (value.get('banner') as string) : '' }
+    },
     async signIn(email, password) {
       const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password })
       if (error) throw error

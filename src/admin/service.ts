@@ -143,6 +143,33 @@ export interface TodayCounts {
   filesMb: number
 }
 
+/** Steps from sign-up, and feature use; counts only (T-042c2). */
+export interface GrowthCounts {
+  /** People who joined in the last 30 days, and how far they got. */
+  joined: number
+  setUp: number
+  loggedFood: number
+  loggedWorkout: number
+  loggedWeight: number
+  /** Of those whose week 2 has passed, how many came back in it. */
+  reachedWeek2: number
+  backWeek2: number
+  /** Everyone, and how many use each part. */
+  people: number
+  mealPlans: number
+  photos: number
+  coached: number
+  friends: number
+}
+
+/** Switches owners turn on and off, and the banner (T-042c5). */
+export interface Switches {
+  signUps: boolean
+  foodSharing: boolean
+  banner: string
+}
+export type SwitchKey = 'new sign-ups' | 'food sharing'
+
 /** A person to check on (T-042c4). */
 export interface SafetyAlert {
   kind: 'low target' | 'fast loss' | 'under 18'
@@ -208,6 +235,11 @@ export interface AdminService {
   rules(): Promise<RuleCount[]>
   today(): Promise<TodayCounts>
   safetyAlerts(): Promise<SafetyAlert[]>
+  growth(): Promise<GrowthCounts>
+  switches(): Promise<Switches>
+  setSwitch(key: SwitchKey, on: boolean, reason: string): Promise<void>
+  /** Empty hides it. At most 160 letters. */
+  setBanner(text: string, reason: string): Promise<void>
   /** The Foods page (T-042b), for content admins and owners. */
   food: FoodAdmin
 }
@@ -233,6 +265,7 @@ export function adminError(e: unknown): string {
   if (/request not open/.test(msg)) return 'This request is already closed.'
   if (/report not open/.test(msg)) return 'This report is already closed.'
   if (/food not waiting/.test(msg)) return 'This food was already checked.'
+  if (/banner too long/.test(msg)) return 'Keep the banner to 160 letters.'
   if (/food values not valid/.test(msg)) return 'Calories go from 0 to 950. The rest go from 0 to 100 g.'
   if (/action failed/.test(msg)) return "It didn't work. Please try again."
   if (/not allowed/.test(msg)) return 'Only owners who used the second step can do this.'
@@ -274,6 +307,8 @@ export function memoryAdmin(opts: {
   food?: FoodAdmin
   today?: TodayCounts
   alerts?: SafetyAlert[]
+  growth?: GrowthCounts
+  switches?: Switches
 }): AdminService & { log: string[] } {
   let step: SecondStep = opts.step ?? 'not set up'
   const team = new Map((opts.team ?? []).map((m) => [m.userId, { ...m }]))
@@ -303,6 +338,7 @@ export function memoryAdmin(opts: {
     pause: [['approved'], 'paused'],
   }
   const requests = new Map((opts.requests ?? []).map((r) => [r.id, { ...r }]))
+  const switches: Switches = { signUps: true, foodSharing: true, banner: '', ...opts.switches }
   return {
     log,
     food: opts.food ?? memoryFoodAdmin(),
@@ -314,6 +350,27 @@ export function memoryAdmin(opts: {
     async safetyAlerts() {
       need('x')
       return [...(opts.alerts ?? [])]
+    },
+    async switches() {
+      need('x')
+      return { ...switches }
+    },
+    async setSwitch(key, on, reason) {
+      need(reason)
+      if (key === 'new sign-ups') switches.signUps = on
+      else switches.foodSharing = on
+      log.push(`set switch ${key} ${on} ${reason}`)
+    },
+    async setBanner(text, reason) {
+      need(reason)
+      if (text.length > 160) throw new Error('banner too long')
+      switches.banner = text.trim()
+      log.push(`set banner ${text.trim()} ${reason}`)
+    },
+    async growth() {
+      need('x')
+      const none = { joined: 0, setUp: 0, loggedFood: 0, loggedWorkout: 0, loggedWeight: 0, reachedWeek2: 0, backWeek2: 0, people: 0, mealPlans: 0, photos: 0, coached: 0, friends: 0 }
+      return { ...none, ...opts.growth }
     },
     async feedback(after) {
       need('x')

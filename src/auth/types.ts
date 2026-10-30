@@ -16,9 +16,18 @@ export interface Account {
 
 export type Unsubscribe = () => void
 
+/** Switches everyone sees, even before signing in (T-042c5). */
+export interface Notice {
+  signUpsOpen: boolean
+  /** A short message from the team; empty when there is none. */
+  banner: string
+}
+
 export interface AuthService {
   signUp(input: { email: string; password: string; name: string; role: Role }): Promise<{ needsEmailConfirm: boolean }>
   signIn(email: string, password: string): Promise<void>
+  /** Whether new sign-ups are open, and any banner (T-042c5). */
+  notice?(): Promise<Notice>
   /** A new Google account then picks its role once with chooseRole (T-066). */
   signInWithGoogle(): Promise<void>
   /** Picks the role of a new Google account; works once. */
@@ -48,6 +57,7 @@ export function friendlyAuthError(e: unknown): string {
   if (/old password wrong/i.test(msg)) return 'Your old password is wrong.'
   if (/nonce|reauthentication/i.test(msg)) return 'This code is wrong or too old. Ask for a new one.'
   if (/invalid login credentials/i.test(msg)) return 'Email or password is wrong.'
+  if (/new sign-ups are paused/i.test(msg)) return 'New sign-ups are paused for now. Please try again later.'
   if (/same.*password|different from the old/i.test(msg)) return 'Pick a password you have not used here before.'
   if (/already registered|already been registered|user already exists/i.test(msg)) return 'This email already has an account. Sign in instead.'
   if (/email not confirmed/i.test(msg)) return 'Please confirm your email first. Check your inbox for our link.'
