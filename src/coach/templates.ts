@@ -20,6 +20,16 @@ export function copyTemplate(template: Plan, known: (exerciseId: string) => bool
   return { plan: { name: template.name, hardWeeks: template.hardWeeks ?? 4, days }, dropped }
 }
 
+/** The coach's own exercises a template uses that the client doesn't have (T-080). */
+export function coachOnlyExercises(template: Plan, known: (exerciseId: string) => boolean): string[] {
+  return [...new Set(template.days.flatMap((d) => d.exercises.map((e) => e.exerciseId)))].filter((id) => id.startsWith('custom:') && !known(id))
+}
+
+/** The template with some exercises swapped for others, such as the client's copies of the coach's own (T-080). */
+export function swapExercises(template: Plan, to: ReadonlyMap<string, string>): Plan {
+  return { ...template, days: template.days.map((d) => ({ ...d, exercises: d.exercises.map((e) => ({ ...e, exerciseId: to.get(e.exerciseId) ?? e.exerciseId })) })) }
+}
+
 /** "Kavita joins in week 3, with the rest of the group." */
 export function joinText(first: string, week: number, hardWeeks: number): string {
   if (week <= 1) return `${first} starts at week 1 today.`

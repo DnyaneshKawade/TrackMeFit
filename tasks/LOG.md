@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-30: T-080 a coach makes a new exercise for a client
+- In a client's plan, "+ New exercise" now saves the exercise in the client's own list.
+- Templates copy the coach's own exercises to the client, instead of leaving them out.
+- Database: one new rule (migration `20261215000000_coach_exercises.sql`).
+- T-018e (iPhone scanning) is parked for later, as DK asked.
+- Tests: `src/db/coachExercises.test.ts` (2), `src/coach/ClientView.test.tsx` (2).
+
 ## 2026-10-30: workout engine checked against the research
 - Compared each engine rule with meta-analyses and the ACSM 2026 position stand (`reviews/engine-vs-evidence.md` in the project files).
 - 11 of 14 rules match. New tasks: T-179 start sets near 10, T-180 a 4th day for 60 and over, T-181 same-muscle superset warning.

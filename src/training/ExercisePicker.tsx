@@ -65,6 +65,8 @@ function ExerciseForm({
   initialName,
   editing,
   library,
+  add,
+  forName,
   onSaved,
   onRemoved,
   onBack,
@@ -72,7 +74,11 @@ function ExerciseForm({
   initialName: string
   /** The own exercise being changed; none when adding a new one. */
   editing?: Exercise
-  library: ExerciseLibrary
+  /** Needed to change or remove one; adding uses `add`. */
+  library?: ExerciseLibrary
+  add: (e: NewExercise) => Promise<Exercise>
+  /** A coach adding for this client (T-080). */
+  forName?: string
   onSaved: (e: Exercise) => void
   onRemoved: (e: Exercise) => void
   onBack: () => void
@@ -92,14 +98,14 @@ function ExerciseForm({
     setBusy(true)
     try {
       const e = { ...form, name: form.name.trim() }
-      onSaved(editing ? await library.updateCustom(editing.id, e) : await library.addCustom(e))
+      onSaved(editing && library ? await library.updateCustom(editing.id, e) : await add(e))
     } catch {
       setError('Couldn’t save the exercise. Check your connection and try again.')
       setBusy(false)
     }
   }
   const remove = async () => {
-    if (!editing) return
+    if (!editing || !library) return
     setBusy(true)
     try {
       await library.setHidden(editing.id, true)
@@ -113,6 +119,7 @@ function ExerciseForm({
     <form className="form" aria-label={editing ? 'Edit exercise' : 'New exercise'} onSubmit={save}>
       <button type="button" className="link" onClick={onBack}>← Back to the list</button>
       <h3>{editing ? 'Edit exercise' : 'New exercise'}</h3>
+      {forName && <p className="muted">It goes in {forName}’s own exercises, so {forName} can see it.</p>}
       <label className="field">
         <span>Name</span>
         <input aria-label="Exercise name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} autoFocus />
@@ -156,10 +163,13 @@ export function ExercisePicker({
   onClose,
   library,
   lastTrained,
+  createFor,
 }: {
   onPick: (e: Exercise) => void
   onClose: () => void
   library?: ExerciseLibrary
+  /** A coach editing a client's plan adds new exercises to the client's list (T-080). */
+  createFor?: { name: string; add: (e: NewExercise) => Promise<Exercise> }
   /** Days since each muscle was trained, read over `period` days (T-176). */
   lastTrained?: { days: Map<Muscle, number>; period: number }
 }) {
@@ -195,11 +205,13 @@ export function ExercisePicker({
         <h2>Choose an exercise</h2>
         <button className="link" onClick={onClose}>Close</button>
       </header>
-      {form && library ? (
+      {form && (library || createFor) ? (
         <ExerciseForm
           initialName={q.trim()}
           editing={form === 'new' ? undefined : form}
           library={library}
+          add={library ? library.addCustom : createFor!.add}
+          forName={library ? undefined : createFor?.name}
           onSaved={(e) => (form === 'new' ? onPick(e) : setForm(null))}
           onRemoved={(e) => {
             setRemoved(e)
@@ -223,7 +235,7 @@ export function ExercisePicker({
               {lastTrainedText(MUSCLE_NAMES[muscle].toLowerCase(), lastTrained.days.get(muscle), lastTrained.period)}
             </p>
           )}
-          {library && (
+          {(library || createFor) && (
             <div className="shortcuts">
               <button className="chip" onClick={() => setForm('new')}>+ New exercise</button>
             </div>
