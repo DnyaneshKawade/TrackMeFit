@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-30: T-145 friends
+- Workouts has a Friends screen: your friend code, "Ask to follow", and asks to allow or refuse.
+- Followers see a friend's workouts and sets, never food, weight, photos or notes. Either one can end it.
+- Needs SQL `20261218000000_friends.sql`.
+- Tests: `src/db/friends.test.ts` (2), `src/friends/friends.test.tsx` (3).
+
 ## 2026-10-30: T-042c1 and T-042c4 owners' Today page and safety alerts
 - Owners open the Admin tab on Today: sign-ups, active people, waiting work, and space against the free plan.
 - Safety alerts list very low coach targets, 3 weeks of fast loss, and new sign-ups under 18. Owners can email the person or pause the coach.

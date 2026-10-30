@@ -212,3 +212,8 @@
 .sets li.being-changed { outline: 2px solid var(--p); }
 .editing-note { background: var(--tint); border-radius: 10px; padding: 8px 10px; font-size: 14px; }
 .set-row.editing input { border-color: var(--p); }
+
+/* Friends (T-145). */
+.friends .friend-code { font-size: 1.6rem; font-weight: 600; letter-spacing: 0.15em; margin: 4px 0 8px; }
+.friends .friend-workouts { list-style: none; padding: 0; display: grid; gap: 12px; }
+.friends .friend-workout { white-space: pre-line; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
