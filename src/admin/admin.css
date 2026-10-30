@@ -19,3 +19,9 @@
 /* "Who comes back" (T-140a): a small table of counts. */
 .admin table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .admin th, .admin td { padding: 6px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+
+/* Today's numbers (T-042c1). */
+.admin .today-counts { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 8px 0; }
+.admin .today-counts div { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+.admin .today-counts dt { color: var(--muted); font-size: 13px; }
+.admin .today-counts dd { margin: 0; font-size: 18px; font-weight: 600; }

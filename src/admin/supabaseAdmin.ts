@@ -4,7 +4,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabaseFoodAdmin } from './foodAdmin'
 import { VIEW_KEY, type ViewMarker } from './viewing'
-import { COACH_PAGE, FEEDBACK_PAGE, PEOPLE_PAGE, REQUEST_PAGE, type AdminLevel, type AdminService, type CoachRow, type CoachStatus, type FeedbackRow } from './service'
+import { COACH_PAGE, FEEDBACK_PAGE, PEOPLE_PAGE, REQUEST_PAGE, type AdminLevel, type AdminService, type CoachRow, type SafetyAlert, type CoachStatus, type FeedbackRow } from './service'
 
 /** Starts a view from the Admin tab. Runs as the owner. */
 async function startView(sb: SupabaseClient, storage: Pick<Storage, 'setItem' | 'removeItem'>, person: string, name: string, reason: string, now = Date.now()): Promise<void> {
@@ -201,6 +201,40 @@ export function supabaseAdmin(sb: SupabaseClient): AdminService {
       }))
     },
     food: supabaseFoodAdmin(sb),
+    async today() {
+      const { data, error } = await sb.rpc('admin_today')
+      if (error) throw error
+      const r = (data as Record<string, unknown>[])[0]
+      return {
+        joinedToday: r.joined_today as number,
+        joinedWeek: r.joined_week as number,
+        activeToday: r.active_today as number,
+        activeWeek: r.active_week as number,
+        coachesWaiting: r.coaches_waiting as number,
+        openRequests: r.open_requests as number,
+        openFoodReports: r.open_food_reports as number,
+        foodsWaiting: r.foods_waiting as number,
+        databaseMb: Number(r.database_mb),
+        filesMb: Number(r.files_mb),
+      }
+    },
+    async safetyAlerts() {
+      const { data, error } = await sb.rpc('admin_safety_alerts')
+      if (error) throw error
+      return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+        kind: r.kind as SafetyAlert['kind'],
+        personId: r.person_id as string,
+        person: r.person as string,
+        email: r.email as string,
+        coachId: (r.coach_id as string | null) ?? null,
+        coach: (r.coach as string | null) ?? null,
+        kcal: (r.kcal as number | null) ?? null,
+        weeklyLoss: r.weekly_loss === null ? null : Number(r.weekly_loss),
+        age: (r.age as number | null) ?? null,
+        parentOk: !!r.parent_ok,
+        since: r.since as string,
+      }))
+    },
     closeRequest: (id, answer) => run('admin_close_request', { request: id, answer_text: answer }),
     makeCoach: (id, answer) => run('admin_make_coach', { request: id, answer_text: answer }),
     setCoachApproval: (on, reason) => run('admin_set_switch', { switch_key: 'coach approval', turn_on: on, why: reason }),
