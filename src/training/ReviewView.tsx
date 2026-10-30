@@ -5,6 +5,7 @@ import { LANDMARKS, type Landmarks, type Muscle } from '../engine/training'
 import type { ExerciseInfo } from '../engine/volumeHistory'
 import { exerciseById, MUSCLE_NAMES } from './exercises'
 import { reviewWeek, type Feedback, type WeekReview } from './progression'
+import { toRuleEvents } from './ruleEvents'
 import type { PastSession, Plan, WorkoutStore } from './types'
 
 /** How far back the person's own set numbers are learned from (T-046b). */
@@ -153,6 +154,7 @@ export function NextTimeView({
   today,
   trained,
   beginner,
+  sessionId,
   onDone,
 }: {
   store: WorkoutStore
@@ -160,6 +162,8 @@ export function NextTimeView({
   today: string
   trained: Muscle[]
   beginner?: boolean
+  /** The workout just done, for saving which rules decided (T-178). */
+  sessionId: string
   onDone: () => void
 }) {
   const { data, error, setError } = useReviewData(store, plan, today)
@@ -168,21 +172,24 @@ export function NextTimeView({
     ? reviewWeek({ plan, week: 1, hardWeeks: plan.hardWeeks ?? 4, histories: data.histories, feedback: data.feedback, runDown: false, beginner, landmarks, after: new Set(trained) })
     : null
   const changes = review ? review.muscles.filter((m) => m.nextSets !== m.sets || m.swaps.some((s) => s.to)) : []
-  // Nothing to change: no extra screen after the workout.
-  const nothing = !!review && changes.length === 0
   // Called once only: onDone may be a new function on every render.
   const closed = useRef(false)
+  // Which rule decided for each muscle, saved once to check the rules later (T-178).
+  const finish = (applied: boolean) => {
+    if (review && !closed.current) void store.saveRuleEvents?.(sessionId, toRuleEvents(review.muscles, applied)).catch(() => undefined)
+    closed.current = true
+    onDone()
+  }
+  // Nothing to change: no extra screen after the workout.
+  const nothing = !!review && changes.length === 0
   useEffect(() => {
-    if (nothing && !closed.current) {
-      closed.current = true
-      onDone()
-    }
-  }, [nothing, onDone])
+    if (nothing && !closed.current) finish(true)
+  }, [nothing]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const apply = async () => {
     try {
       await store.savePlan(review!.proposed)
-      onDone()
+      finish(true)
     } catch {
       setError('Couldn’t save. Check your connection and try again.')
     }
@@ -192,7 +199,7 @@ export function NextTimeView({
     <section className="sheet review" aria-label="Changes for next time">
       <header className="sheet-head">
         <h2>Changes for next time</h2>
-        <button className="link" onClick={onDone}>Close</button>
+        <button className="link" onClick={() => finish(false)}>Close</button>
       </header>
       {error && <p className="error" role="alert">{error}</p>}
       {!review && !error && <p className="muted">Loading…</p>}
@@ -212,7 +219,7 @@ export function NextTimeView({
             ))}
           </ul>
           <button className="primary" onClick={() => void apply()}>Apply these changes</button>
-          <button className="link" onClick={onDone}>Keep my plan as it is</button>
+          <button className="link" onClick={() => finish(false)}>Keep my plan as it is</button>
         </>
       )}
     </section>

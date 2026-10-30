@@ -285,6 +285,12 @@ export function supabaseWorkoutStore(sb: SupabaseClient, userId: string, { templ
     async saveNote(sessionId, note) {
       check(await sb.from('workout_sessions').update({ note: note.trim() || null }).eq('id', sessionId))
     },
+    async saveRuleEvents(sessionId, list) {
+      if (!list.length) return
+      const rows = list.map((e) => ({ session_id: sessionId, muscle: e.muscle, rule: e.rule, sets_before: e.setsBefore, change: e.change, performance: e.performance, applied: e.applied }))
+      // One row per muscle per workout; a repeat save changes nothing.
+      check(await sb.from('set_rule_events').upsert(rows, { onConflict: 'session_id,muscle', ignoreDuplicates: true }))
+    },
     async saveFeedback(sessionId, list) {
       if (!list.length) return
       // Each save sends only its own answers, so the upsert keeps the rest:

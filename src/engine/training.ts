@@ -94,12 +94,29 @@ export interface MuscleFeedback {
   beginner?: boolean
 }
 
+/** Which branch of the set table decided, so each rule can be counted and
+ * checked against what happened next (T-178). */
+export type SetRule =
+  | 'pain'
+  | 'weakerTwice'
+  | 'weakerOnce'
+  | 'stillSoreTwice'
+  | 'stillSore'
+  | 'hard'
+  | 'strongerEarly'
+  | 'sameOnTime'
+  | 'noSoreAnswer'
+  | 'healing'
+  | 'keep'
+  | 'atTop'
+
 export interface SetDecision {
   sets: number
   change: number
   recoverySession: boolean
   swapExercise: boolean
   why: string
+  rule: SetRule
 }
 
 /** Next week's sets for one muscle (T-082g, adapted from RP's table).
@@ -110,36 +127,46 @@ export function nextWeekSets(current: number, f: MuscleFeedback, landmarks: Land
   let recoverySession = false
   let swapExercise = false
   let why: string
+  let rule: SetRule
   const early = f.recovery === 'never' || f.recovery === 'healedEarly'
   const most = f.beginner ? 1 : 2
 
   if (f.pain) {
     change = -2
     swapExercise = true
+    rule = 'pain'
     why = 'Something hurt, so we cut sets and suggest a different exercise.'
   } else if (f.performance === 'down') {
     if (f.downStreak >= 2) {
       change = -2
       recoverySession = true
+      rule = 'weakerTwice'
       why = 'Weaker two workouts in a row. That happens to everyone. We cut sets and add an easier workout. Then you recover.'
     } else {
+      rule = 'weakerOnce'
       why = 'A weaker day happens to everyone. Sets stay the same this week.'
     }
   } else if (f.recovery === 'stillSore') {
     change = (f.stillSoreTimes ?? 1) >= 2 ? -1 : 0
+    rule = change ? 'stillSoreTwice' : 'stillSore'
     why = change ? 'Still sore twice this week, so one set less.' : 'Still sore from last time, so sets stay the same.'
   } else if (f.effort === 'hard') {
+    rule = 'hard'
     why = 'It felt hard, so sets stay the same.'
   } else if (f.performance === 'up' && early) {
     change = most
+    rule = 'strongerEarly'
     why = f.beginner ? 'You’re getting stronger and healing early! So one more set.' : 'You’re getting stronger and healing early! So two more sets.'
   } else if (f.performance === 'same' && f.recovery === 'onTime') {
+    rule = 'sameOnTime'
     why = 'Same strength and healed just in time. Sets stay the same.'
   } else if (f.recovery === null) {
     change = f.performance === 'up' ? 1 : 0
+    rule = 'noSoreAnswer'
     why = change ? 'You’re getting stronger! So one more set.' : 'No soreness answer yet, so sets stay the same.'
   } else {
     change = 1
+    rule = 'healing'
     why = f.performance === 'up' ? 'You’re getting stronger and healing on time! So one more set.' : 'Healing well, so one more set.'
   }
   // A low pump with early healing means there is room for a little more.
@@ -152,12 +179,16 @@ export function nextWeekSets(current: number, f: MuscleFeedback, landmarks: Land
   if (priority === 'keep') {
     const target = Math.min(current, keepTarget(landmarks))
     const sets = f.pain ? Math.min(target, Math.max(0, current + change)) : target
-    if (!f.pain) why = sets < current ? `You chose Keep, so sets go down to ${sets}.` : 'You chose Keep, so sets stay the same.'
-    return { sets, change: sets - current, recoverySession, swapExercise, why }
+    if (!f.pain) {
+      why = sets < current ? `You chose Keep, so sets go down to ${sets}.` : 'You chose Keep, so sets stay the same.'
+      rule = 'keep'
+    }
+    return { sets, change: sets - current, recoverySession, swapExercise, why, rule }
   }
   const top = priority === 'more' ? landmarks.mrv : landmarks.mavHigh
   const sets = Math.max(Math.min(current, landmarks.mv), Math.min(Math.max(current, top), current + change))
   if (change > 0 && sets < current + change) {
+    rule = 'atTop'
     why =
       sets > current
         ? `Sets go up to ${sets}. ${priority === 'more' ? 'That is the most this muscle can heal from.' : 'That is the usual top for this muscle.'}`
@@ -165,7 +196,7 @@ export function nextWeekSets(current: number, f: MuscleFeedback, landmarks: Land
           ? 'This is the most this muscle can heal from, so sets stay.'
           : 'This is the usual top for this muscle, so sets stay. Pick "Grow more" to go higher.'
   }
-  return { sets, change: sets - current, recoverySession, swapExercise, why }
+  return { sets, change: sets - current, recoverySession, swapExercise, why, rule }
 }
 
 /** Fractional volume: sets for a primary mover count 1, for a secondary mover 0.5. */

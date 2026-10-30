@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-29: T-178 measure our own set rules
+- Each set change after a workout now names its rule, like "Healed well: one more set".
+- The app saves the rule, whether it was applied, and if the person was stronger.
+- The muscle's next workout shows how the rule did. Owners see counts per rule on the Feedback page.
+- Database: new table `set_rule_events` and owner function `admin_rules` (migration `20261213000000_rule_events.sql`). DK runs it before merging.
+- The privacy policy has one new line about these counts.
+- Tests: `src/engine/setRules.test.ts` (2), `src/training/nextTime.test.tsx` (1), `src/db/ruleEvents.test.ts` (2), `src/admin/ruleCounts.test.tsx` (2).
+
 ## 2026-10-29: T-177 sets change after every workout
 - Right after a plan workout, a "Changes for next time" screen shows set changes for the muscles just trained.
 - One workout adds one set at most. Nothing changes until "Apply these changes" is tapped.

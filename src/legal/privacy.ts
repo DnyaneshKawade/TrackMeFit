@@ -3,7 +3,7 @@
 // signed out.
 
 /** Change this date whenever the words below change. */
-export const UPDATED = '25 October 2026'
+export const UPDATED = '29 October 2026'
 
 /** The email people can write to (T-089). Empty would point to "Ask for a
  * change" only. */
@@ -45,6 +45,7 @@ export const SECTIONS: Section[] = [
     lines: [
       'We use it only to run the app for you.',
       'For example, to show your log and work out your targets.',
+      'We also count which set changes help people get stronger. These counts never show who you are.',
       'We do not sell your data. We do not show ads.',
       'We do not share it with other companies for their own use.',
     ],

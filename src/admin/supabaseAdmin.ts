@@ -187,6 +187,18 @@ export function supabaseAdmin(sb: SupabaseClient): AdminService {
         back4: r.back_4 as number,
       }))
     },
+    async rules() {
+      const { data, error } = await sb.rpc('admin_rules', { days: 90 })
+      if (error) throw error
+      return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
+        rule: r.rule as string,
+        fired: r.fired as number,
+        applied: r.applied as number,
+        nextUp: r.next_up as number,
+        nextSame: r.next_same as number,
+        nextDown: r.next_down as number,
+      }))
+    },
     closeRequest: (id, answer) => run('admin_close_request', { request: id, answer_text: answer }),
     makeCoach: (id, answer) => run('admin_make_coach', { request: id, answer_text: answer }),
     setCoachApproval: (on, reason) => run('admin_set_switch', { switch_key: 'coach approval', turn_on: on, why: reason }),

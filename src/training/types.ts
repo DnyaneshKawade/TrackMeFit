@@ -3,7 +3,7 @@
 
 import { startOf } from '../engine/myo'
 import { weightText, type WeightUnit } from '../engine/units'
-import type { Muscle, Priority } from '../engine/training'
+import type { Muscle, Performance, Priority, SetRule } from '../engine/training'
 import type { Feedback } from './progression'
 import type { Sync } from '../sync/outbox'
 
@@ -126,6 +126,18 @@ export interface SessionSummary {
   skipped?: { reason?: string }
 }
 
+/** One set decision after a workout, kept to check each rule (T-178). */
+export interface RuleEvent {
+  muscle: Muscle
+  rule: SetRule
+  setsBefore: number
+  change: number
+  /** Stronger, the same or weaker than last time. The next event's value shows how the rule did. */
+  performance: Performance
+  /** False when the person kept their plan instead. */
+  applied: boolean
+}
+
 /** Workouts read for records: a year of summaries, 200 workouts of history. */
 export const MAX_SUMMARIES = 500
 export const MAX_RECORD_SESSIONS = 200
@@ -154,6 +166,9 @@ export interface WorkoutStore {
   /** Every set of the workouts from one date to another, newest first, in one read (T-122). Needs a connection. */
   sessionsBetween(from: string, to: string): Promise<PastSession[]>
   saveFeedback(sessionId: string, feedback: Feedback[]): Promise<void>
+  /** Saves which set rule decided for each muscle after a workout, once (T-178).
+   * Needs a connection; a missed save only loses a count. */
+  saveRuleEvents?(sessionId: string, events: RuleEvent[]): Promise<void>
   /** Saves the workout notes; empty clears them. */
   saveNote(sessionId: string, note: string): Promise<void>
   /** The latest answers per muscle from sessions on or after a date. */

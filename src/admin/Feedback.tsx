@@ -1,8 +1,10 @@
 // The Feedback page (spec T-140a): notes people sent from Me, newest first,
-// and how many people come back in their second and fourth week.
+// and how many people come back in their second and fourth week. Also how
+// each set rule did (T-178).
 
 import { useEffect, useState } from 'react'
-import { adminError, FEEDBACK_PAGE, type AdminService, type ComeBackWeek, type FeedbackRow } from './service'
+import { adminError, FEEDBACK_PAGE, type AdminService, type ComeBackWeek, type FeedbackRow, type RuleCount } from './service'
+import { ruleName } from './ruleNames'
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 const KIND: Record<FeedbackRow['kind'], string> = { problem: 'Something is wrong', idea: 'Idea', other: 'Other' }
@@ -11,6 +13,7 @@ const back = (n: number, of: number) => (of ? `${n} of ${of}` : 'Not yet')
 
 export function Feedback({ service }: { service: AdminService }) {
   const [weeks, setWeeks] = useState<ComeBackWeek[] | null>(null)
+  const [rules, setRules] = useState<RuleCount[] | null>(null)
   const [rows, setRows] = useState<FeedbackRow[] | null>(null)
   const [more, setMore] = useState(false)
   const [error, setError] = useState('')
@@ -28,6 +31,7 @@ export function Feedback({ service }: { service: AdminService }) {
   useEffect(() => {
     void load()
     service.comeBack().then(setWeeks, (e) => setError(adminError(e)))
+    service.rules().then(setRules, (e) => setError(adminError(e)))
   }, [service]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -57,6 +61,41 @@ export function Feedback({ service }: { service: AdminService }) {
                   <td>{w.joined}</td>
                   <td>{back(w.back2, w.reached2)}</td>
                   <td>{back(w.back4, w.reached4)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
+      <section aria-label="Set rules">
+        <h3>Set rules</h3>
+        <p className="muted">Which rule changed sets after each workout, in the last 90 days. Counts only.</p>
+        <p className="muted">Stronger, same and weaker show the next workout after an applied change.</p>
+        {rules === null ? (
+          <p className="muted">Loading…</p>
+        ) : rules.length === 0 ? (
+          <p className="muted">No workouts with answers yet.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Rule</th>
+                <th scope="col">Used</th>
+                <th scope="col">Applied</th>
+                <th scope="col">Stronger</th>
+                <th scope="col">Same</th>
+                <th scope="col">Weaker</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rules.map((r) => (
+                <tr key={r.rule}>
+                  <td>{ruleName(r.rule)}</td>
+                  <td>{r.fired}</td>
+                  <td>{r.applied}</td>
+                  <td>{r.nextUp}</td>
+                  <td>{r.nextSame}</td>
+                  <td>{r.nextDown}</td>
                 </tr>
               ))}
             </tbody>

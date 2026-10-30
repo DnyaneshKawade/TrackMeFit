@@ -248,6 +248,8 @@ export function offlineWorkoutStore(
       )
       return gone.size ? list.filter((s) => !gone.has(s.id)) : list
     },
+    // Counts only, so nothing waits on the phone: offline, the save just fails (T-178).
+    saveRuleEvents: remote.saveRuleEvents && ((sessionId, events) => remote.saveRuleEvents!(sessionId, events)),
     async saveFeedback(sessionId, feedback) {
       if (!feedback.length) return
       await sendOrQueue(() => remote.saveFeedback(sessionId, feedback), { kind: 'feedback', sessionId, feedback })

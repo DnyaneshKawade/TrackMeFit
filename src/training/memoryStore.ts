@@ -1,14 +1,16 @@
 import { latestFeedback, type FeedbackRow } from './feedback'
-import { MAX_RECORD_SESSIONS, MAX_SUMMARIES, type NewSet, type Plan, type PlanDay, type Session, type PastSession, type SessionSummary, type SetLog, type WorkoutStore } from './types'
+import { MAX_RECORD_SESSIONS, MAX_SUMMARIES, type NewSet, type Plan, type PlanDay, type Session, type PastSession, type RuleEvent, type SessionSummary, type SetLog, type WorkoutStore } from './types'
 
 export function memoryWorkoutStore(
-  init: { plans?: Plan[]; sessions?: Session[]; feedback?: (FeedbackRow & { sessionId: string })[] } = {},
+  /** Pass `ruleEvents` to see what a test saved (T-178). */
+  init: { plans?: Plan[]; sessions?: Session[]; feedback?: (FeedbackRow & { sessionId: string })[]; ruleEvents?: (RuleEvent & { sessionId: string })[] } = {},
 ): WorkoutStore {
   let n = 100
   const id = () => String(n++)
   let plans: Plan[] = structuredClone(init.plans ?? [])
   const sessions: Session[] = structuredClone(init.sessions ?? [])
   const feedback: (FeedbackRow & { sessionId: string; order: number })[] = (init.feedback ?? []).map((f, order) => ({ ...f, order }))
+  const ruleEvents = init.ruleEvents ?? []
   const store: WorkoutStore = {
     async plans() {
       return structuredClone(plans)
@@ -86,6 +88,10 @@ export function memoryWorkoutStore(
       if (!s) throw Object.assign(new Error('no such session'), { code: '23503' })
       if (note.trim()) s.note = note.trim()
       else delete s.note
+    },
+    async saveRuleEvents(sessionId, list) {
+      // Like the database: one row per muscle per workout; a repeat save is ignored.
+      for (const e of list) if (!ruleEvents.some((x) => x.sessionId === sessionId && x.muscle === e.muscle)) ruleEvents.push({ ...e, sessionId })
     },
     async saveFeedback(sessionId, list) {
       // Like the database: a later save fills in its answers and keeps the rest (T-082g).
