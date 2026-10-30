@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-30: T-018d look up packs on Open Food Facts
+- A scan of a pack we don't have now asks Open Food Facts. If it has the pack, it opens ready to log, with the credit.
+- The new `food-pack` server function keeps each pack it finds, so the next scan is instant. Misses are asked again after 7 days.
+- Open Food Facts data stays in its own table. Only the barcode is sent, never who scanned it.
+- Setup: `docs/pack-lookup-setup.md` (one SQL file, one function). The iPhone scanning library is now its own task, T-018e.
+- Tests: `src/food/packLookup.test.ts` (6), `src/log/packLookup.test.tsx` (2), `src/db/packLookup.test.ts` (1).
+
 ## 2026-10-29: T-178 measure our own set rules
 - Each set change after a workout now names its rule, like "Healed well: one more set".
 - The app saves the rule, whether it was applied, and if the person was stronger.
