@@ -29,6 +29,9 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | ID | Task | Tests planned |
 | T-018e | A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 |---|---|---|
+| T-179 | Start intermediate and advanced lifters at 10 or more sets a week for chest, back, quads and hamstrings (ACSM 2026, Pelland 2025); beginners keep the lower start. Review: `reviews/engine-vs-evidence.md` | Plan maker test: week-1 sets per muscle for 2 to 6 days |
+| T-180 | People 60 and over: suggest 3 days but allow 4 when they ask; gentler reps, reps left and rest stay | Plan maker tests |
+| T-181 | Warn when a superset links two exercises for the same main muscle, and suggest opposite muscles; the person can keep it | Engine test; screen test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |

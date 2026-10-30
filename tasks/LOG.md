@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-30: workout engine checked against the research
+- Compared each engine rule with meta-analyses and the ACSM 2026 position stand (`reviews/engine-vs-evidence.md` in the project files).
+- 11 of 14 rules match. New tasks: T-179 start sets near 10, T-180 a 4th day for 60 and over, T-181 same-muscle superset warning.
+- A plan across many blocks is not added: the type of periodization does not change growth.
+- No code change. No tests.
+
 ## 2026-10-30: T-018d look up packs on Open Food Facts
 - A scan of a pack we don't have now asks Open Food Facts. If it has the pack, it opens ready to log, with the credit.
 - The new `food-pack` server function keeps each pack it finds, so the next scan is instant. Misses are asked again after 7 days.
