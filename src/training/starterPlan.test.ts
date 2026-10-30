@@ -38,7 +38,7 @@ describe('suggested workout plan (T-041a)', () => {
     expect(plan({ where: 'gym' }).reasons.join(' ')).not.toMatch(/need a bar/)
   })
 
-  it('4. beginners start with fewer sets; 2 to 4 sets each; no repeats in a day', () => {
+  it('4. beginners start with fewer sets; 2 to 5 sets each; no repeats in a day', () => {
     for (const days of [2, 3, 4, 5, 6])
       expect(totalSets(plan({ days, experience: 'beginner' }))).toBeLessThan(totalSets(plan({ days, experience: 'advanced' })))
     for (const days of [2, 3, 4, 5, 6])
@@ -49,7 +49,7 @@ describe('suggested workout plan (T-041a)', () => {
           expect(checkPlan({ ...r.plan })).toEqual([])
           for (const d of r.plan.days) {
             expect(new Set(d.exercises.map((e) => e.exerciseId)).size).toBe(d.exercises.length)
-            for (const e of d.exercises) expect([2, 3, 4]).toContain(e.sets)
+            for (const e of d.exercises) expect([2, 3, 4, 5]).toContain(e.sets)
           }
         }
   })
@@ -69,5 +69,16 @@ describe('suggested workout plan (T-041a)', () => {
       'Some moves work the muscle when it is stretched. That may help it grow a bit more.',
       'Change any exercise, set or day before you save.',
     ])
+  })
+
+  it('T-179. past the first months, chest, back, quads and hamstrings start at 10 sets a week or more', () => {
+    const weekly = (r: ReturnType<typeof plan>, m: string) =>
+      r.plan.days.flatMap((d) => d.exercises).reduce((n, e) => n + (exerciseById.get(e.exerciseId)!.primary === m ? e.sets : 0), 0)
+    for (const days of [2, 3, 4, 5, 6])
+      for (const experience of ['intermediate', 'advanced'] as const)
+        for (const m of ['chest', 'back', 'quads', 'hamstrings']) expect(weekly(plan({ days, experience }), m)).toBeGreaterThanOrEqual(10)
+    // Beginners keep the lower start.
+    expect(weekly(plan({ days: 3, experience: 'beginner' }), 'chest')).toBeLessThan(10)
+    expect(plan({ experience: 'intermediate' }).reasons).toContain('Big muscles start at about 10 sets a week. The weekly review adds sets when you recover well.')
   })
 })

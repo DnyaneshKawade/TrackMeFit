@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { ImportWeights } from './ImportWeights'
 import { sinceYouStarted } from '../engine/story'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { localDate, shiftDate, type LogStore } from '../log/types'
@@ -414,6 +415,8 @@ export function Progress({
           </ul>
         </section>
       )}
+
+      {weighIns && <ImportWeights store={store} have={weighIns} today={today} onDone={load} />}
 
       {log && <DietStats log={log} targets={targets} today={today} />}
 

@@ -32,6 +32,7 @@ import { FinishView } from './FinishView'
 import { repOutCheck, repOutDue } from '../engine/repOut'
 import { buzzForWin } from '../settings/motion'
 import { deloadAdvice, isDeloadWeek, weekLabel } from './progression'
+import { PairWarning } from './PairWarning'
 import { formatRest, REST_STEP, restAfterSet, restLeft, supersetGroups } from './restTimer'
 import {
   checkSet,
@@ -475,6 +476,9 @@ export function SessionView({
             <section key={group.join('+')} className="superset" aria-label={`Superset: ${exercises.map((e) => e.name).join(' and ')}`}>
               <p className="superset-head">Superset: do one set of each, then rest.</p>
               {now && group.includes(now) && <p className="superset-now" role="status">Now do {exerciseById.get(now)?.name}</p>}
+              {group.slice(1).map((id, j) => (
+                <PairWarning key={id} a={group[j]} b={id} />
+              ))}
               {cards}
             </section>
           )

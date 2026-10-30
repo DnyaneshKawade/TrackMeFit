@@ -13,6 +13,9 @@ export function memoryProgressStore(weighIns: WeighIn[] = [], measurements: Meas
     async saveWeighIn(date, kg) {
       w.set(date, { date, kg })
     },
+    async saveWeighIns(list) {
+      for (const x of list) w.set(x.date, { ...x })
+    },
     async removeWeighIn(date) {
       w.delete(date)
     },
@@ -66,6 +69,12 @@ export function supabaseProgressStore(sb: SupabaseClient, userId: string): Progr
       const { error } = await sb
         .from('weigh_ins')
         .upsert({ user_id: userId, measured_on: date, weight_kg: kg }, { onConflict: 'user_id,measured_on' })
+      if (error) throw error
+    },
+    async saveWeighIns(list) {
+      if (!list.length) return
+      const rows = list.map((x) => ({ user_id: userId, measured_on: x.date, weight_kg: x.kg }))
+      const { error } = await sb.from('weigh_ins').upsert(rows, { onConflict: 'user_id,measured_on' })
       if (error) throw error
     },
     async removeWeighIn(date) {
