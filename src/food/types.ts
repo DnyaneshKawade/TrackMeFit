@@ -12,6 +12,7 @@ export type FoodSource =
   | 'openFoodFacts' // ODbL, attribution + share-alike; kept separate
   | 'trackMeFit' // our own curated entries
   | 'user' // added by a user, private to them
+  | 'community' // shared by a user and checked by our team (T-042b)
   | 'aiEstimate' // estimated, always labelled as an estimate
 
 /** Something in a food that some diets leave out (see dietTags.ts). */

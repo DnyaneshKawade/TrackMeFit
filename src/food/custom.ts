@@ -28,14 +28,23 @@ export interface NewCustomFood {
   recipe?: RecipeInfo
 }
 
+/** Sharing with everyone (T-042b): private, waiting for a check, approved
+ * (a checked copy is in the food list) or not approved. */
+export type ShareStatus = 'private' | 'waiting' | 'approved' | 'rejected'
+
 export interface CustomFood extends Food {
   recipe?: RecipeInfo
+  share?: ShareStatus
+  /** The admin's note when it was checked. */
+  reviewNote?: string
 }
 
 export interface CustomFoodStore {
   list(): Promise<CustomFood[]>
   add(food: NewCustomFood): Promise<CustomFood>
   remove(id: string): Promise<void>
+  /** Ask to share with everyone, or take the ask back. */
+  share?(id: string, on: boolean): Promise<void>
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10
@@ -197,6 +206,10 @@ export function memoryCustomFoodStore(initial: NewCustomFood[] = []): CustomFood
       const i = rows.findIndex((r) => r.id === id)
       if (i >= 0) rows.splice(i, 1)
     },
+    async share(id, on) {
+      const f = rows.find((r) => r.id === id)
+      if (f) f.share = on ? 'waiting' : 'private'
+    },
   }
 }
 
@@ -212,10 +225,12 @@ export interface CustomFoodRow {
   fat_g: number | string
   portions: Portion[] | null
   recipe: RecipeInfo | null
+  share?: ShareStatus
+  review_note?: string | null
 }
 
-export const customFromRow = (r: CustomFoodRow): CustomFood =>
-  toFood(`custom:${r.id}`, {
+export const customFromRow = (r: CustomFoodRow): CustomFood => ({
+  ...toFood(`custom:${r.id}`, {
     name: r.name,
     ...(r.brand ? { brand: r.brand } : {}),
     ...(r.barcode ? { barcode: r.barcode } : {}),
@@ -223,7 +238,10 @@ export const customFromRow = (r: CustomFoodRow): CustomFood =>
     per100g: { kcal: Number(r.kcal), proteinG: Number(r.protein_g), carbG: Number(r.carb_g), fatG: Number(r.fat_g) },
     portions: r.portions ?? [],
     ...(r.recipe ? { recipe: r.recipe } : {}),
-  })
+  }),
+  ...(r.share && r.share !== 'private' ? { share: r.share } : {}),
+  ...(r.review_note ? { reviewNote: r.review_note } : {}),
+})
 
 export const customToRow = (f: NewCustomFood): Omit<CustomFoodRow, 'id'> => ({
   name: f.name,
@@ -238,7 +256,7 @@ export const customToRow = (f: NewCustomFood): Omit<CustomFoodRow, 'id'> => ({
   recipe: f.recipe ?? null,
 })
 
-const COLUMNS = 'id, name, brand, barcode, state, kcal, protein_g, carb_g, fat_g, portions, recipe'
+const COLUMNS = 'id, name, brand, barcode, state, kcal, protein_g, carb_g, fat_g, portions, recipe, share, review_note'
 
 export function supabaseCustomFoodStore(sb: SupabaseClient, userId: string): CustomFoodStore {
   return {
@@ -254,6 +272,10 @@ export function supabaseCustomFoodStore(sb: SupabaseClient, userId: string): Cus
     },
     async remove(id) {
       const { error } = await sb.from('custom_foods').delete().eq('id', id.replace(/^custom:/, ''))
+      if (error) throw error
+    },
+    async share(id, on) {
+      const { error } = await sb.from('custom_foods').update({ share: on ? 'waiting' : 'private' }).eq('id', id.replace(/^custom:/, ''))
       if (error) throw error
     },
   }

@@ -623,6 +623,11 @@ export function FoodLog({
     setMyFoods((list) => (list ?? []).filter((f) => f.id !== id))
   }
 
+  const shareFood = async (id: string, on: boolean) => {
+    await custom.share!(id, on)
+    setMyFoods((list) => (list ?? []).map((f) => (f.id === id ? { ...f, share: on ? 'waiting' : 'private' } : f)))
+  }
+
   // Ticking the meal plan (T-060): log or remove entries one by one, in order,
   // so a lost connection leaves the day as far as it got.
   const tick = async (add: NewLogEntry[], removeIds: string[]) => {
@@ -756,6 +761,7 @@ export function FoodLog({
             onAdd={add}
             onCreate={createFood}
             onRemoveFood={removeFood}
+            onShareFood={custom.share && shareFood}
             onClose={() => setAdding(null)}
             nonvegOff={nonvegNote}
           />

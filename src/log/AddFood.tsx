@@ -1,10 +1,10 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { amountFor, type Food } from '../food/types'
-import type { FoodFinder } from '../food/finder'
+import type { FoodFinder, FoodReportInput } from '../food/finder'
 import { useFoodSearch } from '../food/useFoodSearch'
 import { foodCheck, mergeDuplicates, SOURCE_NAME } from '../food/trust'
 import { OFF_ATTRIBUTION } from '../food/off'
-import type { CustomFood, NewCustomFood } from '../food/custom'
+import type { CustomFood, NewCustomFood, ShareStatus } from '../food/custom'
 import {
   amountLabel,
   EMPTY_QUICK_FORM,
@@ -22,6 +22,8 @@ import {
 } from './types'
 
 // The food and recipe forms load when first opened, to keep the first download small.
+/** How long a search must find nothing before it counts as a miss. */
+const MISS_WAIT_MS = 2000
 const CreateFood = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateFood })))
 const CreateRecipe = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateRecipe })))
 const ScanFood = lazy(() => import('./ScanFood').then((m) => ({ default: m.ScanFood })))
@@ -39,6 +41,7 @@ export function AddFood({
   onAdd,
   onCreate,
   onRemoveFood,
+  onShareFood,
   onClose,
   nonvegOff = null,
   target,
@@ -54,6 +57,8 @@ export function AddFood({
   onAdd: (entry: NewLogEntry) => Promise<void>
   onCreate: (food: NewCustomFood) => Promise<Food>
   onRemoveFood: (id: string) => Promise<void>
+  /** Ask to share an own food with everyone (T-042b). */
+  onShareFood?: (id: string, on: boolean) => Promise<void>
   onClose: () => void
   /** On a non-veg-free day: a gentle note for meat, fish and egg foods. */
   nonvegOff?: string | null
@@ -74,6 +79,18 @@ export function AddFood({
   const pending = found.pending
   // The same food from two places shows once (T-049).
   const results = useMemo(() => mergeDuplicates(found.results), [found.results])
+  // A search that still finds nothing after a short pause is counted, by its
+  // words only, so we know which foods to add (T-042b).
+  const missed = useRef(new Set<string>())
+  const miss = !pending && results.length === 0 && query.trim().length >= 3 ? query.trim().toLowerCase() : null
+  useEffect(() => {
+    if (!miss || !index?.noteMiss || missed.current.has(miss)) return
+    const timer = setTimeout(() => {
+      missed.current.add(miss)
+      index.noteMiss!(miss).catch(() => undefined)
+    }, MISS_WAIT_MS)
+    return () => clearTimeout(timer)
+  }, [miss, index])
   const offered = useMemo(() => recentFoods(recent ?? []), [recent])
   // Recent foods open with their portions, looked up by id once.
   const [recentFoodsById, setRecentFoodsById] = useState<Map<string, Food>>(new Map())
@@ -115,6 +132,7 @@ export function AddFood({
         date={date}
         onAdd={onAdd}
         onBack={() => setPicked(null)}
+        onReport={index?.report}
         note={nonvegOff && picked.tags?.some((t) => t === 'meat' || t === 'fish' || t === 'egg') ? nonvegOff : null}
       />
     )
@@ -134,7 +152,7 @@ export function AddFood({
   } else if (view === 'recipe') {
     body = <CreateRecipe index={index} onCreate={onCreate} onCreated={created} onBack={() => setView('search')} />
   } else if (view === 'mine') {
-    body = <MyFoods foods={myFoods} onPick={setPicked} onRemove={onRemoveFood} onBack={() => setView('search')} />
+    body = <MyFoods foods={myFoods} onPick={setPicked} onRemove={onRemoveFood} onShare={onShareFood} onBack={() => setView('search')} />
   } else {
     const searching = query.trim() !== ''
     body = (
@@ -301,18 +319,36 @@ function QuickAdd({
   )
 }
 
+/** What a shared food's line says (T-042b). */
+const SHARED: Record<ShareStatus, string> = {
+  private: '',
+  waiting: 'Waiting for our check.',
+  approved: 'Shared with everyone. Thank you!',
+  rejected: 'Not shared.',
+}
+
 function MyFoods({
   foods,
   onPick,
   onRemove,
+  onShare,
   onBack,
 }: {
   foods: CustomFood[]
   onPick: (f: Food) => void
   onRemove: (id: string) => Promise<void>
+  onShare?: (id: string, on: boolean) => Promise<void>
   onBack: () => void
 }) {
   const [error, setError] = useState<string | null>(null)
+  const share = async (id: string, on: boolean) => {
+    setError(null)
+    try {
+      await onShare!(id, on)
+    } catch {
+      setError('Couldn’t save. Check your connection and try again.')
+    }
+  }
   const [confirming, setConfirming] = useState<string | null>(null)
   const remove = async (id: string) => {
     setError(null)
@@ -329,6 +365,7 @@ function MyFoods({
       <h3>My foods</h3>
       {error && <p className="error" role="alert">{error}</p>}
       {!foods.length && <p className="muted">Foods and recipes you create show up here.</p>}
+      {onShare && foods.length > 0 && <p className="muted">Share a food so others can find it. We check it first, and your name is not shown.</p>}
       {confirming && <p className="muted">Deleting removes it from search. Days you already logged keep it.</p>}
       <ul className="recent">
         {foods.map((f) => (
@@ -347,6 +384,19 @@ function MyFoods({
             ) : (
               <button className="link" aria-label={`Delete ${f.name}`} onClick={() => setConfirming(f.id)}>✕</button>
             )}
+            {onShare && (
+              <p className="muted share-line">
+                {SHARED[f.share ?? 'private']}
+                {f.share === 'rejected' && f.reviewNote ? ` ${f.reviewNote}` : ''}{' '}
+                {(f.share ?? 'private') === 'private' || f.share === 'rejected' ? (
+                  <button className="link" aria-label={`Share ${f.name}`} onClick={() => void share(f.id, true)}>
+                    {f.share === 'rejected' ? 'Ask again' : 'Share with everyone'}
+                  </button>
+                ) : f.share === 'waiting' ? (
+                  <button className="link" aria-label={`Stop sharing ${f.name}`} onClick={() => void share(f.id, false)}>Stop sharing</button>
+                ) : null}
+              </p>
+            )}
           </li>
         ))}
       </ul>
@@ -361,8 +411,10 @@ function Amount({
   date,
   onAdd,
   onBack,
+  onReport,
   note = null,
 }: {
+  onReport?: (r: FoodReportInput) => Promise<void>
   food: Food
   meal: Meal
   target: string
@@ -437,6 +489,53 @@ function Amount({
       </button>
       {food.source === 'openFoodFacts' && <p className="credit">{OFF_ATTRIBUTION}</p>}
       <p className="credit">{foodCheck(food).reason}</p>
+      {onReport && food.source !== 'user' && <ReportFood food={food} onReport={onReport} />}
     </div>
+  )
+}
+
+const PROBLEMS: [FoodReportInput['problem'], string][] = [
+  ['numbers', 'Calories or numbers'],
+  ['name', 'Name'],
+  ['portions', 'Serving sizes'],
+  ['other', 'Something else'],
+]
+
+/** "Report a mistake" on a food from our list (T-042b). */
+function ReportFood({ food, onReport }: { food: Food; onReport: (r: FoodReportInput) => Promise<void> }) {
+  const [open, setOpen] = useState(false)
+  const [problem, setProblem] = useState<FoodReportInput['problem']>('numbers')
+  const [note, setNote] = useState('')
+  const [state, setState] = useState<'idle' | 'busy' | 'sent' | 'failed'>('idle')
+  if (state === 'sent') return <p role="status">Thank you. We will check it.</p>
+  if (!open) return <button className="link" onClick={() => setOpen(true)}>Report a mistake</button>
+  const send = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setState('busy')
+    try {
+      await onReport({ foodId: food.id, foodName: food.name, problem, note: note.slice(0, 500) })
+      setState('sent')
+    } catch {
+      setState('failed')
+    }
+  }
+  return (
+    <form className="form report-food" aria-label="Report a mistake" onSubmit={send}>
+      <label className="field">
+        <span>What looks wrong?</span>
+        <select value={problem} onChange={(e) => setProblem(e.target.value as FoodReportInput['problem'])}>
+          {PROBLEMS.map(([v, label]) => (
+            <option key={v} value={v}>{label}</option>
+          ))}
+        </select>
+      </label>
+      <label className="field">
+        <span>More details (you can skip this)</span>
+        <textarea maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
+      </label>
+      {state === 'failed' && <p className="error" role="alert">Couldn’t send. Check your connection and try again.</p>}
+      <button className="secondary" disabled={state === 'busy'}>Send report</button>
+      <button type="button" className="link" onClick={() => setOpen(false)}>Cancel</button>
+    </form>
   )
 }

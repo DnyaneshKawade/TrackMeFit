@@ -12,6 +12,7 @@ export const SOURCE_NAME: Record<FoodSource, string> = {
   indb: 'Indian food tables',
   openFoodFacts: 'Open Food Facts',
   user: 'My food',
+  community: 'Member food',
   aiEstimate: 'Estimate',
 }
 
@@ -41,6 +42,8 @@ export function foodCheck(f: Food): FoodCheck {
         checked: true,
         reason: f.state === 'cooked' ? 'Checked. Worked out from a standard home recipe. Your cooking may differ.' : 'Checked. From our own food list.',
       }
+    case 'community':
+      return { checked: true, reason: 'Checked. Shared by a member and checked by our team.' }
     case 'aiEstimate':
       return { checked: false, reason: 'A guess, not checked. It may be off.' }
   }
@@ -50,7 +53,7 @@ export function foodCheck(f: Food): FoodCheck {
 }
 
 /** Which repeat to keep: own foods, then checked sources, then pack labels. */
-const RANK: Record<FoodSource, number> = { user: 0, trackMeFit: 1, ifct: 2, indb: 3, usda: 4, openFoodFacts: 5, aiEstimate: 6 }
+const RANK: Record<FoodSource, number> = { user: 0, trackMeFit: 1, ifct: 2, indb: 3, usda: 4, community: 5, openFoodFacts: 6, aiEstimate: 7 }
 
 const words = (s: string | undefined) => (s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 

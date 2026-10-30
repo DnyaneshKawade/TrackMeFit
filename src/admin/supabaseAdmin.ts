@@ -2,6 +2,7 @@
 // admin opens the tab.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { supabaseFoodAdmin } from './foodAdmin'
 import { VIEW_KEY, type ViewMarker } from './viewing'
 import { COACH_PAGE, FEEDBACK_PAGE, PEOPLE_PAGE, REQUEST_PAGE, type AdminLevel, type AdminService, type CoachRow, type CoachStatus, type FeedbackRow } from './service'
 
@@ -199,6 +200,7 @@ export function supabaseAdmin(sb: SupabaseClient): AdminService {
         nextDown: r.next_down as number,
       }))
     },
+    food: supabaseFoodAdmin(sb),
     closeRequest: (id, answer) => run('admin_close_request', { request: id, answer_text: answer }),
     makeCoach: (id, answer) => run('admin_make_coach', { request: id, answer_text: answer }),
     setCoachApproval: (on, reason) => run('admin_set_switch', { switch_key: 'coach approval', turn_on: on, why: reason }),

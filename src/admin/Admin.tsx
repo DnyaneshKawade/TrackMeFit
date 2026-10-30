@@ -8,6 +8,7 @@ import { People } from './People'
 import { Coaches } from './Coaches'
 import { Requests } from './Requests'
 import { Feedback } from './Feedback'
+import { Foods } from './Foods'
 import './admin.css'
 
 const LEVELS: { value: AdminLevel; label: string }[] = [
@@ -205,7 +206,7 @@ function Team({ service, me }: { service: AdminService; me: string }) {
 
 export function Admin({ service, me, level }: { service: AdminService; me: string; level: AdminLevel }) {
   const [step, setStep] = useState<SecondStep | null>(null)
-  const [page, setPage] = useState<'people' | 'coaches' | 'requests' | 'feedback' | 'team'>('people')
+  const [page, setPage] = useState<'people' | 'coaches' | 'requests' | 'feedback' | 'foods' | 'team'>('people')
   useEffect(() => {
     void service.secondStep().then(setStep)
   }, [service])
@@ -223,6 +224,7 @@ export function Admin({ service, me, level }: { service: AdminService; me: strin
             <button role="tab" aria-selected={page === 'coaches'} onClick={() => setPage('coaches')}>Coaches</button>
             <button role="tab" aria-selected={page === 'requests'} onClick={() => setPage('requests')}>Requests</button>
             <button role="tab" aria-selected={page === 'feedback'} onClick={() => setPage('feedback')}>Feedback</button>
+            <button role="tab" aria-selected={page === 'foods'} onClick={() => setPage('foods')}>Foods</button>
             <button role="tab" aria-selected={page === 'team'} onClick={() => setPage('team')}>Admin team</button>
           </div>
           {page === 'people' ? (
@@ -233,12 +235,14 @@ export function Admin({ service, me, level }: { service: AdminService; me: strin
             <Requests service={service} />
           ) : page === 'feedback' ? (
             <Feedback service={service} />
+          ) : page === 'foods' ? (
+            <Foods food={service.food} />
           ) : (
             <Team service={service} me={me} />
           )}
         </>
       ) : (
-        <p>You are a content admin. Food and exercise pages come next.</p>
+        <Foods food={service.food} />
       )}
     </main>
   )
