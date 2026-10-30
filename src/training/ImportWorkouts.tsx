@@ -3,6 +3,7 @@
 // already have a workout are left out, so the same file twice adds nothing.
 
 import { useEffect, useMemo, useState } from 'react'
+import { readText } from '../ui/readText'
 import type { Muscle } from '../engine/training'
 import { CARDIO } from './cardio'
 import type { ExerciseLibrary } from './ExercisePicker'
@@ -18,15 +19,6 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 /** Each name's id: ours, or the own exercise saved for it. */
 const idsFor = (names: string[], matched: Map<string, string | null>, saved: Map<string, string>) =>
   new Map(names.map((n) => [n, matched.get(n) ?? saved.get(n)]).filter((x): x is [string, string] => !!x[1]))
-
-/** A file's text; FileReader also works on older phones. */
-const readText = (file: Blob) =>
-  new Promise<string>((resolve, reject) => {
-    const r = new FileReader()
-    r.onload = () => resolve(String(r.result ?? ''))
-    r.onerror = () => reject(r.error)
-    r.readAsText(file)
-  })
 
 const shortDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 

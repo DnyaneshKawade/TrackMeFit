@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-30: T-179 to T-181 workout engine fixes from the research
+- Intermediate and advanced lifters now start chest, back, quads and hamstrings at 10 or more sets a week.
+- People 60 and over can pick 4 days. 3 stays our pick.
+- A superset of two exercises for the same main muscle shows a warning with a better pair.
+- Tests: `src/training/starterPlan.test.ts`, `src/training/olderDefaults.test.ts`, `src/engine/superset.test.ts`, `src/training/Workouts.test.tsx`.
+
+## 2026-10-30: T-045b tables out and weights in
+- Account now saves three tables as CSV files: food log, workouts, and weight and body size.
+- Progress has "Bring in weights from another app". It reads a CSV on the phone and adds only days without a weigh-in.
+- Tests: `src/account/tables.test.tsx` (2), `src/progress/importWeights.test.tsx` (3).
+
 ## 2026-10-30: T-080 a coach makes a new exercise for a client
 - In a client's plan, "+ New exercise" now saves the exercise in the client's own list.
 - Templates copy the coach's own exercises to the client, instead of leaving them out.

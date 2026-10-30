@@ -112,8 +112,16 @@ const MIN_SETS = 2
 
 const NEED_BAR = new Set(['pull-up', 'dips', 'hanging-leg-raise'])
 const MAX_SETS = 4
-/** From 60, 2 or 3 workouts a week (T-082l; Borde 2015). */
-const OLDER_MAX_DAYS = 3
+/** Main muscles start at 10 sets a week or more for lifters past the first
+ * months (T-179; ACSM 2026, Pelland 2025). With only 2 exercises a week,
+ * each may take 5 sets to reach it. */
+const MAIN_MUSCLES = new Set<Muscle>(['chest', 'back', 'quads', 'hamstrings'])
+const MAIN_START = 10
+const MAIN_MAX_SETS = 5
+/** From 60, we suggest 3 workouts a week (T-082l; Borde 2015), and allow
+ * 4 when the person asks (T-180). */
+const OLDER_PICK_DAYS = 3
+const OLDER_MAX_DAYS = 4
 
 /** Big lifts that suit lower reps (T-082l, 4.13). */
 const BIG_LIFTS = new Set(['bench-press', 'incline-bench-press', 'back-squat', 'front-squat', 'deadlift', 'romanian-deadlift', 'barbell-row', 'overhead-press', 'leg-press', 'hack-squat'])
@@ -135,7 +143,9 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
   let days = c.days
   if (older && days > OLDER_MAX_DAYS) {
     days = OLDER_MAX_DAYS
-    reasons.push('This plan has 3 workouts a week. At 60 and over, rest days help you recover.')
+    reasons.push('This plan has 4 workouts a week. At 60 and over, rest days help you recover.')
+  } else if (older && days > OLDER_PICK_DAYS) {
+    reasons.push('At 60 and over, we suggest 3 workouts a week. 4 is fine if you recover well.')
   } else if (days < 2) {
     days = 2
     reasons.push('This plan has 2 workouts a week. That is the fewest that build muscle.')
@@ -202,7 +212,13 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
       slotsOf.set(m, (slotsOf.get(m) ?? 0) + 1)
     }
   const setsLeft = new Map<Muscle, number[]>()
-  for (const [m, n] of slotsOf) setsLeft.set(m, distributeSets(startingSets(m, older ? 'beginner' : c.experience, priorities[m]), Math.max(n, 2)))
+  const level = older ? 'beginner' : c.experience
+  const mainStart = (m: Muscle) => level !== 'beginner' && MAIN_MUSCLES.has(m) && priorities[m] !== 'keep'
+  for (const [m, n] of slotsOf) {
+    const start = startingSets(m, level, priorities[m])
+    setsLeft.set(m, distributeSets(mainStart(m) ? Math.max(start, MAIN_START) : start, Math.max(n, 2)))
+  }
+  const most = (m: Muscle) => (mainStart(m) ? MAIN_MAX_SETS : MAX_SETS)
 
   const beginner = c.experience === 'beginner'
   const planDays: PlanDay[] = picked.map((ids, i) => ({
@@ -210,14 +226,18 @@ export function suggestPlan(c: StarterChoices): StarterPlan {
     name: split.days[i][1],
     exercises: ids.map((id) => {
       const e = exerciseById.get(id)!
-      const sets = Math.min(MAX_SETS, Math.max(MIN_SETS, setsLeft.get(e.primary)!.shift() ?? MIN_SETS))
+      const sets = Math.min(most(e.primary), Math.max(MIN_SETS, setsLeft.get(e.primary)!.shift() ?? MIN_SETS))
       const [repMin, repMax] = repRange(e, beginner || older)
       return { exerciseId: id, sets, repMin, repMax }
     }),
   }))
 
   reasons.push(
-    beginner ? 'You are new to lifting, so sets start low. The weekly review adds sets when you recover well.' : 'Sets start low. The weekly review adds sets when you recover well.',
+    beginner
+      ? 'You are new to lifting, so sets start low. The weekly review adds sets when you recover well.'
+      : older
+        ? 'Sets start low. The weekly review adds sets when you recover well.'
+        : 'Big muscles start at about 10 sets a week. The weekly review adds sets when you recover well.',
   )
   if (older)
     reasons.push(

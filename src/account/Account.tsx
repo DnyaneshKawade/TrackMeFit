@@ -6,6 +6,7 @@ import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { useEffect, useState } from 'react'
 import { localDate } from '../log/types'
 import { dataError, fileName, saveFile, type DataRequest, type DataStore, type FeedbackKind } from './data'
+import { bodyTable, foodTable, workoutTable } from './tables'
 import type { CoachStore } from '../coach/store'
 import { Security, type SecurityProps } from './Security'
 import { FamilyPart } from '../family/FamilyPart'
@@ -131,32 +132,53 @@ function Units({ unit, onChange }: UnitsProps) {
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
+type Table = 'food' | 'workouts' | 'body'
+const TABLES: [Table, string][] = [
+  ['food', 'Food log'],
+  ['workouts', 'Workouts'],
+  ['body', 'Weight and body size'],
+]
+
 function Download({ store, save }: { store: DataStore; save: (name: string, text: string) => void }) {
-  const [busy, setBusy] = useState(false)
+  const [busy, setBusy] = useState<Table | 'all' | null>(null)
   const [error, setError] = useState('')
+  const run = async (what: Table | 'all') => {
+    setBusy(what)
+    setError('')
+    try {
+      const data = await store.exportAll()
+      const date = localDate()
+      if (what === 'all') save(fileName(date), JSON.stringify(data, null, 2))
+      else if (what === 'food') save(`trackmefit-food-${date}.csv`, foodTable(data))
+      else if (what === 'body') save(`trackmefit-body-${date}.csv`, bodyTable(data))
+      else {
+        // The exercise list loads only when needed, to keep the app quick to open.
+        const { exerciseById } = await import('../training/exercises')
+        save(`trackmefit-workouts-${date}.csv`, workoutTable(data, (id) => exerciseById.get(id)?.name ?? id))
+      }
+    } catch (e) {
+      setError(dataError(e))
+    } finally {
+      setBusy(null)
+    }
+  }
   return (
     <section aria-label="Download my data">
       <h4>Download my data</h4>
       <p>You get one file with everything we keep about you.</p>
       <p className="muted">Links to your photos in it work for 7 days.</p>
       {error && <p className="error" role="alert">{error}</p>}
-      <button
-        className="primary"
-        disabled={busy}
-        onClick={async () => {
-          setBusy(true)
-          setError('')
-          try {
-            save(fileName(localDate()), JSON.stringify(await store.exportAll(), null, 2))
-          } catch (e) {
-            setError(dataError(e))
-          } finally {
-            setBusy(false)
-          }
-        }}
-      >
-        {busy ? 'Getting your data…' : 'Download my data'}
+      <button className="primary" disabled={!!busy} onClick={() => void run('all')}>
+        {busy === 'all' ? 'Getting your data…' : 'Download my data'}
       </button>
+      <p className="muted">Or get one part as a table, to open in a spreadsheet:</p>
+      <div className="shortcuts">
+        {TABLES.map(([t, label]) => (
+          <button key={t} className="chip" disabled={!!busy} onClick={() => void run(t)}>
+            {busy === t ? 'Getting it…' : label}
+          </button>
+        ))}
+      </div>
     </section>
   )
 }

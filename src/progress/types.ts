@@ -25,6 +25,8 @@ export interface ProgressStore {
   /** One weigh-in per day: saving again replaces that day's weight. */
   saveWeighIn(date: string, kg: number): Promise<void>
   removeWeighIn(date: string): Promise<void>
+  /** Many weigh-ins in one write, for bringing them in from another app (T-045b). */
+  saveWeighIns?(list: WeighIn[]): Promise<void>
   /** All measurements, oldest first. */
   measurements(): Promise<Measurement[]>
   /** One set of measurements per day: saving again replaces that day's. */

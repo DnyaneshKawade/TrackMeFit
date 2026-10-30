@@ -27,11 +27,8 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 ## To do
 
 | ID | Task | Tests planned |
-| T-018e | (Parked by DK, 30 Oct 2026, for later) A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 |---|---|---|
-| T-179 | Start intermediate and advanced lifters at 10 or more sets a week for chest, back, quads and hamstrings (ACSM 2026, Pelland 2025); beginners keep the lower start. Review: `reviews/engine-vs-evidence.md` | Plan maker test: week-1 sets per muscle for 2 to 6 days |
-| T-180 | People 60 and over: suggest 3 days but allow 4 when they ask; gentler reps, reps left and rest stay | Plan maker tests |
-| T-181 | Warn when a superset links two exercises for the same main muscle, and suggest opposite muscles; the person can keep it | Engine test; screen test |
+| T-018e | (Parked by DK, 30 Oct 2026, for later) A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |
@@ -50,7 +47,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-042c4 | Safety alerts: coach-set targets under 1,200 kcal, loss faster than 1% a week for 3 weeks, sign-ups under 18; contact or pause a coach | Alert rules tests, shared with the coach attention list |
 | T-042c5 | Complaints queue with the 90-day clock; feature switches (new sign-ups, food submissions, maintenance) and banners | A switched-off feature hides; a complaint past its date shows first |
-| T-045b | Export food, workouts and body data as CSV and JSON, and bring in body data from other apps | Round-trip export and import tests |
 | T-172 | Make room in the main download: it was at its 140 KB limit (T-174 freed 3 KB by moving the training engine out). Load the Supabase sign-in, storage and live parts only when needed | `npm run size` passes with 10 KB to spare |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
 | T-054 | End-to-end tests in a real browser (Playwright) against the preview link: sign in, log food, log a set | E2E suite in CI |
@@ -60,6 +56,10 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-181 | Warn on supersets of the same muscle ([spec](../specs/T-179-engine-evidence-fixes.md)): the plan editor and the workout name a better pair; the person can keep it | `src/engine/superset.test.ts` (2), `src/training/Workouts.test.tsx` (2) |
+| T-180 | 60 and over can pick 4 days ([spec](../specs/T-179-engine-evidence-fixes.md)): 3 stays our pick, more than 4 becomes 4, gentle reps stay | `src/training/olderDefaults.test.ts` (2) |
+| T-179 | Main muscles start at 10 sets a week ([spec](../specs/T-179-engine-evidence-fixes.md)): chest, back, quads and hamstrings for intermediate and advanced lifters; beginners keep the lower start | `src/training/starterPlan.test.ts` (2), `src/training/Workouts.test.tsx` (1) |
+| T-045b | Tables out and weights in ([spec](../specs/T-045b-tables.md)): Account saves the food log, workouts and body data as CSV tables; Progress brings in weights from another app's table, only for days without one | `src/account/tables.test.tsx` (2), `src/progress/importWeights.test.tsx` (3) |
 | T-080 | A coach makes a new exercise for a client ([spec](../specs/T-080-coach-exercises.md)): "+ New exercise" in a client's plan saves it in the client's own list; templates copy the coach's own exercises instead of dropping them | `src/db/coachExercises.test.ts` (2), `src/coach/ClientView.test.tsx` (2) |
 | T-018d | Look up packs we don't have on Open Food Facts ([spec](../specs/T-018d-pack-lookup.md)): a scan of a missing pack asks the `food-pack` server function, which keeps each pack in `off_products` and notes misses for 7 days | `src/food/packLookup.test.ts` (6), `src/log/packLookup.test.tsx` (2), `src/db/packLookup.test.ts` (1) |
 | T-178 | Measure our own set rules ([spec](../specs/T-178-measure-rules.md)): each set change after a workout saves its rule, whether it was applied and how the next workout went; owners see counts per rule on the Feedback page | `src/engine/setRules.test.ts` (2), `src/training/nextTime.test.tsx` (1), `src/db/ruleEvents.test.ts` (2), `src/admin/ruleCounts.test.tsx` (2) |

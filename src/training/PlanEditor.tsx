@@ -9,6 +9,7 @@ import { withPriority } from './priority'
 import type { Muscle, Priority } from '../engine/training'
 import { ExercisePicker, type ExerciseLibrary } from './ExercisePicker'
 import { ExerciseDetail } from './ExerciseDetail'
+import { PairWarning } from './PairWarning'
 import { checkPlan, copyDay, MAX_DAYS, nextDayIndex, type Plan, type PlanExercise, type WorkoutStore } from './types'
 
 /** Above this many reps, a set takes long and adds little (T-082l). */
@@ -156,6 +157,7 @@ export function PlanEditor({
                     {e.supersetNext ? `Superset with ${exerciseById.get(d.exercises[k + 1].exerciseId)?.name ?? 'next'}` : 'Superset with next'}
                   </button>
                 )}
+                {e.supersetNext && k < d.exercises.length - 1 && <PairWarning a={e.exerciseId} b={d.exercises[k + 1].exerciseId} />}
               </div>
             )
           })}

@@ -8,17 +8,17 @@ import { repRange, suggestPlan } from './starterPlan'
 const ex = (id: string) => exerciseById.get(id)!
 
 describe('60 and over, rep ranges and rest (T-082l)', () => {
-  it('1. from 60, the starter plan has at most 3 days, 8-12 reps on big lifts and low first sets', () => {
-    const young = suggestPlan({ days: 4, experience: 'intermediate', where: 'gym', age: 40 })
-    const older = suggestPlan({ days: 4, experience: 'intermediate', where: 'gym', age: 64 })
-    expect(young.plan.days).toHaveLength(4)
-    expect(older.plan.days).toHaveLength(3)
-    expect(older.reasons).toContain('This plan has 3 workouts a week. At 60 and over, rest days help you recover.')
+  it('1. from 60, the starter plan has at most 4 days, 8-12 reps on big lifts and low first sets', () => {
+    const young = suggestPlan({ days: 3, experience: 'intermediate', where: 'gym', age: 40 })
+    const older = suggestPlan({ days: 3, experience: 'intermediate', where: 'gym', age: 64 })
+    expect(suggestPlan({ days: 6, experience: 'intermediate', where: 'gym', age: 64 }).reasons).toContain(
+      'This plan has 4 workouts a week. At 60 and over, rest days help you recover.',
+    )
     expect(older.reasons).toContain('Add a balance or carry move too, like a farmer’s walk.')
     const squat = older.plan.days[0].exercises.find((e) => e.exerciseId === 'back-squat')!
     expect([squat.repMin, squat.repMax]).toEqual([8, 12])
     const sets = (p: typeof young) => p.plan.days[0].exercises.reduce((n, e) => n + e.sets, 0)
-    expect(sets(older)).toBeLessThanOrEqual(sets(suggestPlan({ days: 3, experience: 'intermediate', where: 'gym', age: 40 })))
+    expect(sets(older)).toBeLessThan(sets(young))
   })
 
   it('2. from 60, big lifts keep 2 or more reps left, even in the last hard week', () => {
@@ -43,5 +43,16 @@ describe('60 and over, rep ranges and rest (T-082l)', () => {
     expect(restSeconds(ex('db-curl'), true)).toBe(90)
     expect(restSeconds({ ...ex('back-squat'), restSec: 120 }, true)).toBe(120) // the person's own time wins
     expect(restAfterSet([ex('db-curl')], 'db-curl', { failure: true })).toBe(120)
+  })
+
+  it('T-180. from 60, 3 days is our pick, but 4 is allowed when asked; gentle reps stay', () => {
+    const four = suggestPlan({ days: 4, experience: 'intermediate', where: 'gym', age: 64 })
+    expect(four.plan.days).toHaveLength(4)
+    expect(four.reasons).toContain('At 60 and over, we suggest 3 workouts a week. 4 is fine if you recover well.')
+    expect(suggestPlan({ days: 6, experience: 'advanced', where: 'gym', age: 70 }).plan.days).toHaveLength(4)
+    expect(suggestPlan({ days: 3, experience: 'intermediate', where: 'gym', age: 64 }).reasons.join(' ')).not.toContain('we suggest 3')
+    const big = four.plan.days.flatMap((d) => d.exercises).filter((e) => ['back-squat', 'bench-press'].includes(e.exerciseId))
+    expect(big.length).toBeGreaterThan(0)
+    for (const e of big) expect([e.repMin, e.repMax]).toEqual([8, 12])
   })
 })

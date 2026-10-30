@@ -58,6 +58,7 @@
 .superset { border-left: 3px solid var(--pv); padding-left: 10px; margin: 12px 0; }
 .superset > .superset-head { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--pv); }
 .superset-now { font-weight: 600; }
+.pair-warning { flex-basis: 100%; margin: 0.25rem 0 0; }
 .plan-ex .superset-link { grid-column: 1 / -1; justify-self: start; }
 .form .check { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
 .exercise.current { border: 2px solid var(--pv); }

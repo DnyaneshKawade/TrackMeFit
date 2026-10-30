@@ -399,6 +399,7 @@ describe('logger (T-043b)', () => {
   it('9, 10. a plan superset shows together; rest comes after the last exercise, for the longest rest', async () => {
     const group = await startUpper()
     expect(within(group).getByText('Superset: do one set of each, then rest.')).toBeTruthy()
+    expect(group.querySelector('.pair-warning')).toBeNull()
     expect(screen.getByRole('region', { name: 'Dumbbell curl' }).closest('.superset')).toBeNull()
     logSet('Bench press (barbell)', '60', '8')
     expect(await within(group).findByRole('status')).toHaveProperty('textContent', 'Now do Lat pulldown')
@@ -430,6 +431,8 @@ describe('logger (T-043b)', () => {
     const link = screen.getByRole('button', { name: 'Superset Bench press (barbell) with the next exercise' })
     fireEvent.click(link)
     expect(link.textContent).toBe('Superset with Pec deck')
+    // Both are chest exercises, so a warning shows; the pair can stay (T-181).
+    expect(screen.getByText("Both work your chest. You'll lift less on the second one. Pair opposite muscles instead, like chest and back.")).toBeTruthy()
     click('Save plan')
     await screen.findByRole('button', { name: /^Push Pull Legs/ })
     const [saved] = await store.plans()
@@ -608,7 +611,7 @@ describe('suggested plan (T-041a)', () => {
     await waitFor(async () => expect((await store.plans()).map((p) => p.name)).toEqual(['Full body, 2 days a week']))
     const saved = (await store.plans())[0]
     expect(saved.days.map((d) => d.name)).toEqual(['Full body A', 'Full body B'])
-    expect(saved.days[0].exercises[0]).toMatchObject({ exerciseId: 'back-squat', sets: 4, repMin: 6, repMax: 10 })
+    expect(saved.days[0].exercises[0]).toMatchObject({ exerciseId: 'back-squat', sets: 5, repMin: 6, repMax: 10 })
   })
 })
 
