@@ -50,8 +50,24 @@ function privacy(): Plugin {
   }
 }
 
+// The Supabase client loads its file storage and live-update parts at
+// start. These stand-ins load them only when first used (T-172).
+const LEAN: Record<string, string> = {
+  '@supabase/realtime-js': resolve('src/sb/realtimeShim.ts'),
+  '@supabase/storage-js': resolve('src/sb/storageShim.ts'),
+}
+function leanSupabase(): Plugin {
+  return {
+    name: 'tmf-lean-supabase',
+    enforce: 'pre',
+    resolveId(id, importer) {
+      if (LEAN[id] && importer?.includes('/@supabase/supabase-js/')) return LEAN[id]
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), stampSw(), privacy()],
+  plugins: [leanSupabase(), react(), stampSw(), privacy()],
   define: { __APP_VERSION__: JSON.stringify(appVersion(log)) },
 })
