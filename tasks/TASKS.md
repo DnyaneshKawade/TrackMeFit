@@ -10,7 +10,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Owner | Tests | Notes |
 |---|---|---|---|---|
-| T-016 | Indian food database: 3,336 dishes (2,559 computed), 3,547 packaged products, 1,461 raw foods. Goal 10,000 dishes + products: ~3,100 short | Claude | `src/food/recipe.test.ts`, `src/food/indian/resolve.test.ts` | See [docs/indian-food-database.md](../docs/indian-food-database.md) |
+| T-016 | Indian food database: 3,336 dishes (2,559 computed), 3,547 packaged products, 1,461 raw foods. Goal 10,000 dishes + products: ~3,100 short. A check of 300 common dishes found all of them (30 Oct 2026), so new dishes now come from the admin "Searches that found nothing" list (T-042b) | Claude | `src/food/recipe.test.ts`, `src/food/indian/resolve.test.ts` | See [docs/indian-food-database.md](../docs/indian-food-database.md) |
 
 ## Blocked
 
