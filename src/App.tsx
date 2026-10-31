@@ -6,7 +6,7 @@ import type { WeighIn } from './engine/diet'
 import { memoryChatStore, supabaseChatStore, type ChatStore } from './coach/chat'
 import { memoryCheckInStore, supabaseCheckInStore, type CheckInStore } from './coach/checkIns'
 import { createSupabaseAuth, supabaseFromEnv } from './auth/supabaseAuth'
-import type { Account, AuthService } from './auth/types'
+import type { Account, AuthService, Notice } from './auth/types'
 import { memoryLogStore } from './log/memoryStore'
 import { supabaseLogStore } from './log/supabaseStore'
 import { offlineLogStore } from './log/offlineStore'
@@ -157,6 +157,11 @@ export function AppShell({
   familyFor?: (account: Account) => FamilyStore
 }) {
   const [account, setAccount] = useState<Account | null | undefined>(undefined)
+  // Switches and a banner from the team (T-042c5).
+  const [notice, setNotice] = useState<Notice | null>(null)
+  useEffect(() => {
+    auth?.notice?.().then(setNotice, () => undefined)
+  }, [auth])
   const store = useMemo(() => (account ? logStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const workouts = useMemo(() => (account ? workoutStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const exerciseStore = useMemo(() => (account ? exerciseStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -480,7 +485,7 @@ export function AppShell({
   if (!account)
     return (
       <Suspense fallback={<main className="auth">Loading…</main>}>
-        <SignIn auth={auth} />
+        <SignIn auth={auth} switches={notice} />
       </Suspense>
     )
   if (recovering) {
@@ -608,6 +613,7 @@ export function AppShell({
           </button>
         )}
       </header>
+      {notice?.banner && <p className="app-banner" role="note">{notice.banner}</p>}
       {journey && !view && (
         <Suspense fallback={null}>
           <JourneyBar journey={journey} />

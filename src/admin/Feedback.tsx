@@ -3,17 +3,57 @@
 // each set rule did (T-178).
 
 import { useEffect, useState } from 'react'
-import { adminError, FEEDBACK_PAGE, type AdminService, type ComeBackWeek, type FeedbackRow, type RuleCount } from './service'
+import { adminError, FEEDBACK_PAGE, type AdminService, type ComeBackWeek, type FeedbackRow, type GrowthCounts, type RuleCount } from './service'
 import { ruleName } from './ruleNames'
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 const KIND: Record<FeedbackRow['kind'], string> = { problem: 'Something is wrong', idea: 'Idea', other: 'Other' }
 /** "3 of 5", or "Not yet" before anyone's week has passed. */
 const back = (n: number, of: number) => (of ? `${n} of ${of}` : 'Not yet')
+/** "12 of 40 (30%)". */
+const share = (n: number, of: number) => (of ? `${n} of ${of} (${Math.round((n / of) * 100)}%)` : '0')
+
+function Growth({ g }: { g: GrowthCounts }) {
+  const steps: [string, string][] = [
+    ['Joined', `${g.joined}`],
+    ['Finished setup', share(g.setUp, g.joined)],
+    ['Logged food', share(g.loggedFood, g.joined)],
+    ['Logged a workout', share(g.loggedWorkout, g.joined)],
+    ['Logged a weight', share(g.loggedWeight, g.joined)],
+    ['Came back in week 2', back(g.backWeek2, g.reachedWeek2)],
+  ]
+  const use: [string, string][] = [
+    ['Meal plans', share(g.mealPlans, g.people)],
+    ['Progress photos', share(g.photos, g.people)],
+    ['With a coach', share(g.coached, g.people)],
+    ['Follow a friend', share(g.friends, g.people)],
+  ]
+  const table = (label: string, rows: [string, string][]) => (
+    <table aria-label={label}>
+      <tbody>
+        {rows.map(([k, v]) => (
+          <tr key={k}>
+            <th scope="row">{k}</th>
+            <td>{v}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+  return (
+    <>
+      <p className="muted">People who joined in the last 30 days. How far did they get?</p>
+      {table('Steps after joining', steps)}
+      <p className="muted">Everyone, and how many use each part.</p>
+      {table('Parts people use', use)}
+    </>
+  )
+}
 
 export function Feedback({ service }: { service: AdminService }) {
   const [weeks, setWeeks] = useState<ComeBackWeek[] | null>(null)
   const [rules, setRules] = useState<RuleCount[] | null>(null)
+  const [growth, setGrowth] = useState<GrowthCounts | null>(null)
   const [rows, setRows] = useState<FeedbackRow[] | null>(null)
   const [more, setMore] = useState(false)
   const [error, setError] = useState('')
@@ -32,11 +72,16 @@ export function Feedback({ service }: { service: AdminService }) {
     void load()
     service.comeBack().then(setWeeks, (e) => setError(adminError(e)))
     service.rules().then(setRules, (e) => setError(adminError(e)))
+    service.growth().then(setGrowth, (e) => setError(adminError(e)))
   }, [service]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <>
       {error && <p className="error" role="alert">{error}</p>}
+      <section aria-label="Growth">
+        <h3>Growth</h3>
+        {growth ? <Growth g={growth} /> : <p className="muted">Loading…</p>}
+      </section>
       <section aria-label="Who comes back">
         <h3>Who comes back</h3>
         <p className="muted">People who log food, a workout or their weight again. Counts only, by the week they joined.</p>

@@ -2,7 +2,7 @@
 // on (T-042c4). Owners can email the person or pause their coach.
 
 import { useEffect, useState } from 'react'
-import { adminError, type AdminService, type SafetyAlert, type TodayCounts } from './service'
+import { adminError, type AdminService, type SafetyAlert, type SwitchKey, type Switches, type TodayCounts } from './service'
 import { ReasonForm } from './ReasonForm'
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -19,6 +19,75 @@ export function alertText(a: SafetyAlert): string[] {
 }
 
 const TITLE: Record<SafetyAlert['kind'], string> = { 'low target': 'Very low target', 'fast loss': 'Losing fast', 'under 18': 'Under 18' }
+
+type Change = { kind: 'switch'; key: SwitchKey; on: boolean } | { kind: 'banner'; text: string }
+
+/** New sign-ups, food sharing and the banner (T-042c5). */
+function SwitchPanel({ service, onError, onDone }: { service: AdminService; onError: (e: unknown) => void; onDone: (m: string) => void }) {
+  const [s, setS] = useState<Switches | null>(null)
+  const [change, setChange] = useState<Change | null>(null)
+  const [text, setText] = useState('')
+  useEffect(() => {
+    service.switches().then((x) => {
+      setS(x)
+      setText(x.banner)
+    }, onError)
+  }, [service]) // eslint-disable-line react-hooks/exhaustive-deps
+  if (!s) return null
+  const save = async (reason: string) => {
+    try {
+      if (change!.kind === 'switch') {
+        await service.setSwitch(change!.key, change!.on, reason)
+        setS({ ...s, ...(change!.key === 'new sign-ups' ? { signUps: change!.on } : { foodSharing: change!.on }) })
+        onDone(`${change!.key === 'new sign-ups' ? 'New sign-ups' : 'Food sharing'} ${change!.on ? 'on' : 'off'}.`)
+      } else {
+        await service.setBanner(change!.text, reason)
+        setS({ ...s, banner: change!.text.trim() })
+        onDone(change!.text.trim() ? 'Banner saved.' : 'Banner removed.')
+      }
+      setChange(null)
+    } catch (e) {
+      onError(e)
+    }
+  }
+  const row = (key: SwitchKey, label: string, on: boolean) => (
+    <p>
+      {label}: <strong>{on ? 'On' : 'Off'}</strong>{' '}
+      <button className="link" onClick={() => setChange({ kind: 'switch', key, on: !on })}>
+        Turn {on ? 'off' : 'on'}
+      </button>
+    </p>
+  )
+  return (
+    <section aria-label="Switches">
+      <h3>Switches</h3>
+      {row('new sign-ups', 'New sign-ups', s.signUps)}
+      {row('food sharing', 'Food sharing', s.foodSharing)}
+      <form
+        className="search"
+        aria-label="Banner"
+        onSubmit={(e) => {
+          e.preventDefault()
+          setChange({ kind: 'banner', text })
+        }}
+      >
+        <label>
+          Banner for everyone
+          <input maxLength={160} value={text} onChange={(e) => setText(e.target.value)} />
+        </label>
+        <button className="secondary" disabled={text.trim() === s.banner}>Save banner</button>
+      </form>
+      {change && (
+        <ReasonForm
+          question={change.kind === 'banner' ? (change.text.trim() ? 'Show this banner to everyone?' : 'Remove the banner?') : `Turn ${change.key} ${change.on ? 'on' : 'off'}?`}
+          button="Save"
+          onCancel={() => setChange(null)}
+          onSave={(r) => void save(r)}
+        />
+      )}
+    </section>
+  )
+}
 
 export function Today({ service }: { service: AdminService }) {
   const [counts, setCounts] = useState<TodayCounts | null>(null)
@@ -78,6 +147,7 @@ export function Today({ service }: { service: AdminService }) {
           </dl>
         )}
       </section>
+      <SwitchPanel service={service} onError={(e) => setError(adminError(e))} onDone={setDone} />
       <section aria-label="Safety alerts">
         <h3>Safety alerts</h3>
         <p className="muted">People to check on. Contact them, or pause their coach.</p>

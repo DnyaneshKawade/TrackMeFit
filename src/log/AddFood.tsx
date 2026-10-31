@@ -345,8 +345,8 @@ function MyFoods({
     setError(null)
     try {
       await onShare!(id, on)
-    } catch {
-      setError('Couldn’t save. Check your connection and try again.')
+    } catch (e) {
+      setError(/food sharing is paused/.test(String((e as { message?: string })?.message)) ? 'Sharing is paused for now. Please try again later.' : 'Couldn’t save. Check your connection and try again.')
     }
   }
   const [confirming, setConfirming] = useState<string | null>(null)
