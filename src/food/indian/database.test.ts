@@ -3,6 +3,7 @@ import usdaCsv from '../../../data/usda/sr_legacy_macros.csv?raw'
 import { buildIndianDatabase } from './database'
 import { amountFor } from '../types'
 import { ingredientById } from './ingredients'
+import { RECIPES } from './recipes'
 
 // Runs against the real USDA SR Legacy table in data/usda/.
 const db = buildIndianDatabase(usdaCsv)
@@ -41,6 +42,24 @@ describe('Indian food database built from USDA', () => {
       expect(d.food.per100g.kcal, d.food.id).toBeGreaterThanOrEqual(0)
       expect(d.food.per100g.kcal, d.food.id).toBeLessThanOrEqual(900)
     }
+  })
+
+  // T-034: leafy-green sabzis are light dishes. Fat (oil, ghee, butter) stays
+  // at 6% or less of the solid ingredients, as in a home kitchen. Dhaba and
+  // restaurant versions are meant to be rich, so they are left out.
+  it('keeps fat in leafy-green dishes at a home-kitchen level', () => {
+    const green = /saag|\bshak\b|\bhaak\b|xaak|\bsaga\b|greens|lingri|fern/i
+    const fat = /\boil\b|ghee|butter/i
+    let checked = 0
+    for (const r of RECIPES) {
+      if (!green.test(r.name) || /thali|plate|meal|achaar|pickle|dhaba|restaurant/i.test(r.name)) continue
+      const solid = r.ingredients.filter((i) => i.foodId !== 'tmf:ing:water')
+      const total = solid.reduce((s, i) => s + i.grams, 0)
+      const fatG = solid.filter((i) => fat.test(db.ingredients.get(i.foodId)?.name ?? '')).reduce((s, i) => s + i.grams, 0)
+      expect(fatG / total, r.id).toBeLessThanOrEqual(0.06)
+      checked++
+    }
+    expect(checked).toBeGreaterThan(20)
   })
 
   it('has more than 1,000 computed dishes', () => {

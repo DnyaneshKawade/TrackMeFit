@@ -10,7 +10,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Owner | Tests | Notes |
 |---|---|---|---|---|
-| T-016 | Indian food database: 3,336 dishes (2,559 computed), 3,547 packaged products, 1,461 raw foods. Goal 10,000 dishes + products: ~3,100 short | Claude | `src/food/recipe.test.ts`, `src/food/indian/resolve.test.ts` | See [docs/indian-food-database.md](../docs/indian-food-database.md) |
+| T-016 | Indian food database: 3,336 dishes (2,559 computed), 3,547 packaged products, 1,461 raw foods. Goal 10,000 dishes + products: ~3,100 short. A check of 300 common dishes found all of them (30 Oct 2026), so new dishes now come from the admin "Searches that found nothing" list (T-042b) | Claude | `src/food/recipe.test.ts`, `src/food/indian/resolve.test.ts` | See [docs/indian-food-database.md](../docs/indian-food-database.md) |
 
 ## Blocked
 
@@ -21,7 +21,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-012 | USDA search through our server | USDA API key from data.gov (DK) |
 | T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes | Packet label photos (DK) |
 | T-036 | Label-photo product adding (scan a pack, reviewed before public) to grow products past 10,000 total | Part of T-018/T-019 |
-| T-034 | Review leafy-green and juice recipes: some got extra oil or sugar to pass an energy check that was too strict (now relaxed) | Review pass |
 | T-032 | Verify cooked weights | Someone cooks each dish and weighs the pot |
 
 ## To do
@@ -41,9 +40,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
-| T-042c2 | Growth page: steps from sign-up to day-7 return, weekly groups who stay, use of meal plans, photos and coaches; counts only | Numbers match a seeded database; no single person shown |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
-| T-042c5 | Complaints queue with the 90-day clock; feature switches (new sign-ups, food submissions, maintenance) and banners | A switched-off feature hides; a complaint past its date shows first |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
 | T-041c | Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
 
@@ -52,6 +49,9 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | ID | Task | Tests |
 |---|---|---|
 | T-054 | Browser tests ([spec](../specs/T-054-browser-tests.md)): Playwright runs the real screens in Chromium at phone size with memory stores, in CI. Sign in, log food, log a set. Against the preview database waits on T-053 | `e2e/app.e2e.ts` (3) |
+| T-034 | Greens and juices review ([spec](../specs/T-034-greens-review.md)): less oil in pat shak, lingri, haak and monji haak; sugared drinks were fine | `src/food/indian/database.test.ts` (1) |
+| T-042c5 | Switches and a banner ([spec](../specs/T-042c-growth-switches.md)): owners turn new sign-ups and food sharing off, and show a banner to everyone; the database enforces them. Complaints use the Requests page's days-left clock | `src/db/switches.test.ts` (3), `src/admin/switches.test.tsx` (3) |
+| T-042c2 | Growth counts ([spec](../specs/T-042c-growth-switches.md)): steps from joining to week 2, and use of meal plans, photos, coaches and friends; counts only | `src/db/adminGrowth.test.ts` (1), `src/admin/growth.test.tsx` (1) |
 | T-172 | Make room in the main download ([spec](../specs/T-172-lean-supabase.md)): Supabase file storage and live updates load only when first used; main download 138.0 KB → 115.3 KB | `src/sb/lean.test.ts` (2), `npm run size` |
 | T-145 | Friends ([spec](../specs/T-145-friends.md)): share a friend code, ask to follow, allow or say no; followers see workouts and sets only, never food, weight or photos; either one can end it | `src/db/friends.test.ts` (2), `src/friends/friends.test.tsx` (3) |
 | T-042c4 | Safety alerts ([spec](../specs/T-042c-admin-today.md)): coach targets under 1,200 calories, 3 weeks of loss over 1% a week, and sign-ups under 18; owners email the person or pause the coach | `src/db/adminToday.test.ts` (1), `src/admin/today.test.tsx` (1) |

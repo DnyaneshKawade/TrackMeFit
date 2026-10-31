@@ -8,6 +8,18 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - It also fails on any script error or sideways scroll.
 - Tests: `e2e/app.e2e.ts` (3).
 
+## 2026-10-30: T-034 greens and juices review
+- Checked every dish that needed oil or sugar to pass the old energy check.
+- Less oil in pat shak, lingri sabzi, Kashmiri haak and monji haak. Sugared drinks were already right.
+- New test keeps home greens at 6% fat or less.
+- Tests: `src/food/indian/database.test.ts` (1).
+
+## 2026-10-30: T-042c2 growth counts, T-042c5 switches and a banner
+- Feedback page: Growth shows how far new people got, and how many use meal plans, photos, coaches and friends. Counts only.
+- Today page: owners turn new sign-ups and food sharing off, and set a banner everyone sees. Each needs a reason.
+- Needs SQL `20261219000000_admin_growth.sql` and `20261220000000_switches.sql`.
+- Tests: `src/db/adminGrowth.test.ts` (1), `src/admin/growth.test.tsx` (1), `src/db/switches.test.ts` (3), `src/admin/switches.test.tsx` (3).
+
 ## 2026-10-30: T-172 room in the main download
 - Supabase file storage and live updates now load only when first used, through small stand-ins.
 - Main download: 138.0 KB → 115.3 KB of the 140 KB limit.

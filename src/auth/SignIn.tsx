@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react'
-import { friendlyAuthError, type AuthService, type Role } from './types'
+import { friendlyAuthError, type AuthService, type Notice, type Role } from './types'
 import { checkEmail, checkName, checkPassword } from './validate'
 import './auth.css'
 
 type Mode = 'signIn' | 'signUp' | 'reset'
 
-export function SignIn({ auth }: { auth: AuthService }) {
+export function SignIn({ auth, switches = null }: { auth: AuthService; switches?: Notice | null }) {
   const [mode, setMode] = useState<Mode>('signIn')
   const [role, setRole] = useState<Role>('user')
   const [name, setName] = useState('')
@@ -68,6 +68,7 @@ export function SignIn({ auth }: { auth: AuthService }) {
     <main className="auth">
       <h1 className="auth-brand">Track Me Fit</h1>
       <p className="auth-tagline">Your diet and training, made simple.</p>
+      {switches?.banner && <p className="app-banner" role="note">{switches.banner}</p>}
 
       {mode !== 'reset' && (
         <div className="auth-tabs" role="tablist">
@@ -113,9 +114,10 @@ export function SignIn({ auth }: { auth: AuthService }) {
         )}
 
         {errors.form && <p className="auth-error" role="alert">{errors.form}</p>}
+        {switches?.signUpsOpen === false && mode === 'signUp' && <p className="auth-notice" role="note">New sign-ups are paused for now. Please try again later.</p>}
         {notice && <p className="auth-notice" role="status">{notice}</p>}
 
-        <button className="auth-primary" type="submit" disabled={busy}>
+        <button className="auth-primary" type="submit" disabled={busy || (switches?.signUpsOpen === false && mode === 'signUp')}>
           {busy ? 'Please wait…' : mode === 'signIn' ? 'Sign in' : mode === 'signUp' ? 'Create account' : 'Send reset link'}
         </button>
       </form>

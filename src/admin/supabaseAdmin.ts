@@ -218,6 +218,33 @@ export function supabaseAdmin(sb: SupabaseClient): AdminService {
         filesMb: Number(r.files_mb),
       }
     },
+    async switches() {
+      const { data, error } = await sb.from('app_settings').select('key, value').in('key', ['new sign-ups', 'food sharing', 'banner'])
+      if (error) throw error
+      const v = new Map((data as { key: string; value: unknown }[]).map((r) => [r.key, r.value]))
+      return { signUps: v.get('new sign-ups') !== false, foodSharing: v.get('food sharing') !== false, banner: typeof v.get('banner') === 'string' ? (v.get('banner') as string) : '' }
+    },
+    setSwitch: (key, on, reason) => run('admin_set_switch', { switch_key: key, turn_on: on, why: reason }),
+    setBanner: (text, reason) => run('admin_set_banner', { message: text, why: reason }),
+    async growth() {
+      const { data, error } = await sb.rpc('admin_growth', { days: 30 })
+      if (error) throw error
+      const r = (data as Record<string, number>[])[0]
+      return {
+        joined: r.joined,
+        setUp: r.set_up,
+        loggedFood: r.logged_food,
+        loggedWorkout: r.logged_workout,
+        loggedWeight: r.logged_weight,
+        reachedWeek2: r.reached_week_2,
+        backWeek2: r.back_week_2,
+        people: r.people,
+        mealPlans: r.meal_plans,
+        photos: r.photos,
+        coached: r.coached,
+        friends: r.friends,
+      }
+    },
     async safetyAlerts() {
       const { data, error } = await sb.rpc('admin_safety_alerts')
       if (error) throw error
