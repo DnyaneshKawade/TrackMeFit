@@ -210,3 +210,10 @@ button.goal-strip { cursor: pointer; }
 .scan { display: grid; gap: 10px; }
 .scan-video { width: 100%; max-height: 50vh; object-fit: cover; border-radius: 12px; background: #000; }
 .scan-type { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+
+/* The water card (T-144): a row of small glasses, filled in blue. */
+.water .water-glasses { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.water .glass { width: 14px; height: 18px; border: 1.5px solid var(--p); border-radius: 2px 2px 5px 5px; box-sizing: border-box; }
+.water .glass.full { background: var(--p); }
+.water .water-buttons { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.water .water-buttons .secondary { min-width: 44px; }

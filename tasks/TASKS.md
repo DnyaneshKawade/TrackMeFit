@@ -35,19 +35,19 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-140b | Real-user test: 20 to 50 people for a month, using "Send feedback" and the "Who comes back" counts (T-140a) | Counts match a seeded database (done in T-140a) |
 | T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
-| T-144 | (Parked by DK, 25 Oct 2026, for later; built on branch `t-144-water`, PR #183) Water tracking: glasses a day with a simple goal | Log tests; screen test |
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
-| T-041c | Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
+| T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-144 | Water tracking ([spec](../specs/T-144-water.md)): a Water card on the Food tab, "+ 1 glass" and "−", 8 glasses (about 2 litres) by default, goal 4 to 16; no goal with a kidney or heart condition; table `water_logs`, in "Download my data" | `src/engine/water.test.ts` (3), `src/db/water.test.ts` (1), `src/log/water.test.tsx` (5) |
 | T-054 | Browser tests ([spec](../specs/T-054-browser-tests.md)): Playwright runs the real screens in Chromium at phone size with memory stores, in CI. Sign in, log food, log a set. Against the preview database waits on T-053 | `e2e/app.e2e.ts` (3) |
 | T-034 | Greens and juices review ([spec](../specs/T-034-greens-review.md)): less oil in pat shak, lingri, haak and monji haak; sugared drinks were fine | `src/food/indian/database.test.ts` (1) |
 | T-042c5 | Switches and a banner ([spec](../specs/T-042c-growth-switches.md)): owners turn new sign-ups and food sharing off, and show a banner to everyone; the database enforces them. Complaints use the Requests page's days-left clock | `src/db/switches.test.ts` (3), `src/admin/switches.test.tsx` (3) |
