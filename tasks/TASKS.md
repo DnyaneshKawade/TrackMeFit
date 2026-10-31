@@ -47,6 +47,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-054b | New-account fixes from browser tests ([spec](../specs/T-054b-new-user-fixes.md)): no "Welcome back" on day one; no free rest days before someone joined; skipped setup starts First steps at 0 of 5. Browser tests for water and weigh-in | `src/engine/welcomeBack.test.ts` (1), `src/log/kindWeek.test.ts` (1), `src/engine/firstSteps.test.ts` (1), `e2e/app.e2e.ts` (1 new, 1 extended) |
 | T-144 | Water tracking ([spec](../specs/T-144-water.md)): a Water card on the Food tab, "+ 1 glass" and "−", 8 glasses (about 2 litres) by default, goal 4 to 16; no goal with a kidney or heart condition; table `water_logs`, in "Download my data" | `src/engine/water.test.ts` (3), `src/db/water.test.ts` (1), `src/log/water.test.tsx` (5) |
 | T-054 | Browser tests ([spec](../specs/T-054-browser-tests.md)): Playwright runs the real screens in Chromium at phone size with memory stores, in CI. Sign in, log food, log a set. Against the preview database waits on T-053 | `e2e/app.e2e.ts` (3) |
 | T-034 | Greens and juices review ([spec](../specs/T-034-greens-review.md)): less oil in pat shak, lingri, haak and monji haak; sugared drinks were fine | `src/food/indian/database.test.ts` (1) |

@@ -5,8 +5,10 @@
 export interface FirstStepsDone {
   meal: boolean
   workout: boolean
-  /** A weigh-in after the one from setup. */
+  /** A weigh-in after the one from setup, or any weigh-in if setup was skipped. */
   weighIn: boolean
+  /** Setup was answered. False when it was skipped: no plan yet either. */
+  setup?: boolean
 }
 
 export interface FirstSteps {
@@ -17,12 +19,14 @@ export interface FirstSteps {
 }
 
 export function firstSteps(d: FirstStepsDone): FirstSteps {
+  // Someone who skipped setup has not answered it or got a plan yet.
+  const setup = d.setup ?? true
   const items = [
-    { label: 'Answer the setup questions', done: true },
-    { label: 'Get your plan', done: true },
+    { label: 'Answer the setup questions', done: setup },
+    { label: 'Get your plan', done: setup },
     { label: 'Log one meal', done: d.meal },
     { label: 'Log one workout', done: d.workout },
-    { label: 'Weigh in again on another day', done: d.weighIn },
+    { label: setup ? 'Weigh in again on another day' : 'Weigh in once', done: d.weighIn },
   ]
   const count = items.filter((i) => i.done).length
   return { count, items, finished: count === items.length }

@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-31: T-054b new-account fixes
+- Browser tests on a brand-new account found three wrong messages. All are fixed.
+- Day one no longer says "Welcome back".
+- The week count gives no rest days before someone's first day.
+- Skipping setup now starts First steps at 0 of 5, with "Weigh in once".
+- New browser test: add water, weigh in, and see First steps go up.
+- Tests: `src/engine/welcomeBack.test.ts` (1), `src/log/kindWeek.test.ts` (1), `src/engine/firstSteps.test.ts` (1), `e2e/app.e2e.ts` (1 new, 1 extended).
+
 ## 2026-10-31: T-144 water tracking
 - The Food tab has a Water card: one tap adds a glass, with a goal of 8.
 - People can change the goal from 4 to 16 glasses.

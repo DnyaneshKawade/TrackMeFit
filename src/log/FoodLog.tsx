@@ -583,6 +583,12 @@ export function FoodLog({
     if (!store.listRange || from >= today) return setEarlier([])
     store.listRange(from, shiftDate(today, -1)).then((es) => setEarlier(es.map((e) => e.loggedOn)), () => setEarlier(null))
   }, [store, today])
+  // The first day with food ever, so days before someone joined are not rest days.
+  const [firstDay, setFirstDay] = useState<string | null | undefined>(undefined)
+  useEffect(() => {
+    if (!store.firstLoggedOn) return
+    store.firstLoggedOn().then(setFirstDay, () => setFirstDay(undefined))
+  }, [store, today])
   // Workouts and planned rest days count too (T-141). Without them, food alone counts.
   const [weekTraining, setWeekTraining] = useState<{ done: string[]; rested: string[] } | null>(null)
   useEffect(() => {
@@ -788,10 +794,10 @@ export function FoodLog({
     : null
   const breakfast = saved?.plan.meals.find((m) => m.name === 'Breakfast')?.items.slice(0, 2).map((i) => i.name).join(', ') || null
   const peek = isToday ? tomorrowPeek({ hour, workout: trained?.tomorrow ?? null, breakfast }) : null
-  const week =
-    showWeek && earlier && date === today && entries
-      ? kindWeek(today, new Set([...earlier, ...(entries.length ? [today] : []), ...(weekTraining?.done ?? [])]), new Set(weekTraining?.rested))
-      : null
+  const weekActive = showWeek && earlier && date === today && entries ? new Set([...earlier, ...(entries.length ? [today] : []), ...(weekTraining?.done ?? [])]) : null
+  // Started on the earliest of the first food day and this week's active days; today if nothing yet.
+  const since = firstDay === undefined ? undefined : [firstDay ?? today, ...(weekActive ?? [])].reduce((a, d) => (d < a ? d : a))
+  const week = weekActive ? kindWeek(today, weekActive, new Set(weekTraining?.rested), since) : null
   const plainMeals = MEALS.map((meal) => {
     const items = (entries ?? []).filter((e) => e.meal === meal)
     return (

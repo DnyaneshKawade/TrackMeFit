@@ -10,4 +10,11 @@ describe('T-146 first steps', () => {
     expect(firstSteps({ meal: true, workout: false, weighIn: true }).count).toBe(4)
     expect(firstSteps({ meal: true, workout: true, weighIn: true }).finished).toBe(true)
   })
+
+  it('starts at 0 of 5 when setup was skipped', () => {
+    const s = firstSteps({ meal: false, workout: false, weighIn: false, setup: false })
+    expect(s.count).toBe(0)
+    expect(s.items.map((i) => i.label).at(-1)).toBe('Weigh in once')
+    expect(firstSteps({ meal: true, workout: true, weighIn: true, setup: false }).count).toBe(3)
+  })
 })

@@ -1,6 +1,6 @@
 // Spec T-151: welcome back.
 import { describe, expect, it } from 'vitest'
-import { lastActiveDay, welcomeBack, type WelcomeInput } from './welcomeBack'
+import { lastActiveDay, usedBeforeToday, welcomeBack, type WelcomeInput } from './welcomeBack'
 
 // Thursday 22 Oct 2026; Monday is 19 Oct.
 const base: WelcomeInput = { today: '2026-10-22', lastActive: '2026-10-19', usedBefore: true, activeToday: false, weekStart: '2026-10-19', birthDate: null }
@@ -40,5 +40,13 @@ describe('T-147 the person\'s own plan', () => {
     expect(welcomeBack({ ...base, slipPlan: 'next_day' })?.message).toBe('No stress. You said you would start fresh. Today is that day.')
     expect(welcomeBack({ ...base, slipPlan: 'from_memory' })?.message).toBe('No stress. You said you would add the missed day from memory.')
     expect(welcomeBack({ ...base, slipPlan: null })?.message).toBe('No stress. Log one thing today and you are back.')
+  })
+
+  it('no welcome back for a brand-new person on their first day', () => {
+    expect(usedBeforeToday('2026-10-22', '2026-10-22', null)).toBe(false)
+    expect(usedBeforeToday('2026-10-22', null, null)).toBe(false)
+    expect(welcomeBack({ ...base, lastActive: null, activeToday: true, usedBefore: usedBeforeToday('2026-10-22', '2026-10-22', null) })).toBeNull()
+    expect(usedBeforeToday('2026-10-22', '2026-09-01', null)).toBe(true)
+    expect(usedBeforeToday('2026-10-22', null, '2026-10-20')).toBe(true)
   })
 })
