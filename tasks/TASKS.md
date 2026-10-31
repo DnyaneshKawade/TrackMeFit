@@ -37,7 +37,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
 | T-144 | (Parked by DK, 25 Oct 2026, for later; built on branch `t-144-water`, PR #183) Water tracking: glasses a day with a simple goal | Log tests; screen test |
-| T-145 | Friends: follow a friend and see their workouts if they allow it (sharing as text is T-121) | RLS tests; screen tests |
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
@@ -54,6 +53,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-145 | Friends ([spec](../specs/T-145-friends.md)): share a friend code, ask to follow, allow or say no; followers see workouts and sets only, never food, weight or photos; either one can end it | `src/db/friends.test.ts` (2), `src/friends/friends.test.tsx` (3) |
 | T-042c4 | Safety alerts ([spec](../specs/T-042c-admin-today.md)): coach targets under 1,200 calories, 3 weeks of loss over 1% a week, and sign-ups under 18; owners email the person or pause the coach | `src/db/adminToday.test.ts` (1), `src/admin/today.test.tsx` (1) |
 | T-042c1 | Owners' Today page ([spec](../specs/T-042c-admin-today.md)): sign-ups, active people, waiting work and space against the free plan (the email is T-042c1b) | `src/db/adminToday.test.ts` (1), `src/admin/today.test.tsx` (1) |
 | T-042b | Admin Foods page ([spec](../specs/T-042b-food-admin.md)): people share own foods and report mistakes; admins approve shared foods, close reports, fix our foods, and see missed searches and popular own exercises, all logged | `src/db/foodAdmin.test.ts` (5), `src/admin/foods.test.tsx` (2), `src/log/foodHelp.test.tsx` (3) |

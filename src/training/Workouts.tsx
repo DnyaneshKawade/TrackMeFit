@@ -22,6 +22,8 @@ import '../log/log.css'
 import './training.css'
 
 // Only opened once, so it loads when asked for (T-045).
+import type { FriendStore } from '../friends/store'
+const Friends = lazy(() => import('../friends/Friends').then((m) => ({ default: m.Friends })))
 const ImportWorkouts = lazy(() => import('./ImportWorkouts').then((m) => ({ default: m.ImportWorkouts })))
 
 type View =
@@ -37,6 +39,7 @@ type View =
   | { kind: 'suggest'; build?: boolean }
   | { kind: 'ready' }
   | { kind: 'import' }
+  | { kind: 'friends' }
 
 /** How far back a past workout can be logged (T-126). */
 const PAST_DAYS = 365
@@ -55,6 +58,7 @@ export function Workouts({
   answers,
   userId,
   name,
+  friends,
 }: {
   store: WorkoutStore
   exercises?: ExerciseStore
@@ -65,6 +69,8 @@ export function Workouts({
   userId?: string
   /** The person's name, for "Riya’s plans" (T-159). */
   name?: string
+  /** Follow friends and see their workouts (T-145). */
+  friends?: FriendStore
 }) {
   const [plans, setPlans] = useState<Plan[] | null>(null)
   const [favourites, setFavourites] = useState<Set<string>>(new Set())
@@ -293,6 +299,14 @@ export function Workouts({
     )
   }
 
+  if (view.kind === 'friends' && friends) {
+    return (
+      <Suspense fallback={<main className="log"><p className="muted">Loading…</p></main>}>
+        <Friends store={friends} onClose={back} />
+      </Suspense>
+    )
+  }
+
   if (view.kind === 'records') {
     return (
       <main className="log">
@@ -389,6 +403,7 @@ export function Workouts({
       </ul>
       <button className="primary" onClick={() => setView({ kind: 'start' })}>Start a workout</button>
       <button className="secondary records" onClick={() => setView({ kind: 'records' })}>Records and progress</button>
+      {friends && <button className="secondary records" onClick={() => setView({ kind: 'friends' })}>Friends</button>}
 
       <h2 className="plans-head">{name?.trim() ? `${owner(name)} plans` : 'My plans'}</h2>
       {plans === null && <p className="muted">Loading…</p>}

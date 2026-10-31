@@ -37,6 +37,7 @@ export const SECTIONS: Section[] = [
       '- Messages between you and your coach.',
       '- Requests, feedback and food reports you send us, and our answers.',
       '- Phone alerts you turn on, and your phone’s alert address.',
+      '- Your friend code, and who follows you.',
       'Your weight, food and photos are health data. We treat them with extra care.',
     ],
   },
@@ -59,6 +60,7 @@ export const SECTIONS: Section[] = [
     lines: [
       '- You.',
       '- Your coach, only while you share with them.',
+      '- Friends you allow. They see your workouts and first name only.',
       '- Our support team, to fix a problem you tell us about.',
       'A coach sees your food log, targets, workouts and plans.',
       'They also see your weight, body size and signup answers.',

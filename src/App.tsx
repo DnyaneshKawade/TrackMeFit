@@ -19,6 +19,7 @@ import { supabaseWorkoutStore } from './training/supabaseStore'
 import { offlineWorkoutStore } from './training/offlineStore'
 import type { WorkoutStore } from './training/types'
 import { memoryExerciseStore, supabaseExerciseStore, type ExerciseStore } from './training/exerciseStore'
+import { supabaseFriendStore, type FriendStore } from './friends/store'
 import { localFinder, serverFinder, type FoodFinder } from './food/finder'
 import { memoryCustomFoodStore, supabaseCustomFoodStore, type CustomFoodStore } from './food/custom'
 import { localDate, shiftDate } from './log/types'
@@ -85,6 +86,7 @@ export function AppShell({
   targetStoreFor = (a) => memoryTargetStore(a.id),
   workoutStoreFor = () => memoryWorkoutStore(),
   exerciseStoreFor = () => memoryExerciseStore(),
+  friendStoreFor,
   // Stand-ins answer the age question as an adult, so other screens can be tried (T-086).
   profileStoreFor = () => memoryProfileStore({ birthDate: '1995-06-15' }),
   progressStoreFor = () => memoryProgressStore(),
@@ -119,6 +121,8 @@ export function AppShell({
   workoutStoreFor?: (account: Account) => WorkoutStore
   /** The person's own and favourite exercises (T-043b). */
   exerciseStoreFor?: (account: Account) => ExerciseStore
+  /** Friends (T-145); none in tests unless given. */
+  friendStoreFor?: (account: Account) => FriendStore
   profileStoreFor?: (account: Account) => ProfileStore
   progressStoreFor?: (account: Account) => ProgressStore
   /** Progress photos (T-022b). */
@@ -156,6 +160,7 @@ export function AppShell({
   const store = useMemo(() => (account ? logStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const workouts = useMemo(() => (account ? workoutStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const exerciseStore = useMemo(() => (account ? exerciseStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const friends = useMemo(() => (account && friendStoreFor ? friendStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   // Food entries and workouts saved offline go out when the app opens, when
   // the phone is back online and when the app returns to the front (T-027).
   useEffect(() => {
@@ -773,7 +778,7 @@ export function AppShell({
       <Suspense fallback={<main className="log">Loading…</main>}>
         {tab === 'training' && (
           <UnitContext.Provider value={profile?.weightUnit ?? 'kg'}>
-            <Workouts store={workouts!} exercises={exerciseStore} answers={profile ?? undefined} userId={account.id} name={account.name} />
+            <Workouts store={workouts!} exercises={exerciseStore} answers={profile ?? undefined} userId={account.id} name={account.name} friends={friends} />
           </UnitContext.Provider>
         )}
         {tab === 'admin' && admin && adminLevel && <AdminTab access={admin} me={account.id} level={adminLevel} />}
@@ -823,6 +828,7 @@ export default function App() {
       targetStoreFor={(a) => supabaseTargetStore(sb!, a.id)}
       workoutStoreFor={(a) => offlineWorkoutStore(supabaseWorkoutStore(sb!, a.id), { storage: browserStorage, accountId: a.id })}
       exerciseStoreFor={(a) => supabaseExerciseStore(sb!, a.id)}
+      friendStoreFor={() => supabaseFriendStore(sb!)}
       alertStoreFor={(a) => supabaseAlertStore(sb!, a.id)}
       profileStoreFor={(a) => supabaseProfileStore(sb!, a.id)}
       progressStoreFor={(a) => supabaseProgressStore(sb!, a.id)}
