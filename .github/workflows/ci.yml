@@ -21,5 +21,7 @@ jobs:
       - run: npm run build
       - name: Size budget
         run: npm run size
+      - name: Browser tests (sign in, log food, log a set)
+        run: npx playwright install --with-deps chromium && npm run e2e
       - name: No high or critical vulnerabilities in app dependencies
         run: npm audit --omit=dev --audit-level=high
