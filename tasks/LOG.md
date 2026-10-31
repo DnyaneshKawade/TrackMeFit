@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-31: T-054c browser tests for targets and the meal plan
+- A new browser test sets targets, takes a suggested plan and ticks breakfast.
+- The protein check said the picks were enough, while the note said hung curd was added. Now the check names the added food.
+- "Get your plan" now ticks once someone who skipped setup has targets or a plan.
+- The Snacks tick box is now called "Ate all of Snacks", not "Snack".
+- Tests: `src/engine/mealPlan.test.ts`, `src/engine/firstSteps.test.ts`, `src/log/TodayPlan.test.tsx`, `e2e/app.e2e.ts`.
+
 ## 2026-10-31: T-054b new-account fixes
 - Browser tests on a brand-new account found three wrong messages. All are fixed.
 - Day one no longer says "Welcome back".

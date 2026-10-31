@@ -169,7 +169,7 @@ export const checkFeasibility = (input: MealPlanInput): Feasibility => buildMeal
 
 const listText = (names: string[]) => (names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`)
 
-function feasibilityOf(input: MealPlanInput, proteinG: number, used: Set<string>): Feasibility {
+function feasibilityOf(input: MealPlanInput, proteinG: number, used: Set<string>, added: string[] = []): Feasibility {
   const target = input.targets.proteinG
   const reachable = Math.round(proteinG)
   const feasible = reachable >= target - 5
@@ -180,8 +180,11 @@ function feasibilityOf(input: MealPlanInput, proteinG: number, used: Set<string>
         .filter((f) => PROTEIN_GROUPS.includes(f.group) && !pickedIds.has(f.id) && !used.has(f.id))
         .sort((a, b) => leanness(b) - leanness(a))
         .slice(0, 3)
+  // When the plan had to add foods, say so: "these foods" alone would not reach it.
   const message = feasible
-    ? `With these foods you can reach your ${target} g protein.`
+    ? added.length
+      ? `With ${listText(added)} added, you can reach your ${target} g protein.`
+      : `With these foods you can reach your ${target} g protein.`
     : `These foods give about ${reachable} g of your ${target} g protein. Each food has a fair daily limit.` +
       (suggestions.length ? ` Adding ${suggestions.map((s) => s.name.toLowerCase()).join(', ')} will help.` : '')
   return { reachableProteinG: reachable, feasible, message, suggestions }
@@ -429,7 +432,7 @@ export function buildMealPlan(input: MealPlanInput): MealPlan {
   }
 
   const totals = total()
-  if (added.size) notes.push(`Your picks were not enough for your protein. So we added ${listText([...added])}. You can swap them.`)
+  if (added.size) notes.push(`Your picks were not enough for your protein. So we added ${listText([...added])}. You can swap ${added.size === 1 ? 'it' : 'them'}.`)
   if (targets.proteinG - totals.proteinG > 5)
     for (const f of [...choices, ...others]) if (inDay(f.id) >= f.maxPerDayG) notes.push(`${f.name} is kept to ${fmtG(f.maxPerDayG)} ${f.weighed} a day. That is a fair amount for one food.`)
   if (totals.kcal > targets.kcal * (1 + CLOSE_ENOUGH)) notes.push('Even small amounts of these foods go over your calories. Try leaner protein picks.')
@@ -444,7 +447,7 @@ export function buildMealPlan(input: MealPlanInput): MealPlan {
       })
     return { name, items, macros: items.reduce((t, i) => add(t, i.macros), ZERO) }
   }).filter((m) => m.items.length)
-  return { targets, meals, totals, feasibility: feasibilityOf(input, totals.proteinG, new Set(MEALS.flatMap((m) => [...slots.get(m)!.keys()]))), onTarget: isOnTarget(totals, targets), notes: [...new Set(notes)] }
+  return { targets, meals, totals, feasibility: feasibilityOf(input, totals.proteinG, new Set(MEALS.flatMap((m) => [...slots.get(m)!.keys()])), [...added]), onTarget: isOnTarget(totals, targets), notes: [...new Set(notes)] }
 }
 
 const isOnTarget = (totals: Macros, targets: Macros) =>

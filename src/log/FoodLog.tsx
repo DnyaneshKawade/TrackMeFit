@@ -360,7 +360,7 @@ export function FoodLog({
     }
     setSteps(null)
   }
-  const stepList = steps && firstSteps(steps)
+  const stepList = steps && firstSteps({ ...steps, plan: !!target || !!saved })
   // Ask once about phone alerts, after a few days of use (T-163).
   const [askAlerts, setAskAlerts] = useState(false)
   const [alertNote, setAlertNote] = useState<string | null>(null)

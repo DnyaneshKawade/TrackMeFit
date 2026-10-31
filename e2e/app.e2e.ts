@@ -98,3 +98,38 @@ test('a new account starts at the right place, then weighs in and drinks water',
   await expect(page.getByText('1 of 8 glasses.')).toBeVisible()
   expect(errors).toEqual([])
 })
+
+test('sets daily targets, takes a suggested meal plan and ticks off food', async ({ page }) => {
+  const errors = watchErrors(page)
+  await createAccount(page)
+  await page.getByRole('button', { name: 'Set your daily targets' }).click()
+  await page.getByLabel('Calories').fill('1800')
+  await page.getByLabel('Protein').fill('100')
+  await page.getByLabel('Fat').fill('60')
+  await page.getByRole('button', { name: 'Fill carbs from the calories left' }).click()
+  await expect(page.getByLabel('Carbs')).toHaveValue('215')
+  await page.getByRole('button', { name: 'Save targets' }).click()
+  await expect(page.getByText('1,800 left of 1,800')).toBeVisible()
+  // Targets count as a plan, even with setup skipped.
+  await expect(page.getByRole('heading', { name: 'First steps: 1 of 5 done' })).toBeVisible()
+
+  await page.getByRole('button', { name: 'Make a meal plan' }).click()
+  await page.getByRole('button', { name: 'Suggest a plan' }).click()
+  await page.getByLabel('Your weight today (kg)').fill('62')
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: 'Paneer', exact: true }).click()
+  await page.getByRole('button', { name: 'Eggs', exact: true }).click()
+  // The protein check and the note agree on what the plan added.
+  const check = page.getByRole('status', { name: 'Protein check' })
+  await expect(check).toHaveText(/^(With these foods|With .+ added,) you can reach your 100 g protein\.$/)
+  await expectNoSideScroll(page)
+  await page.getByRole('button', { name: 'Use this plan' }).click()
+
+  const plan = page.getByRole('region', { name: 'Your meal plan' })
+  await expect(plan).toContainText('0 of')
+  await page.getByRole('region', { name: 'Breakfast' }).getByRole('checkbox', { name: 'Ate all of Breakfast' }).check()
+  await expect(page.getByRole('region', { name: 'Breakfast' }).getByText(/^\d+ calories$/)).not.toHaveText('0 calories')
+  await expect(page.getByRole('checkbox', { name: 'Ate all of Snacks' })).toBeVisible()
+  await expectNoSideScroll(page)
+  expect(errors).toEqual([])
+})

@@ -11,7 +11,7 @@ import type { SavedMealPlan } from '../profile/mealPlanStore'
 import { PLAN_FOODS, planFoodsFor } from '../profile/planFoods'
 import { EntryInfo, EntryRow, FoodRow, MealSection, type EntryActions } from './MealSection'
 import { PLAN_MEAL, planEntry, planRows, resized, tickedEntries, tickState, type PlanRow, type TickState } from './planTicks'
-import { MEALS, type LogEntry, type Meal, type NewLogEntry } from './types'
+import { MEAL_NAMES, MEALS, type LogEntry, type Meal, type NewLogEntry } from './types'
 
 const SKIP_KEY = 'tmf.planSkip.'
 
@@ -191,7 +191,7 @@ export default function TodayPlan({
             key={meal}
             meal={meal}
             entries={entries.filter((e) => e.meal === meal)}
-            tick={mealRows.length > 0 && <TickBox label={`Ate all of ${mealRows[0].meal}`} state={state(mealRows)} disabled={busy} onChange={(on) => void set(mealRows, on)} />}
+            tick={mealRows.length > 0 && <TickBox label={`Ate all of ${MEAL_NAMES[meal]}`} state={state(mealRows)} disabled={busy} onChange={(on) => void set(mealRows, on)} />}
             onAdd={() => onAdd(meal)}
           >
             {mealRows.map(plannedRow)}
