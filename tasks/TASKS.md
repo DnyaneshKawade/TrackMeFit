@@ -45,13 +45,13 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-042c5 | Complaints queue with the 90-day clock; feature switches (new sign-ups, food submissions, maintenance) and banners | A switched-off feature hides; a complaint past its date shows first |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
-| T-054 | End-to-end tests in a real browser (Playwright) against the preview link: sign in, log food, log a set | E2E suite in CI |
 | T-041c | Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-054 | Browser tests ([spec](../specs/T-054-browser-tests.md)): Playwright runs the real screens in Chromium at phone size with memory stores, in CI. Sign in, log food, log a set. Against the preview database waits on T-053 | `e2e/app.e2e.ts` (3) |
 | T-172 | Make room in the main download ([spec](../specs/T-172-lean-supabase.md)): Supabase file storage and live updates load only when first used; main download 138.0 KB → 115.3 KB | `src/sb/lean.test.ts` (2), `npm run size` |
 | T-145 | Friends ([spec](../specs/T-145-friends.md)): share a friend code, ask to follow, allow or say no; followers see workouts and sets only, never food, weight or photos; either one can end it | `src/db/friends.test.ts` (2), `src/friends/friends.test.tsx` (3) |
 | T-042c4 | Safety alerts ([spec](../specs/T-042c-admin-today.md)): coach targets under 1,200 calories, 3 weeks of loss over 1% a week, and sign-ups under 18; owners email the person or pause the coach | `src/db/adminToday.test.ts` (1), `src/admin/today.test.tsx` (1) |

@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-31: T-054 browser tests
+- Playwright now runs the real app in Chromium at phone size, in CI.
+- It checks sign-in, logging a roti and logging a bench press set.
+- It also fails on any script error or sideways scroll.
+- Tests: `e2e/app.e2e.ts` (3).
+
 ## 2026-10-30: T-172 room in the main download
 - Supabase file storage and live updates now load only when first used, through small stand-ins.
 - Main download: 138.0 KB → 115.3 KB of the 140 KB limit.

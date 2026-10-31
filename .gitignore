@@ -25,3 +25,7 @@ dist-ssr
 __pycache__/
 *.pyc
 tmp-*/
+
+# Browser test output
+test-results/
+playwright-report/
