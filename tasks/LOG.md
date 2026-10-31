@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-31: T-144 water tracking
+- The Food tab has a Water card: one tap adds a glass, with a goal of 8.
+- People can change the goal from 4 to 16 glasses.
+- With a kidney or heart condition, there is no goal, only a doctor note.
+- Needs SQL `20261221000000_water.sql`.
+- Tests: `src/engine/water.test.ts` (3), `src/db/water.test.ts` (1), `src/log/water.test.tsx` (5).
+
 ## 2026-10-31: T-054 browser tests
 - Playwright now runs the real app in Chromium at phone size, in CI.
 - It checks sign-in, logging a roti and logging a bench press set.

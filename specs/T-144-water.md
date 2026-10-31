@@ -30,7 +30,7 @@ year. It should take one tap, with a simple goal they can change.
   kidney or heart condition. Ask your doctor how much water is right for you."
 
 ## Data and privacy
-- Migration `20261205000000_water.sql`: table `water_logs` (user, day,
+- Migration `20261221000000_water.sql`: table `water_logs` (user, day,
   glasses, goal). Only the person can read and write their rows. Deleted with
   the account. In `export_my_data`, and the privacy policy lists water.
 - Coaches don't see water.
