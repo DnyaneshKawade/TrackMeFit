@@ -129,6 +129,36 @@ export interface RuleCount {
   nextDown: number
 }
 
+/** Today's numbers for owners (T-042c1). */
+export interface TodayCounts {
+  joinedToday: number
+  joinedWeek: number
+  activeToday: number
+  activeWeek: number
+  coachesWaiting: number
+  openRequests: number
+  openFoodReports: number
+  foodsWaiting: number
+  databaseMb: number
+  filesMb: number
+}
+
+/** A person to check on (T-042c4). */
+export interface SafetyAlert {
+  kind: 'low target' | 'fast loss' | 'under 18'
+  personId: string
+  person: string
+  email: string
+  coachId: string | null
+  coach: string | null
+  kcal: number | null
+  /** Average weekly loss over 3 weeks, in percent. */
+  weeklyLoss: number | null
+  age: number | null
+  parentOk: boolean
+  since: string
+}
+
 export interface NewFactor {
   factorId: string
   /** A picture to scan, as an image link. */
@@ -176,6 +206,8 @@ export interface AdminService {
   /** The last 8 weeks of people joining, newest first, with week 2 and 4 return counts. */
   comeBack(): Promise<ComeBackWeek[]>
   rules(): Promise<RuleCount[]>
+  today(): Promise<TodayCounts>
+  safetyAlerts(): Promise<SafetyAlert[]>
   /** The Foods page (T-042b), for content admins and owners. */
   food: FoodAdmin
 }
@@ -240,6 +272,8 @@ export function memoryAdmin(opts: {
   comeBack?: ComeBackWeek[]
   rules?: RuleCount[]
   food?: FoodAdmin
+  today?: TodayCounts
+  alerts?: SafetyAlert[]
 }): AdminService & { log: string[] } {
   let step: SecondStep = opts.step ?? 'not set up'
   const team = new Map((opts.team ?? []).map((m) => [m.userId, { ...m }]))
@@ -272,6 +306,15 @@ export function memoryAdmin(opts: {
   return {
     log,
     food: opts.food ?? memoryFoodAdmin(),
+    async today() {
+      need('x')
+      if (!opts.today) throw new Error('action failed')
+      return { ...opts.today }
+    },
+    async safetyAlerts() {
+      need('x')
+      return [...(opts.alerts ?? [])]
+    },
     async feedback(after) {
       need('x')
       const all = [...(opts.feedback ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id))

@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-30: T-042c1 and T-042c4 owners' Today page and safety alerts
+- Owners open the Admin tab on Today: sign-ups, active people, waiting work, and space against the free plan.
+- Safety alerts list very low coach targets, 3 weeks of fast loss, and new sign-ups under 18. Owners can email the person or pause the coach.
+- The daily email is now T-042c1b. Needs SQL `20261217000000_admin_today.sql`.
+- Tests: `src/db/adminToday.test.ts` (2), `src/admin/today.test.tsx` (2).
+
 ## 2026-10-30: T-042b admin Foods page
 - People can share an own food from My foods, and report a mistake on any food from our list.
 - Content admins and owners get a Foods page: shared foods to check, wrong-food reports, fixing our foods, missed searches and popular own exercises.

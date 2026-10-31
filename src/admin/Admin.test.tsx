@@ -48,7 +48,7 @@ describe('admin tab (T-042a1)', () => {
     expect((await screen.findByRole('alert')).textContent).toBe('That code is wrong or too old. Try the new one.')
     type('6-digit code', '123 456')
     click('Turn on')
-    expect(await screen.findByRole('region', { name: 'People' })).toBeTruthy()
+    expect(await screen.findByRole('region', { name: 'Safety alerts' })).toBeTruthy()
   })
 
   it('10. an admin with the step set up enters a code each sign-in', async () => {

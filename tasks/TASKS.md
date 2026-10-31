@@ -41,10 +41,9 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
-| T-042c1 | Today page and a daily summary email: sign-ups, active people, coaches waiting, open requests, errors, storage against the free plan | Numbers match a seeded database |
+| T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c2 | Growth page: steps from sign-up to day-7 return, weekly groups who stay, use of meal plans, photos and coaches; counts only | Numbers match a seeded database; no single person shown |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
-| T-042c4 | Safety alerts: coach-set targets under 1,200 kcal, loss faster than 1% a week for 3 weeks, sign-ups under 18; contact or pause a coach | Alert rules tests, shared with the coach attention list |
 | T-042c5 | Complaints queue with the 90-day clock; feature switches (new sign-ups, food submissions, maintenance) and banners | A switched-off feature hides; a complaint past its date shows first |
 | T-172 | Make room in the main download: it was at its 140 KB limit (T-174 freed 3 KB by moving the training engine out). Load the Supabase sign-in, storage and live parts only when needed | `npm run size` passes with 10 KB to spare |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
@@ -55,6 +54,8 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-042c4 | Safety alerts ([spec](../specs/T-042c-admin-today.md)): coach targets under 1,200 calories, 3 weeks of loss over 1% a week, and sign-ups under 18; owners email the person or pause the coach | `src/db/adminToday.test.ts` (1), `src/admin/today.test.tsx` (1) |
+| T-042c1 | Owners' Today page ([spec](../specs/T-042c-admin-today.md)): sign-ups, active people, waiting work and space against the free plan (the email is T-042c1b) | `src/db/adminToday.test.ts` (1), `src/admin/today.test.tsx` (1) |
 | T-042b | Admin Foods page ([spec](../specs/T-042b-food-admin.md)): people share own foods and report mistakes; admins approve shared foods, close reports, fix our foods, and see missed searches and popular own exercises, all logged | `src/db/foodAdmin.test.ts` (5), `src/admin/foods.test.tsx` (2), `src/log/foodHelp.test.tsx` (3) |
 | T-181 | Warn on supersets of the same muscle ([spec](../specs/T-179-engine-evidence-fixes.md)): the plan editor and the workout name a better pair; the person can keep it | `src/engine/superset.test.ts` (2), `src/training/Workouts.test.tsx` (2) |
 | T-180 | 60 and over can pick 4 days ([spec](../specs/T-179-engine-evidence-fixes.md)): 3 stays our pick, more than 4 becomes 4, gentle reps stay | `src/training/olderDefaults.test.ts` (2) |
