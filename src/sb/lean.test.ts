@@ -41,8 +41,6 @@ vi.mock('@supabase/storage-js', () => ({
 import { RealtimeClient } from './realtimeShim'
 import { StorageClient } from './storageShim'
 
-const settle = () => new Promise((r) => setTimeout(r, 0))
-
 describe('lean Supabase parts (T-172)', () => {
   it('1. storage loads only on the first file call, then runs it', async () => {
     const s = new StorageClient('https://x/storage/v1', {}, fetch)
@@ -61,8 +59,8 @@ describe('lean Supabase parts (T-172)', () => {
     await rt.removeChannel(early)
     expect(made.realtime).toEqual([])
     const ch = rt.channel('chat:b').on('postgres_changes', {}, () => {}).subscribe()
-    await settle()
-    expect(made.realtime).toHaveLength(1)
+    // The real code loads with a dynamic import, which can take more than one tick on a busy machine.
+    await vi.waitFor(() => expect(made.realtime).toHaveLength(1))
     expect(made.calls).toEqual(['auth token-1', 'channel chat:b', 'on postgres_changes', 'subscribe'])
     expect(rt.getChannels()).toEqual([ch])
     await rt.removeChannel(ch)
