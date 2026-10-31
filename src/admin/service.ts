@@ -3,6 +3,7 @@
 // database checks every rule; this only calls it.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { memoryFoodAdmin, type FoodAdmin } from './foodAdmin'
 
 export type AdminLevel = 'content' | 'owner'
 
@@ -175,6 +176,8 @@ export interface AdminService {
   /** The last 8 weeks of people joining, newest first, with week 2 and 4 return counts. */
   comeBack(): Promise<ComeBackWeek[]>
   rules(): Promise<RuleCount[]>
+  /** The Foods page (T-042b), for content admins and owners. */
+  food: FoodAdmin
 }
 
 /** Database errors in plain words. */
@@ -196,6 +199,9 @@ export function adminError(e: unknown): string {
   if (/decision not valid/.test(msg)) return 'That step does not fit their status now.'
   if (/limit not valid/.test(msg)) return 'The limit must be from 1 to 500.'
   if (/request not open/.test(msg)) return 'This request is already closed.'
+  if (/report not open/.test(msg)) return 'This report is already closed.'
+  if (/food not waiting/.test(msg)) return 'This food was already checked.'
+  if (/food values not valid/.test(msg)) return 'Calories go from 0 to 950. The rest go from 0 to 100 g.'
   if (/action failed/.test(msg)) return "It didn't work. Please try again."
   if (/not allowed/.test(msg)) return 'Only owners who used the second step can do this.'
   if (/invalid totp|invalid code|expired/i.test(msg)) return 'That code is wrong or too old. Try the new one.'
@@ -233,6 +239,7 @@ export function memoryAdmin(opts: {
   feedback?: FeedbackRow[]
   comeBack?: ComeBackWeek[]
   rules?: RuleCount[]
+  food?: FoodAdmin
 }): AdminService & { log: string[] } {
   let step: SecondStep = opts.step ?? 'not set up'
   const team = new Map((opts.team ?? []).map((m) => [m.userId, { ...m }]))
@@ -264,6 +271,7 @@ export function memoryAdmin(opts: {
   const requests = new Map((opts.requests ?? []).map((r) => [r.id, { ...r }]))
   return {
     log,
+    food: opts.food ?? memoryFoodAdmin(),
     async feedback(after) {
       need('x')
       const all = [...(opts.feedback ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id))

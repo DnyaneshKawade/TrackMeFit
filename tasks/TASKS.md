@@ -41,7 +41,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
-| T-042b | Admin phase 2, food and content (after T-038): food editor, review queue for user-submitted foods, wrong-food reports, searches that found nothing, exercise library and popular own exercises | Approved foods public with reviewer recorded; rejected stay private |
 | T-042c1 | Today page and a daily summary email: sign-ups, active people, coaches waiting, open requests, errors, storage against the free plan | Numbers match a seeded database |
 | T-042c2 | Growth page: steps from sign-up to day-7 return, weekly groups who stay, use of meal plans, photos and coaches; counts only | Numbers match a seeded database; no single person shown |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
@@ -56,6 +55,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-042b | Admin Foods page ([spec](../specs/T-042b-food-admin.md)): people share own foods and report mistakes; admins approve shared foods, close reports, fix our foods, and see missed searches and popular own exercises, all logged | `src/db/foodAdmin.test.ts` (5), `src/admin/foods.test.tsx` (2), `src/log/foodHelp.test.tsx` (3) |
 | T-181 | Warn on supersets of the same muscle ([spec](../specs/T-179-engine-evidence-fixes.md)): the plan editor and the workout name a better pair; the person can keep it | `src/engine/superset.test.ts` (2), `src/training/Workouts.test.tsx` (2) |
 | T-180 | 60 and over can pick 4 days ([spec](../specs/T-179-engine-evidence-fixes.md)): 3 stays our pick, more than 4 becomes 4, gentle reps stay | `src/training/olderDefaults.test.ts` (2) |
 | T-179 | Main muscles start at 10 sets a week ([spec](../specs/T-179-engine-evidence-fixes.md)): chest, back, quads and hamstrings for intermediate and advanced lifters; beginners keep the lower start | `src/training/starterPlan.test.ts` (2), `src/training/Workouts.test.tsx` (1) |

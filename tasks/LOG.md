@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-30: T-042b admin Foods page
+- People can share an own food from My foods, and report a mistake on any food from our list.
+- Content admins and owners get a Foods page: shared foods to check, wrong-food reports, fixing our foods, missed searches and popular own exercises.
+- Approved foods join the list as "Member food", with the reviewer kept. Every change goes in the admin log.
+- Needs SQL `20261216000000_food_admin.sql`.
+- Tests: `src/db/foodAdmin.test.ts` (5), `src/admin/foods.test.tsx` (2), `src/log/foodHelp.test.tsx` (3).
 ## 2026-10-30: T-179 to T-181 workout engine fixes from the research
 - Intermediate and advanced lifters now start chest, back, quads and hamstrings at 10 or more sets a week.
 - People 60 and over can pick 4 days. 3 stays our pick.

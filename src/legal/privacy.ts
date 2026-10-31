@@ -3,7 +3,7 @@
 // signed out.
 
 /** Change this date whenever the words below change. */
-export const UPDATED = '29 October 2026'
+export const UPDATED = '30 October 2026'
 
 /** The email people can write to (T-089). Empty would point to "Ask for a
  * change" only. */
@@ -35,7 +35,7 @@ export const SECTIONS: Section[] = [
       '- What you log: food, weight, body size, workouts and check-ins.',
       '- Progress photos and coach certificates you add.',
       '- Messages between you and your coach.',
-      '- Requests and feedback you send us, and our answers.',
+      '- Requests, feedback and food reports you send us, and our answers.',
       '- Phone alerts you turn on, and your phone’s alert address.',
       'Your weight, food and photos are health data. We treat them with extra care.',
     ],
@@ -46,6 +46,10 @@ export const SECTIONS: Section[] = [
       'We use it only to run the app for you.',
       'For example, to show your log and work out your targets.',
       'We also count which set changes help people get stronger. These counts never show who you are.',
+      'We count food searches that find nothing, by their words only.',
+      'You can share a food you made. If we approve it, everyone can find it.',
+      'Your name is not shown with it.',
+      'It stays in the food list even if you delete it later.',
       'We do not sell your data. We do not show ads.',
       'We do not share it with other companies for their own use.',
     ],

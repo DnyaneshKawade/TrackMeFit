@@ -12,7 +12,7 @@ let coach: string
 let ravi: string
 
 /** Tables with no person's data in them. */
-const NOT_PERSONAL = new Set(['admin_log', 'app_settings', 'food_search', 'foods', 'off_misses', 'off_products', 'view_sessions'])
+const NOT_PERSONAL = new Set(['admin_log', 'app_settings', 'food_search', 'food_search_misses', 'foods', 'off_misses', 'off_products', 'view_sessions'])
 
 const exportOf = (id: string) => t.as(id, (db) => db.query<{ export_my_data: Record<string, unknown> }>('select export_my_data()')).then((r) => r.rows[0].export_my_data)
 

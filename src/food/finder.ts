@@ -19,6 +19,17 @@ export interface FoodFinder {
   /** A pack we don't have, looked up live on Open Food Facts and kept for next
    * time (T-018d). Needs a connection and a sign-in; null when nobody has it. */
   lookupPack?(code: string): Promise<Food | null>
+  /** Tell us a food looks wrong (T-042b). Needs a sign-in. */
+  report?(r: FoodReportInput): Promise<void>
+  /** Count a search that found nothing, by its words only (T-042b). */
+  noteMiss?(query: string): Promise<void>
+}
+
+export interface FoodReportInput {
+  foodId: string
+  foodName: string
+  problem: 'numbers' | 'name' | 'portions' | 'other'
+  note: string
 }
 
 export function localFinder(index: SearchIndex): FoodFinder {
@@ -99,6 +110,14 @@ export function serverFinder(sb: SupabaseClient, fallback: () => Promise<FoodFin
       const row = (data as { food: FoodRow | null } | null)?.food
       return row ? fromRow(row) : null
     },
+    async report(r) {
+      const { error } = await sb.from('food_reports').insert({ food_id: r.foodId, food_name: r.foodName, problem: r.problem, note: r.note.trim() || null })
+      // An open report on this food already counts.
+      if (error && error.code !== '23505') throw error
+    },
+    async noteMiss(query) {
+      await sb.rpc('note_food_miss', { q: query })
+    },
   }
 }
 
@@ -121,5 +140,7 @@ export function withMine(finder: FoodFinder, mine: Food[]): FoodFinder {
       return (await own.byBarcode(code)) ?? finder.byBarcode(code)
     },
     lookupPack: finder.lookupPack && ((code) => finder.lookupPack!(code)),
+    report: finder.report && ((r) => finder.report!(r)),
+    noteMiss: finder.noteMiss && ((q) => finder.noteMiss!(q)),
   }
 }

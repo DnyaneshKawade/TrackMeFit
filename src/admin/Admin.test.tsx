@@ -56,8 +56,9 @@ describe('admin tab (T-042a1)', () => {
     render(<Admin service={service} me="dk" level="content" />)
     type('6-digit code', '123456', await screen.findByRole('region', { name: 'Second step' }))
     click('Continue')
-    expect(await screen.findByText('You are a content admin. Food and exercise pages come next.')).toBeTruthy()
+    expect(await screen.findByRole('region', { name: 'Shared foods' })).toBeTruthy()
     expect(screen.queryByRole('region', { name: 'Admin team' })).toBeNull()
+    expect(screen.queryByRole('tab', { name: 'People' })).toBeNull()
   })
 
   it('11. an owner adds, changes and removes admins, each with a reason', async () => {

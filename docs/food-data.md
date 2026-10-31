@@ -22,7 +22,7 @@ Last reviewed: 12 Oct 2026.
 
 ## Rules
 
-1. **Source on every record.** Each food keeps `source` and `sourceId` (see `src/food/types.ts`), and the app shows the source next to the food. USDA, IFCT, INDB and our own dishes show a "Checked" badge; pack labels, user foods and AI estimates don't (`src/food/trust.ts`).
+1. **Source on every record.** Each food keeps `source` and `sourceId` (see `src/food/types.ts`), and the app shows the source next to the food. USDA, IFCT, INDB, our own dishes and member foods (`community`: shared by a person and approved by an admin, T-042b) show a "Checked" badge; pack labels, user foods and AI estimates don't (`src/food/trust.ts`).
 2. **Keep ODbL data separate.** Open Food Facts and OpenNutrition data sit in their own table and are never merged into our own database. Merging would force our whole database to become ODbL. Required credit: "© Open Food Facts contributors" with a link.
 3. **API keys never reach the browser.** The USDA key lives in server environment variables (`USDA_API_KEY`). FDC deactivates keys found in public code, and this repository is public.
 4. **Sanity-check every entry.** Calories should roughly match protein x 4 + carbs x 4 + fat x 9 (`energyMismatch` in `src/food/types.ts`). Entries that are far off get flagged for review.
