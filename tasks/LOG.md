@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-10-30: T-172 room in the main download
+- Supabase file storage and live updates now load only when first used, through small stand-ins.
+- Main download: 138.0 KB → 115.3 KB of the 140 KB limit.
+- Checked by starting the built app in a browser: no errors.
+- Tests: `src/sb/lean.test.ts` (2).
+
 ## 2026-10-30: T-145 friends
 - Workouts has a Friends screen: your friend code, "Ask to follow", and asks to allow or refuse.
 - Followers see a friend's workouts and sets, never food, weight, photos or notes. Either one can end it.
