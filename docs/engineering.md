@@ -81,7 +81,7 @@ Invalidation is by name: hashed file names for built files, a build-stamped cach
 - **Database:** every migration runs in PGlite, and privacy rules are tested as different users (`src/db/rls.test.ts`).
 - **Screens:** React Testing Library, using roles and labels the way a person would.
 - **Build:** size budget and service worker stamping tested in `build/`.
-- **Not yet:** end-to-end tests in a real browser on the preview link (T-054).
+- **Browser:** Playwright runs the real screens in Chromium at phone size, with memory stores instead of the database (`e2e/`, `npm run e2e`, in CI). Covers sign-in, logging food and logging a set (T-054). Tests against the preview link and its database wait on T-053.
 
 Never skip or disable a test to get CI green.
 
@@ -121,7 +121,7 @@ Never skip or disable a test to get CI green.
 | Map lookups for food by id | Added now |
 | Content security policy | T-052 |
 | Separate preview database, migrations by CLI | T-053 |
-| End-to-end browser tests | T-054 |
+| End-to-end browser tests | In place, memory stores (T-054); preview database waits on T-053 |
 | Automated accessibility checks | T-055 |
 | Versions and changelog | T-056 |
 | Error monitoring | T-042c |

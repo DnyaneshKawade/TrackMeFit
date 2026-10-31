@@ -42,13 +42,13 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
-| T-054 | End-to-end tests in a real browser (Playwright) against the preview link: sign in, log food, log a set | E2E suite in CI |
 | T-041c | Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-054 | Browser tests ([spec](../specs/T-054-browser-tests.md)): Playwright runs the real screens in Chromium at phone size with memory stores, in CI. Sign in, log food, log a set. Against the preview database waits on T-053 | `e2e/app.e2e.ts` (3) |
 | T-034 | Greens and juices review ([spec](../specs/T-034-greens-review.md)): less oil in pat shak, lingri, haak and monji haak; sugared drinks were fine | `src/food/indian/database.test.ts` (1) |
 | T-042c5 | Switches and a banner ([spec](../specs/T-042c-growth-switches.md)): owners turn new sign-ups and food sharing off, and show a banner to everyone; the database enforces them. Complaints use the Requests page's days-left clock | `src/db/switches.test.ts` (3), `src/admin/switches.test.tsx` (3) |
 | T-042c2 | Growth counts ([spec](../specs/T-042c-growth-switches.md)): steps from joining to week 2, and use of meal plans, photos, coaches and friends; counts only | `src/db/adminGrowth.test.ts` (1), `src/admin/growth.test.tsx` (1) |
