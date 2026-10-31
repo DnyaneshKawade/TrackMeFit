@@ -296,10 +296,12 @@ export function AppShell({
               workouts?.countWorkouts?.().catch(() => 0) ?? 0,
               progress?.weighIns().catch(() => []) ?? [],
             ])
-            return { meal: !!first, workout: (count ?? 0) > 0, weighIn: weighIns.length > 1 }
+            // Skipped setup: no setup weigh-in, so any weigh-in counts.
+            const setup = profile?.goal != null
+            return { meal: !!first, workout: (count ?? 0) > 0, weighIn: weighIns.length > (setup ? 1 : 0), setup }
           }
         : undefined,
-    [store, workouts, progress],
+    [store, workouts, progress, profile],
   )
   // Welcome back (T-151): the last 30 days of food and workouts, read once.
   const welcome = useMemo(
@@ -307,7 +309,7 @@ export function AppShell({
       store?.listRange
         ? async () => {
             const today = localDate()
-            const [{ welcomeBack, lastActiveDay }, { weekStart }] = await Promise.all([import('./engine/welcomeBack'), import('./log/week')])
+            const [{ welcomeBack, lastActiveDay, usedBeforeToday }, { weekStart }] = await Promise.all([import('./engine/welcomeBack'), import('./log/week')])
             const from = shiftDate(today, -30)
             const [food, done, first] = await Promise.all([
               store.listRange!(from, today),
@@ -316,10 +318,11 @@ export function AppShell({
             ])
             // A day skipped on purpose is a planned rest, not a quiet day.
             const days = new Set([...food.map((e) => e.loggedOn), ...done.map((s) => s.performedOn)])
+            const lastActive = lastActiveDay(today, days)
             return welcomeBack({
               today,
-              lastActive: lastActiveDay(today, days),
-              usedBefore: !!first || days.size > 0,
+              lastActive,
+              usedBefore: usedBeforeToday(today, first, lastActive),
               activeToday: days.has(today),
               weekStart: weekStart(today),
               birthDate: profile?.birthDate ?? null,

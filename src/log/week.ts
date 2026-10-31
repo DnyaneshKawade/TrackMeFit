@@ -43,8 +43,9 @@ export interface KindWeek {
 /** This week, Monday to Sunday. A day counts with food or a workout. A day
  * skipped on purpose in the plan is a planned rest day and counts. Up to 2
  * other past days count as free rest days. Today is never missed: there is
- * still time. Nothing here is a sad message. */
-export function kindWeek(today: string, active: ReadonlySet<string>, planned: ReadonlySet<string>): KindWeek {
+ * still time. Nothing here is a sad message. Days before the person's first
+ * day (since) are not rest days: they had not started yet. */
+export function kindWeek(today: string, active: ReadonlySet<string>, planned: ReadonlySet<string>, since?: string): KindWeek {
   const monday = weekStart(today)
   let free = FREE_REST_DAYS
   const days = Array.from({ length: 7 }, (_, k) => {
@@ -53,7 +54,7 @@ export function kindWeek(today: string, active: ReadonlySet<string>, planned: Re
     if (date > today) mark = 'later'
     else if (active.has(date)) mark = 'done'
     else if (planned.has(date)) mark = 'rest'
-    else if (date < today && free > 0) {
+    else if (date < today && free > 0 && !(since && date < since)) {
       free--
       mark = 'rest'
     } else mark = 'open'

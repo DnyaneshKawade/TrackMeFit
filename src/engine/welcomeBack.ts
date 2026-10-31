@@ -54,3 +54,9 @@ export function lastActiveDay(today: string, days: Iterable<string>): string | n
   for (const d of days) if (d < today && (!last || d > last)) last = d
   return last
 }
+
+/** Used before today: food on an earlier first day, or an active day before
+ * today. A brand-new person on their first day has not used it before. */
+export function usedBeforeToday(today: string, firstFoodDay: string | null, lastActive: string | null): boolean {
+  return (!!firstFoodDay && firstFoodDay < today) || lastActive !== null
+}

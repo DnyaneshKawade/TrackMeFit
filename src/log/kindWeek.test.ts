@@ -34,4 +34,11 @@ describe('T-141 kind week count', () => {
     expect(w.line).not.toMatch(/miss|lost|broke|fail|sorry/i)
     expect(kindWeek('2026-10-19', new Set(['2026-10-19']), new Set()).line).toBe('1 of 7 days logged this week.')
   })
+  it('5. days before the first day are not rest days', () => {
+    const w = kindWeek(THU, new Set([THU]), new Set(), THU)
+    expect(marks(w)).toBe('open open open done later later later')
+    expect(w.line).toBe('1 of 7 days logged this week.')
+    const tue = kindWeek(THU, new Set(['2026-10-20', THU]), new Set(), '2026-10-20')
+    expect(marks(tue)).toBe('open done rest done later later later')
+  })
 })
