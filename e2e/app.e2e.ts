@@ -158,8 +158,8 @@ test('a coach signs up, invites a client and cancels the code', async ({ page })
   expect(errors).toEqual([])
 })
 
-test('finishes setup and starts the plan it makes', async ({ page }) => {
-  const errors = watchErrors(page)
+/** Signs up and answers all 6 setup steps, up to the plan screen. */
+async function answerSetup(page: Page) {
   await page.goto('/')
   await page.getByText('Create account', { exact: true }).first().click()
   await page.getByLabel(/Tracking my own fitness/).check()
@@ -203,6 +203,12 @@ test('finishes setup and starts the plan it makes', async ({ page }) => {
   await expectNoSideScroll(page)
   await next()
 
+}
+
+test('finishes setup and starts the plan it makes', async ({ page }) => {
+  const errors = watchErrors(page)
+  await answerSetup(page)
+
   // 7. The plan: numbers with their reasons, and the protein weight explained.
   const plan = page.getByRole('region', { name: 'Your plan, made for you' })
   await expect(plan).toBeVisible({ timeout: 15_000 })
@@ -217,5 +223,32 @@ test('finishes setup and starts the plan it makes', async ({ page }) => {
   await expect(page.getByText(`left of ${kcal}`)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'First steps: 2 of 5 done' })).toBeVisible()
   await expect(page.getByText('Weigh in again on another day')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('takes a suggested training plan and logs its first workout', async ({ page }) => {
+  const errors = watchErrors(page)
+  await answerSetup(page)
+  await page.getByRole('button', { name: 'Start my plan' }).click()
+  await page.getByRole('tab', { name: 'Workouts' }).click()
+  await page.getByRole('button', { name: 'Suggest a plan' }).click()
+  // Made from the setup answers: 3 days, new to lifting, a gym.
+  await expect(page.getByRole('heading', { name: 'Full body, 3 days a week' })).toBeVisible()
+  await page.getByRole('button', { name: 'Use this plan' }).click()
+  await page.getByRole('button', { name: 'Save plan' }).click()
+  await expect(page.getByText('Next: Full body A')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Start a workout' }).click()
+  await page.getByRole('button', { name: /^Full body A 6 exercises/ }).click()
+  for (const reps of ['10', '9']) {
+    await page.getByLabel('Back squat weight (kg)').fill('40')
+    await page.getByLabel('Back squat reps', { exact: true }).fill(reps)
+    await page.getByRole('region', { name: 'Back squat' }).getByRole('button', { name: 'Log set' }).click()
+  }
+  await expect(page.getByText('Set 2: 40 kg × 9')).toBeVisible()
+  await expectNoSideScroll(page)
+  await page.getByRole('button', { name: 'Done' }).click()
+  await expect(page.getByRole('heading', { name: 'Workout done. Nice work!' })).toBeVisible()
+  await expect(page.getByRole('definition').filter({ hasText: '760 kg' })).toBeVisible()
   expect(errors).toEqual([])
 })

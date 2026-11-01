@@ -12,6 +12,7 @@ It said "Your usual day is about 1,070 calories. That is less", without saying l
 1. Given a person above BMI 25, when the plan explains protein, then it names the weight and says it is their weight at BMI 25.
 2. Given a usual day below, above or near the burn, when the plan shows, then the note says it is compared with the calories burned.
 3. Given a new account in a browser, when they finish setup and start the plan, then Today uses the plan's calories and First steps shows 2 of 5.
+4. Given that account, when they take the suggested training plan and log a workout from it, then the summary shows the weight lifted.
 
 ## Rules and reasons
 Protein is worked out on the weight at BMI 25 for people above it, so body fat does not raise it. The words now say so.
@@ -28,3 +29,4 @@ The suggested meal plan from setup (covered in T-054c from the Food tab).
 | 1 | `src/engine/nutrients.test.ts` |
 | 2 | `src/profile/profile.test.ts` ("says what the usual day is compared with") |
 | 3 | `e2e/app.e2e.ts` ("finishes setup and starts the plan it makes") |
+| 4 | `e2e/app.e2e.ts` ("takes a suggested training plan and logs its first workout") |
