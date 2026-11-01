@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-01: T-054e browser test for food logging
+- A new browser test searches with a typo, makes a new food, changes its amount, quick adds and removes a food.
+- Search on the phone found nothing for "chiken curry". It now finds close spellings, like the database search does. "Chicken curry (home style)" comes first.
+- The bin removed a food at once. A note now says "Removed Poha." with an Undo button.
+- The test also found 192 home paneer dishes missing from search, because paneer has no label values yet (T-031). DK was asked whether to use a similar cheese's values for now.
+- Tests: `src/food/search.test.ts`, `src/log/undoRemove.test.tsx`, `e2e/app.e2e.ts`.
+
 ## 2026-11-01: T-054d browser test for setup
 - A new browser test walks all 7 setup steps and starts the plan.
 - Protein now says "1.4 g per kg of 64 kg. This is your weight at BMI 25". It used to call 64 kg "a healthy weight", right under a healthy range of 48 to 58 kg.

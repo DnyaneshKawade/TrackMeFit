@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import usdaCsv from '../../data/usda/sr_legacy_macros.csv?raw'
 import offCsv from '../../data/off/india_products.csv?raw'
 import { buildCatalogue } from './catalogue'
-import { createSearchIndex, findFood, normalize, searchFoods, withFoods } from './search'
+import { createSearchIndex, editsWithin, findFood, normalize, searchFoods, withFoods } from './search'
 import type { Food } from './types'
 
 const food = (id: string, name: string, extra: Partial<Food> = {}): Food => ({
@@ -48,6 +48,32 @@ describe('food search', () => {
     expect(names('tikka pan')).toEqual(['d'])
     expect(names('xyz')).toEqual([])
     expect(names('   ')).toEqual([])
+  })
+})
+
+describe('typos in food search (T-054e)', () => {
+  const index = createSearchIndex([
+    food('a', 'Paneer tikka'),
+    food('b', 'Chicken curry'),
+    food('c', 'Paneer, plain', { source: 'openFoodFacts', state: 'asSold' }),
+    food('d', 'Dal tadka'),
+    food('e', 'Chicken keema', { aliases: ['keema curry'] }),
+  ])
+  const names = (q: string) => searchFoods(index, q).map((f) => f.id)
+
+  it('given a misspelt food name, when searching on the phone, then close spellings are found', () => {
+    expect(names('chiken curry')).toEqual(['b', 'e'])
+    expect(names('panner tikka')).toEqual(['a'])
+    expect(names('panner')).toEqual(['a', 'c'])
+  })
+  it('given a correct spelling, when it matches, then typo matches rank below it', () => {
+    const more = createSearchIndex([food('x', 'Chiken tikka'), food('y', 'Chicken tikka')])
+    expect(searchFoods(more, 'chicken tikka').map((f) => f.id)).toEqual(['y', 'x'])
+  })
+  it('given a short word, when it has a typo, then nothing is guessed', () => {
+    expect(names('dsl')).toEqual([])
+    expect(editsWithin('dal', 'daal', 1)).toBe(1)
+    expect(editsWithin('paneer', 'chicken', 2)).toBe(-1)
   })
 })
 
