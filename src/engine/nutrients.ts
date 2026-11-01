@@ -73,7 +73,7 @@ export function dailyTargets(i: NutrientInput): DailyTargets {
 
   const reasons: string[] = []
   if (i.kidneyDisease) reasons.push(`Protein is kept to ${perKg} g per kg because of kidney disease. Ask your doctor for your own limit.`)
-  else if (dose < i.weightKg) reasons.push(`Protein is ${perKg} g per kg of a healthy weight (${Math.round(dose)} kg).`)
+  else if (dose < i.weightKg) reasons.push(`Protein is ${perKg} g per kg of ${Math.round(dose)} kg. This is your weight at BMI 25, without extra body fat.`)
   else reasons.push(`Protein is ${perKg} g per kg of body weight. That is enough to build muscle.`)
   if (proteinLowered) reasons.push(`Protein is a little lower for now. Carbs stay at ${Math.round(carbMin)} g or more.`)
   reasons.push('Fat is about a quarter of calories. Carbs fill the rest.')

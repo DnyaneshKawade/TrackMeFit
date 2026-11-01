@@ -292,10 +292,10 @@ export function buildPlan(p: ProfileInfo, weightKg: number, today: string): Plan
     const k = p.currentDiet.kcal
     intakeNote =
       k < low
-        ? `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is less, or some foods were missed. Logging for a week will tell.`
+        ? `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is less than you burn, or some foods were missed. Logging for a week will tell.`
         : k > high
-          ? `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is more, so your weight may be going up.`
-          : `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is close, so your weight may be steady.`
+          ? `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is more than you burn, so your weight may go up.`
+          : `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is about what you burn, so your weight may stay steady.`
   }
 
   const timeline =

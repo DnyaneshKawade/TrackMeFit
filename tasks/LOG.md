@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-01: T-054d browser test for setup
+- A new browser test walks all 7 setup steps and starts the plan.
+- Protein now says "1.4 g per kg of 64 kg. This is your weight at BMI 25". It used to call 64 kg "a healthy weight", right under a healthy range of 48 to 58 kg.
+- The usual-day note now says "less than you burn", not just "less".
+- Tests: `src/engine/nutrients.test.ts`, `src/profile/profile.test.ts`, `e2e/app.e2e.ts`.
+
 ## 2026-10-31: T-054c browser tests for targets, the meal plan and coaches
 - A new browser test sets targets, takes a suggested plan and ticks breakfast.
 - The protein check said the picks were enough, while the note said hung curd was added. Now the check names the added food.
