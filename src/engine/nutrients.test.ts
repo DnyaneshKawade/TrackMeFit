@@ -16,7 +16,7 @@ describe('protein, carbs, fat and fibre (T-068c)', () => {
     expect(proteinWeight(100, 170)).toBeCloseTo(72.25)
     const t = dailyTargets({ kcal: 2000, weightKg: 100, heightCm: 170 })
     expect(t.values.proteinG).toBe(101)
-    expect(t.reasons[0]).toBe('Protein is 1.4 g per kg of a healthy weight (72 kg).')
+    expect(t.reasons[0]).toBe('Protein is 1.4 g per kg of 72 kg. This is your weight at BMI 25, without extra body fat.')
   })
 
   it('3. kidney disease keeps protein to 0.8 g per kg, with a doctor note', () => {

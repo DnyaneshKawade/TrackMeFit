@@ -193,6 +193,14 @@ describe('plan', () => {
     expect(plan.intakeNote).toMatch(/usual day/)
   })
 
+  it('says what the usual day is compared with: the calories burned (T-054d)', () => {
+    const at = (kcal: number) => buildPlan({ ...asha, currentDiet: { counts: {}, kcal, proteinG: 40 } }, 64, TODAY).intakeNote
+    expect(at(1000)).toMatch(/That is less than you burn, or some foods were missed\./)
+    expect(at(4000)).toMatch(/That is more than you burn, so your weight may go up\./)
+    const { low, high } = buildPlan(asha, 64, TODAY).maintenance
+    expect(at(Math.round((low + high) / 2))).toMatch(/That is about what you burn, so your weight may stay steady\./)
+  })
+
   it('caps protein for kidney disease and holds weight for maintenance', () => {
     const plan = buildPlan({ ...asha, goal: 'maintain', goalRate: 0, medical: { kidney: true } }, 64, TODAY)
     expect(plan.suggested!.proteinG).toBe(51)

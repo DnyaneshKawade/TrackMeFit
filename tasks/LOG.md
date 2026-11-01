@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-01: T-054d browser test for setup
+- A new browser test walks all 7 setup steps and starts the plan.
+- Protein now says "1.4 g per kg of 64 kg. This is your weight at BMI 25". It used to call 64 kg "a healthy weight", right under a healthy range of 48 to 58 kg.
+- The usual-day note now says "less than you burn", not just "less".
+- Another browser test takes the suggested training plan, logs two squat sets and finishes the workout. It found nothing wrong.
+- A third adds today's weight, an earlier weight and a waist size on Progress. It found nothing wrong.
+- After skipping setup, "Suggest targets and meals" in Your details showed NaN for every number. It now names the missing answers and opens those steps first.
+- Tests: `src/engine/nutrients.test.ts`, `src/profile/profile.test.ts`, `src/profile/summary.test.ts`, `e2e/app.e2e.ts`.
+
 ## 2026-11-01: CI runs on Ubuntu 24.04
 - GitHub moved "ubuntu-latest" to Ubuntu 26.04. Playwright 1.56 can't install Chromium there, so the browser tests failed on main.
 - CI now runs on Ubuntu 24.04. Move up when Playwright supports 26.04.

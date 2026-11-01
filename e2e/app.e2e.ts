@@ -157,3 +157,151 @@ test('a coach signs up, invites a client and cancels the code', async ({ page })
   await expect(page.getByRole('button', { name: `Cancel code ${code}` })).toHaveCount(0)
   expect(errors).toEqual([])
 })
+
+/** Signs up and answers all 6 setup steps, up to the plan screen. */
+async function answerSetup(page: Page) {
+  await page.goto('/')
+  await page.getByText('Create account', { exact: true }).first().click()
+  await page.getByLabel(/Tracking my own fitness/).check()
+  await page.getByLabel('Your name').fill('Asha')
+  await page.getByLabel('Email').fill(EMAIL)
+  await page.getByLabel('Password').fill(PASSWORD)
+  await page.getByRole('button', { name: 'Create account' }).click()
+  const next = () => page.getByRole('button', { name: 'Next', exact: true }).click()
+
+  // 1. About you
+  await page.getByRole('button', { name: 'Female' }).click()
+  await page.getByLabel('Date of birth').fill('1995-06-15')
+  await page.getByLabel('Height (cm)').fill('160')
+  await page.getByLabel('Weight today (kg)').fill('68')
+  await next()
+  // 2. Health check
+  await page.getByRole('button', { name: 'None of these' }).click()
+  await next()
+  // 3. Training
+  await page.getByRole('button', { name: 'Mostly sitting' }).click()
+  await page.getByRole('group', { name: 'Workouts a week' }).getByRole('button', { name: '3' }).click()
+  await page.getByRole('button', { name: 'New, or under a year' }).click()
+  await page.getByRole('button', { name: 'A gym' }).click()
+  await next()
+  // 4. Goal
+  await page.getByRole('button', { name: 'Lose fat', exact: true }).click()
+  await page.getByLabel('Target weight (kg, optional)').fill('60')
+  await next()
+  // 5. Food habits
+  await page.getByRole('button', { name: 'Vegetarian', exact: true }).click()
+  await page.getByRole('group', { name: 'Do you fast?' }).getByRole('button', { name: 'None' }).click()
+  await page.getByRole('group', { name: 'Food allergies' }).getByRole('button', { name: 'None' }).click()
+  await page.getByRole('button', { name: 'Once at night' }).click()
+  await page.getByRole('button', { name: 'Log my next meal' }).click()
+  await next()
+  // 6. Usual day
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'More Roti or chapati' }).click()
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'More Dal' }).click()
+  await page.getByRole('button', { name: 'More Sabzi' }).click()
+  await expect(page.getByRole('status', { name: 'Usual day' })).toContainText('calories')
+  await expectNoSideScroll(page)
+  await next()
+
+}
+
+test('finishes setup and starts the plan it makes', async ({ page }) => {
+  const errors = watchErrors(page)
+  await answerSetup(page)
+
+  // 7. The plan: numbers with their reasons, and the protein weight explained.
+  const plan = page.getByRole('region', { name: 'Your plan, made for you' })
+  await expect(plan).toBeVisible({ timeout: 15_000 })
+  await expect(page.getByText('At your height that’s 48 to 58 kg.', { exact: false })).toBeVisible()
+  await expect(plan.getByText('Protein is 1.4 g per kg of 64 kg. This is your weight at BMI 25, without extra body fat.')).toBeVisible()
+  await expect(page.getByText(/That is less than you burn, or some foods were missed\./)).toBeVisible()
+  await expectNoSideScroll(page)
+  const kcal = await plan.getByRole('definition').first().innerText()
+  await page.getByRole('button', { name: 'Start my plan' }).click()
+
+  // Today uses the plan, and setup counts as done.
+  await expect(page.getByText(`left of ${kcal}`)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'First steps: 2 of 5 done' })).toBeVisible()
+  await expect(page.getByText('Weigh in again on another day')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('takes a suggested training plan and logs its first workout', async ({ page }) => {
+  const errors = watchErrors(page)
+  await answerSetup(page)
+  await page.getByRole('button', { name: 'Start my plan' }).click()
+  await page.getByRole('tab', { name: 'Workouts' }).click()
+  await page.getByRole('button', { name: 'Suggest a plan' }).click()
+  // Made from the setup answers: 3 days, new to lifting, a gym.
+  await expect(page.getByRole('heading', { name: 'Full body, 3 days a week' })).toBeVisible()
+  await page.getByRole('button', { name: 'Use this plan' }).click()
+  await page.getByRole('button', { name: 'Save plan' }).click()
+  await expect(page.getByText('Next: Full body A')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Start a workout' }).click()
+  await page.getByRole('button', { name: /^Full body A 6 exercises/ }).click()
+  for (const reps of ['10', '9']) {
+    await page.getByLabel('Back squat weight (kg)').fill('40')
+    await page.getByLabel('Back squat reps', { exact: true }).fill(reps)
+    await page.getByRole('region', { name: 'Back squat' }).getByRole('button', { name: 'Log set' }).click()
+  }
+  await expect(page.getByText('Set 2: 40 kg × 9')).toBeVisible()
+  await expectNoSideScroll(page)
+  await page.getByRole('button', { name: 'Done' }).click()
+  await expect(page.getByRole('heading', { name: 'Workout done. Nice work!' })).toBeVisible()
+  await expect(page.getByRole('definition').filter({ hasText: '760 kg' })).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('weighs in for today and an earlier day, and adds a waist size', async ({ page }) => {
+  const errors = watchErrors(page)
+  await createAccount(page)
+  await page.getByRole('tab', { name: 'Progress' }).click()
+  const earlier = new Date()
+  earlier.setDate(earlier.getDate() - 3)
+  const iso = `${earlier.getFullYear()}-${String(earlier.getMonth() + 1).padStart(2, '0')}-${String(earlier.getDate()).padStart(2, '0')}`
+  const label = earlier.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
+  await page.getByRole('button', { name: 'Missed a day? Add an earlier weight' }).click()
+  await page.getByLabel('Day of the weigh-in').fill(iso)
+  await page.getByLabel(`Weight on ${label} (kg)`).fill('68.4')
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await page.getByLabel('Today’s weight (kg)').fill('68')
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  const recent = page.getByRole('region', { name: 'Recent weigh-ins' })
+  await expect(recent.getByRole('listitem')).toHaveCount(2)
+  await expect(recent.getByRole('listitem').nth(1)).toContainText(`${label}68.4 kg`)
+  await page.getByRole('region', { name: 'Measurements' }).getByRole('button', { name: 'Add' }).click()
+  await page.getByLabel('Waist (cm)').fill('82')
+  await page.getByRole('button', { name: 'Save measurements' }).click()
+  await expect(page.getByRole('region', { name: 'Measurements' }).getByText('82 cm')).toBeVisible()
+  await expectNoSideScroll(page)
+  expect(errors).toEqual([])
+})
+
+test('after skipping setup, Your details asks for the missing answers before suggesting', async ({ page }) => {
+  const errors = watchErrors(page)
+  await createAccount(page)
+  await page.getByRole('tab', { name: 'Me' }).click()
+  await page.getByRole('button', { name: 'See and change your details' }).click()
+  const suggestions = page.getByRole('region', { name: 'Suggestions' })
+  await expect(suggestions).toContainText('Suggestions need a few more answers first: sex, height, weight, normal day, workouts a week.')
+  await expect(suggestions.getByRole('button', { name: 'Suggest targets and meals' })).toHaveCount(0)
+
+  await suggestions.getByRole('button', { name: 'Add the missing answers' }).click()
+  await page.getByRole('button', { name: 'Female' }).click()
+  await page.getByLabel('Height (cm)').fill('160')
+  await page.getByLabel('Weight today (kg)').fill('68')
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await page.getByRole('button', { name: 'Next', exact: true }).click()
+  await page.getByRole('button', { name: 'Mostly sitting' }).click()
+  await page.getByRole('group', { name: 'Workouts a week' }).getByRole('button', { name: '3' }).click()
+  await page.getByRole('button', { name: 'New, or under a year' }).click()
+  await page.getByRole('button', { name: 'Home, with dumbbells' }).click()
+  await page.getByRole('button', { name: 'Save and close' }).click()
+
+  await suggestions.getByRole('button', { name: 'Suggest targets and meals' }).click()
+  const plan = page.getByRole('region', { name: 'Your plan, made for you' })
+  await expect(plan).toBeVisible()
+  await expect(page.getByRole('main')).not.toContainText('NaN')
+  expect(errors).toEqual([])
+})

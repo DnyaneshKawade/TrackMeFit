@@ -52,3 +52,21 @@ export function summaryRows(p: ProfileInfo, weightKg: number | null, today: stri
   ]
 }
 
+
+/** The answers a suggested plan needs, as the step to change and the
+ * missing names (T-054d). Empty when nothing is missing. Someone who skipped
+ * setup has none of them, and the plan would show "NaN". */
+export function missingForPlan(p: ProfileInfo, weightKg: number | null): { step: number; names: string[] } {
+  const about: [boolean, string][] = [
+    [!p.sex, 'sex'],
+    [!p.birthDate, 'date of birth'],
+    [!p.heightCm, 'height'],
+    [!weightKg, 'weight'],
+  ]
+  const training: [boolean, string][] = [
+    [!p.activity, 'normal day'],
+    [p.trainingDays === null, 'workouts a week'],
+  ]
+  const names = [...about, ...training].filter(([missing]) => missing).map(([, name]) => name)
+  return { step: about.some(([missing]) => missing) ? 0 : 2, names }
+}
