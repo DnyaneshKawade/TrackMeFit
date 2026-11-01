@@ -2,6 +2,10 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-01: CI runs on Ubuntu 24.04
+- GitHub moved "ubuntu-latest" to Ubuntu 26.04. Playwright 1.56 can't install Chromium there, so the browser tests failed on main.
+- CI now runs on Ubuntu 24.04. Move up when Playwright supports 26.04.
+
 ## 2026-10-31: T-054c browser tests for targets, the meal plan and coaches
 - A new browser test sets targets, takes a suggested plan and ticks breakfast.
 - The protein check said the picks were enough, while the note said hung curd was added. Now the check names the added food.
