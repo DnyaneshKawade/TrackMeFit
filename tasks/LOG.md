@@ -7,6 +7,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Protein now says "1.4 g per kg of 64 kg. This is your weight at BMI 25". It used to call 64 kg "a healthy weight", right under a healthy range of 48 to 58 kg.
 - The usual-day note now says "less than you burn", not just "less".
 - Another browser test takes the suggested training plan, logs two squat sets and finishes the workout. It found nothing wrong.
+- A third adds today's weight, an earlier weight and a waist size on Progress. It found nothing wrong.
 - Tests: `src/engine/nutrients.test.ts`, `src/profile/profile.test.ts`, `e2e/app.e2e.ts`.
 
 ## 2026-10-31: T-054c browser tests for targets, the meal plan and coaches
