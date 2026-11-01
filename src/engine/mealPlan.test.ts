@@ -55,7 +55,10 @@ describe('meal plan (T-058)', () => {
     // Curd alone can't reach 160 g: other veg protein foods come in, never whey.
     const hard = buildMealPlan({ ...asha, targets: { kcal: 2600, proteinG: 160, fatG: 70, carbG: 330 }, weightKg: 90, picks: picks('curd') })
     expect(items(hard).some((i) => i.reason === 'Added because your picks were not enough for your protein.')).toBe(true)
-    expect(hard.notes.some((n) => /^Your picks were not enough for your protein\. So we added .+\. You can swap them\.$/.test(n))).toBe(true)
+    expect(hard.notes.some((n) => /^Your picks were not enough for your protein\. So we added .+\. You can swap (it|them)\.$/.test(n))).toBe(true)
+    // The protein check agrees with the note: it names what was added.
+    expect(hard.feasibility.feasible).toBe(true)
+    expect(hard.feasibility.message).toMatch(/^With .+ added, you can reach your 160 g protein\.$/)
     expect(items(hard).some((i) => PLAN_FOODS_BY_ID.get(i.foodId)!.group === 'supplement')).toBe(false)
     expect(items(hard).every((i) => (PLAN_FOODS_BY_ID.get(i.foodId)!.tags ?? []).every((t) => !excludedTags('veg').has(t)))).toBe(true)
     // Too much protein for the calories: it says how much it reaches.

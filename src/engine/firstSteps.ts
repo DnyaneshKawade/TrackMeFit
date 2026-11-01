@@ -9,6 +9,8 @@ export interface FirstStepsDone {
   weighIn: boolean
   /** Setup was answered. False when it was skipped: no plan yet either. */
   setup?: boolean
+  /** Daily targets or a meal plan exist, from setup or added later. */
+  plan?: boolean
 }
 
 export interface FirstSteps {
@@ -23,7 +25,7 @@ export function firstSteps(d: FirstStepsDone): FirstSteps {
   const setup = d.setup ?? true
   const items = [
     { label: 'Answer the setup questions', done: setup },
-    { label: 'Get your plan', done: setup },
+    { label: 'Get your plan', done: setup || !!d.plan },
     { label: 'Log one meal', done: d.meal },
     { label: 'Log one workout', done: d.workout },
     { label: setup ? 'Weigh in again on another day' : 'Weigh in once', done: d.weighIn },

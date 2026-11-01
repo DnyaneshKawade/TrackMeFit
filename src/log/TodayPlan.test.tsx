@@ -42,7 +42,7 @@ describe('tick off the meal plan (T-060)', () => {
     const { plan, box } = await setup()
     expect(checkbox(box, 'Ate the whole plan').checked).toBe(false)
     for (const m of plan.meals) {
-      expect(checkbox(box, `Ate all of ${m.name}`).checked).toBe(false)
+      expect(checkbox(box, `Ate all of ${m.name === 'Snack' ? 'Snacks' : m.name}`).checked).toBe(false)
       for (const i of m.items) expect(within(box).getAllByRole('checkbox', { name: `Ate ${i.name}` }).length).toBeGreaterThan(0)
     }
   })
@@ -183,7 +183,7 @@ describe('meal plan inside the meals (T-063)', () => {
     const { plan, box } = await setup()
     for (const m of plan.meals) {
       const header = within(planMeal(box, m.name)).getByRole('heading')
-      expect(within(header).getByRole('checkbox', { name: `Ate all of ${m.name}` })).toBeTruthy()
+      expect(within(header).getByRole('checkbox', { name: `Ate all of ${m.name === 'Snack' ? 'Snacks' : m.name}` })).toBeTruthy()
     }
   })
 

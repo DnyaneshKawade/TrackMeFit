@@ -297,11 +297,12 @@ export function AppShell({
               progress?.weighIns().catch(() => []) ?? [],
             ])
             // Skipped setup: no setup weigh-in, so any weigh-in counts.
-            const setup = profile?.goal != null
+            // Coaches are not asked the setup questions, so it counts as done for them.
+            const setup = account?.role !== 'user' || profile?.goal != null
             return { meal: !!first, workout: (count ?? 0) > 0, weighIn: weighIns.length > (setup ? 1 : 0), setup }
           }
         : undefined,
-    [store, workouts, progress, profile],
+    [store, workouts, progress, profile, account?.role],
   )
   // Welcome back (T-151): the last 30 days of food and workouts, read once.
   const welcome = useMemo(
