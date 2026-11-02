@@ -7,11 +7,15 @@ import '@fontsource-variable/dm-sans/wght.css'
 import '../../src/index.css'
 import { AppShell } from '../../src/App'
 import { memoryAuth } from './memoryAuth'
+import { memoryWorld } from './world'
 
 const auth = memoryAuth()
+// Accounts share one world, so a coach and a client can meet (T-183).
+const world = memoryWorld()
+auth.onChange((a) => world.signedIn(a))
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AppShell auth={auth} />
+    <AppShell auth={auth} {...world.shell} />
   </StrictMode>,
 )
