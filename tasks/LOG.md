@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-031a paneer dishes in search
+- DK chose to show paneer dishes now, using a similar cheese's values.
+- Paneer uses USDA queso fresco until a paneer label arrives. 171 dishes now appear in search, like Paneer tikka.
+- They don't get the "Checked" badge. The amount screen says "A close guess. Paneer numbers come from a similar fresh cheese for now."
+- "paneer tikka" found Paneer burger first. Paneer tikka now has "paneer tikka" as a name, so it comes first.
+- SQL `20261222000000_paneer_dishes.sql` adds the 171 dishes to the database's food table, if it is loaded.
+- Tests: `src/food/indian/database.test.ts`, `src/food/trust.test.ts`, `src/food/exportFoods.test.ts`, `src/db/foodSearch.test.ts`, `e2e/app.e2e.ts`.
+
 ## 2026-11-01: T-054e browser test for food logging
 - A new browser test searches with a typo, makes a new food, changes its amount, quick adds and removes a food.
 - Search on the phone found nothing for "chiken curry". It now finds close spellings, like the database search does. "Chicken curry (home style)" comes first.

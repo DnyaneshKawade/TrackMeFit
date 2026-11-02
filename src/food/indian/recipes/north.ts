@@ -179,7 +179,7 @@ export const RECIPES_NORTH: IndianRecipe[] = [
     [curd(200), ing('besan', 60), water(450), oil(12)], 640, [KATORI]),
 
   // ───────────── Paneer ─────────────
-  r('paneer-tikka', 'Paneer tikka (tandoor)', ['tandoori paneer tikka', 'paneer tikka dry', 'paneer tikka starter'],
+  r('paneer-tikka', 'Paneer tikka (tandoor)', ['paneer tikka', 'tandoori paneer tikka', 'paneer tikka dry', 'paneer tikka starter'],
     [paneer(200), curd(60), ing('besan', 10), oil(15), u('capsicum', 60), onion(60)], 340, [piece('1 plate (6 pieces)', 200)]),
   r('malai-paneer-tikka', 'Malai paneer tikka', ['paneer malai tikka', 'reshmi paneer tikka', 'afghani paneer tikka'],
     [paneer(200), u('cream', 30), u('cheese', 15), u('cashew', 15), curd(30), oil(10)], 275, [piece('1 plate (6 pieces)', 200)]),

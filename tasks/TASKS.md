@@ -19,7 +19,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-010 | Import IFCT 2017 Indian foods | Permission from ICMR-NIN |
 | T-011 | Import Indian Nutrient Databank recipes | Licence answer from the INDB authors |
 | T-012 | USDA search through our server | USDA API key from data.gov (DK) |
-| T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes | Packet label photos (DK) |
+| T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes. Paneer uses queso fresco for now (T-031a); a real label replaces it | Packet label photos (DK) |
 | T-036 | Label-photo product adding (scan a pack, reviewed before public) to grow products past 10,000 total | Part of T-018/T-019 |
 | T-032 | Verify cooked weights | Someone cooks each dish and weighs the pot |
 
@@ -47,6 +47,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-031a | Paneer dishes in search ([spec](../specs/T-031a-paneer-stand-in.md)): paneer uses USDA queso fresco until a label arrives (DK, 2 Nov 2026), so 171 dishes appear, shown as close estimates, not "Checked". SQL `20261222000000_paneer_dishes.sql` adds them to a loaded foods table | `src/food/indian/database.test.ts` (2), `src/food/trust.test.ts` (1), `src/food/exportFoods.test.ts` (1), `src/db/foodSearch.test.ts` (1 updated), `e2e/app.e2e.ts` (1 updated) |
 | T-054e | Browser test for food logging ([spec](../specs/T-054e-food-browser-test.md)): a typo, a new food, change, quick add and remove. Search on the phone now forgives typos ("chiken curry"), and a removed food can be put back with Undo | `src/food/search.test.ts` (3), `src/log/undoRemove.test.tsx` (2), `e2e/app.e2e.ts` (1) |
 | T-054d | Browser test for setup ([spec](../specs/T-054d-setup-browser-test.md)): all 7 steps, then Start my plan. Clearer words: protein names the weight at BMI 25; the usual day is compared with the calories burned. Also a suggested training plan and its first workout, and weigh-ins and a waist size on Progress. After skipped setup, Suggestions asks for missing answers instead of showing NaN | `src/engine/nutrients.test.ts` (1 updated), `src/profile/profile.test.ts` (1), `src/profile/summary.test.ts` (1), `e2e/app.e2e.ts` (4) |
 | T-054c | Browser tests for targets and the meal plan ([spec](../specs/T-054c-plan-browser-tests.md)): the protein check names a food the plan added; "Get your plan" ticks once targets or a plan exist; "Ate all of Snacks"; coaches keep setup ticked; a coach invites a client | `src/engine/mealPlan.test.ts` (1 extended), `src/engine/firstSteps.test.ts` (1 extended), `src/log/TodayPlan.test.tsx` (2 updated), `e2e/app.e2e.ts` (2 new) |

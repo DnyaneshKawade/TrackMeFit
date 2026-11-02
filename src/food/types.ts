@@ -50,6 +50,11 @@ export interface Food {
   tagsGuessed?: boolean
 }
 
+/** Starts the sourceId of a food whose numbers use a similar food until the
+ * real label values arrive (T-031a), such as paneer from queso fresco. */
+export const STAND_IN = 'standIn:'
+export const usesStandIn = (f: Food) => !!f.sourceId?.startsWith(STAND_IN)
+
 export interface MacroAmount extends Per100g {
   grams: number
 }

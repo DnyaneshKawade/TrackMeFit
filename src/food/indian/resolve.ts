@@ -2,7 +2,7 @@
 // by scripts/usda/extract_macros.py) plus package-label values into Food
 // records for our ingredients, so recipes can be computed.
 
-import type { Food, Per100g } from '../types'
+import { STAND_IN, type Food, type Per100g } from '../types'
 import type { Ingredient } from './ingredients'
 
 export interface UsdaRow {
@@ -74,14 +74,18 @@ export function resolveIngredients(
     const v = ing.values
     if (v.kind === 'fixed') {
       foods.set(ing.id, { ...base, per100g: v.per100g, source: 'trackMeFit' })
+    } else if (v.kind === 'standIn' && !labels[ing.id]) {
+      const row = byDescription.get(v.description)
+      if (row) foods.set(ing.id, { ...base, per100g: row.per100g, source: 'trackMeFit', sourceId: `${STAND_IN}usda:${row.fdcId}` })
+      else unresolved.push({ id: ing.id, reason: `No USDA record named "${v.description}"` })
     } else if (v.kind === 'usda') {
       const row = byDescription.get(v.description)
       if (row) foods.set(ing.id, { ...base, per100g: row.per100g, source: 'usda', sourceId: row.fdcId })
       else unresolved.push({ id: ing.id, reason: `No USDA record named "${v.description}"` })
-    } else if (labels[ing.id] ?? v.per100g) {
-      foods.set(ing.id, { ...base, per100g: labels[ing.id] ?? v.per100g!, source: 'trackMeFit', sourceId: 'label' })
     } else {
-      unresolved.push({ id: ing.id, reason: v.note })
+      const label = labels[ing.id] ?? (v.kind === 'label' ? v.per100g : undefined)
+      if (label) foods.set(ing.id, { ...base, per100g: label, source: 'trackMeFit', sourceId: 'label' })
+      else unresolved.push({ id: ing.id, reason: v.note })
     }
   }
   return { foods, unresolved }

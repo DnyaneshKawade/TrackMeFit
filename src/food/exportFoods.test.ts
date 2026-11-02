@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildCatalogue } from './catalogue'
 import { fromRow, splitBySource, toCsv, toRow } from './foodRows'
+import { usesStandIn } from './types'
 
 // The CSVs DK imports into Supabase (T-038) must match the bundled list.
 // If this fails, run `npm run export-foods` and commit the files.
@@ -11,6 +12,13 @@ describe('food export (T-038)', () => {
   it('foods.csv matches the bundled list, with no Open Food Facts rows', () => {
     expect(readFileSync('data/export/foods.csv', 'utf8')).toBe(toCsv(parts.foods))
     expect(parts.foods.some((f) => f.source === 'openFoodFacts')).toBe(false)
+  })
+
+  it('the paneer dishes migration holds the same stand-in rows as the bundled list (T-031a)', () => {
+    const sql = readFileSync('supabase/migrations/20261222000000_paneer_dishes.sql', 'utf8')
+    const json = sql.slice(sql.indexOf("'[") + 1, sql.indexOf("]'::jsonb") + 1).replace(/''/g, "'")
+    expect(JSON.parse(json)).toEqual(parts.foods.filter(usesStandIn).map(toRow))
+    expect(parts.foods.filter(usesStandIn).length).toBeGreaterThan(150)
   })
 
   it('off_products.csv holds only Open Food Facts rows', () => {
