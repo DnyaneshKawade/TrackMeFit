@@ -1,7 +1,7 @@
-# T-031a, T-031b: Dishes with stand-in values
+# T-031a, T-031b, T-031c: Dishes with stand-in values
 
 Status: built
-Task: [T-031a, T-031b](../tasks/TASKS.md)
+Task: [T-031a, T-031b, T-031c](../tasks/TASKS.md)
 
 ## Problem
 Paneer is not in USDA and no paneer label has been added yet (T-031).
@@ -15,6 +15,7 @@ DK chose to use a similar cheese for now (2 Nov 2026). The meal plan already doe
 4. The SQL file holds the same stand-in rows as the bundled list, and adds them only to a loaded foods table.
 5. In a real browser, "paneer tikka" finds Paneer tikka (tandoor), without the "Checked" badge.
 6. (T-031b) Given jaggery, poha, millets and other label foods have no label yet, when dishes are built, then they use a close USDA food and name it.
+7. (T-031c) Given khoya has no label yet, when dishes are built, then it is buffalo milk with the water cooked off.
 
 ## T-031b: the other stand-ins
 DK asked to combine similar work (2 Nov 2026). Each pick is close in calories and macros.
@@ -32,8 +33,12 @@ All live in `src/food/indian/standIns.ts`.
 | Vermicelli | Dry pasta |
 | Whey protein | Whey protein isolate |
 | Matta rice | Brown rice |
+| Khoya (T-031c) | Buffalo milk, 4.4 times, with the water cooked off |
 
-Left waiting: khoya (dry milk is too far off), makhana, greens like methi, sauces and syrups.
+Khoya: 1 kg of buffalo milk makes about 225 g of khoya. So khoya is 4.4 times the milk, about 427 calories per 100 g.
+Dry milk powder was too far off (496 calories, little fat).
+
+Left waiting: makhana, greens like methi, sauces and syrups.
 
 ## Rules and reasons
 - Paneer takes USDA "Cheese, fresh, queso fresco" (fdc 172223) until label values arrive.
@@ -61,3 +66,4 @@ Left waiting: khoya (dry milk is too far off), makhana, greens like methi, sauce
 | 4 | `src/food/exportFoods.test.ts`, `src/db/foodSearch.test.ts` |
 | 5 | `e2e/app.e2e.ts` |
 | 6 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |
+| 7 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |

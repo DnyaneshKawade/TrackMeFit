@@ -60,6 +60,11 @@ export interface Resolved {
   unresolved: { id: string; reason: string }[]
 }
 
+const round1 = (n: number) => Math.round(n * 10) / 10
+/** A food with its water cooked off, such as khoya from milk. */
+const stronger = (p: Per100g, times: number): Per100g =>
+  times === 1 ? p : { kcal: Math.round(p.kcal * times), proteinG: round1(p.proteinG * times), carbG: round1(p.carbG * times), fatG: round1(p.fatG * times) }
+
 /** Matches each ingredient to its exact USDA description, or to label values
  * entered by hand (keyed by ingredient id). */
 export function resolveIngredients(
@@ -85,7 +90,7 @@ export function resolveIngredients(
       const standIn = STAND_INS[ing.id]
       const row = standIn && byDescription.get(standIn.usda)
       if (label) foods.set(ing.id, { ...base, per100g: label, source: 'trackMeFit', sourceId: 'label' })
-      else if (row) foods.set(ing.id, { ...base, per100g: row.per100g, source: 'trackMeFit', sourceId: standInId([standIn.word], `usda:${row.fdcId}`) })
+      else if (row) foods.set(ing.id, { ...base, per100g: stronger(row.per100g, standIn.times ?? 1), source: 'trackMeFit', sourceId: standInId([standIn.word], `usda:${row.fdcId}`) })
       else unresolved.push({ id: ing.id, reason: standIn ? `No USDA record named "${standIn.usda}"` : v.note })
     }
   }
