@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-184 browser tests for coach meal plans and friends
+
+- Browser tests now share a friend store, so two accounts can follow each other.
+- A new test: the coach suggests a meal plan, and the client ticks off breakfast from it.
+- Found and fixed: the coach's plan screens said "Build my own plan" and "Your weight today". They now name the client.
+- A second test: a friend asks by code, is allowed, and sees the bench press. Your own code is refused.
+- Left open: the plan's protein note still says "you" when a coach reads it.
+- There are now 18 browser tests.
+- Tests: `e2e/app.e2e.ts`, `src/coach/ClientMealPlan.test.tsx`.
+
 ## 2026-11-02: T-183 browser test for a coach and a client
 
 - Browser tests now share one world in memory, so a coach and a client can meet.

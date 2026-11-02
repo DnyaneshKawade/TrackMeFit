@@ -147,22 +147,22 @@ export default function PlanEditor({
         />
       ) : mode === 'suggest' ? (
         <>
-          <NewPlan targets={targets} excluded={excluded} blocked={blocked} counts={counts} loadWeight={loadWeight} onAccept={(a) => void save(a.plan, a.picks)} />
+          <NewPlan name={name} targets={targets} excluded={excluded} blocked={blocked} counts={counts} loadWeight={loadWeight} onAccept={(a) => void save(a.plan, a.picks)} />
           <button className="link" onClick={() => setMode('choose')}>
             Back
           </button>
         </>
       ) : !targets ? (
-        <p className="info">Set your daily targets first. The plan is made to fit them.</p>
+        <p className="info">{noTargets(name)}</p>
       ) : (
         <div className="plan-choice" role="group" aria-label="How to make the plan">
           <div className="own-plan">
-            <button className="primary" onClick={buildOwn}>Build my own plan</button>
+            <button className="primary" onClick={buildOwn}>{name ? `Build ${name}’s plan` : 'Build my own plan'}</button>
             <p className="muted">Start with empty meals and add each food yourself.</p>
           </div>
           <div className="own-plan">
             <button className="secondary" onClick={() => setMode('suggest')}>Suggest a plan</button>
-            <p className="muted">Pick protein foods you like. We make a plan to fit your targets.</p>
+            <p className="muted">{name ? `Pick protein foods ${name} likes. We make a plan to fit ${name}’s targets.` : 'Pick protein foods you like. We make a plan to fit your targets.'}</p>
           </div>
         </div>
       )}
@@ -315,6 +315,9 @@ function EditPlan({
   )
 }
 
+/** Asks for targets first: the client's when a coach makes the plan (T-184). */
+const noTargets = (name?: string) => (name ? `Set ${name}’s daily targets first. The plan is made to fit them.` : 'Set your daily targets first. The plan is made to fit them.')
+
 function NewPlan({
   targets,
   excluded,
@@ -322,7 +325,10 @@ function NewPlan({
   counts,
   loadWeight,
   onAccept,
+  name,
 }: {
+  /** The client's first name when their coach makes the plan (T-184). */
+  name?: string
   targets: Macros | null
   excluded: Set<DietTag>
   blocked: boolean
@@ -343,7 +349,7 @@ function NewPlan({
     }
   }, [loadWeight])
 
-  if (!targets) return <p className="info">Set your daily targets first. The plan is made to fit them.</p>
+  if (!targets) return <p className="info">{noTargets(name)}</p>
   if (weight === undefined) return <p className="muted">Loading…</p>
   if (weight === null && !blocked) {
     const kg = Number(typed.replace(',', '.'))
@@ -356,7 +362,7 @@ function NewPlan({
         }}
       >
         <label>
-          Your weight today (kg){' '}
+          {name ? `${name}’s weight today (kg)` : 'Your weight today (kg)'}{' '}
           <input inputMode="decimal" value={typed} onChange={(e) => setTyped(e.target.value)} />
         </label>
         <button className="primary" disabled={!(kg >= 25 && kg <= 300)}>
@@ -375,6 +381,7 @@ function NewPlan({
         blocked={blocked}
         accepted={null}
         start="pick"
+        name={name}
         onAccept={(a) => a && onAccept(a)}
       />
     </Suspense>
