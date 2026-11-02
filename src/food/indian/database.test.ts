@@ -57,6 +57,15 @@ describe('Indian food database built from USDA', () => {
     expect(db.pendingDishes.length).toBeLessThan(120)
   })
 
+  it('given syrups and dried prawns have no label yet, when dishes are built, then they use a close USDA food; papad is a USDA food (T-031e)', () => {
+    expect(dish('rose-milk').food.sourceId).toBe('standIn:rose syrup|tmf:dish:rose-milk')
+    // 3 times USDA raw shrimp (85 calories, 20.1 g protein).
+    expect(db.ingredients.get('tmf:ing:nonveg2-dried-prawns')?.per100g).toMatchObject({ kcal: 255, proteinG: 60.3 })
+    expect(db.ingredients.get('tmf:ing:westeast-papad')?.source).toBe('usda')
+    expect(dish('masala-papad').food.sourceId).not.toMatch(/^standIn:/)
+    expect(db.pendingDishes.length).toBeLessThan(100)
+  })
+
   it('given a paneer label arrives, when dishes are built, then paneer dishes use it and are no longer estimates (T-031a)', () => {
     const withLabel = buildIndianDatabase(usdaCsv, { 'tmf:ing:paneer': { kcal: 265, proteinG: 18.3, carbG: 1.2, fatG: 20.8 } })
     expect(withLabel.ingredients.get('tmf:ing:paneer')).toMatchObject({ sourceId: 'label', per100g: { kcal: 265 } })

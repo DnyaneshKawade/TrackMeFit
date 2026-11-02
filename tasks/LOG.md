@@ -12,6 +12,25 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - There are now 16 browser tests.
 - Tests: `e2e/app.e2e.ts`, `src/engine/dietStats.test.ts`, `src/coach/ClientView.test.tsx`.
 
+## 2026-11-02: T-182 diet engine checked against the research
+
+- The 36 diet rules in the research notes were checked against the code, as training was in T-179.
+- Most match, or were parked by DK. Two gaps were fixed.
+- In the first 4 weeks of eating less, each kg lost now counts as about 5,000 calories. Most of it is water, so the learned burn was too high.
+- From 65, protein is at least 1.2 g per kg of body weight, to keep muscle.
+- Kept as they are, with reasons in the spec: the learning blend, higher protein for lifters, and the waist rule for pace.
+- Tests: `src/engine/steps.test.ts` (1), `src/engine/nutrients.test.ts` (1).
+
+## 2026-11-02: T-031e syrups, dried prawns and papad
+
+- Rose, nannari, hazelnut and blue curacao syrups use USDA grenadine syrup until labels arrive. All are mostly sugar.
+- Dried prawns are USDA shrimp with most water gone (3 times), about 255 calories and 60 g protein.
+- Papad was marked "not in USDA", but USDA has it. Papad dishes now use it and stay "Checked".
+- 19 more dishes appear. Dishes still waiting: 115 became 96.
+- Schezwan sauce stays waiting: USDA chilli sauces have far less oil.
+- DK: run `supabase/migrations/20261227000000_syrup_papad_dishes.sql` in the SQL editor.
+- Tests: `src/food/indian/database.test.ts` (1), `src/food/exportFoods.test.ts` (1 new, 3 updated).
+
 ## 2026-11-02: T-031d greens, gourds and more dishes
 
 - 15 more label ingredients use a close USDA food until labels arrive: methi leaves (spinach), Malabar spinach, gongura (dock), five gourds (towel gourd), gavar, raw mango, raw papaya, amla, makhana (lotus seeds), black rice and malt drink powder.
@@ -34,6 +53,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - They now say "Cooked weight". Someone weighing boiled dal could have logged nearly 3 times the calories.
 - SQL `20261225000000_cooked_usda_foods.sql` fixes them in the database.
 - Tests: `src/food/search.test.ts`, `e2e/app.e2e.ts`.
+
 ## 2026-11-02: T-031c khoya dishes
 - Khoya held back most of the hidden dishes. USDA has no khoya, and dry milk powder is too far off.
 - Khoya is buffalo milk cooked down. 1 kg of milk makes about 225 g, so it is 4.4 times USDA buffalo milk.
@@ -147,6 +167,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Approved foods join the list as "Member food", with the reviewer kept. Every change goes in the admin log.
 - Needs SQL `20261216000000_food_admin.sql`.
 - Tests: `src/db/foodAdmin.test.ts` (5), `src/admin/foods.test.tsx` (2), `src/log/foodHelp.test.tsx` (3).
+
 ## 2026-10-30: T-179 to T-181 workout engine fixes from the research
 - Intermediate and advanced lifters now start chest, back, quads and hamstrings at 10 or more sets a week.
 - People 60 and over can pick 4 days. 3 stays our pick.
@@ -1335,6 +1356,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Google accounts made before this stay regular accounts; the admin People page will move them.
 - `tasks/TASKS.md`: admin work split into T-042a1 to a5 and T-042c1 to c5, from the updated admin plan. Coach approval stays off until the switch is built.
 - Tests: 4 in `src/auth/SignIn.test.tsx` (1 replaced), 1 in `src/db/rls.test.ts`.
+
 ## 2026-10-15: A coach edits a client's workout plan (T-026d)
 
 - Fourth part of the coach dashboard (T-026), next in order. Spec `specs/T-026d-coach-plans.md`.
@@ -1441,6 +1463,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Kept: meal plans the app makes, Swap choices and the usual day's everyday rows still follow the diet, since those are the app choosing for the person. A food added by hand stays in the plan; on a non-veg-free day it is still swapped.
 - Specs `specs/T-057-diet-rules.md` (criterion 8) and `specs/T-061-change-plan.md` (criteria 7, 8) updated.
 - Tests: 1 new in `src/log/PlanEditor.test.tsx`, 1 changed in `src/profile/Onboarding.test.tsx`.
+
 ## 2026-10-15: Edit and remove your own exercises (T-043c)
 
 - DK asked to add exercises that aren't listed, and to compare FitNotes and RP Hypertrophy. Adding was in T-043b; DK said "lets proceed" on editing and removing. Spec `specs/T-043-workout-logger.md`, criteria 14 to 16.
@@ -1547,6 +1570,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 - DK asked whether a meal plan can be set for weeks ahead and filled in each day. Today the saved plan is one day of meals shown every day as a guide; nothing is logged from it. A plan laid out by date would go stale when targets change and would fill the log with food not eaten, so DK chose tick boxes instead: tick an item, a meal or the whole day to log it with the planned amount; untick to remove it.
 - Draft spec `specs/T-060-tick-plan.md`, task T-060 added. A weekly plan with different days stays a separate, later idea.
+
 ## 2026-10-13: Workouts without a connection (T-027b)
 
 - Second part of offline logging, so a gym with no signal works like the Food tab. Starting a workout, logging and removing sets, and the how-did-it-feel answers all work offline. Waiting sets show "Not synced yet", and the Training tab and the workout say how many entries are waiting.
@@ -1571,6 +1595,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - DK: opening some foods from Add food search (packaged products named by barcode, and raw foods) showed a white screen. Cause: the CSV export wrote an empty portions list as `{}` instead of `[]`, so those foods arrived in the database with an object where the app expects a list, and the amount screen crashed.
 - Fixed the export (portions always JSON), re-exported both CSVs, made the app treat a non-list as no portions, and added migration `20261017000000_food_portions_fix.sql` to correct rows already imported.
 - Tests: 2 more in `src/food/exportFoods.test.ts`.
+
 ## 2026-10-13: More muscle-gain paces (T-059a, T-059b)
 
 - "Build muscle and gain weight" now offers Lean, Steady and Faster (0.25, 0.5 and 0.75 % of body weight a week; advanced lifters 0.125, 0.25 and 0.5 %), plus Catch up for underweight adults (up to 1 %, never more than 0.5 kg a week). The recommended pace is picked: Faster when underweight, Steady for healthy-weight beginners, Lean otherwise. A 50 kg beginner aiming for 60 kg now sees about 27 weeks at Faster or 20 at Catch up, instead of 40.
@@ -1583,6 +1608,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 - DK: the build-muscle goal shows a beginner only "Lean", so an underweight person sees a target far away. Studied the code and the evidence (Iraki 2019, Garthe 2013, Helms 2023, NHS) and wrote the draft spec `specs/T-059-gain-pace.md`: Lean, Steady, Faster, and Catch up for underweight adults (at most 0.5 kg a week), recommended by experience and BMI, with health and age limits, the extra calories in each note, and a first milestone in the goal date.
 - Tasks T-059a (engine), T-059b (goal step), T-059c (Progress suggestion) added. Nothing built yet; waiting on DK's OK.
+
 ## 2026-10-13: Food search from the database (T-038)
 
 - New migration `20261016000000_food_search.sql`: tables `foods` (our dishes and USDA) and `off_products` (Open Food Facts, ODbL, kept apart by a check), a trigram index, and functions `search_foods(q, lim)` and `foods_by_id(ids)`. Anyone can read; no app user can write.
