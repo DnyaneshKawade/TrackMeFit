@@ -322,7 +322,7 @@ test('finds a misspelt dish, makes a new food, quick adds, changes and undoes a 
   await expect(tikka).toContainText('Paneer tikka (tandoor)')
   await expect(tikka).not.toContainText('Checked')
   await tikka.getByRole('button').click()
-  await expect(page.getByText('A close guess. Paneer numbers come from a similar fresh cheese for now.')).toBeVisible()
+  await expect(page.getByText('A close guess. Paneer numbers come from a similar food for now.')).toBeVisible()
   await page.getByRole('button', { name: /Back/ }).first().click()
 
   // A food from a label, saved and logged.

@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-031b more dishes with stand-in values
+- DK asked to combine similar work. Other foods waiting on labels now use a close USDA food too, like paneer.
+- Jaggery uses brown sugar, poha uses white rice, ragi uses millet flour, and five millets use millet.
+- Horse gram uses moth beans. Roasted gram and sattu use chickpeas. Soya chunks use defatted soy flour.
+- Vermicelli uses dry pasta, whey uses whey isolate, and matta rice uses brown rice.
+- 352 more dishes show in search. Dishes waiting on labels went from 606 to 254, mostly khoya now.
+- The note names the foods: "A close guess. Paneer and jaggery numbers come from similar foods for now."
+- All stand-ins live in one list, `src/food/indian/standIns.ts`. A label value replaces its stand-in at once.
+- SQL `20261223000000_stand_in_dishes.sql` adds all 523 stand-in dishes, paneer included.
+- Tests: `src/food/indian/database.test.ts`, `src/food/trust.test.ts`, `src/food/exportFoods.test.ts`.
+
 ## 2026-11-02: T-031a paneer dishes in search
 - DK chose to show paneer dishes now, using a similar cheese's values.
 - Paneer uses USDA queso fresco until a paneer label arrives. 171 dishes now appear in search, like Paneer tikka.
