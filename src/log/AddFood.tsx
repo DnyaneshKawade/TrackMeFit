@@ -4,6 +4,7 @@ import { smartFinder, type FoodFinder, type FoodReportInput } from '../food/find
 import { isSmart, parseSmartQuery, serving, smartSummary } from '../food/smart'
 import { looksLikeMeal, parseMealLine } from '../food/mealLine'
 import { MIN_KCAL_LEFT, whatFits, type FitPick } from '../engine/whatFits'
+import { usualMeal } from '../engine/usualMeal'
 import type { DietTag } from '../food/types'
 import { useFoodSearch } from '../food/useFoodSearch'
 import { foodCheck, mergeDuplicates, SOURCE_NAME } from '../food/trust'
@@ -55,6 +56,7 @@ export function AddFood({
   onAddMany,
   left = null,
   excluded,
+  dayEntries,
 }: {
   meal: Meal
   date: string
@@ -81,6 +83,8 @@ export function AddFood({
   left?: { kcal: number; proteinG: number } | null
   /** Foods the person's diet leaves out today. */
   excluded?: Set<DietTag>
+  /** The day's entries so far; the usual meal hides once the meal has food. */
+  dayEntries?: LogEntry[] | null
 }) {
   const scanOn = useFeature('barcode scan')
   const to = target ?? MEAL_NAMES[meal]
@@ -128,6 +132,22 @@ export function AddFood({
   }, [index, offered])
 
   const fitsNow = useFitsNow(index, recent, left, excluded)
+  // The person's usual foods for this meal (T-191), until the meal has food.
+  const usual = useMemo(
+    () => (recent && !dayEntries?.some((e) => e.meal === meal) ? usualMeal(recent, meal, date, MEAL_NAMES[meal]) : null),
+    [recent, dayEntries, meal, date],
+  )
+  const addUsual = async () => {
+    if (!usual) return
+    setRepeatError(null)
+    const list = usual.entries.map((e) => repeatEntry(e, meal, date))
+    try {
+      if (onAddMany) await onAddMany(list)
+      else for (const e of list) await onAdd(e)
+    } catch {
+      setRepeatError('Couldn’t save. Check your connection and try again.')
+    }
+  }
 
   const repeat = async (e: LogEntry) => {
     setRepeatError(null)
@@ -248,6 +268,25 @@ export function AddFood({
         ) : (
           <>
             {repeatError && <p className="error" role="alert">{repeatError}</p>}
+            {usual && (
+              <section className="recent usual" aria-label={`Your usual ${MEAL_NAMES[meal].toLowerCase()}`}>
+                <h3>Your usual {MEAL_NAMES[meal].toLowerCase()}</h3>
+                <ul>
+                  {usual.entries.map((e) => (
+                    <li key={e.id}>
+                      <span className="result-name">{e.foodName}</span>
+                      <span className="muted">
+                        {amountLabel(e)} · {e.kcal} calories
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="muted">{usual.reason}</p>
+                <button className="secondary" onClick={() => void addUsual()}>
+                  Add {usual.entries.length === 1 ? 'it' : `all ${usual.entries.length}`} to {to}
+                </button>
+              </section>
+            )}
             <FitsNow picks={fitsNow} onPick={setPicked} onAdd={(p) => addPick(p)} />
             <RecentList title="Often" items={offered.often} foods={recentFoodsById} onPick={setPicked} onRepeat={repeat} />
             <RecentList title="Recent" items={offered.recent} foods={recentFoodsById} onPick={setPicked} onRepeat={repeat} />

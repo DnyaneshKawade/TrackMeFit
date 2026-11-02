@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Patterns } from './Patterns'
+import type { SessionSummary } from '../training/types'
 import { ImportWeights } from './ImportWeights'
 import { sinceYouStarted } from '../engine/story'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
@@ -200,6 +202,7 @@ export function Progress({
   checkIns,
   chat,
   workoutCount,
+  workoutSummaries,
   today = localDate(),
 }: {
   store: ProgressStore
@@ -221,6 +224,8 @@ export function Progress({
   chat?: ChatStore
   /** How many workouts so far, for "Since you started" (T-158). */
   workoutCount?: () => Promise<number>
+  /** Workouts in a date range, for patterns (T-192). */
+  workoutSummaries?: (from: string, to: string) => Promise<SessionSummary[]>
   today?: string
 }) {
   const [target, setTarget] = useState<DietTarget | null>(null)
@@ -419,6 +424,8 @@ export function Progress({
       {weighIns && <ImportWeights store={store} have={weighIns} today={today} onDone={load} />}
 
       {log && <DietStats log={log} targets={targets} today={today} />}
+
+      <Patterns log={log} workouts={workoutSummaries} today={today} />
 
       <section aria-label="Measurements" className="measurements">
         <header className="sheet-head">
