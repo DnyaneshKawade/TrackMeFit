@@ -3,6 +3,7 @@
 // data (T-183). Each account keeps its stores while the page is open.
 
 import type { Account } from '../../src/auth/types'
+import { memoryChatStore } from '../../src/coach/chat'
 import { memoryCheckInStore } from '../../src/coach/checkIns'
 import type { ClientStores } from '../../src/coach/ClientView'
 import { CLIENT_LIMIT, emptyClient, NO_SHARES, type CoachStore, type Invite, type LinkEnd, type Shares } from '../../src/coach/store'
@@ -40,6 +41,9 @@ export function memoryWorld() {
   let links: Link[] = []
   const ends: (LinkEnd & { who: string })[] = []
   let n = 0
+  // One chat for everyone: each side sees only the links it is part of (T-185).
+  const chatRows: NonNullable<Parameters<typeof memoryChatStore>[1]> = []
+  const chatListeners: NonNullable<Parameters<typeof memoryChatStore>[3]> = new Set()
   const follows: { id: string; follower: string; followed: string; status: Friend['status'] }[] = []
   // The account signed in now: a coach writes targets as themselves.
   let current: Account | null = null
@@ -196,6 +200,7 @@ export function memoryWorld() {
       checkInStoreFor: (a: Account) => own.checkIns(a.id),
       profileStoreFor: (a: Account) => own.profile(a.id),
       mealPlanStoreFor: (a: Account) => own.mealPlans(a.id),
+      chatStoreFor: (a: Account) => once(`chat:${a.id}`, () => memoryChatStore(a.id, chatRows, undefined, chatListeners)),
       friendStoreFor: (a: Account) => once(`friends:${a.id}`, () => friendStore(a)),
       coachStoreFor: (a: Account) => once(`coach:${a.id}`, () => coachStore(a)),
       clientStoresFor: (clientId: string): ClientStores => ({

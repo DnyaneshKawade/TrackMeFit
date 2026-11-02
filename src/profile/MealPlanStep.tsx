@@ -57,10 +57,10 @@ export default function MealPlanStep({
   const goal = useMemo(() => (lowerProtein === null ? targets : { ...targets, proteinG: lowerProtein }), [targets, lowerProtein])
   const plan = useMemo(() => {
     if (!picks.length) return null
-    let p = buildMealPlan({ targets: goal, weightKg, base, picks, foods })
+    let p = buildMealPlan({ targets: goal, weightKg, base, picks, foods, who: name })
     for (const e of edits) p = swapItem(p, e.meal, e.from, PLAN_FOODS_BY_ID.get(e.to)!, foods)
     return p
-  }, [goal, weightKg, base, picks, foods, edits])
+  }, [goal, weightKg, base, picks, foods, edits, name])
 
   if (blocked)
     return (

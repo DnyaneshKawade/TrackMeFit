@@ -49,6 +49,9 @@ export interface MealPlanInput {
   picks: string[]
   /** Foods the person's diet allows, already filtered. */
   foods: PlanFood[]
+  /** The client's first name when a coach makes the plan, for the protein check (T-185).
+   * Item reasons stay "your": the client reads them in the saved plan. */
+  who?: string
 }
 
 export interface PlanItem {
@@ -181,11 +184,13 @@ function feasibilityOf(input: MealPlanInput, proteinG: number, used: Set<string>
         .sort((a, b) => leanness(b) - leanness(a))
         .slice(0, 3)
   // When the plan had to add foods, say so: "these foods" alone would not reach it.
+  const your = input.who ? `${input.who}’s` : 'your'
+  const reach = input.who ? `${input.who} can reach ${target} g protein.` : `you can reach your ${target} g protein.`
   const message = feasible
     ? added.length
-      ? `With ${listText(added)} added, you can reach your ${target} g protein.`
-      : `With these foods you can reach your ${target} g protein.`
-    : `These foods give about ${reachable} g of your ${target} g protein. Each food has a fair daily limit.` +
+      ? `With ${listText(added)} added, ${reach}`
+      : `With these foods ${reach}`
+    : `These foods give about ${reachable} g of ${your} ${target} g protein. Each food has a fair daily limit.` +
       (suggestions.length ? ` Adding ${suggestions.map((s) => s.name.toLowerCase()).join(', ')} will help.` : '')
   return { reachableProteinG: reachable, feasible, message, suggestions }
 }
@@ -668,16 +673,17 @@ export function addItem(plan: MealPlan, meal: MealName, f: PlanFood, grams?: num
 /** The plan as saved: meals left empty are dropped. */
 export const tidyPlan = (plan: MealPlan): MealPlan => ({ ...plan, meals: plan.meals.filter((m) => m.items.length) })
 
-/** How the day compares with the targets, in plain words. */
-export function planCheck(totals: Macros, targets: Macros): string {
+/** How the day compares with the targets, in plain words; `who` names the client for a coach (T-185). */
+export function planCheck(totals: Macros, targets: Macros, who?: string): string {
+  const your = who ? `${who}’s` : 'your'
   const kcal = Math.round(totals.kcal - targets.kcal)
   const protein = Math.round(totals.proteinG - targets.proteinG)
   const kcalOk = Math.abs(kcal) <= targets.kcal * CLOSE_ENOUGH
   const proteinOk = Math.abs(protein) <= 5
-  if (kcalOk && proteinOk) return 'This plan is close to your targets.'
+  if (kcalOk && proteinOk) return `This plan is close to ${your} targets.`
   const parts: string[] = []
-  if (!kcalOk) parts.push(`This plan has ${Math.abs(kcal).toLocaleString('en-IN')} calories ${kcal > 0 ? 'more' : 'less'} than your target.`)
-  if (!proteinOk) parts.push(`It has ${Math.abs(protein)} g ${protein > 0 ? 'more' : 'less'} protein than your target.`)
+  if (!kcalOk) parts.push(`This plan has ${Math.abs(kcal).toLocaleString('en-IN')} calories ${kcal > 0 ? 'more' : 'less'} than ${your} target.`)
+  if (!proteinOk) parts.push(`It has ${Math.abs(protein)} g ${protein > 0 ? 'more' : 'less'} protein than ${your} target.`)
   if (kcalOk) parts[0] = parts[0].replace(/^It has/, 'This plan has')
   return parts.join(' ')
 }

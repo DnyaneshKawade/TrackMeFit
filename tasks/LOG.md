@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-185 coach plan checks name the client, and a messages browser test
+
+- The plan's protein check and plan check now name the client when a coach makes the plan.
+- Item reasons still say "your", since the client reads them in the saved plan.
+- Found and fixed: the plan editor used `name` without the prop, so it read the empty `window.name`.
+- A lint rule now forbids the `name`, `status` and `event` browser globals.
+- A new browser test: a client and coach message each other, with "1 new message" and "Seen".
+- There are now 19 browser tests.
+- Tests: `src/engine/mealPlan.test.ts`, `e2e/app.e2e.ts`.
+
 ## 2026-11-02: T-184 browser tests for coach meal plans and friends
 
 - Browser tests now share a friend store, so two accounts can follow each other.
