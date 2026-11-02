@@ -249,6 +249,15 @@ describe('changing a plan by hand (T-061)', () => {
     expect(planCheck({ ...t, proteinG: 130 }, t)).toBe('This plan has 30 g more protein than your target.')
   })
 
+  it('T-185. for a coach, the checks name the client; item reasons still say "your" for the client', () => {
+    const t = { kcal: 2000, proteinG: 100, fatG: 60, carbG: 250 }
+    expect(planCheck({ ...t, kcal: 2050, proteinG: 103 }, t, 'Asha')).toBe('This plan is close to Asha’s targets.')
+    expect(planCheck({ ...t, kcal: 1700, proteinG: 80 }, t, 'Asha')).toBe('This plan has 300 calories less than Asha’s target. It has 20 g less protein than Asha’s target.')
+    const hard = buildMealPlan({ ...asha, targets: { kcal: 2600, proteinG: 160, fatG: 70, carbG: 330 }, weightKg: 90, picks: picks('curd'), who: 'Asha' })
+    expect(hard.feasibility.message).toMatch(/^With .+ added, Asha can reach 160 g protein\.$/)
+    expect(items(hard).some((i) => i.reason === 'Added because your picks were not enough for your protein.')).toBe(true)
+  })
+
   it('1 (T-061b). a food from search keeps its amount and calories, merges, and scales when changed', () => {
     const poha = { foodId: 'tmf:dish:poha', name: 'Poha', grams: 150, macros: { kcal: 195, proteinG: 3.8, carbG: 36, fatG: 4.5 }, tags: ['onion_garlic' as const] }
     const once = addFoundItem(plan, 'Breakfast', poha)

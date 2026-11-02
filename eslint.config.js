@@ -25,6 +25,8 @@ export default tseslint.config(
       ...jsxA11y.flatConfigs.recommended.rules,
       // We move focus only when a sheet or search opens, which helps screen readers.
       'jsx-a11y/no-autofocus': 'off',
+      // A missing `name` prop silently became the browser's `window.name` (T-185).
+      'no-restricted-globals': ['error', 'name', 'status', 'event'],
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

@@ -631,9 +631,14 @@ test('the coach suggests a meal plan in words about the client, and the client s
   await expect(page.getByRole('heading', { name: 'Which protein foods does Asha like?' })).toBeVisible()
   await page.getByRole('button', { name: 'Paneer', exact: true }).click()
   await page.getByRole('button', { name: 'Eggs', exact: true }).click()
+  await expect(page.getByRole('status', { name: 'Protein check' })).toHaveText(/(Asha can reach 100 g protein|of Asha’s 100 g protein)/)
   await expectNoSideScroll(page)
   await page.getByRole('button', { name: 'Use this plan' }).click()
   await expect(page.getByRole('region', { name: 'Meal plan' })).toContainText('Set by you')
+  // Changing the plan, the check is about Asha's targets too.
+  await page.getByRole('button', { name: 'Change meal plan' }).click()
+  await expect(page.getByRole('status', { name: 'Plan check' })).toContainText('Asha’s target')
+  await page.getByRole('button', { name: 'Cancel' }).first().click()
   await signOut(page)
 
   // Asha finds Ravi's plan on the food log and ticks off breakfast.
@@ -710,5 +715,40 @@ test('a friend follows by code, is allowed, and sees the workout; no one can fol
   await expect(theirs).toContainText('Bench press (barbell)')
   await expect(theirs).toContainText('40 kg')
   await expectNoSideScroll(page)
+  expect(errors).toEqual([])
+})
+
+test('a client and coach message each other; the coach sees the new message on the client list', async ({ page }) => {
+  const errors = watchErrors(page)
+  await linkCoachAndClient(page)
+  // Asha writes to Ravi from Progress.
+  await page.getByRole('tab', { name: 'Progress' }).click()
+  const mine = page.getByRole('region', { name: 'Messages' })
+  await mine.getByLabel('Message to Ravi').fill('Can I eat out on Sunday?')
+  await mine.getByRole('button', { name: 'Send' }).click()
+  await expect(mine.getByText('Can I eat out on Sunday?')).toBeVisible()
+  await signOut(page)
+
+  // Ravi sees one new message, reads it and replies.
+  await signIn(page, COACH.email, COACH.password)
+  await page.getByRole('tab', { name: 'Clients' }).click()
+  await expect(page.getByText('1 new message')).toBeVisible()
+  await page.getByRole('button', { name: 'Open Asha' }).click()
+  const chat = page.getByRole('region', { name: 'Messages' })
+  await expect(chat.getByText('Can I eat out on Sunday?')).toBeVisible()
+  await chat.getByLabel('Message to Asha').fill('Yes. Pick dal and roti.')
+  await chat.getByRole('button', { name: 'Send' }).click()
+  await expect(chat.getByText('Yes. Pick dal and roti.')).toBeVisible()
+  await expectNoSideScroll(page)
+  await page.getByRole('button', { name: 'All clients' }).click()
+  await expect(page.getByText('1 new message')).toHaveCount(0)
+  await signOut(page)
+
+  // Asha sees the reply, and that Ravi saw her message.
+  await signIn(page, EMAIL, PASSWORD)
+  await page.getByRole('tab', { name: 'Progress' }).click()
+  const back = page.getByRole('region', { name: 'Messages' })
+  await expect(back.getByText('Yes. Pick dal and roti.')).toBeVisible()
+  await expect(back.getByText(/Seen/)).toBeVisible()
   expect(errors).toEqual([])
 })

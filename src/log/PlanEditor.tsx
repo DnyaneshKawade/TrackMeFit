@@ -135,6 +135,7 @@ export default function PlanEditor({
       {error && <p className="error" role="alert">{error}</p>}
       {mode === 'edit' && plan ? (
         <EditPlan
+          name={name}
           plan={plan}
           foods={foods}
           goal={targets ?? plan.targets}
@@ -222,7 +223,10 @@ function EditPlan({
   onChange,
   onMove,
   onAdd,
+  name,
 }: {
+  /** The client's first name when their coach edits the plan (T-185). */
+  name?: string
   plan: MealPlan
   foods: ReturnType<typeof planFoodsFor>
   goal: Macros
@@ -236,7 +240,7 @@ function EditPlan({
   return (
     <>
       <p className="info" role="status" aria-label="Plan check">
-        The day comes to about {fmt(plan.totals.kcal)} calories and {Math.round(plan.totals.proteinG)} g protein. {planCheck(plan.totals, goal)}
+        The day comes to about {fmt(plan.totals.kcal)} calories and {Math.round(plan.totals.proteinG)} g protein. {planCheck(plan.totals, goal, name)}
       </p>
       {MEALS.map((name: MealName) => {
         const items = byMeal.get(name)?.items ?? []
