@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-054g browser test for copying and swaps
+- A new browser test logs poha yesterday, then copies it to today's breakfast in one tap.
+- It then swaps paneer for tofu in a suggested meal plan. Tofu keeps the same protein, and the saved plan shows it.
+- Another logs yesterday's workout late and fixes a set. Today's bench press then starts from last time.
+- They found nothing wrong. There are now 14 browser tests.
+- Tests: `e2e/app.e2e.ts`.
+
 ## 2026-11-02: T-054f browser test for recipes
 - A new browser test makes a recipe of toor dal and ghee, then logs one serving.
 - "toor dal" in a recipe showed a dal packet first. Raw foods now come first, since a recipe is weighed raw.
