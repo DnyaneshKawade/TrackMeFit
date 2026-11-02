@@ -15,7 +15,7 @@ const CHART_H = 120
 const shortDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 const fmt = (n: number) => Math.round(n).toLocaleString('en-IN')
 
-function CalorieChart({ days, today }: { days: StatsDay[]; today: string }) {
+function CalorieChart({ days, today, who }: { days: StatsDay[]; today: string; who?: string }) {
   const top = Math.max(1, ...days.map((d) => Math.max(d.eaten?.kcal ?? 0, d.target?.kcal ?? 0))) * 1.1
   const slot = CHART_W / days.length
   const y = (kcal: number) => CHART_H - (kcal / top) * CHART_H
@@ -39,7 +39,7 @@ function CalorieChart({ days, today }: { days: StatsDay[]; today: string }) {
         {targetPoints.length > 0 && <polyline points={targetPoints.join(' ')} className="target-line" />}
       </svg>
       <figcaption className="muted">
-        {shortDate(days[0].date)} to {shortDate(days[days.length - 1].date)}. Bars are calories eaten, and dark green bars are on target. The line is your calorie
+        {shortDate(days[0].date)} to {shortDate(days[days.length - 1].date)}. Bars are calories eaten, and dark green bars are on target. The line is {who ? `${who}’s` : 'your'} calorie
         target. The light bar is today.
       </figcaption>
     </figure>
@@ -65,7 +65,7 @@ function Average({ label, value, target, unit }: { label: string; value: number;
   )
 }
 
-function StatsView({ stats, range, today }: { stats: Stats; range: Range; today: string }) {
+function StatsView({ stats, range, today, who }: { stats: Stats; range: Range; today: string; who?: string }) {
   const { average: a, target: t } = stats
   return (
     <>
@@ -98,7 +98,7 @@ function StatsView({ stats, range, today }: { stats: Stats; range: Range; today:
           </strong>
         </p>
       )}
-      {stats.loggedDays + (stats.days.some((d) => d.date === today && d.eaten) ? 1 : 0) > 0 && <CalorieChart days={stats.days} today={today} />}
+      {stats.loggedDays + (stats.days.some((d) => d.date === today && d.eaten) ? 1 : 0) > 0 && <CalorieChart days={stats.days} today={today} who={who} />}
       {stats.topFoods.length > 0 && (
         <section aria-label="Most logged foods">
           <h4>Most logged foods</h4>
@@ -123,7 +123,8 @@ function StatsView({ stats, range, today }: { stats: Stats; range: Range; today:
   )
 }
 
-export function DietStats({ log, targets, today }: { log: LogStore; targets?: TargetStore; today: string }) {
+/** `who`: the client's first name when a coach looks (T-183). */
+export function DietStats({ log, targets, today, who }: { log: LogStore; targets?: TargetStore; today: string; who?: string }) {
   const [range, setRange] = useState<Range>(7)
   // The longest range is read once; the shorter one is a slice of it.
   const [data, setData] = useState<{ entries: LogEntry[]; targets: DietTarget[] } | null>(null)
@@ -142,7 +143,7 @@ export function DietStats({ log, targets, today }: { log: LogStore; targets?: Ta
     }
   }, [log, targets, from30, today])
 
-  const stats = useMemo(() => (data ? dietStats(data.entries, data.targets, shiftDate(today, 1 - range), today) : null), [data, range, today])
+  const stats = useMemo(() => (data ? dietStats(data.entries, data.targets, shiftDate(today, 1 - range), today, 5, who) : null), [data, range, today, who])
 
   if (!log.listRange) return null
   return (
@@ -157,9 +158,9 @@ export function DietStats({ log, targets, today }: { log: LogStore; targets?: Ta
           ))}
         </div>
       </header>
-      {error && <p className="error">Couldn’t load your food stats.</p>}
+      {error && <p className="error">Couldn’t load {who ? `${who}’s` : 'your'} food stats.</p>}
       {!error && !stats && <p className="muted">Loading…</p>}
-      {stats && <StatsView stats={stats} range={range} today={today} />}
+      {stats && <StatsView stats={stats} range={range} today={today} who={who} />}
     </section>
   )
 }

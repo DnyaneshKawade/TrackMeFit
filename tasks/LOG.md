@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-183 browser test for a coach and a client
+
+- Browser tests now share one world in memory, so a coach and a client can meet.
+- A new test: the coach makes a code, the client logs poha and joins, the coach sees it and sets targets, and the client sees them.
+- Found and fixed: the coach's food stats said "your calorie target", as if about the coach. They now name the client.
+- Found and fixed: the back button on a client's page showed two arrows.
+- There are now 15 browser tests.
+- Tests: `e2e/app.e2e.ts`, `src/engine/dietStats.test.ts`, `src/coach/ClientView.test.tsx`.
+
 ## 2026-11-02: T-031d greens, gourds and more dishes
 
 - 15 more label ingredients use a close USDA food until labels arrive: methi leaves (spinach), Malabar spinach, gongura (dock), five gourds (towel gourd), gavar, raw mango, raw papaya, amla, makhana (lotus seeds), black rice and malt drink powder.

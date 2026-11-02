@@ -200,7 +200,7 @@ export function ClientView({
 
   return (
     <main className="log progress clients client-view">
-      <button className="link back" onClick={onBack}>← All clients</button>
+      <button className="link back" onClick={onBack}>All clients</button>
       <h2>{client.name}</h2>
       {error && <p className="error" role="alert">{error}</p>}
       {flags.length ? (
@@ -280,7 +280,7 @@ export function ClientView({
         )}
       </section>
 
-      <DietStats log={stores.log} targets={stores.targets} today={today} />
+      <DietStats log={stores.log} targets={stores.targets} today={today} who={first} />
 
       <section aria-label="Workouts">
         <h3>Workouts in the last 4 weeks</h3>

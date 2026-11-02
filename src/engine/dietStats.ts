@@ -67,7 +67,8 @@ export function datesBetween(from: string, to: string): string[] {
 export const metProtein = (eaten: Macros, target: Macros) => eaten.proteinG >= target.proteinG * PROTEIN_SHARE
 export const kcalOnTarget = (eaten: Macros, target: Macros) => Math.abs(eaten.kcal - target.kcal) <= target.kcal * ON_TARGET_SHARE
 
-export function dietStats(entries: StatsEntry[], targets: StatsTarget[], from: string, today: string, topCount = 5): DietStats {
+/** `who` is the client's name when a coach looks; the notes then speak of them. */
+export function dietStats(entries: StatsEntry[], targets: StatsTarget[], from: string, today: string, topCount = 5, who?: string): DietStats {
   // One pass to group entries by day and count foods.
   const byDay = new Map<string, Macros>()
   const foods = new Map<string, { name: string; times: number }>()
@@ -114,11 +115,13 @@ export function dietStats(entries: StatsEntry[], targets: StatsTarget[], from: s
   const topFoods = [...foods.values()].sort((a, b) => b.times - a.times || a.name.localeCompare(b.name)).slice(0, topCount)
 
   const notes: string[] = []
-  if (!entries.some((e) => e.loggedOn >= from && e.loggedOn <= today)) notes.push('Log food for 3 days. Then you will see your progress here.')
-  else if (!hasTargets) notes.push('Set your daily targets to see days on target.')
+  const their = who ? `${who}’s` : 'your'
+  if (!entries.some((e) => e.loggedOn >= from && e.loggedOn <= today))
+    notes.push(who ? `No food logged yet. You will see ${their} progress here.` : 'Log food for 3 days. Then you will see your progress here.')
+  else if (!hasTargets) notes.push(`Set ${their} daily targets to see days on target.`)
   else {
-    notes.push(`On target means calories within ${ON_TARGET_SHARE * 100}% of your target.`)
-    notes.push(`Protein days count when you reach ${PROTEIN_SHARE * 100}% of your protein.`)
+    notes.push(`On target means calories within ${ON_TARGET_SHARE * 100}% of ${their} target.`)
+    notes.push(who ? `Protein days count when ${who} reaches ${PROTEIN_SHARE * 100}% of the protein target.` : `Protein days count when you reach ${PROTEIN_SHARE * 100}% of your protein.`)
   }
   if (n && n < days.length - 1) notes.push('Days with nothing logged are left out of the averages. Today is left out until it is over.')
   else if (n) notes.push('Today is left out of the averages until it is over.')

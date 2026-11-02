@@ -480,3 +480,76 @@ test('logs yesterday’s workout late, fixes a set, and today’s workout starts
   await expectNoSideScroll(page)
   expect(errors).toEqual([])
 })
+
+test('a client joins a coach by code; the coach sees their food and sets targets they then see', async ({ page }) => {
+  const errors = watchErrors(page)
+  const signOut = async () => {
+    await page.getByRole('tab', { name: 'Me' }).click()
+    await page.getByRole('button', { name: 'Sign out', exact: true }).click()
+  }
+  const signIn = async (email: string, password: string) => {
+    await page.getByLabel('Email').fill(email)
+    await page.getByLabel('Password').fill(password)
+    await page.getByRole('button', { name: 'Sign in' }).click()
+  }
+  // The coach makes a code.
+  await page.goto('/')
+  await page.getByText('Create account', { exact: true }).first().click()
+  await page.getByLabel(/A coach/).check()
+  await page.getByLabel('Your name').fill('Ravi')
+  await page.getByLabel('Email').fill('ravi@example.com')
+  await page.getByLabel('Password').fill('lift4life')
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await page.getByRole('tab', { name: 'Clients' }).click()
+  await page.getByRole('button', { name: 'Invite a client' }).click()
+  const code = await page.getByRole('list', { name: 'Codes not used yet' }).getByRole('listitem').first().locator('strong').innerText()
+  await signOut()
+
+  // The client signs up, logs breakfast and joins with the code.
+  await page.getByText('Create account', { exact: true }).first().click()
+  await page.getByLabel(/Tracking my own fitness/).check()
+  await page.getByLabel('Your name').fill('Asha')
+  await page.getByLabel('Email').fill(EMAIL)
+  await page.getByLabel('Password').fill(PASSWORD)
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await page.getByRole('tab', { name: 'Today' }).click()
+  await page.getByRole('button', { name: 'Skip setup and start logging' }).click()
+  await page.getByRole('button', { name: 'Add food to Breakfast' }).click()
+  await page.getByLabel('Search foods').fill('poha')
+  await page.getByRole('button', { name: /^Poha/ }).first().click()
+  await page.getByRole('button', { name: 'Add to Breakfast' }).click()
+  await page.getByRole('tab', { name: 'Progress' }).click()
+  await page.getByLabel('Coach code').fill(code)
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: 'Share with Ravi' }).click()
+  await expect(page.getByText(/^You’re working with Ravi\./)).toBeVisible()
+  await signOut()
+
+  // The coach sees today's breakfast and sets targets.
+  await signIn('ravi@example.com', 'lift4life')
+  await page.getByRole('tab', { name: 'Clients' }).click()
+  await expect(page.getByRole('heading', { name: 'Your clients (1 of 30)' })).toBeVisible()
+  await page.getByRole('button', { name: 'Open Asha' }).click()
+  await expect(page.getByRole('heading', { name: 'Asha', level: 2 })).toBeVisible()
+  // Today's breakfast shows in the coach's food stats, in words about Asha.
+  const stats = page.getByRole('region', { name: 'Food stats' })
+  await expect(stats.getByRole('region', { name: 'Most logged foods' })).toContainText('Poha')
+  await expect(stats).toContainText('The line is Asha’s calorie target.')
+  await expect(stats.getByText('Set Asha’s daily targets to see days on target.')).toBeVisible()
+  await page.getByRole('region', { name: 'Targets' }).getByRole('button', { name: 'Set targets' }).click()
+  const form = page.getByRole('region', { name: 'Targets' })
+  await form.getByRole('textbox', { name: 'Calories' }).fill('1700')
+  await form.getByRole('textbox', { name: 'Protein' }).fill('100')
+  await form.getByRole('textbox', { name: 'Carbs' }).fill('200')
+  await form.getByRole('textbox', { name: 'Fat' }).fill('55')
+  await form.getByRole('button', { name: 'Save targets' }).click()
+  await expect(page.getByRole('region', { name: 'Targets' })).toContainText(/1700 calories, 100 g protein, 200 g carbs, 55 g fat/)
+  await expectNoSideScroll(page)
+  await signOut()
+
+  // The client sees the coach's targets on the food log.
+  await signIn(EMAIL, PASSWORD)
+  await page.getByRole('tab', { name: 'Today' }).click()
+  await expect(page.getByText(/of 1,?700/).first()).toBeVisible()
+  expect(errors).toEqual([])
+})
