@@ -6,7 +6,7 @@ Goal: accurate calories and macros for the food Indians actually eat, owned by T
 
 We don't copy anyone's table of dishes. We compute each dish ourselves, the same way food composition tables do (the recipe calculation method):
 
-1. **Raw ingredients** (`src/food/indian/ingredients.ts`). Each one names the USDA SR Legacy record its values come from. USDA is public domain. A few Indian staples aren't in USDA (paneer, poha); these take values from a common package label, and the label is recorded.
+1. **Raw ingredients** (`src/food/indian/ingredients.ts`). Each one names the USDA SR Legacy record its values come from. USDA is public domain. A few Indian staples aren't in USDA (paneer, poha); these take values from a common package label, and the label is recorded. Until a paneer label arrives, paneer uses USDA queso fresco, and its dishes are shown as close estimates (T-031a).
 2. **Standard recipes** (`src/food/indian/recipes.ts`). Typical home-style amounts that we write ourselves, with the weight of the finished dish. Spices, salt and herbs are left out because they add almost no calories.
 3. **Calculation** (`src/food/recipe.ts`). The ingredient totals are divided by the cooked weight to get values per 100 g of the cooked dish. Dishes then get Indian portions (katori, roti, plate).
 4. **Checks.** Tests confirm that every recipe uses known ingredients, that cooked weights are between 60% and 105% of the raw weight, and that every dish has a portion and search aliases. `energyMismatch` flags values that don't add up.

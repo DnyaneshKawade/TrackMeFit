@@ -1,0 +1,42 @@
+# T-031a: Paneer dishes with a stand-in cheese
+
+Status: built
+Task: [T-031a](../tasks/TASKS.md)
+
+## Problem
+Paneer is not in USDA and no paneer label has been added yet (T-031).
+So 192 paneer dishes were hidden, and "paneer tikka" found only a packet mix.
+DK chose to use a similar cheese for now (2 Nov 2026). The meal plan already does this.
+
+## Acceptance criteria
+1. Given paneer has no label yet, when dishes are built, then paneer dishes use queso fresco and are marked as estimates.
+2. Given a paneer label arrives, when dishes are built, then paneer dishes use it and are no longer estimates.
+3. Given a dish made with stand-in paneer, when its source is shown, then it is a close estimate, not checked.
+4. The SQL file holds the same stand-in rows as the bundled list, and adds them only to a loaded foods table.
+5. In a real browser, "paneer tikka" finds Paneer tikka (tandoor), without the "Checked" badge.
+
+## Rules and reasons
+- Paneer takes USDA "Cheese, fresh, queso fresco" (fdc 172223) until label values arrive.
+- A dish using a stand-in has `source_id` starting with `standIn:`.
+- The amount screen says: "A close guess. Paneer numbers come from a similar fresh cheese for now."
+
+## Data and privacy
+- No new columns. `source_id` carries the stand-in mark, so the database search keeps it.
+- Migration `20261222000000_paneer_dishes.sql` upserts the 171 dishes into `public.foods` when it already has rows.
+- `data/export/foods.csv` is regenerated with `npm run export-foods`.
+
+## Edge cases
+- 21 paneer dishes still wait on another label ingredient, such as khoya or jaggery.
+- An empty foods table stays empty, so the app keeps its bundled list.
+
+## Out of scope
+- Other label ingredients (jaggery, khoya, poha and the rest).
+- The meal plan's own paneer stand-in, which already works.
+
+## Tests
+| Criterion | Test file |
+|---|---|
+| 1-2 | `src/food/indian/database.test.ts` |
+| 3 | `src/food/trust.test.ts` |
+| 4 | `src/food/exportFoods.test.ts`, `src/db/foodSearch.test.ts` |
+| 5 | `e2e/app.e2e.ts` |

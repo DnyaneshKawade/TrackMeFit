@@ -2,7 +2,7 @@
 // Search shows a "Checked" badge and the amount screen says why. Repeats of
 // the same food (same name, brand and numbers) show once in search. Pure.
 
-import { energyMismatch, type Food, type FoodSource } from './types'
+import { energyMismatch, usesStandIn, type Food, type FoodSource } from './types'
 
 /** The short source name next to each search result. */
 export const SOURCE_NAME: Record<FoodSource, string> = {
@@ -31,6 +31,7 @@ export const numbersAddUp = (f: Food) => {
 /** Lab tables and our own recipes are checked. Pack labels, people's own
  * foods and estimates are not, and a label whose numbers don't add up says so. */
 export function foodCheck(f: Food): FoodCheck {
+  if (usesStandIn(f)) return { checked: false, reason: 'A close guess. Paneer numbers come from a similar fresh cheese for now.' }
   switch (f.source) {
     case 'usda':
       return { checked: true, reason: 'Checked. Lab numbers from USDA, a US food agency.' }

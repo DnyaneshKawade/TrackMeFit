@@ -316,6 +316,14 @@ test('finds a misspelt dish, makes a new food, quick adds, changes and undoes a 
   await page.getByRole('button', { name: 'Add food to Lunch' }).click()
   await page.getByLabel('Search foods').fill('chiken curry')
   await expect(page.getByRole('region', { name: 'Add food to Lunch' }).getByRole('listitem').first()).toContainText('Chicken curry (home style)')
+  // Paneer dishes use a similar cheese for now, so they are not "Checked" (T-031a).
+  await page.getByLabel('Search foods').fill('paneer tikka')
+  const tikka = page.getByRole('region', { name: 'Add food to Lunch' }).getByRole('listitem').first()
+  await expect(tikka).toContainText('Paneer tikka (tandoor)')
+  await expect(tikka).not.toContainText('Checked')
+  await tikka.getByRole('button').click()
+  await expect(page.getByText('A close guess. Paneer numbers come from a similar fresh cheese for now.')).toBeVisible()
+  await page.getByRole('button', { name: /Back/ }).first().click()
 
   // A food from a label, saved and logged.
   await page.getByRole('button', { name: 'New food' }).click()

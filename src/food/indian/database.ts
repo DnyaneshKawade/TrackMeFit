@@ -1,7 +1,7 @@
 // Builds our Indian food database: ingredient values from the USDA table and
 // package labels, then every standard recipe computed from them.
 
-import type { Per100g } from '../types'
+import { STAND_IN, usesStandIn, type Per100g } from '../types'
 import { tagsFromIngredients } from '../dietTags'
 import { computeRecipe, MissingIngredientsError, type RecipeResult } from '../recipe'
 import { INGREDIENTS } from './ingredients'
@@ -35,6 +35,8 @@ export function buildIndianDatabase(usdaCsv: string, labels: Record<string, Per1
         return [f.name, ...(f.aliases ?? [])].join(' ')
       })
       result.food.tags = [...tagsFromIngredients(texts)].sort()
+      // A dish with a stand-in ingredient is an estimate, not "Checked".
+      if (recipe.ingredients.some((i) => usesStandIn(foods.get(i.foodId)!))) result.food.sourceId = STAND_IN + recipe.id
       dishes.push(result)
     } catch (e) {
       if (!(e instanceof MissingIngredientsError)) throw e

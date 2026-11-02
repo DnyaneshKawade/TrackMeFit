@@ -38,6 +38,8 @@ describe('food search in the database (T-038)', () => {
 
   it('3. finds the closest foods for a small typo, after any real matches', async () => {
     expect((await search('panner')).some((r) => /paneer/i.test(r.name))).toBe(true)
+    // Paneer dishes with the stand-in cheese are found by name (T-031a).
+    expect((await search('paneer tikka'))[0]).toMatchObject({ id: 'tmf:dish:paneer-tikka', source_id: 'standIn:tmf:dish:paneer-tikka' })
     expect((await search('chiken')).some((r) => /chicken/i.test(r.name))).toBe(true)
     expect(await search('x')).toEqual([])
   })

@@ -14,12 +14,27 @@ describe('Indian food database built from USDA', () => {
     for (const u of db.unresolvedIngredients) expect(ingredientById.get(u.id)?.values.kind, u.id).toBe('label')
   })
 
+
   it('computes every dish except those waiting on label values', () => {
     for (const d of db.pendingDishes) {
       for (const id of d.missing) expect(ingredientById.get(id)?.values.kind, `${d.id}: ${id}`).toBe('label')
     }
-    expect(db.pendingDishes.map((d) => d.id)).toContain('tmf:dish:paneer-bhurji')
     expect(db.dishes.length).toBeGreaterThanOrEqual(22)
+  })
+
+  it('given paneer has no label yet, when dishes are built, then paneer dishes use queso fresco and are marked as estimates (T-031a)', () => {
+    const paneer = db.ingredients.get('tmf:ing:paneer')!
+    expect(paneer).toMatchObject({ sourceId: 'standIn:usda:172223', per100g: { kcal: 299, proteinG: 18.09 } })
+    expect(dish('paneer-bhurji').food.sourceId).toBe('standIn:tmf:dish:paneer-bhurji')
+    expect(dish('paneer-tikka').food.sourceId).toBe('standIn:tmf:dish:paneer-tikka')
+    expect(dish('rajma').food.sourceId).toBe('tmf:dish:rajma')
+    expect(db.pendingDishes.some((d) => d.missing.includes('tmf:ing:paneer'))).toBe(false)
+  })
+
+  it('given a paneer label arrives, when dishes are built, then paneer dishes use it and are no longer estimates (T-031a)', () => {
+    const withLabel = buildIndianDatabase(usdaCsv, { 'tmf:ing:paneer': { kcal: 265, proteinG: 18.3, carbG: 1.2, fatG: 20.8 } })
+    expect(withLabel.ingredients.get('tmf:ing:paneer')).toMatchObject({ sourceId: 'label', per100g: { kcal: 265 } })
+    expect(withLabel.dishes.find((d) => d.food.id === 'tmf:dish:paneer-bhurji')!.food.sourceId).toBe('tmf:dish:paneer-bhurji')
   })
 
   it('finds every usda:<fdc_id> ingredient used by a recipe', () => {
