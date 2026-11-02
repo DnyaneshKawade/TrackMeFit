@@ -1,7 +1,7 @@
-# T-031a to T-031d: Dishes with stand-in values
+# T-031a to T-031e: Dishes with stand-in values
 
 Status: built
-Task: [T-031a to T-031d](../tasks/TASKS.md)
+Task: [T-031a to T-031e](../tasks/TASKS.md)
 
 ## Problem
 Paneer is not in USDA and no paneer label has been added yet (T-031).
@@ -17,6 +17,7 @@ DK chose to use a similar cheese for now (2 Nov 2026). The meal plan already doe
 6. (T-031b) Given jaggery, poha, millets and other label foods have no label yet, when dishes are built, then they use a close USDA food and name it.
 7. (T-031c) Given khoya has no label yet, when dishes are built, then it is buffalo milk with the water cooked off.
 8. (T-031d) Given methi, gourds, makhana and 12 more have no label yet, when dishes are built, then they use a close USDA food.
+9. (T-031e) Given syrups and dried prawns have no label yet, when dishes are built, then they use a close USDA food. Papad uses its USDA entry.
 
 ## T-031b: the other stand-ins
 DK asked to combine similar work (2 Nov 2026). Each pick is close in calories and macros.
@@ -55,7 +56,16 @@ Dry milk powder was too far off (496 calories, little fat).
 
 91 more dishes appear, so 206 waiting became 115. Migration `20261226000000_greens_gourds_dishes.sql`.
 
-Left waiting: baby corn and raw jackfruit (USDA has only the ripe or sweet kind, 2 to 3 times the calories), banana flower, curry leaves, sauces, syrups and rare regional foods.
+## T-031e: syrups, dried prawns and papad
+| Waiting on a label | Stand-in from USDA |
+|---|---|
+| Rose, nannari, hazelnut and blue curacao syrups | Grenadine syrup (mostly sugar) |
+| Dried prawns | Raw shrimp, 3 times, with most water gone (about 255 calories, 60 g protein) |
+| Papad | USDA has "Papad" itself, so it is no longer a label food |
+
+19 more dishes appear, such as rose milk, falooda and masala papad. Migration `20261227000000_syrup_papad_dishes.sql`.
+
+Left waiting: schezwan sauce (USDA chilli sauces have far less oil), baby corn and raw jackfruit (USDA has only the ripe or sweet kind, 2 to 3 times the calories), banana flower, curry leaves, sauces, syrups and rare regional foods.
 
 ## Rules and reasons
 - Paneer takes USDA "Cheese, fresh, queso fresco" (fdc 172223) until label values arrive.
@@ -85,3 +95,4 @@ Left waiting: baby corn and raw jackfruit (USDA has only the ripe or sweet kind,
 | 6 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |
 | 7 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |
 | 8 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |
+| 9 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |
