@@ -4,6 +4,7 @@ import { buildIndianDatabase } from './database'
 import { amountFor } from '../types'
 import { ingredientById } from './ingredients'
 import { RECIPES } from './recipes'
+import { STAND_INS } from './standIns'
 
 // Runs against the real USDA SR Legacy table in data/usda/.
 const db = buildIndianDatabase(usdaCsv)
@@ -24,11 +25,21 @@ describe('Indian food database built from USDA', () => {
 
   it('given paneer has no label yet, when dishes are built, then paneer dishes use queso fresco and are marked as estimates (T-031a)', () => {
     const paneer = db.ingredients.get('tmf:ing:paneer')!
-    expect(paneer).toMatchObject({ sourceId: 'standIn:usda:172223', per100g: { kcal: 299, proteinG: 18.09 } })
-    expect(dish('paneer-bhurji').food.sourceId).toBe('standIn:tmf:dish:paneer-bhurji')
-    expect(dish('paneer-tikka').food.sourceId).toBe('standIn:tmf:dish:paneer-tikka')
+    expect(paneer).toMatchObject({ sourceId: 'standIn:paneer|usda:172223', per100g: { kcal: 299, proteinG: 18.09 } })
+    expect(dish('paneer-bhurji').food.sourceId).toBe('standIn:paneer|tmf:dish:paneer-bhurji')
+    expect(dish('paneer-tikka').food.sourceId).toBe('standIn:paneer|tmf:dish:paneer-tikka')
     expect(dish('rajma').food.sourceId).toBe('tmf:dish:rajma')
     expect(db.pendingDishes.some((d) => d.missing.includes('tmf:ing:paneer'))).toBe(false)
+  })
+
+  it('given jaggery, poha, millets and other label foods have no label yet, when dishes are built, then they use a close USDA food and name it (T-031b)', () => {
+    for (const [id, s] of Object.entries(STAND_INS)) {
+      expect(db.ingredients.get(id)?.sourceId, id).toMatch(new RegExp(`^standIn:${s.word}\\|usda:\\d+$`))
+    }
+    expect(db.pendingDishes.some((d) => d.missing.some((m) => m in STAND_INS))).toBe(false)
+    const sweet = db.dishes.find((d) => d.food.sourceId?.includes('jaggery'))!
+    expect(sweet.food.sourceId).toMatch(/^standIn:[a-z +]*jaggery[a-z +]*\|tmf:dish:/)
+    expect(db.pendingDishes.length).toBeLessThan(300)
   })
 
   it('given a paneer label arrives, when dishes are built, then paneer dishes use it and are no longer estimates (T-031a)', () => {

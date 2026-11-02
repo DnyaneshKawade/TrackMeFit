@@ -1,7 +1,7 @@
-# T-031a: Paneer dishes with a stand-in cheese
+# T-031a, T-031b: Dishes with stand-in values
 
 Status: built
-Task: [T-031a](../tasks/TASKS.md)
+Task: [T-031a, T-031b](../tasks/TASKS.md)
 
 ## Problem
 Paneer is not in USDA and no paneer label has been added yet (T-031).
@@ -14,11 +14,31 @@ DK chose to use a similar cheese for now (2 Nov 2026). The meal plan already doe
 3. Given a dish made with stand-in paneer, when its source is shown, then it is a close estimate, not checked.
 4. The SQL file holds the same stand-in rows as the bundled list, and adds them only to a loaded foods table.
 5. In a real browser, "paneer tikka" finds Paneer tikka (tandoor), without the "Checked" badge.
+6. (T-031b) Given jaggery, poha, millets and other label foods have no label yet, when dishes are built, then they use a close USDA food and name it.
+
+## T-031b: the other stand-ins
+DK asked to combine similar work (2 Nov 2026). Each pick is close in calories and macros.
+All live in `src/food/indian/standIns.ts`.
+
+| Waiting on a label | Stand-in from USDA |
+|---|---|
+| Jaggery | Brown sugar |
+| Poha | White rice, raw |
+| Ragi flour | Millet flour |
+| Samak, foxtail, little, pearl and kodo millet | Millet, raw |
+| Horse gram | Moth beans |
+| Roasted gram, sattu | Chickpeas, raw |
+| Soya chunks | Defatted soy flour |
+| Vermicelli | Dry pasta |
+| Whey protein | Whey protein isolate |
+| Matta rice | Brown rice |
+
+Left waiting: khoya (dry milk is too far off), makhana, greens like methi, sauces and syrups.
 
 ## Rules and reasons
 - Paneer takes USDA "Cheese, fresh, queso fresco" (fdc 172223) until label values arrive.
-- A dish using a stand-in has `source_id` starting with `standIn:`.
-- The amount screen says: "A close guess. Paneer numbers come from a similar fresh cheese for now."
+- A dish using a stand-in has `source_id` like `standIn:paneer+jaggery|tmf:dish:x`.
+- The amount screen names them: "A close guess. Paneer and jaggery numbers come from similar foods for now."
 
 ## Data and privacy
 - No new columns. `source_id` carries the stand-in mark, so the database search keeps it.
@@ -40,3 +60,4 @@ DK chose to use a similar cheese for now (2 Nov 2026). The meal plan already doe
 | 3 | `src/food/trust.test.ts` |
 | 4 | `src/food/exportFoods.test.ts`, `src/db/foodSearch.test.ts` |
 | 5 | `e2e/app.e2e.ts` |
+| 6 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |
