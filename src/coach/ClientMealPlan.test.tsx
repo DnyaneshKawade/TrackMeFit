@@ -58,11 +58,38 @@ describe('coach meal plans (T-078)', () => {
     const { mealPlans } = setup(false)
     fireEvent.click(await screen.findByRole('button', { name: 'Make a meal plan' }))
     fireEvent.click(await screen.findByRole('button', { name: 'Suggest a plan' }))
-    const picks = await screen.findByRole('group', { name: 'Protein foods you like' })
+    const picks = await screen.findByRole('group', { name: 'Protein foods Asha likes' })
     expect(within(picks).queryByRole('button', { name: /Chicken/ })).toBeNull()
     fireEvent.click(within(picks).getByRole('button', { name: /Soya/ }))
     fireEvent.click(await screen.findByRole('button', { name: 'Use this plan' }))
     expect(await screen.findByText(/^Set by you on/)).toBeTruthy()
     expect((await mealPlans.latest())!.picks.some((id) => id.includes('soya'))).toBe(true)
+  })
+
+  it('T-184. the plan screens talk about the client, not the coach', async () => {
+    setup(false)
+    fireEvent.click(await screen.findByRole('button', { name: 'Make a meal plan' }))
+    expect(await screen.findByRole('button', { name: 'Build Asha’s plan' })).toBeTruthy()
+    expect(screen.getByText('Pick protein foods Asha likes. We make a plan to fit Asha’s targets.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Suggest a plan' }))
+    expect(await screen.findByRole('heading', { name: 'Which protein foods does Asha like?' })).toBeTruthy()
+    expect(screen.getByText(/The plan adds these to Asha’s food\.$/)).toBeTruthy()
+    expect(screen.queryByText(/do you like|your food|Build my own/)).toBeNull()
+  })
+
+  it('T-184. with no weigh-in, the coach is asked for the client’s weight', async () => {
+    render(
+      <ClientMealPlan
+        mealPlans={memoryMealPlanStore(COACH)}
+        profile={memoryProfileStore({ dietPref: 'veg' })}
+        progress={memoryProgressStore([])}
+        target={TARGET}
+        coachId={COACH}
+        first="Asha"
+      />,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'Make a meal plan' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Suggest a plan' }))
+    expect(await screen.findByLabelText('Asha’s weight today (kg)')).toBeTruthy()
   })
 })

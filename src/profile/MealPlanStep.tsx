@@ -25,7 +25,10 @@ export default function MealPlanStep({
   accepted,
   onAccept,
   start = 'ask',
+  name,
 }: {
+  /** The client's first name when their coach makes the plan (T-184). */
+  name?: string
   targets: Macros
   weightKg: number
   counts: Record<string, number>
@@ -112,9 +115,9 @@ export default function MealPlanStep({
 
   return (
     <section className="meal-plan" aria-label="Meal plan">
-      <h2>Which protein foods do you like?</h2>
-      <p className="muted">Pick a few. Most Indian meals are low in protein. The plan adds these to your food.</p>
-      <div className="choice" role="group" aria-label="Protein foods you like">
+      <h2>{name ? `Which protein foods does ${name} like?` : 'Which protein foods do you like?'}</h2>
+      <p className="muted">Pick a few. Most Indian meals are low in protein. {name ? `The plan adds these to ${name}’s food.` : 'The plan adds these to your food.'}</p>
+      <div className="choice" role="group" aria-label={name ? `Protein foods ${name} likes` : 'Protein foods you like'}>
         {choices.map((c) => (
           <button key={c.key} type="button" aria-pressed={keys.includes(c.key)} onClick={() => toggle(c.key)}>
             {c.label}

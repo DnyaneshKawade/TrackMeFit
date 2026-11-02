@@ -6,8 +6,9 @@ import type { Account } from '../../src/auth/types'
 import { memoryCheckInStore } from '../../src/coach/checkIns'
 import type { ClientStores } from '../../src/coach/ClientView'
 import { CLIENT_LIMIT, emptyClient, NO_SHARES, type CoachStore, type Invite, type LinkEnd, type Shares } from '../../src/coach/store'
+import { FRIEND_PAGE, type Friend, type FriendStore } from '../../src/friends/store'
 import { memoryLogStore } from '../../src/log/memoryStore'
-import { memoryMealPlanStore } from '../../src/profile/mealPlanStore'
+import { memoryMealPlanStore, type MealPlanStore } from '../../src/profile/mealPlanStore'
 import { memoryProfileStore } from '../../src/profile/stores'
 import { memoryPhotoStore } from '../../src/progress/photoStore'
 import { memoryProgressStore } from '../../src/progress/stores'
@@ -15,6 +16,7 @@ import { memoryTargetStore } from '../../src/targets/stores'
 import type { TargetStore } from '../../src/targets/types'
 import { memoryExerciseStore } from '../../src/training/exerciseStore'
 import { memoryWorkoutStore } from '../../src/training/memoryStore'
+import type { SetLog } from '../../src/training/types'
 
 interface Link {
   id: string
@@ -38,8 +40,18 @@ export function memoryWorld() {
   let links: Link[] = []
   const ends: (LinkEnd & { who: string })[] = []
   let n = 0
+  const follows: { id: string; follower: string; followed: string; status: Friend['status'] }[] = []
   // The account signed in now: a coach writes targets as themselves.
   let current: Account | null = null
+
+  /** Meal plans carry who saved them and when, as the database fills in. */
+  const savedBy = (store: MealPlanStore): MealPlanStore => ({
+    ...store,
+    async save(plan, picks) {
+      const row = await store.save(plan, picks)
+      return Object.assign(row, { createdBy: current?.id ?? null, createdAt: new Date().toISOString() })
+    },
+  })
 
   const own = {
     log: (id: string) => once(`log:${id}`, () => memoryLogStore()),
@@ -50,7 +62,7 @@ export function memoryWorld() {
     exercises: (id: string) => once(`exercises:${id}`, () => memoryExerciseStore()),
     checkIns: (id: string) => once(`checkIns:${id}`, () => memoryCheckInStore()),
     profile: (id: string) => once(`profile:${id}`, () => memoryProfileStore({ birthDate: '1995-06-15' })),
-    mealPlans: (id: string) => once(`mealPlans:${id}`, () => memoryMealPlanStore()),
+    mealPlans: (id: string) => once(`mealPlans:${id}`, () => savedBy(memoryMealPlanStore())),
   }
 
   /** The client's targets, as the coach sees them: saves carry the coach's id. */
@@ -120,6 +132,54 @@ export function memoryWorld() {
     },
   })
 
+  /** Friend codes are made from the account id, so each stays the same (T-184). */
+  const friendCode = (id: string) => `FRND${id.replace(/[^a-z0-9]/gi, '').toUpperCase().padEnd(6, '0').slice(-6)}`
+
+  const friendStore = (a: Account): FriendStore => ({
+    async myCode() {
+      return friendCode(a.id)
+    },
+    async follow(code) {
+      const key = code.replace(/[^a-z0-9]/gi, '').toUpperCase()
+      const them = [...names.keys()].find((id) => friendCode(id) === key)
+      if (!them) throw new Error('no such friend code')
+      if (them === a.id) throw new Error('this is your own code')
+      if (!follows.some((f) => f.follower === a.id && f.followed === them)) follows.push({ id: `follow-${++n}`, follower: a.id, followed: them, status: 'asked' })
+    },
+    async answer(linkId, allow) {
+      const i = follows.findIndex((f) => f.id === linkId && f.followed === a.id && f.status === 'asked')
+      if (i < 0) throw new Error('no such ask')
+      if (allow) follows[i].status = 'allowed'
+      else follows.splice(i, 1)
+    },
+    async end(linkId) {
+      const i = follows.findIndex((f) => f.id === linkId && (f.follower === a.id || f.followed === a.id))
+      if (i >= 0) follows.splice(i, 1)
+    },
+    async list() {
+      return follows
+        .filter((f) => f.follower === a.id || f.followed === a.id)
+        .map((f) => {
+          const friendId = f.follower === a.id ? f.followed : f.follower
+          return { linkId: f.id, friendId, name: (names.get(friendId) ?? 'Friend').split(' ')[0], direction: f.follower === a.id ? 'following' : 'follower', status: f.status }
+        })
+    },
+    async workouts(friendId, before) {
+      if (!follows.some((f) => f.follower === a.id && f.followed === friendId && f.status === 'allowed')) throw new Error('not allowed')
+      // The friend's own workouts, read from their store as the database would.
+      const store = own.workouts(friendId)
+      const all = (await store.summaries('2000-01-01', '2099-12-31')).filter((w) => !w.skipped && (!before || w.performedOn < before)).slice(0, FRIEND_PAGE)
+      const sets = new Map<string, SetLog[]>()
+      for (const date of new Set(all.map((w) => w.performedOn))) for (const s of await store.sessionsOn(date)) sets.set(s.id, s.sets)
+      return all.map((w) => ({
+        id: w.id,
+        performedOn: w.performedOn,
+        name: w.name,
+        sets: (sets.get(w.id) ?? []).map((s) => ({ exerciseId: s.exerciseId, weightKg: s.weightKg, reps: s.reps, tag: s.tag ?? null, durationSec: s.seconds ?? null, distanceKm: s.distanceKm ?? null })),
+      }))
+    },
+  })
+
   return {
     /** Keeps names and the signed-in account up to date. */
     signedIn(a: Account | null) {
@@ -136,6 +196,7 @@ export function memoryWorld() {
       checkInStoreFor: (a: Account) => own.checkIns(a.id),
       profileStoreFor: (a: Account) => own.profile(a.id),
       mealPlanStoreFor: (a: Account) => own.mealPlans(a.id),
+      friendStoreFor: (a: Account) => once(`friends:${a.id}`, () => friendStore(a)),
       coachStoreFor: (a: Account) => once(`coach:${a.id}`, () => coachStore(a)),
       clientStoresFor: (clientId: string): ClientStores => ({
         log: own.log(clientId),
