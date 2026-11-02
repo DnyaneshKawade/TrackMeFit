@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-182 diet engine checked against the research
+
+- The 36 diet rules in the research notes were checked against the code, as training was in T-179.
+- Most match, or were parked by DK. Two gaps were fixed.
+- In the first 4 weeks of eating less, each kg lost now counts as about 5,000 calories. Most of it is water, so the learned burn was too high.
+- From 65, protein is at least 1.2 g per kg of body weight, to keep muscle.
+- Kept as they are, with reasons in the spec: the learning blend, higher protein for lifters, and the waist rule for pace.
+- Tests: `src/engine/steps.test.ts` (1), `src/engine/nutrients.test.ts` (1).
+
 ## 2026-11-02: T-031d greens, gourds and more dishes
 
 - 15 more label ingredients use a close USDA food until labels arrive: methi leaves (spinach), Malabar spinach, gongura (dock), five gourds (towel gourd), gavar, raw mango, raw papaya, amla, makhana (lotus seeds), black rice and malt drink powder.

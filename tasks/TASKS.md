@@ -47,6 +47,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-182 | Diet engine checked against the research ([spec](../specs/T-182-diet-evidence-fixes.md)): 36 rules checked. Fixed 2 gaps: early weight loss counts as about 5,000 calories per kg in the first 4 weeks of a cut; protein is at least 1.2 g per kg of body weight from 65 | `src/engine/steps.test.ts` (1), `src/engine/nutrients.test.ts` (1) |
 | T-031d | Greens, gourds and more ([spec](../specs/T-031a-paneer-stand-in.md)): until labels arrive, methi leaves, gourds like parwal and tindora, gongura, gavar, amla, makhana and 8 more use a close USDA food. 91 more dishes appear, such as aloo methi and parwal ki sabzi (206 waiting became 115). SQL `20261226000000_greens_gourds_dishes.sql` | `src/food/indian/database.test.ts` (1), `src/food/exportFoods.test.ts` (1 new, 2 updated) |
 | T-054g | Browser test for "Copy from yesterday" and meal plan swaps ([spec](../specs/T-054g-copy-swap-browser-test.md)): poha copied to today in one tap; paneer swapped for tofu with the same protein; yesterday's workout logged late, a set fixed, and today's bench press starts from last time. Found nothing wrong | `e2e/app.e2e.ts` (2) |
 | T-054f | Browser test for recipes ([spec](../specs/T-054f-recipe-browser-test.md)): recipe ingredients show raw foods first, and 388 USDA foods named boiled, roasted or cooked now say "Cooked weight", not "Weigh it raw". SQL `20261225000000_cooked_usda_foods.sql` | `src/food/search.test.ts` (2), `e2e/app.e2e.ts` (1) |

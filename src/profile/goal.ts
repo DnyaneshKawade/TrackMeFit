@@ -322,7 +322,7 @@ export function buildPlan(p: ProfileInfo, weightKg: number, today: string): Plan
   // Losing: start at the burn and step down each week (T-067a).
   const steps = rate < 0 ? calorieSteps({ burn: tdee, weightKg, rate, sex: p.sex!, usualKcal: p.currentDiet?.kcal ?? null }) : null
   const kcal = steps ? steps.steps[0] : calorieTarget({ tdee, weightKg, rate, sex: p.sex! })
-  const daily = dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney })
+  const daily = dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney, ageYears: ageOn(p.birthDate!, today) })
   const suggested = daily.values
   if (steps) {
     reasons.push(...steps.reasons)
@@ -406,7 +406,7 @@ export function nextStep(p: ProfileInfo, weightKg: number, target: DietTarget, t
     dayKcal: data.dayKcal,
   })
   if (!check) return null
-  const values = (kcal: number) => dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney }).values
+  const values = (kcal: number) => dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney, ageYears: ageOn(p.birthDate!, today) }).values
   return {
     values: values(check.kcal),
     message: check.reason,
