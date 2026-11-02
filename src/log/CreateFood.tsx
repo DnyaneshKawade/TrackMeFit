@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { EMPTY_FOOD_FORM, foodFromForm, recipeFood, type FoodForm, type FoodFormErrors, type NewCustomFood } from '../food/custom'
 import type { FoodFinder } from '../food/finder'
 import { useFoodSearch } from '../food/useFoodSearch'
+import { rawFirst } from '../food/search'
 import type { Food } from '../food/types'
 
 const SAVE_FAILED = 'Couldn’t save. Check your connection and try again.'
@@ -118,7 +119,10 @@ export function CreateRecipe({
   const [servings, setServings] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const { results } = useFoodSearch(index, query, 6)
+  // A recipe is weighed raw, so raw foods come first, then the rest in
+  // search order (T-054f). "toor dal" shows dry toor dal before a dal packet.
+  const { results: found } = useFoodSearch(index, query, 20)
+  const results = useMemo(() => rawFirst(found).slice(0, 6), [found])
 
   const optional = (s: string) => (s.trim() ? Number(s) : null)
   const preview = useMemo(() => {
