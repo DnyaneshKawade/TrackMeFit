@@ -1,7 +1,7 @@
-# T-031a, T-031b, T-031c: Dishes with stand-in values
+# T-031a to T-031d: Dishes with stand-in values
 
 Status: built
-Task: [T-031a, T-031b, T-031c](../tasks/TASKS.md)
+Task: [T-031a to T-031d](../tasks/TASKS.md)
 
 ## Problem
 Paneer is not in USDA and no paneer label has been added yet (T-031).
@@ -16,6 +16,7 @@ DK chose to use a similar cheese for now (2 Nov 2026). The meal plan already doe
 5. In a real browser, "paneer tikka" finds Paneer tikka (tandoor), without the "Checked" badge.
 6. (T-031b) Given jaggery, poha, millets and other label foods have no label yet, when dishes are built, then they use a close USDA food and name it.
 7. (T-031c) Given khoya has no label yet, when dishes are built, then it is buffalo milk with the water cooked off.
+8. (T-031d) Given methi, gourds, makhana and 12 more have no label yet, when dishes are built, then they use a close USDA food.
 
 ## T-031b: the other stand-ins
 DK asked to combine similar work (2 Nov 2026). Each pick is close in calories and macros.
@@ -38,7 +39,23 @@ All live in `src/food/indian/standIns.ts`.
 Khoya: 1 kg of buffalo milk makes about 225 g of khoya. So khoya is 4.4 times the milk, about 427 calories per 100 g.
 Dry milk powder was too far off (496 calories, little fat).
 
-Left waiting: makhana, greens like methi, sauces and syrups.
+## T-031d: greens, gourds and more
+| Waiting on a label | Stand-in from USDA |
+|---|---|
+| Methi leaves | Spinach, raw |
+| Malabar spinach | Vine spinach (basella) |
+| Gongura | Dock (also a sorrel) |
+| Parwal, tindora, snake gourd, kantola, tinda | Towel gourd, raw |
+| Gavar | Green beans |
+| Raw mango, raw papaya | Mango, papaya |
+| Amla | Gooseberries |
+| Makhana | Lotus seeds, dried |
+| Black rice | Brown rice |
+| Malt drink powder | Malted drink mix powder |
+
+91 more dishes appear, so 206 waiting became 115. Migration `20261226000000_greens_gourds_dishes.sql`.
+
+Left waiting: baby corn and raw jackfruit (USDA has only the ripe or sweet kind, 2 to 3 times the calories), banana flower, curry leaves, sauces, syrups and rare regional foods.
 
 ## Rules and reasons
 - Paneer takes USDA "Cheese, fresh, queso fresco" (fdc 172223) until label values arrive.
@@ -67,3 +84,4 @@ Left waiting: makhana, greens like methi, sauces and syrups.
 | 5 | `e2e/app.e2e.ts` |
 | 6 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |
 | 7 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |
+| 8 | `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts` |

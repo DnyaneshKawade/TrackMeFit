@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-031d greens, gourds and more dishes
+
+- 15 more label ingredients use a close USDA food until labels arrive: methi leaves (spinach), Malabar spinach, gongura (dock), five gourds (towel gourd), gavar, raw mango, raw papaya, amla, makhana (lotus seeds), black rice and malt drink powder.
+- 91 more dishes appear, shown as close guesses. Dishes still waiting: 206 became 115.
+- Baby corn and raw jackfruit stay waiting: USDA has only the sweet or ripe kind, 2 to 3 times the calories.
+- DK: run `supabase/migrations/20261226000000_greens_gourds_dishes.sql` in the SQL editor.
+- Tests: `src/food/indian/database.test.ts` (1), `src/food/exportFoods.test.ts` (1 new, 2 updated).
+
 ## 2026-11-02: T-054g browser test for copying and swaps
 - A new browser test logs poha yesterday, then copies it to today's breakfast in one tap.
 - It then swaps paneer for tofu in a suggested meal plan. Tofu keeps the same protein, and the saved plan shows it.

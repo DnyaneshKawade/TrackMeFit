@@ -19,7 +19,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-010 | Import IFCT 2017 Indian foods | Permission from ICMR-NIN |
 | T-011 | Import Indian Nutrient Databank recipes | Licence answer from the INDB authors |
 | T-012 | USDA search through our server | USDA API key from data.gov (DK) |
-| T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes. Until labels arrive, 17 of them use a close USDA food (T-031a, T-031b, T-031c); 206 dishes still wait | Packet label photos (DK) |
+| T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes. Until labels arrive, 32 of them use a close USDA food (T-031a to T-031d); 115 dishes still wait | Packet label photos (DK) |
 | T-036 | Label-photo product adding (scan a pack, reviewed before public) to grow products past 10,000 total | Part of T-018/T-019 |
 | T-032 | Verify cooked weights | Someone cooks each dish and weighs the pot |
 
@@ -47,6 +47,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-031d | Greens, gourds and more ([spec](../specs/T-031a-paneer-stand-in.md)): until labels arrive, methi leaves, gourds like parwal and tindora, gongura, gavar, amla, makhana and 8 more use a close USDA food. 91 more dishes appear, such as aloo methi and parwal ki sabzi (206 waiting became 115). SQL `20261226000000_greens_gourds_dishes.sql` | `src/food/indian/database.test.ts` (1), `src/food/exportFoods.test.ts` (1 new, 2 updated) |
 | T-054g | Browser test for "Copy from yesterday" and meal plan swaps ([spec](../specs/T-054g-copy-swap-browser-test.md)): poha copied to today in one tap; paneer swapped for tofu with the same protein; yesterday's workout logged late, a set fixed, and today's bench press starts from last time. Found nothing wrong | `e2e/app.e2e.ts` (2) |
 | T-054f | Browser test for recipes ([spec](../specs/T-054f-recipe-browser-test.md)): recipe ingredients show raw foods first, and 388 USDA foods named boiled, roasted or cooked now say "Cooked weight", not "Weigh it raw". SQL `20261225000000_cooked_usda_foods.sql` | `src/food/search.test.ts` (2), `e2e/app.e2e.ts` (1) |
 | T-031c | Khoya dishes ([spec](../specs/T-031a-paneer-stand-in.md)): until a label arrives, khoya is buffalo milk with the water cooked off (4.4 times, about 427 calories per 100 g). 48 more dishes appear (254 waiting became 206). SQL `20261224000000_khoya_dishes.sql` | `src/food/indian/database.test.ts` (1), `src/food/exportFoods.test.ts` (1) |

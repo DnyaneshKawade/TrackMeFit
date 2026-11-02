@@ -6,6 +6,14 @@ import { standInWords, usesStandIn } from './types'
 
 // The CSVs DK imports into Supabase (T-038) must match the bundled list.
 // If this fails, run `npm run export-foods` and commit the files.
+// Stand-in words added in T-031d, in their own migration.
+const LATER = new Set(['methi leaves', 'Malabar spinach', 'gongura', 'parwal', 'tindora', 'snake gourd', 'kantola', 'tinda', 'gavar', 'raw mango', 'raw papaya', 'amla', 'makhana', 'black rice', 'malt drink'])
+const later = (f: Parameters<typeof standInWords>[0]) => standInWords(f).some((w) => LATER.has(w))
+const migrationRows = (file: string) => {
+  const sql = readFileSync(`supabase/migrations/${file}`, 'utf8')
+  return JSON.parse(sql.slice(sql.indexOf("'[") + 1, sql.indexOf("]'::jsonb") + 1).replace(/''/g, "'"))
+}
+
 describe('food export (T-038)', () => {
   const parts = splitBySource(buildCatalogue(readFileSync('data/usda/sr_legacy_macros.csv', 'utf8'), readFileSync('data/off/india_products.csv', 'utf8')))
 
@@ -15,18 +23,20 @@ describe('food export (T-038)', () => {
   })
 
   it('the stand-in dishes migration holds the same stand-in rows as the bundled list (T-031a, T-031b)', () => {
-    const sql = readFileSync('supabase/migrations/20261223000000_stand_in_dishes.sql', 'utf8')
-    const json = sql.slice(sql.indexOf("'[") + 1, sql.indexOf("]'::jsonb") + 1).replace(/''/g, "'")
-    // Khoya came later, in its own file below.
-    const before = parts.foods.filter((f) => usesStandIn(f) && !standInWords(f).includes('khoya'))
-    expect(JSON.parse(json)).toEqual(before.map(toRow))
+    // Khoya and the T-031d foods came later, in their own files below.
+    const before = parts.foods.filter((f) => usesStandIn(f) && !standInWords(f).includes('khoya') && !later(f))
+    expect(migrationRows('20261223000000_stand_in_dishes.sql')).toEqual(before.map(toRow))
     expect(before.length).toBeGreaterThan(500)
   })
 
   it('the khoya dishes migration holds the same khoya rows as the bundled list (T-031c)', () => {
-    const sql = readFileSync('supabase/migrations/20261224000000_khoya_dishes.sql', 'utf8')
-    const json = sql.slice(sql.indexOf("'[") + 1, sql.indexOf("]'::jsonb") + 1).replace(/''/g, "'")
-    expect(JSON.parse(json)).toEqual(parts.foods.filter((f) => standInWords(f).includes('khoya')).map(toRow))
+    expect(migrationRows('20261224000000_khoya_dishes.sql')).toEqual(parts.foods.filter((f) => standInWords(f).includes('khoya') && !later(f)).map(toRow))
+  })
+
+  it('the greens and gourds migration holds the same rows as the bundled list (T-031d)', () => {
+    const rows = parts.foods.filter(later)
+    expect(migrationRows('20261226000000_greens_gourds_dishes.sql')).toEqual(rows.map(toRow))
+    expect(rows.length).toBeGreaterThan(80)
   })
 
   it('off_products.csv holds only Open Food Facts rows', () => {
