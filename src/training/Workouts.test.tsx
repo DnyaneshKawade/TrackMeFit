@@ -240,6 +240,30 @@ describe('logging a workout', () => {
     click('Log set')
     expect(await screen.findByText('Set 1: 25 kg × 12')).toBeTruthy()
   })
+
+  it('T-186. an empty workout closed with nothing logged is dropped and does not count', async () => {
+    const store = memoryWorkoutStore()
+    render(<Workouts store={store} today={TODAY} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Start a workout' }))
+    click('Empty workout')
+    fireEvent.click(await screen.findByRole('button', { name: 'Done' }))
+    await waitFor(async () => expect(await store.sessionsOn(TODAY)).toEqual([]))
+    expect(await store.countWorkouts!()).toBe(0)
+  })
+
+  it('T-186. an empty workout with a note is kept', async () => {
+    const store = memoryWorkoutStore()
+    render(<Workouts store={store} today={TODAY} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Start a workout' }))
+    click('Empty workout')
+    const notes = await screen.findByLabelText('Workout notes')
+    fireEvent.change(notes, { target: { value: 'Knee hurt, went home' } })
+    fireEvent.blur(notes)
+    await waitFor(async () => expect((await store.sessionsOn(TODAY))[0].note).toBe('Knee hurt, went home'))
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+    await screen.findByRole('button', { name: 'Start a workout' })
+    expect(await store.sessionsOn(TODAY)).toHaveLength(1)
+  })
 })
 
 describe('offline workouts (T-027b)', () => {

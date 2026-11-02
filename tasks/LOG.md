@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-186 empty workouts don't count, and more browser tests
+
+- Found and fixed: an empty workout closed with nothing logged was kept and counted as a workout.
+- Plan days and workouts with a note are still kept.
+- New browser tests: gym weights in lb and back to kg, and bringing in weights from another app.
+- There are now 21 browser tests.
+- Tests: `src/training/Workouts.test.tsx`, `e2e/app.e2e.ts`.
+
 ## 2026-11-02: T-185 coach plan checks name the client, and a messages browser test
 
 - The plan's protein check and plan check now name the client when a coach makes the plan.
