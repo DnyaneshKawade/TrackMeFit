@@ -8,7 +8,8 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - A new test: the coach makes a code, the client logs poha and joins, the coach sees it and sets targets, and the client sees them.
 - Found and fixed: the coach's food stats said "your calorie target", as if about the coach. They now name the client.
 - Found and fixed: the back button on a client's page showed two arrows.
-- There are now 15 browser tests.
+- A second test: the coach answers a weekly check-in and makes a workout plan; the client sees both. It found nothing wrong.
+- There are now 16 browser tests.
 - Tests: `e2e/app.e2e.ts`, `src/engine/dietStats.test.ts`, `src/coach/ClientView.test.tsx`.
 
 ## 2026-11-02: T-031d greens, gourds and more dishes

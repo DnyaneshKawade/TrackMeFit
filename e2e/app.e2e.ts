@@ -481,31 +481,35 @@ test('logs yesterday’s workout late, fixes a set, and today’s workout starts
   expect(errors).toEqual([])
 })
 
-test('a client joins a coach by code; the coach sees their food and sets targets they then see', async ({ page }) => {
-  const errors = watchErrors(page)
-  const signOut = async () => {
-    await page.getByRole('tab', { name: 'Me' }).click()
-    await page.getByRole('button', { name: 'Sign out', exact: true }).click()
-  }
-  const signIn = async (email: string, password: string) => {
-    await page.getByLabel('Email').fill(email)
-    await page.getByLabel('Password').fill(password)
-    await page.getByRole('button', { name: 'Sign in' }).click()
-  }
-  // The coach makes a code.
+/** Signs out from the Me tab. */
+async function signOut(page: Page) {
+  await page.getByRole('tab', { name: 'Me' }).click()
+  await page.getByRole('button', { name: 'Sign out', exact: true }).click()
+}
+
+async function signIn(page: Page, email: string, password: string) {
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Password').fill(password)
+  await page.getByRole('button', { name: 'Sign in' }).click()
+}
+
+const COACH = { email: 'ravi@example.com', password: 'lift4life' }
+
+/** Coach Ravi makes a code and signs out; Asha signs up, runs `before`,
+ * then joins Ravi with the code. Asha stays signed in. */
+async function linkCoachAndClient(page: Page, before: () => Promise<void> = async () => {}) {
   await page.goto('/')
   await page.getByText('Create account', { exact: true }).first().click()
   await page.getByLabel(/A coach/).check()
   await page.getByLabel('Your name').fill('Ravi')
-  await page.getByLabel('Email').fill('ravi@example.com')
-  await page.getByLabel('Password').fill('lift4life')
+  await page.getByLabel('Email').fill(COACH.email)
+  await page.getByLabel('Password').fill(COACH.password)
   await page.getByRole('button', { name: 'Create account' }).click()
   await page.getByRole('tab', { name: 'Clients' }).click()
   await page.getByRole('button', { name: 'Invite a client' }).click()
   const code = await page.getByRole('list', { name: 'Codes not used yet' }).getByRole('listitem').first().locator('strong').innerText()
-  await signOut()
+  await signOut(page)
 
-  // The client signs up, logs breakfast and joins with the code.
   await page.getByText('Create account', { exact: true }).first().click()
   await page.getByLabel(/Tracking my own fitness/).check()
   await page.getByLabel('Your name').fill('Asha')
@@ -514,19 +518,26 @@ test('a client joins a coach by code; the coach sees their food and sets targets
   await page.getByRole('button', { name: 'Create account' }).click()
   await page.getByRole('tab', { name: 'Today' }).click()
   await page.getByRole('button', { name: 'Skip setup and start logging' }).click()
-  await page.getByRole('button', { name: 'Add food to Breakfast' }).click()
-  await page.getByLabel('Search foods').fill('poha')
-  await page.getByRole('button', { name: /^Poha/ }).first().click()
-  await page.getByRole('button', { name: 'Add to Breakfast' }).click()
+  await before()
   await page.getByRole('tab', { name: 'Progress' }).click()
   await page.getByLabel('Coach code').fill(code)
   await page.getByRole('button', { name: 'Next' }).click()
   await page.getByRole('button', { name: 'Share with Ravi' }).click()
   await expect(page.getByText(/^You’re working with Ravi\./)).toBeVisible()
-  await signOut()
+}
+
+test('a client joins a coach by code; the coach sees their food and sets targets they then see', async ({ page }) => {
+  const errors = watchErrors(page)
+  await linkCoachAndClient(page, async () => {
+    await page.getByRole('button', { name: 'Add food to Breakfast' }).click()
+    await page.getByLabel('Search foods').fill('poha')
+    await page.getByRole('button', { name: /^Poha/ }).first().click()
+    await page.getByRole('button', { name: 'Add to Breakfast' }).click()
+  })
+  await signOut(page)
 
   // The coach sees today's breakfast and sets targets.
-  await signIn('ravi@example.com', 'lift4life')
+  await signIn(page, COACH.email, COACH.password)
   await page.getByRole('tab', { name: 'Clients' }).click()
   await expect(page.getByRole('heading', { name: 'Your clients (1 of 30)' })).toBeVisible()
   await page.getByRole('button', { name: 'Open Asha' }).click()
@@ -545,11 +556,52 @@ test('a client joins a coach by code; the coach sees their food and sets targets
   await form.getByRole('button', { name: 'Save targets' }).click()
   await expect(page.getByRole('region', { name: 'Targets' })).toContainText(/1700 calories, 100 g protein, 200 g carbs, 55 g fat/)
   await expectNoSideScroll(page)
-  await signOut()
+  await signOut(page)
 
   // The client sees the coach's targets on the food log.
-  await signIn(EMAIL, PASSWORD)
+  await signIn(page, EMAIL, PASSWORD)
   await page.getByRole('tab', { name: 'Today' }).click()
   await expect(page.getByText(/of 1,?700/).first()).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('the coach answers a weekly check-in and makes a workout plan the client then sees', async ({ page }) => {
+  const errors = watchErrors(page)
+  await linkCoachAndClient(page)
+  // Asha sends this week's check-in.
+  const checkIn = page.getByRole('region', { name: 'Weekly check-in' })
+  for (const q of ['Energy', 'Sleep', 'Mood', 'Sticking to your food plan', 'Training'])
+    await checkIn.getByRole('group', { name: q }).getByRole('button', { name: '4' }).click()
+  await checkIn.getByLabel('Anything you need from your coach?').fill('Can I swap rice for roti?')
+  await checkIn.getByRole('button', { name: 'Send check-in' }).click()
+  await expect(checkIn.getByText('Sent for this week.')).toBeVisible()
+  await signOut(page)
+
+  // Ravi replies and makes a plan for Asha.
+  await signIn(page, COACH.email, COACH.password)
+  await page.getByRole('tab', { name: 'Clients' }).click()
+  await page.getByRole('button', { name: 'Open Asha' }).click()
+  const week = page.getByRole('region', { name: 'Check-ins' }).getByRole('article').first()
+  await expect(week).toContainText('Can I swap rice for roti?')
+  await week.getByLabel('Reply to Asha').fill('Yes, two rotis.')
+  await week.getByRole('button', { name: 'Send reply' }).click()
+  await expect(week.getByText('Yes, two rotis.')).toBeVisible()
+  await page.getByRole('region', { name: 'Workout plans' }).getByRole('button', { name: '+ New plan' }).click()
+  await page.getByLabel('Plan name').fill('Full body')
+  await page.getByLabel('Day 1 name').fill('Day A')
+  await page.getByRole('button', { name: '+ Add exercise' }).click()
+  await page.getByLabel('Search exercises').fill('back squat')
+  await page.getByRole('button', { name: /Back squat/ }).first().click()
+  await page.getByRole('button', { name: 'Save plan' }).click()
+  await expect(page.getByRole('region', { name: 'Workout plans' })).toContainText('Full body')
+  await expectNoSideScroll(page)
+  await signOut(page)
+
+  // Asha reads the reply and finds the plan in Workouts.
+  await signIn(page, EMAIL, PASSWORD)
+  await page.getByRole('tab', { name: 'Progress' }).click()
+  await expect(page.getByText('Yes, two rotis.')).toBeVisible()
+  await page.getByRole('tab', { name: 'Workouts' }).click()
+  await expect(page.getByText('Full body').first()).toBeVisible()
   expect(errors).toEqual([])
 })
