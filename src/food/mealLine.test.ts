@@ -51,3 +51,16 @@ describe('one-line meal matches (T-190)', () => {
     expect(rankForLine([packaged, plate], parseItem('80 g roti')!).map((f) => f.name)).toEqual(['Roti, packaged', '2 roti + dal'])
   })
 })
+
+describe('spoken meals (T-194)', () => {
+  it('2. a spoken meal with no commas splits at each number; "chicken 65" stays one food', () => {
+    expect(parseMealLine('two roti one katori dal and half plate rice').map((i) => [i.count, i.unit, i.words])).toEqual([
+      [2, null, 'roti'],
+      [1, 'katori', 'dal'],
+      [0.5, 'plate', 'rice'],
+    ])
+    expect(parseMealLine('do roti 200 g paneer').map((i) => i.words)).toEqual(['roti', 'paneer'])
+    expect(parseMealLine('1 plate chicken 65').map((i) => i.words)).toEqual(['chicken 65'])
+    expect(parseMealLine('cup of tea with a biscuit').map((i) => i.words)).toEqual(['tea with a biscuit'])
+  })
+})

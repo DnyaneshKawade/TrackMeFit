@@ -71,7 +71,8 @@ describe('hosting', () => {
     expect(keys['X-Content-Type-Options']).toBe('nosniff')
     expect(keys['X-Frame-Options']).toBe('DENY')
     expect(keys['Referrer-Policy']).toBe('strict-origin-when-cross-origin')
-    expect(keys['Permissions-Policy']).toContain('microphone=()')
+    expect(keys['Permissions-Policy']).toContain('microphone=(self)')
+    expect(keys['Permissions-Policy']).toContain('geolocation=()')
   })
 })
 

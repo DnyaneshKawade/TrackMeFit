@@ -5,6 +5,7 @@ import { isSmart, parseSmartQuery, serving, smartSummary } from '../food/smart'
 import { looksLikeMeal, parseMealLine } from '../food/mealLine'
 import { MIN_KCAL_LEFT, whatFits, type FitPick } from '../engine/whatFits'
 import { usualMeal } from '../engine/usualMeal'
+import { markVoiceNoteSeen, phoneListen, voiceNoteSeen, type Listen } from './voice'
 import type { DietTag } from '../food/types'
 import { useFoodSearch } from '../food/useFoodSearch'
 import { foodCheck, mergeDuplicates, SOURCE_NAME } from '../food/trust'
@@ -57,6 +58,7 @@ export function AddFood({
   left = null,
   excluded,
   dayEntries,
+  listen,
 }: {
   meal: Meal
   date: string
@@ -85,6 +87,8 @@ export function AddFood({
   excluded?: Set<DietTag>
   /** The day's entries so far; the usual meal hides once the meal has food. */
   dayEntries?: LogEntry[] | null
+  /** Voice typing (T-194); the phone's own when left out, null for none. */
+  listen?: Listen | null
 }) {
   const scanOn = useFeature('barcode scan')
   const to = target ?? MEAL_NAMES[meal]
@@ -132,6 +136,7 @@ export function AddFood({
   }, [index, offered])
 
   const fitsNow = useFitsNow(index, recent, left, excluded)
+  const voice = useMemo(() => (listen === undefined ? phoneListen() : listen), [listen])
   // The person's usual foods for this meal (T-191), until the meal has food.
   const usual = useMemo(
     () => (recent && !dayEntries?.some((e) => e.meal === meal) ? usualMeal(recent, meal, date, MEAL_NAMES[meal]) : null),
@@ -221,14 +226,17 @@ export function AddFood({
     const searching = query.trim() !== ''
     body = (
       <>
-        <input
-          className="search"
-          aria-label="Search foods"
-          placeholder="Search: dal, roti, paneer, Amul…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          autoFocus
-        />
+        <div className="search-row">
+          <input
+            className="search"
+            aria-label="Search foods"
+            placeholder="Search: dal, roti, paneer, Amul…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            autoFocus
+          />
+          <Speak listen={voice} onText={setQuery} />
+        </div>
         <div className="shortcuts">
           {scanOn && <button className="chip" onClick={() => setView('scan')}>Scan</button>}
           {quickAdd && <button className="chip" onClick={() => setView('quick')}>Quick add</button>}
@@ -304,6 +312,56 @@ export function AddFood({
       </header>
       <Suspense fallback={<p className="muted">Loading…</p>}>{body}</Suspense>
     </section>
+  )
+}
+
+/** The speak button (T-194). The first time, it says who hears the audio. */
+function Speak({ listen, onText }: { listen: Listen | null; onText: (t: string) => void }) {
+  const [asking, setAsking] = useState(false)
+  const [on, setOn] = useState<{ stop: () => void } | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  if (!listen) return null
+  const start = () => {
+    setAsking(false)
+    setError(null)
+    markVoiceNoteSeen()
+    // Some phones end or fail at once, before listen() returns.
+    let over = false
+    const end = () => {
+      over = true
+      setOn(null)
+    }
+    const handle = listen({
+      onText,
+      onEnd: end,
+      onError: (why) => {
+        end()
+        setError(why === 'denied' ? 'Allow the microphone for this app in your phone settings.' : 'Couldn’t hear that. Try again, or type it.')
+      },
+    })
+    if (!over) setOn(handle)
+  }
+  return (
+    <>
+      {on ? (
+        <button className="secondary" onClick={() => on.stop()}>Listening… Stop</button>
+      ) : (
+        <button className="secondary" aria-label="Speak your food" onClick={() => (voiceNoteSeen() ? start() : setAsking(true))}>
+          Speak
+        </button>
+      )}
+      {asking && (
+        <div className="note" role="dialog" aria-label="Before you speak">
+          <p>Your phone turns your voice into words.</p>
+          <p>On many phones, Google or Apple hears the sound to do this.</p>
+          <p>We never get or keep the sound. We only see the words.</p>
+          <p className="muted">Try: “2 roti, 1 katori dal and rice”.</p>
+          <button className="primary" onClick={start}>Start speaking</button>{' '}
+          <button className="link" onClick={() => setAsking(false)}>Cancel</button>
+        </div>
+      )}
+      {error && <p className="error" role="alert">{error}</p>}
+    </>
   )
 }
 

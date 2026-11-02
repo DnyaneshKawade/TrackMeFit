@@ -45,8 +45,26 @@ const GRAM_UNITS: Record<string, number> = { g: 1, gm: 1, gms: 1, gram: 1, grams
 export function splitLine(line: string): string[] {
   return line
     .split(/,|;|\+|&|\n|\band\b|\baur\b/i)
+    .flatMap(atNumbers)
     .map((s) => s.trim())
     .filter(Boolean)
+}
+
+const isNumber = (t: string) => /^\d+([./]\d+)?$/.test(t) || (t in NUMBER_WORDS && t !== 'a' && t !== 'an') || t in FRACTIONS
+
+/** Spoken meals have no commas: "2 roti 1 katori dal" is two parts. A new
+ * part starts at a number that follows a word and comes before a word, so
+ * "chicken 65" stays one food. */
+function atNumbers(part: string): string[] {
+  const words = part.trim().split(/\s+/)
+  const out: string[][] = [[]]
+  words.forEach((w, i) => {
+    const t = w.toLowerCase()
+    const prev = words[i - 1]?.toLowerCase()
+    if (i > 0 && i < words.length - 1 && isNumber(t) && !isNumber(prev) && !(prev in UNIT_SPELLINGS)) out.push([])
+    out[out.length - 1].push(w)
+  })
+  return out.map((x) => x.join(' '))
 }
 
 /** Reads one part, like "2 katori dal" or "half plate rice". */

@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-194 speak to log
+
+- Add food has a Speak button using the phone's own voice typing. Free, no library.
+- Spoken words fill the search. A spoken meal with no commas still splits at each number.
+- The first tap shows who may hear the sound. The privacy policy says the same.
+- The microphone is now allowed for our own site only.
+- T-193 (label reader) waits for DK's OK to add an OCR library.
+- Tests: see TASKS.md.
+
 ## 2026-11-02: T-191 and T-192 usual meal and patterns
 
 - Add food offers "Your usual breakfast" (or any meal) after 3 recent days with the same foods. One tap adds them all.

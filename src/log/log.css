@@ -50,6 +50,9 @@
 .sheet-head { display: flex; justify-content: space-between; align-items: center; }
 .sheet-head h2 { margin: 0; font-size: 20px; }
 .search { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; margin: 12px 0; border: 1.5px solid var(--field-line); border-radius: 10px; }
+.search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.search-row .search { flex: 1 1 200px; width: auto; }
+.search-row .note, .search-row .error { flex-basis: 100%; }
 .results { list-style: none; padding: 0; margin: 0; }
 .results button { display: grid; gap: 2px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 4px; font: inherit; color: inherit; cursor: pointer; }
 .results .checked { color: var(--acc-ink); font-weight: 600; }
