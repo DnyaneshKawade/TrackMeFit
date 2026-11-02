@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-190 smart food search, one-line meal, what fits now
+
+- Deep study of free-forever "AI" features: `trackmefit-notes/free-smart-features.md`. DK picked 1 to 3.
+- Search reads wishes: veg, vegan, Jain, high protein, low fat, low carbs, "under 200 calories", "20 g protein".
+- A meal typed in one line becomes foods to check, then one tap logs them. Hindi numbers work.
+- Add food shows "What fits now": up to 3 clean foods for the calories and protein left.
+- All rules run on the phone. No AI, no server change, no migration.
+- Ideas 4 to 7 added as T-191 to T-194.
+- Tests: see TASKS.md.
+
 ## 2026-11-02: T-187 to T-189 feature switches, My report, no raw download
 
 - Owners turn any of 8 features off in Admin > Today, with a reason. The app hides it.
