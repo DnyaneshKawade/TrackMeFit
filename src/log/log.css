@@ -217,3 +217,7 @@ button.goal-strip { cursor: pointer; }
 .water .glass.full { background: var(--p); }
 .water .water-buttons { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .water .water-buttons .secondary { min-width: 44px; }
+/* Undo after removing a food (T-054e): sits above the Add food button. */
+.undo-bar { position: fixed; left: max(16px, calc(50% - 244px)); right: max(16px, calc(50% - 244px)); bottom: calc(152px + env(safe-area-inset-bottom)); z-index: 16; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 12px; background: var(--ink); color: var(--card); box-shadow: 0 6px 18px rgb(0 0 0 / 0.22); }
+.undo-bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.undo-bar button { border: 0; background: none; color: inherit; font: inherit; font-weight: 700; padding: 6px 8px; cursor: pointer; }

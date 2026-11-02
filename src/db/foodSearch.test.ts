@@ -26,7 +26,7 @@ beforeAll(async () => {
 describe('food search in the database (T-038)', () => {
   it('2. ranks like the app’s own search, Indian dishes and regional names first', async () => {
     for (const q of ['dal', 'rajma', 'dahi', 'poha', 'paneer', 'roti', 'chicken', 'milk', 'amul', 'egg', 'aloo gobi', 'chai', 'arhar']) {
-      const app = searchFoods(index, q, 10).map((f) => f.id)
+      const app = searchFoods(index, q, 10, false).map((f) => f.id)
       expect(app.length, q).toBeGreaterThan(0)
       // Close spellings may follow the real matches; the real ones come first, in order.
       expect((await search(q)).map((r) => r.id).slice(0, app.length), q).toEqual(app)

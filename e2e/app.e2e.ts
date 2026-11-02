@@ -305,3 +305,49 @@ test('after skipping setup, Your details asks for the missing answers before sug
   await expect(page.getByRole('main')).not.toContainText('NaN')
   expect(errors).toEqual([])
 })
+
+test('finds a misspelt dish, makes a new food, quick adds, changes and undoes a removal', async ({ page }) => {
+  const errors = watchErrors(page)
+  await createAccount(page)
+  const lunch = page.getByRole('region', { name: 'Lunch' })
+  const dinner = page.getByRole('region', { name: 'Dinner' })
+
+  // A typo still finds the dish.
+  await page.getByRole('button', { name: 'Add food to Lunch' }).click()
+  await page.getByLabel('Search foods').fill('chiken curry')
+  await expect(page.getByRole('region', { name: 'Add food to Lunch' }).getByRole('listitem').first()).toContainText('Chicken curry (home style)')
+
+  // A food from a label, saved and logged.
+  await page.getByRole('button', { name: 'New food' }).click()
+  await page.getByLabel('Name').fill('Masala oats')
+  await page.getByLabel('Brand (optional)').fill('Saffola')
+  await page.getByLabel('Calories per 100 g').fill('380')
+  await page.getByLabel('Protein (g)').fill('12')
+  await page.getByLabel('Carbs (g)').fill('62')
+  await page.getByLabel('Fat (g)').fill('9')
+  await page.getByRole('button', { name: 'Save and log it' }).click()
+  await page.getByRole('button', { name: 'Add to Lunch' }).click()
+  await expect(lunch.getByText('Masala oats (Saffola)')).toBeVisible()
+
+  // Change its amount: the numbers follow.
+  await page.getByRole('button', { name: 'Change Masala oats (Saffola)' }).click()
+  await page.getByLabel('Amount (g)').fill('50')
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await expect(lunch.getByText('50 g · 190 calories · P 6 · C 31 · F 4.5')).toBeVisible()
+
+  // A quick add with calories only.
+  await page.getByRole('button', { name: 'Add food to Dinner' }).click()
+  await page.getByRole('button', { name: 'Quick add' }).click()
+  await page.getByLabel('What was it? (optional)').fill('Hotel thali')
+  await page.getByLabel('Calories').fill('850')
+  await page.getByRole('button', { name: 'Add to Dinner' }).click()
+  await expect(dinner.getByText('Hotel thali')).toBeVisible()
+
+  // Removed by mistake, then put back.
+  await page.getByRole('button', { name: 'Remove Hotel thali' }).click()
+  await expect(dinner.getByText('Hotel thali')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(dinner.getByText('Quick add · 850 calories · P 0 · C 0 · F 0')).toBeVisible()
+  await expectNoSideScroll(page)
+  expect(errors).toEqual([])
+})

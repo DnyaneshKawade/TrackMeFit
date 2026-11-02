@@ -214,6 +214,8 @@ export function FoodLog({
   const [date, setDate] = useState(today)
   const [entries, setEntries] = useState<LogEntry[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+  // The last removed entry, so a slip of the finger can be undone (T-054e).
+  const [removed, setRemoved] = useState<LogEntry | null>(null)
   const [adding, setAdding] = useState<Meal | null>(null)
   const [index, setIndex] = useState<FoodFinder | null>(null)
   const [target, setTarget] = useState<DietTarget | null | undefined>(undefined)
@@ -514,6 +516,7 @@ export function FoodLog({
 
   const load = useCallback(async () => {
     setError(null)
+    setRemoved(null)
     try {
       setEntries(await store.listDay(date))
     } catch {
@@ -659,9 +662,23 @@ export function FoodLog({
   const remove = async (id: string) => {
     try {
       await store.remove(id)
+      setRemoved((entries ?? []).find((e) => e.id === id) ?? null)
       setEntries((list) => (list ?? []).filter((e) => e.id !== id))
     } catch {
       setError('Couldn’t remove that. Try again.')
+    }
+  }
+  // Undo puts back the same food, amount and meal as a new entry.
+  const undoRemove = async () => {
+    if (!removed) return
+    const again: Partial<LogEntry> = { ...removed }
+    delete again.id
+    setRemoved(null)
+    try {
+      const saved = await store.add(again as NewLogEntry)
+      if (saved.loggedOn === date) setEntries((list) => [...(list ?? []), saved])
+    } catch {
+      setError('Couldn’t put that back. Try again.')
     }
   }
 
@@ -913,6 +930,13 @@ export function FoodLog({
         </button>
       )}
       {error && <p className="error" role="alert">{error}</p>}
+      {removed && (
+        <div className="undo-bar" role="status">
+          <span>Removed {removed.foodName}.</span>
+          <button onClick={() => void undoRemove()}>Undo</button>
+          <button aria-label="Close" onClick={() => setRemoved(null)}>×</button>
+        </div>
+      )}
       <SyncNote sync={sync} noun={['entry', 'entries']} />
       {entries === null && <p className="muted">Loading…</p>}
 
