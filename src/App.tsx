@@ -386,6 +386,7 @@ export function AppShell({
   )
   // How many workouts so far, for "Since you started" on Progress (T-158).
   const workoutCount = useMemo(() => (workouts?.countWorkouts ? () => workouts.countWorkouts!() : undefined), [workouts])
+  const workoutSummaries = useMemo(() => (workouts ? (from: string, to: string) => workouts.summaries(from, to) : undefined), [workouts])
   // Workout days and days skipped on purpose count in the kind week (T-141).
   const trainedDays = useMemo(
     () =>
@@ -824,6 +825,7 @@ export function AppShell({
             checkIns={account.role === 'user' ? checkIns : undefined}
             chat={account.role === 'user' ? chat : undefined}
             workoutCount={workoutCount}
+            workoutSummaries={workoutSummaries}
             onSwitchPace={async (rate, target) => {
               const p = { ...profile!, goalRate: rate }
               await profiles!.save(p)

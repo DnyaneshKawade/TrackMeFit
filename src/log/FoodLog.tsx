@@ -814,6 +814,7 @@ export function FoodLog({
             onAddMany={addMany}
             left={leftNow}
             excluded={excluded}
+            dayEntries={entries}
           />
         </Suspense>
       </main>

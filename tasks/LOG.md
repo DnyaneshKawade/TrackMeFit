@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-191 and T-192 usual meal and patterns
+
+- Add food offers "Your usual breakfast" (or any meal) after 3 recent days with the same foods. One tap adds them all.
+- Progress shows Patterns: weekend vs weekday calories, the meal with least protein, the usual skip day and the most regular workout day.
+- Facts only, each with what it rests on. No blame, no advice.
+- All on the phone. No AI, no database change.
+- Tests: see TASKS.md.
+
 ## 2026-11-02: T-190 smart food search, one-line meal, what fits now
 
 - Deep study of free-forever "AI" features: `trackmefit-notes/free-smart-features.md`. DK picked 1 to 3.
