@@ -356,6 +356,20 @@ export function SessionView({
     )
   }
 
+  // An empty workout closed with no sets and no note is dropped, so it never
+  // counts as a workout (T-186). A plan day is kept: its order and removed
+  // exercises stay for when the person comes back.
+  const leaveEmpty = async () => {
+    if (!session.sets.length && !session.planDayId && !session.skipped) {
+      try {
+        const now = (await store.sessionsOn(session.performedOn)).find((x) => x.id === session.id)
+        if (now && !now.sets.length && !now.note?.trim()) await store.deleteSession(session.id)
+      } catch {
+        // Kept: the person can still delete it from the workout list.
+      }
+    }
+    onClose()
+  }
   return (
     <>
       {detail && (
@@ -371,7 +385,7 @@ export function SessionView({
       <section className="session" aria-label={session.name} hidden={!!detail} data-reorder>
         <header className="sheet-head">
           <h2>{session.name}</h2>
-          <button className="link" onClick={() => (trained.length && !past ? setFinishing(true) : onClose())}>Done</button>
+          <button className="link" onClick={() => (trained.length && !past ? setFinishing(true) : void leaveEmpty())}>Done</button>
         </header>
         {block && <p className="muted">{weekLabel(block.week, block.hardWeeks)}</p>}
         {block && isDeloadWeek(block.week, block.hardWeeks) && !block.beginner && (
