@@ -10,6 +10,15 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - There are now 21 browser tests.
 - Tests: `src/training/Workouts.test.tsx`, `e2e/app.e2e.ts`.
 
+## 2026-11-02: plan for feature switches and "Download my report"
+
+- DK asked for admin switches for any feature, and a stats report in place of the raw data download.
+- Study: switches already exist for 3 features (T-042c5); the raw export is `export_my_data()` plus 3 CSV tables.
+- India's DPDP Act gives a right to a summary of your data, not a copy, so the change is allowed.
+  A summary request must still work when the report is switched off.
+- Added T-187 (switches), T-188 (report) and T-189 (remove the raw download).
+- No code changed; no tests.
+
 ## 2026-11-02: T-185 coach plan checks name the client, and a messages browser test
 
 - The plan's protein check and plan check now name the client when a coach makes the plan.
