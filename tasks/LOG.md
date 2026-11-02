@@ -2,6 +2,16 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-031e syrups, dried prawns and papad
+
+- Rose, nannari, hazelnut and blue curacao syrups use USDA grenadine syrup until labels arrive. All are mostly sugar.
+- Dried prawns are USDA shrimp with most water gone (3 times), about 255 calories and 60 g protein.
+- Papad was marked "not in USDA", but USDA has it. Papad dishes now use it and stay "Checked".
+- 19 more dishes appear. Dishes still waiting: 115 became 96.
+- Schezwan sauce stays waiting: USDA chilli sauces have far less oil.
+- DK: run `supabase/migrations/20261227000000_syrup_papad_dishes.sql` in the SQL editor.
+- Tests: `src/food/indian/database.test.ts` (1), `src/food/exportFoods.test.ts` (1 new, 3 updated).
+
 ## 2026-11-02: T-031d greens, gourds and more dishes
 
 - 15 more label ingredients use a close USDA food until labels arrive: methi leaves (spinach), Malabar spinach, gongura (dock), five gourds (towel gourd), gavar, raw mango, raw papaya, amla, makhana (lotus seeds), black rice and malt drink powder.

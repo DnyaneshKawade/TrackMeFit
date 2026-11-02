@@ -1,4 +1,4 @@
-// Close USDA foods used until real label values arrive (T-031a, T-031b, T-031d).
+// Close USDA foods used until real label values arrive (T-031a, T-031b, T-031d, T-031e).
 // DK chose this for paneer on 2 Nov 2026, then asked to combine similar
 // work. Dishes using one are shown as a close guess, never "Checked". A label
 // value for the ingredient replaces its stand-in at once.
@@ -60,5 +60,13 @@ export const STAND_INS: Record<string, StandIn> = {
   'tmf:ing:makhana': { usda: 'Seeds, lotus seeds, dried', word: 'makhana' },
   'tmf:ing:regional2-black-rice': { usda: 'Rice, brown, long-grain, raw (Includes foods for USDA\'s Food Distribution Program)', word: 'black rice' },
   'tmf:ing:snacks-malt-drink-powder': { usda: 'Beverages, Malted drink mix, natural, powder, dairy based.', word: 'malt drink' },
+  // T-031e: sharbat and coffee syrups are mostly sugar, like grenadine.
+  'tmf:ing:rose-syrup': { usda: 'Syrups, grenadine', word: 'rose syrup' },
+  'tmf:ing:sweets-bakery-nannari-syrup': { usda: 'Syrups, grenadine', word: 'nannari syrup' },
+  'tmf:ing:restaurant-hazelnut-syrup': { usda: 'Syrups, grenadine', word: 'hazelnut syrup' },
+  'tmf:ing:restaurant-blue-curacao-syrup': { usda: 'Syrups, grenadine', word: 'blue curacao syrup' },
+  // Dried prawns are prawns with most water gone: about 3 times stronger,
+  // so about 255 calories and 60 g protein per 100 g.
+  'tmf:ing:nonveg2-dried-prawns': { usda: 'Crustaceans, shrimp, raw', word: 'dried prawns', times: 3 },
   'tmf:ing:south-matta-rice': { usda: 'Rice, brown, medium-grain, raw (Includes foods for USDA\'s Food Distribution Program)', word: 'matta rice' },
 }
