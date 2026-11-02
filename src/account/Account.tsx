@@ -4,9 +4,8 @@
 import { Credits } from './Credits'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { useEffect, useState } from 'react'
-import { localDate } from '../log/types'
-import { dataError, fileName, saveFile, type DataRequest, type DataStore, type FeedbackKind } from './data'
-import { bodyTable, foodTable, workoutTable } from './tables'
+import { dataError, type DataRequest, type DataStore, type FeedbackKind } from './data'
+import { MyReport } from './MyReport'
 import type { CoachStore } from '../coach/store'
 import { Security, type SecurityProps } from './Security'
 import { FamilyPart } from '../family/FamilyPart'
@@ -132,57 +131,6 @@ function Units({ unit, onChange }: UnitsProps) {
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
-type Table = 'food' | 'workouts' | 'body'
-const TABLES: [Table, string][] = [
-  ['food', 'Food log'],
-  ['workouts', 'Workouts'],
-  ['body', 'Weight and body size'],
-]
-
-function Download({ store, save }: { store: DataStore; save: (name: string, text: string) => void }) {
-  const [busy, setBusy] = useState<Table | 'all' | null>(null)
-  const [error, setError] = useState('')
-  const run = async (what: Table | 'all') => {
-    setBusy(what)
-    setError('')
-    try {
-      const data = await store.exportAll()
-      const date = localDate()
-      if (what === 'all') save(fileName(date), JSON.stringify(data, null, 2))
-      else if (what === 'food') save(`trackmefit-food-${date}.csv`, foodTable(data))
-      else if (what === 'body') save(`trackmefit-body-${date}.csv`, bodyTable(data))
-      else {
-        // The exercise list loads only when needed, to keep the app quick to open.
-        const { exerciseById } = await import('../training/exercises')
-        save(`trackmefit-workouts-${date}.csv`, workoutTable(data, (id) => exerciseById.get(id)?.name ?? id))
-      }
-    } catch (e) {
-      setError(dataError(e))
-    } finally {
-      setBusy(null)
-    }
-  }
-  return (
-    <section aria-label="Download my data">
-      <h4>Download my data</h4>
-      <p>You get one file with everything we keep about you.</p>
-      <p className="muted">Links to your photos in it work for 7 days.</p>
-      {error && <p className="error" role="alert">{error}</p>}
-      <button className="primary" disabled={!!busy} onClick={() => void run('all')}>
-        {busy === 'all' ? 'Getting your data…' : 'Download my data'}
-      </button>
-      <p className="muted">Or get one part as a table, to open in a spreadsheet:</p>
-      <div className="shortcuts">
-        {TABLES.map(([t, label]) => (
-          <button key={t} className="chip" disabled={!!busy} onClick={() => void run(t)}>
-            {busy === t ? 'Getting it…' : label}
-          </button>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 const FEEDBACK_KINDS: [FeedbackKind, string][] = [
   ['problem', 'Something is wrong'],
   ['idea', 'An idea'],
@@ -274,6 +222,24 @@ function AskForChange({ store }: { store: DataStore }) {
         {sent && <p role="status">Sent. You will see our answer here.</p>}
         <button className="primary" disabled={!note.trim()}>Send</button>
       </form>
+      <p>Want a summary of everything we keep about you? We send it within 90 days.</p>
+      <button
+        className="secondary"
+        disabled={!!list?.some((r) => r.kind === 'summary' && r.status === 'open')}
+        onClick={async () => {
+          setError('')
+          setSent(false)
+          try {
+            await store.askSummary()
+            setSent(true)
+            await load()
+          } catch (err) {
+            setError(dataError(err))
+          }
+        }}
+      >
+        Send me a summary of my data
+      </button>
       {list && list.length > 0 && (
         <ul className="requests" aria-label="My requests">
           {list.map((r) => (
@@ -503,7 +469,6 @@ export function Account({
   canCoach,
   units,
   alerts,
-  save = saveFile,
 }: {
   store: DataStore
   /** Absent on the Me tab, which needs no Back (T-101d). */
@@ -532,7 +497,6 @@ export function Account({
   units?: UnitsProps
   /** Opt-in phone alerts (T-163). */
   alerts?: { store: AlertStore; enable: () => Promise<PushResult> }
-  save?: (name: string, text: string) => void
 }) {
   return (
     <main className="log account">
@@ -564,7 +528,7 @@ export function Account({
           {' · '}
           <a href="/terms.html" target="_blank" rel="noreferrer">Terms of use</a>
         </p>
-        <Download store={store} save={save} />
+        <MyReport store={store} />
         <AskForChange store={store} />
       </section>
       <Credits />

@@ -4,6 +4,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { memoryFoodAdmin, type FoodAdmin } from './foodAdmin'
+import { ALL_ON, type FeatureKey, type FeatureSet } from '../features'
 
 export type AdminLevel = 'content' | 'owner'
 
@@ -85,8 +86,8 @@ export interface RequestRow {
   closedAt: string | null
   /** Days left to answer, out of 90. */
   daysLeft: number
-  /** "coach" asks to become a coach (T-103). */
-  kind: 'change' | 'coach'
+  /** "coach" asks to become a coach (T-103); "summary" asks for a summary of their data (T-189). */
+  kind: 'change' | 'coach' | 'summary'
 }
 
 /** Requests shown per page. */
@@ -167,8 +168,10 @@ export interface Switches {
   signUps: boolean
   foodSharing: boolean
   banner: string
+  /** Each feature people see (T-187). */
+  features: FeatureSet
 }
-export type SwitchKey = 'new sign-ups' | 'food sharing'
+export type SwitchKey = 'new sign-ups' | 'food sharing' | `feature:${FeatureKey}`
 
 /** A person to check on (T-042c4). */
 export interface SafetyAlert {
@@ -226,6 +229,8 @@ export interface AdminService {
   requests(status: 'open' | 'closed', after?: RequestRow): Promise<RequestRow[]>
   /** Closes a request. The person sees the answer; the log saves it. */
   closeRequest(id: string, answer: string): Promise<void>
+  /** Everything kept about a person, for an owner answering a summary request (T-189). Logged. */
+  personData(personId: string, reason: string): Promise<Record<string, unknown>>
   /** Makes the person a coach and closes their request (T-103). */
   makeCoach(id: string, answer: string): Promise<void>
   /** Feedback newest first, FEEDBACK_PAGE at a time (T-140a). */
@@ -338,7 +343,7 @@ export function memoryAdmin(opts: {
     pause: [['approved'], 'paused'],
   }
   const requests = new Map((opts.requests ?? []).map((r) => [r.id, { ...r }]))
-  const switches: Switches = { signUps: true, foodSharing: true, banner: '', ...opts.switches }
+  const switches: Switches = { signUps: true, foodSharing: true, banner: '', features: { ...ALL_ON }, ...opts.switches }
   return {
     log,
     food: opts.food ?? memoryFoodAdmin(),
@@ -353,12 +358,13 @@ export function memoryAdmin(opts: {
     },
     async switches() {
       need('x')
-      return { ...switches }
+      return { ...switches, features: { ...switches.features } }
     },
     async setSwitch(key, on, reason) {
       need(reason)
       if (key === 'new sign-ups') switches.signUps = on
-      else switches.foodSharing = on
+      else if (key === 'food sharing') switches.foodSharing = on
+      else switches.features = { ...switches.features, [key.slice('feature:'.length)]: on }
       log.push(`set switch ${key} ${on} ${reason}`)
     },
     async setBanner(text, reason) {
@@ -401,6 +407,11 @@ export function memoryAdmin(opts: {
       if (!r || r.status !== 'open') throw new Error('request not open')
       Object.assign(r, { status: 'closed', answer: answer.trim(), closedAt: '2026-10-18T12:00:00Z' })
       log.push(`close request ${r.personId} ${answer}`)
+    },
+    async personData(personId: string, reason: string) {
+      if (opts.level !== 'owner') throw new Error('not allowed')
+      log.push(`read person data ${personId} ${reason}`)
+      return { person: personId }
     },
     async makeCoach(id, answer) {
       need(answer)

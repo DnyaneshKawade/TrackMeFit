@@ -5,6 +5,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabaseFoodAdmin } from './foodAdmin'
 import { VIEW_KEY, type ViewMarker } from './viewing'
 import { COACH_PAGE, FEEDBACK_PAGE, PEOPLE_PAGE, REQUEST_PAGE, type AdminLevel, type AdminService, type CoachRow, type SafetyAlert, type CoachStatus, type FeedbackRow } from './service'
+import { featuresFrom } from '../features'
 
 /** Starts a view from the Admin tab. Runs as the owner. */
 async function startView(sb: SupabaseClient, storage: Pick<Storage, 'setItem' | 'removeItem'>, person: string, name: string, reason: string, now = Date.now()): Promise<void> {
@@ -160,7 +161,7 @@ export function supabaseAdmin(sb: SupabaseClient): AdminService {
         createdAt: r.created_at as string,
         closedAt: (r.closed_at as string | null) ?? null,
         daysLeft: r.days_left as number,
-        kind: (r.kind as 'change' | 'coach') ?? 'change',
+        kind: (r.kind as 'change' | 'coach' | 'summary') ?? 'change',
       }))
     },
     async feedback(after) {
@@ -219,10 +220,20 @@ export function supabaseAdmin(sb: SupabaseClient): AdminService {
       }
     },
     async switches() {
-      const { data, error } = await sb.from('app_settings').select('key, value').in('key', ['new sign-ups', 'food sharing', 'banner'])
+      const { data, error } = await sb.from('app_settings').select('key, value').or('key.in.("new sign-ups","food sharing",banner),key.like.feature:*')
       if (error) throw error
-      const v = new Map((data as { key: string; value: unknown }[]).map((r) => [r.key, r.value]))
-      return { signUps: v.get('new sign-ups') !== false, foodSharing: v.get('food sharing') !== false, banner: typeof v.get('banner') === 'string' ? (v.get('banner') as string) : '' }
+      const v = new Map((data ?? []).map((r) => [r.key as string, r.value as unknown]))
+      return {
+        signUps: v.get('new sign-ups') !== false,
+        foodSharing: v.get('food sharing') !== false,
+        banner: typeof v.get('banner') === 'string' ? (v.get('banner') as string) : '',
+        features: featuresFrom((data ?? []).filter((r) => (r.key as string).startsWith('feature:'))),
+      }
+    },
+    async personData(personId, reason) {
+      const { data, error } = await sb.rpc('admin_person_data', { person: personId, why: reason })
+      if (error) throw error
+      return data as Record<string, unknown>
     },
     setSwitch: (key, on, reason) => run('admin_set_switch', { switch_key: key, turn_on: on, why: reason }),
     setBanner: (text, reason) => run('admin_set_banner', { message: text, why: reason }),

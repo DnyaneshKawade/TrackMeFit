@@ -20,7 +20,8 @@ describe('exercise settings (T-112)', () => {
       await expect(db.query(`insert into exercise_settings (exercise_id, step_kg) values ('a', 25)`)).rejects.toThrow(/check/)
       await expect(db.query(`insert into exercise_settings (exercise_id, rest_seconds) values ('b', 5)`)).rejects.toThrow(/check/)
       await expect(db.query(`insert into exercise_settings (exercise_id) values ('c')`)).rejects.toThrow(/check/)
-      const out = await db.query<{ d: { exercise_settings: { exercise_id: string; step_kg: number }[] } }>('select export_my_data() as d')
+      await db.exec('reset role')
+      const out = await db.query<{ d: { exercise_settings: { exercise_id: string; step_kg: number }[] } }>('select person_data($1) as d', [asha])
       expect(out.rows[0].d.exercise_settings).toMatchObject([{ exercise_id: 'lat-pulldown', step_kg: 1, rest_seconds: 60, note: 'Seat 4' }])
     })
     await t.as(ravi, async (db) => {

@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import type { AlertKind, AlertSwitches } from '../engine/alerts'
 import type { AlertStore, PushResult } from '../settings/alerts'
+import { useFeature } from '../features'
 
 const KINDS: { kind: AlertKind; label: string; when: string }[] = [
   { kind: 'food', label: 'Food reminder', when: 'At your log time, if nothing is logged.' },
@@ -11,7 +12,7 @@ const KINDS: { kind: AlertKind; label: string; when: string }[] = [
   { kind: 'coach', label: 'Coach messages', when: 'When your coach writes to you.' },
 ]
 
-export function PhoneAlerts({ store, enable }: { store: AlertStore; enable: () => Promise<PushResult> }) {
+function PhoneAlertsShown({ store, enable }: { store: AlertStore; enable: () => Promise<PushResult> }) {
   const [on, setOn] = useState<AlertSwitches | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -68,4 +69,9 @@ export function PhoneAlerts({ store, enable }: { store: AlertStore; enable: () =
       <p className="muted">Two alerts a day at most. None from 10 pm to 8 am.</p>
     </section>
   )
+}
+
+/** Hidden while owners have "phone alerts" switched off (T-187). */
+export function PhoneAlerts(props: Parameters<typeof PhoneAlertsShown>[0]) {
+  return useFeature('phone alerts') ? <PhoneAlertsShown {...props} /> : null
 }
