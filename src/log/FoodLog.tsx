@@ -479,6 +479,13 @@ export function FoodLog({
   const byCoach = !!userId && !!target && target.setBy !== userId
   const split = target?.trainingDays?.length ? splitDay(target, date, target.trainingDays, diet?.sex ?? 'female', byCoach) : null
   const dayTarget = split && split.kind !== 'same' ? { ...target!, ...split.values } : null
+  // What is left today, for "What fits now" (T-190). Only for today.
+  const leftNow = useMemo(() => {
+    const t = dayTarget ?? target
+    if (!t || date !== today || entries === null) return null
+    const eaten = totals(entries)
+    return { kcal: t.kcal - eaten.kcal, proteinG: t.proteinG - eaten.proteinG }
+  }, [dayTarget?.kcal, dayTarget?.proteinG, target, date, today, entries]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // A new target keeps the person's training days (T-047).
   const keepDays = (v: TargetValues): TargetValues => (target?.trainingDays?.length ? { ...v, trainingDays: target.trainingDays } : v)
@@ -625,6 +632,16 @@ export function FoodLog({
   const add = async (entry: NewLogEntry) => {
     const saved = await store.add(entry)
     if (saved.loggedOn === date) setEntries((list) => [...(list ?? []), saved])
+    setAdding(null)
+  }
+
+  // A meal typed in one line (T-190): saved one by one, in order, so a lost
+  // connection keeps the foods saved so far.
+  const addMany = async (list: NewLogEntry[]) => {
+    for (const entry of list) {
+      const saved = await store.add(entry)
+      if (saved.loggedOn === date) setEntries((l) => [...(l ?? []), saved])
+    }
     setAdding(null)
   }
 
@@ -794,6 +811,9 @@ export function FoodLog({
             onShareFood={custom.share && shareFood}
             onClose={() => setAdding(null)}
             nonvegOff={nonvegNote}
+            onAddMany={addMany}
+            left={leftNow}
+            excluded={excluded}
           />
         </Suspense>
       </main>

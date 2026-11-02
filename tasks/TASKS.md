@@ -27,11 +27,15 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
+| T-191 | Usual meal at this time: "You often have chai and 2 biscuits at 5 pm. Add it?" from the person's own logs, free and on the phone (study: free-smart-features.md) | Engine tests; screen test |
+| T-192 | Patterns in logs: plain facts like "Weekends are 450 calories higher" or "You skip Monday workouts", no blame | Engine tests |
+| T-193 | Nutrition label reader: photo of a pack's table read on the phone (tesseract-wasm, about 2 MB, loaded only when used) fills a new food to check | Parser tests on sample label text |
+| T-194 | Speak to log: the phone's voice typing feeds the one-line meal (T-190); a privacy line, as audio may leave the phone | Screen test with a fake voice |
 | T-018e | (Parked by DK, 30 Oct 2026, for later) A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
 | T-137 | Android and iPhone apps in the Play Store and App Store (Capacitor wrapper), with store forms, data safety answers and screenshots | Build check in CI; manual store review |
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |
-| T-139 | AI help, parked (DK, 22 Oct 2026): start with a free smart food search over our own data; paid AI later only for open questions, with a daily limit and the key on the server | Search tests; function test with the key never in the app |
+| T-139 | AI help, parked (DK, 22 Oct 2026): the free smart food search is done (T-190); paid AI later only for open questions, with a daily limit and the key on the server | Function test with the key never in the app; daily limit test |
 | T-140b | Real-user test: 20 to 50 people for a month, using "Send feedback" and the "Who comes back" counts (T-140a) | Counts match a seeded database (done in T-140a) |
 | T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
@@ -47,6 +51,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-190 | Smart food search, one-line meal and what fits now ([spec](../specs/T-190-smart-food.md)), free and on the phone with no AI: search by wishes like "veg under 200 calories" or "high protein"; type "2 roti, 1 katori dal, rice" and log it all after a check; Add food suggests up to 3 clean foods that fit the calories and protein left, usual foods first. Study: `trackmefit-notes/free-smart-features.md` | `src/food/smart.test.ts` (3), `src/food/mealLine.test.ts` (3), `src/engine/whatFits.test.ts` (2), `src/log/smartFood.test.tsx` (4), `e2e/app.e2e.ts` (1) |
 | T-187, T-188, T-189 | Feature switches, My report, and no raw download ([spec](../specs/T-187-feature-switches-report.md)): owners turn any of 8 features off with a reason, and the app hides it; the database refuses friends, coach messages and photos while off. Me shows a stats report for 30 days, 90 days or all time, with Save as PDF. The raw JSON and CSV downloads are gone; people ask for a summary instead, and owners answer it with a logged read | `src/db/featureSwitches.test.ts` (5), `src/features.test.tsx` (4), `src/engine/report.test.ts` (3), `src/admin/switches.test.tsx` (1), `src/admin/Requests.test.tsx` (1), `src/account/Account.test.tsx` (1 replaced), `e2e/app.e2e.ts` (1); 9 database tests moved to `person_data` |
 | T-186 | Empty workouts don't count, and browser tests for units and weight import ([spec](../specs/T-186-empty-workout-and-more-e2e.md)): an empty workout closed with nothing logged is removed, so it no longer counts as a workout. Browser tests for lb and kg, and for bringing in weights | `src/training/Workouts.test.tsx` (2), `e2e/app.e2e.ts` (2) |
 | T-185 | Coach plan checks name the client, and a messages browser test ([spec](../specs/T-185-coach-plan-words-messages.md)): the protein check and plan check now say "Asha" for a coach. A browser test covers a client and coach messaging, with the unread count and "Seen". Fixed: the plan editor read the browser's `window.name`; a lint rule now forbids it | `src/engine/mealPlan.test.ts` (1), `e2e/app.e2e.ts` (1 new, 1 extended) |

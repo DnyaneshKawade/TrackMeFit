@@ -1,6 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { amountFor, type Food } from '../food/types'
-import type { FoodFinder, FoodReportInput } from '../food/finder'
+import { smartFinder, type FoodFinder, type FoodReportInput } from '../food/finder'
+import { isSmart, parseSmartQuery, serving, smartSummary } from '../food/smart'
+import { looksLikeMeal, parseMealLine } from '../food/mealLine'
+import { MIN_KCAL_LEFT, whatFits, type FitPick } from '../engine/whatFits'
+import type { DietTag } from '../food/types'
 import { useFoodSearch } from '../food/useFoodSearch'
 import { foodCheck, mergeDuplicates, SOURCE_NAME } from '../food/trust'
 import { OFF_ATTRIBUTION } from '../food/off'
@@ -28,10 +32,11 @@ const MISS_WAIT_MS = 2000
 const CreateFood = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateFood })))
 const CreateRecipe = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateRecipe })))
 const ScanFood = lazy(() => import('./ScanFood').then((m) => ({ default: m.ScanFood })))
+const MealLine = lazy(() => import('./MealLine').then((m) => ({ default: m.MealLine })))
 
 const STATE_HINT = { raw: 'Weigh it raw', cooked: 'Cooked weight', asSold: 'As sold' } as const
 
-type View = 'search' | 'quick' | 'create' | 'recipe' | 'mine' | 'scan'
+type View = 'search' | 'quick' | 'create' | 'recipe' | 'mine' | 'scan' | 'meal'
 
 export function AddFood({
   meal,
@@ -47,6 +52,9 @@ export function AddFood({
   nonvegOff = null,
   target,
   quickAdd = true,
+  onAddMany,
+  left = null,
+  excluded,
 }: {
   meal: Meal
   date: string
@@ -67,6 +75,12 @@ export function AddFood({
   target?: string
   /** Offer "Quick add" (calories only, no weight). */
   quickAdd?: boolean
+  /** Logs several foods at once, for a meal typed in one line (T-190). */
+  onAddMany?: (entries: NewLogEntry[]) => Promise<void>
+  /** Calories and protein left today, for "What fits now" (T-190). */
+  left?: { kcal: number; proteinG: number } | null
+  /** Foods the person's diet leaves out today. */
+  excluded?: Set<DietTag>
 }) {
   const scanOn = useFeature('barcode scan')
   const to = target ?? MEAL_NAMES[meal]
@@ -77,7 +91,11 @@ export function AddFood({
   const [newBarcode, setNewBarcode] = useState<string | undefined>()
   const [repeatError, setRepeatError] = useState<string | null>(null)
   // Every food shows, whatever the diet: people sometimes eat outside it.
-  const found = useFoodSearch(index, query, 30)
+  // Wishes like "veg under 200 calories" are read on the phone (T-190).
+  const finder = useMemo(() => (index ? smartFinder(index) : null), [index])
+  const found = useFoodSearch(finder, query, 30)
+  const smart = useMemo(() => parseSmartQuery(query), [query])
+  const asMeal = useMemo(() => (looksLikeMeal(query) ? parseMealLine(query) : null), [query])
   const pending = found.pending
   // The same food from two places shows once (T-049).
   const results = useMemo(() => mergeDuplicates(found.results), [found.results])
@@ -109,10 +127,21 @@ export function AddFood({
     }
   }, [index, offered])
 
+  const fitsNow = useFitsNow(index, recent, left, excluded)
+
   const repeat = async (e: LogEntry) => {
     setRepeatError(null)
     try {
       await onAdd(repeatEntry(e, meal, date))
+    } catch {
+      setRepeatError('Couldn’t save. Check your connection and try again.')
+    }
+  }
+
+  const addPick = async (p: FitPick) => {
+    setRepeatError(null)
+    try {
+      await onAdd(entryFor(p.food, p.grams, meal, date))
     } catch {
       setRepeatError('Couldn’t save. Check your connection and try again.')
     }
@@ -153,6 +182,19 @@ export function AddFood({
     )
   } else if (view === 'recipe') {
     body = <CreateRecipe index={index} onCreate={onCreate} onCreated={created} onBack={() => setView('search')} />
+  } else if (view === 'meal' && asMeal) {
+    body = (
+      <MealLine
+        items={asMeal}
+        finder={index}
+        target={to}
+        onLog={async (entries) => {
+          if (onAddMany) return onAddMany(entries.map((e) => entryFor(e.food, e.grams, meal, date)))
+          for (const e of entries) await onAdd(entryFor(e.food, e.grams, meal, date))
+        }}
+        onBack={() => setView('search')}
+      />
+    )
   } else if (view === 'mine') {
     body = <MyFoods foods={myFoods} onPick={setPicked} onRemove={onRemoveFood} onShare={onShareFood} onBack={() => setView('search')} />
   } else {
@@ -177,6 +219,12 @@ export function AddFood({
         {searching ? (
           <>
             {!index && <p className="muted">Loading foods…</p>}
+            {asMeal && asMeal.length > 0 && (
+              <button className="secondary meal-line" onClick={() => setView('meal')}>
+                Add as one meal: {asMeal.length} {asMeal.length === 1 ? 'food' : 'foods'}
+              </button>
+            )}
+            {isSmart(smart) && <p className="muted" role="note">{smartSummary(smart)}</p>}
             {index && !pending && results.length === 0 && (
               <div className="not-found">
                 <p className="muted">No match for “{query}”.</p>
@@ -189,7 +237,7 @@ export function AddFood({
                   <button onClick={() => setPicked(f)}>
                     <span className="result-name">{f.name}{f.brand ? `, ${f.brand}` : ''}</span>
                     <span className="muted">
-                      {f.per100g.kcal} calories per 100 g · {SOURCE_NAME[f.source]}
+                      {isSmart(smart) ? servingLine(f) : `${f.per100g.kcal} calories per 100 g`} · {SOURCE_NAME[f.source]}
                       {foodCheck(f).checked && <span className="checked"> · ✓ Checked</span>}
                     </span>
                   </button>
@@ -200,6 +248,7 @@ export function AddFood({
         ) : (
           <>
             {repeatError && <p className="error" role="alert">{repeatError}</p>}
+            <FitsNow picks={fitsNow} onPick={setPicked} onAdd={(p) => addPick(p)} />
             <RecentList title="Often" items={offered.often} foods={recentFoodsById} onPick={setPicked} onRepeat={repeat} />
             <RecentList title="Recent" items={offered.recent} foods={recentFoodsById} onPick={setPicked} onRepeat={repeat} />
           </>
@@ -215,6 +264,61 @@ export function AddFood({
         <button className="link" onClick={onClose}>Close</button>
       </header>
       <Suspense fallback={<p className="muted">Loading…</p>}>{body}</Suspense>
+    </section>
+  )
+}
+
+/** One serving's calories and protein, for smart search results. */
+function servingLine(f: Food): string {
+  const one = serving(f)
+  return `${one.label}: ${one.kcal} calories, ${one.proteinG} g protein`
+}
+
+/** Suggestions for the calories and protein left today (T-190). Loads the
+ * foods on the phone once, then works without the internet. */
+function useFitsNow(index: FoodFinder | null, recent: LogEntry[] | null, left: { kcal: number; proteinG: number } | null, excluded?: Set<DietTag>): FitPick[] {
+  const [foods, setFoods] = useState<Food[] | null>(null)
+  const wanted = !!left && left.kcal >= MIN_KCAL_LEFT
+  useEffect(() => {
+    if (!wanted || !index?.pool) return
+    let live = true
+    index.pool().then(
+      (f) => live && setFoods(f),
+      () => undefined,
+    )
+    return () => {
+      live = false
+    }
+  }, [wanted, index])
+  return useMemo(() => {
+    if (!wanted || !foods || recent === null) return []
+    const times = new Map<string, number>()
+    for (const e of recent) times.set(e.foodId, (times.get(e.foodId) ?? 0) + 1)
+    return whatFits({ kcalLeft: left!.kcal, proteinLeft: left!.proteinG, foods, times, excluded: excluded ?? new Set() })
+  }, [wanted, foods, recent, left, excluded])
+}
+
+function FitsNow({ picks, onPick, onAdd }: { picks: FitPick[]; onPick: (f: Food) => void; onAdd: (p: FitPick) => void }) {
+  if (!picks.length) return null
+  return (
+    <section className="recent" aria-label="What fits now">
+      <h3>What fits now</h3>
+      <ul>
+        {picks.map((p) => (
+          <li key={p.food.id}>
+            <button className="recent-name" onClick={() => onPick(p.food)}>
+              <span className="result-name">{p.food.name}</span>
+              <span className="muted">
+                {p.amount} · {p.kcal} calories · {p.proteinG} g protein
+              </span>
+              <span className="muted">{p.reason}</span>
+            </button>
+            <button className="again" aria-label={`Add ${p.food.name}`} onClick={() => onAdd(p)}>
+              +
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

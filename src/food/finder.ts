@@ -8,6 +8,7 @@ import { FOOD_COLUMNS, fromRow, type FoodRow } from './foodRows'
 import { createSearchIndex, searchFoods, type SearchIndex } from './search'
 import type { Food } from './types'
 import { barcodeForms } from './barcode'
+import { fits, isSmart, parseSmartQuery, smartSort } from './smart'
 
 export interface FoodFinder {
   /** Best matches first. */
@@ -23,6 +24,8 @@ export interface FoodFinder {
   report?(r: FoodReportInput): Promise<void>
   /** Count a search that found nothing, by its words only (T-042b). */
   noteMiss?(query: string): Promise<void>
+  /** Every food on the phone, for smart search and suggestions (T-190). */
+  pool?(): Promise<Food[]>
 }
 
 export interface FoodReportInput {
@@ -35,6 +38,7 @@ export interface FoodReportInput {
 export function localFinder(index: SearchIndex): FoodFinder {
   return {
     search: async (query, limit = 30) => searchFoods(index, query, limit),
+    pool: async () => index.entries.map((e) => e.food),
     byIds: async (ids) => {
       const out = new Map<string, Food>()
       for (const id of ids) {
@@ -118,6 +122,8 @@ export function serverFinder(sb: SupabaseClient, fallback: () => Promise<FoodFin
     async noteMiss(query) {
       await sb.rpc('note_food_miss', { q: query })
     },
+    // Smart search runs on the phone, over the bundled foods.
+    pool: async () => (await bundledFinder()).pool!(),
   }
 }
 
@@ -142,5 +148,26 @@ export function withMine(finder: FoodFinder, mine: Food[]): FoodFinder {
     lookupPack: finder.lookupPack && ((code) => finder.lookupPack!(code)),
     report: finder.report && ((r) => finder.report!(r)),
     noteMiss: finder.noteMiss && ((q) => finder.noteMiss!(q)),
+    pool: async () => {
+      const rest = finder.pool ? await finder.pool() : []
+      return [...mine, ...rest.filter((f) => !index.byId.has(f.id))]
+    },
   }
 }
+
+/** Search that also reads wishes like "veg under 200 calories" (T-190).
+ * A plain name search is passed on as it is. */
+export function smartFinder(finder: FoodFinder): FoodFinder {
+  return {
+    ...finder,
+    async search(query, limit = 30) {
+      const q = parseSmartQuery(query)
+      if (!isSmart(q)) return finder.search(query, limit)
+      const found = q.text ? await finder.search(q.text, SMART_POOL) : finder.pool ? await finder.pool() : []
+      return smartSort(found.filter((f) => fits(f, q)), q).slice(0, limit)
+    },
+  }
+}
+
+/** How many name matches smart search filters, before the wishes. */
+const SMART_POOL = 200
