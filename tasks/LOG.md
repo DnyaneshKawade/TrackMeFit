@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-054f browser test for recipes
+- A new browser test makes a recipe of toor dal and ghee, then logs one serving.
+- "toor dal" in a recipe showed a dal packet first. Raw foods now come first, since a recipe is weighed raw.
+- Boiled toor dal said "Weigh it raw". 388 USDA foods named boiled, roasted or cooked were marked raw.
+- They now say "Cooked weight". Someone weighing boiled dal could have logged nearly 3 times the calories.
+- SQL `20261225000000_cooked_usda_foods.sql` fixes them in the database.
+- Tests: `src/food/search.test.ts`, `e2e/app.e2e.ts`.
+
 ## 2026-11-02: T-031b more dishes with stand-in values
 - DK asked to combine similar work. Other foods waiting on labels now use a close USDA food too, like paneer.
 - Jaggery uses brown sugar, poha uses white rice, ragi uses millet flour, and five millets use millet.

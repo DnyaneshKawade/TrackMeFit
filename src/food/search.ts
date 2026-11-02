@@ -170,3 +170,7 @@ export function withFoods(index: SearchIndex, foods: Food[]): SearchIndex {
 
 /** A food by id, for re-opening recent foods. */
 export const findFood = (index: SearchIndex, id: string): Food | undefined => index.byId.get(id)
+
+/** Raw foods first, keeping each group in search order: a recipe is weighed
+ * raw, so "toor dal" offers dry toor dal before a dal packet (T-054f). */
+export const rawFirst = (foods: Food[]): Food[] => [...foods.filter((f) => f.state === 'raw'), ...foods.filter((f) => f.state !== 'raw')]
