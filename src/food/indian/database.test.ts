@@ -49,6 +49,14 @@ describe('Indian food database built from USDA', () => {
     expect(db.pendingDishes.length).toBeLessThan(220)
   })
 
+  it('given greens, gourds and makhana have no label yet, when dishes are built, then they use a close USDA food (T-031d)', () => {
+    expect(db.ingredients.get('tmf:ing:methi-leaves')?.sourceId).toMatch(/^standIn:methi leaves\|usda:/)
+    expect(db.ingredients.get('tmf:ing:makhana')?.per100g.kcal).toBe(332)
+    expect(dish('parwal-sabzi').food.sourceId).toBe('standIn:parwal|tmf:dish:parwal-sabzi')
+    expect(db.pendingDishes.some((d) => d.missing.includes('tmf:ing:methi-leaves'))).toBe(false)
+    expect(db.pendingDishes.length).toBeLessThan(120)
+  })
+
   it('given a paneer label arrives, when dishes are built, then paneer dishes use it and are no longer estimates (T-031a)', () => {
     const withLabel = buildIndianDatabase(usdaCsv, { 'tmf:ing:paneer': { kcal: 265, proteinG: 18.3, carbG: 1.2, fatG: 20.8 } })
     expect(withLabel.ingredients.get('tmf:ing:paneer')).toMatchObject({ sourceId: 'label', per100g: { kcal: 265 } })
