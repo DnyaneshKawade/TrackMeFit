@@ -5,7 +5,8 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 ## 2026-11-02: T-054g browser test for copying and swaps
 - A new browser test logs poha yesterday, then copies it to today's breakfast in one tap.
 - It then swaps paneer for tofu in a suggested meal plan. Tofu keeps the same protein, and the saved plan shows it.
-- It found nothing wrong. There are now 13 browser tests.
+- Another logs yesterday's workout late and fixes a set. Today's bench press then starts from last time.
+- They found nothing wrong. There are now 14 browser tests.
 - Tests: `e2e/app.e2e.ts`.
 
 ## 2026-11-02: T-054f browser test for recipes

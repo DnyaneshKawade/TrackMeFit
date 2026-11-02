@@ -436,3 +436,47 @@ test('copies yesterday’s breakfast in one tap, and swaps paneer for tofu in th
   await expectNoSideScroll(page)
   expect(errors).toEqual([])
 })
+
+test('logs yesterday’s workout late, fixes a set, and today’s workout starts from last time', async ({ page }) => {
+  const errors = watchErrors(page)
+  await createAccount(page)
+  await page.getByRole('tab', { name: 'Workouts' }).click()
+  // Yesterday's workout, logged late.
+  const yesterday = await page.evaluate(() => {
+    const d = new Date()
+    d.setDate(d.getDate() - 1)
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+  })
+  await page.getByRole('button', { name: 'Start a workout' }).click()
+  await page.getByLabel('Workout date').fill(yesterday)
+  await page.getByRole('button', { name: 'Empty workout' }).click()
+  await page.getByRole('button', { name: '+ Add exercise' }).click()
+  await page.getByLabel('Search exercises').fill('bench press')
+  await page.getByText('Bench press (barbell)').first().click()
+  await page.getByLabel('Bench press (barbell) weight (kg)').fill('40')
+  await page.getByLabel('Bench press (barbell) reps', { exact: true }).fill('10')
+  await page.getByRole('button', { name: 'Log set' }).click()
+  await page.getByRole('button', { name: 'Log set' }).click()
+  // The first set was really 45 kg.
+  await page.getByRole('button', { name: 'Change set 1 of Bench press (barbell)' }).click()
+  await page.getByLabel('Bench press (barbell) weight (kg)').fill('45')
+  await page.getByRole('button', { name: 'Save change' }).click()
+  await expect(page.getByText('Set 1: 45 kg × 10')).toBeVisible()
+  await page.getByRole('button', { name: 'Done' }).click()
+  // A workout for an earlier day saves straight away and leaves today empty.
+  await expect(page.getByText('No workout yet today. Ready when you are.')).toBeVisible()
+
+  // The calendar shows it, and today's bench press starts from last time.
+  await page.getByRole('button', { name: 'Records and progress' }).click()
+  await expect(page.getByRole('region', { name: 'Workout calendar' })).toContainText(/1 workout in /)
+  await page.getByRole('region', { name: 'Records and progress' }).getByRole('button', { name: 'Close' }).click()
+  await page.getByRole('button', { name: 'Start a workout' }).click()
+  await page.getByRole('button', { name: 'Empty workout' }).click()
+  await page.getByRole('button', { name: '+ Add exercise' }).click()
+  await page.getByLabel('Search exercises').fill('bench press')
+  await page.getByText('Bench press (barbell)').first().click()
+  await expect(page.getByText(/^Last time: /)).toBeVisible()
+  await expect(page.getByLabel('Bench press (barbell) weight (kg)')).not.toHaveValue('')
+  await expectNoSideScroll(page)
+  expect(errors).toEqual([])
+})
