@@ -80,3 +80,19 @@ describe('"I want to coach" (T-103)', () => {
     expect(screen.queryByRole('listitem', { name: 'Request from Kiran' })).toBeNull()
   })
 })
+
+describe('summary requests (T-189)', () => {
+  it('an owner gets the person’s data with a logged reason, then answers', async () => {
+    const service = memoryAdmin({ me: 'dk', level: 'owner', step: 'on', requests: [request('s1', { name: 'Asha', kind: 'summary', note: 'Please send me a summary of my data.' })] })
+    const saved: string[] = []
+    render(<Requests service={service} save={(name) => saved.push(name)} />)
+    const item = await screen.findByRole('listitem', { name: 'Request from Asha' })
+    expect(item.textContent).toContain('Wants a summary')
+    fireEvent.click(within(item).getByRole('button', { name: 'Get the data of Asha' }))
+    fireEvent.change(within(item).getByLabelText('Reason'), { target: { value: 'Summary request' } })
+    fireEvent.click(within(item).getByRole('button', { name: 'Get their data' }))
+    expect((await screen.findByRole('status')).textContent).toBe('Saved their data. Write the summary, then answer and close.')
+    expect(saved[0]).toMatch(/^summary-p-s1-\d{4}-\d{2}-\d{2}\.json$/)
+    expect(service.log).toContain('read person data p-s1 Summary request')
+  })
+})

@@ -70,7 +70,7 @@ describe('foods people share (T-042b)', () => {
       { action: 'reject food', admin_id: editor },
     ])
     // The reviewer's id stays out of the person's data download.
-    const data = await t.as(asha, (db) => db.query<{ export_my_data: { custom_foods: Record<string, unknown>[] } }>('select export_my_data()'))
+    const data = await t.db.query<{ export_my_data: { custom_foods: Record<string, unknown>[] } }>('select person_data($1) as export_my_data', [asha])
     expect(data.rows[0].export_my_data.custom_foods[0]).not.toHaveProperty('reviewed_by')
   })
 })
@@ -93,7 +93,7 @@ describe('wrong-food reports (T-042b)', () => {
     expect((await asAdmin(editor, 'select id from admin_food_reports()')).rows).toEqual([])
     // Closed, so the person can report it again.
     await report(asha, 'portions')
-    const data = await t.as(asha, (db) => db.query<{ export_my_data: { food_reports: { status: string }[] } }>('select export_my_data()'))
+    const data = await t.db.query<{ export_my_data: { food_reports: { status: string }[] } }>('select person_data($1) as export_my_data', [asha])
     expect(data.rows[0].export_my_data.food_reports.map((r) => r.status)).toEqual(['fixed', 'open'])
   })
 })

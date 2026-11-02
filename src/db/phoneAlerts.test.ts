@@ -24,7 +24,7 @@ describe('phone alert tables (T-163)', () => {
     await t.db.query(`insert into alerts_sent (user_id, kind, sent_on) values ($1, 'food', '2026-10-25')`, [me])
     await t.as(me, (db) => db.query(`insert into alert_settings (coach) values (true)`))
     await t.as(me, (db) => db.query(`insert into push_subscriptions (endpoint, p256dh, auth) values ('https://push.example/abc', 'key', 'secret')`))
-    const out = await t.as(me, (db) => db.query<{ d: Record<string, unknown> }>('select export_my_data() as d'))
+    const out = await t.db.query<{ d: Record<string, unknown> }>('select person_data($1) as d', [me])
     const d = out.rows[0].d as { alert_settings: { coach: boolean }; alerts_sent: { kind: string }[] }
     expect(d.alert_settings.coach).toBe(true)
     expect(d.alerts_sent.map((a) => a.kind)).toEqual(['food'])

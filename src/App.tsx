@@ -3,6 +3,7 @@ import { TabIcon } from './TabIcon'
 import { dayLine, greeting, initial } from './greeting'
 import type { Journey } from './engine/journey'
 import type { WeighIn } from './engine/diet'
+import { ALL_ON, featuresFrom, setFeatures, type FeatureSet } from './features'
 import { memoryChatStore, supabaseChatStore, type ChatStore } from './coach/chat'
 import { memoryCheckInStore, supabaseCheckInStore, type CheckInStore } from './coach/checkIns'
 import { createSupabaseAuth, supabaseFromEnv } from './auth/supabaseAuth'
@@ -113,6 +114,7 @@ export function AppShell({
   viewing = null,
   dataFor = () => () => import('./account/data').then((m) => m.memoryDataStore()),
   familyFor = () => memoryFamilyStore({ parent: 'Meena' }),
+  featuresFor,
   alertStoreFor = () => memoryAlertStore(),
   waterStoreFor = () => memoryWaterStore(),
   pushKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
@@ -159,8 +161,15 @@ export function AppShell({
   pushKey?: string
   /** A teen's parent, or an adult's children (T-086). */
   familyFor?: (account: Account) => FamilyStore
+  /** Which features owners have turned on (T-187). Without it, all are on. */
+  featuresFor?: (account: Account) => Promise<FeatureSet>
 }) {
   const [account, setAccount] = useState<Account | null | undefined>(undefined)
+  // Feature switches, read once per sign-in (T-187). A failed read keeps all on.
+  useEffect(() => {
+    setFeatures(ALL_ON)
+    if (account && featuresFor) featuresFor(account).then(setFeatures, () => undefined)
+  }, [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   // Switches and a banner from the team (T-042c5).
   const [notice, setNotice] = useState<Notice | null>(null)
   useEffect(() => {
@@ -845,6 +854,11 @@ export default function App() {
       workoutStoreFor={(a) => offlineWorkoutStore(supabaseWorkoutStore(sb!, a.id), { storage: browserStorage, accountId: a.id })}
       exerciseStoreFor={(a) => supabaseExerciseStore(sb!, a.id)}
       friendStoreFor={() => supabaseFriendStore(sb!)}
+      featuresFor={async () => {
+        const { data, error } = await sb!.from('app_settings').select('key, value').like('key', 'feature:%')
+        if (error) throw error
+        return featuresFrom(data ?? [])
+      }}
       alertStoreFor={(a) => supabaseAlertStore(sb!, a.id)}
       waterStoreFor={(a) => supabaseWaterStore(sb!, a.id)}
       profileStoreFor={(a) => supabaseProfileStore(sb!, a.id)}

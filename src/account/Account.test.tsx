@@ -8,10 +8,9 @@ import { memoryCoachStore } from '../coach/store'
 afterEach(cleanup)
 
 const setup = (store = memoryDataStore()) => {
-  const saved: { name: string; text: string }[] = []
   let deleted = 0
-  render(<Account store={store} onBack={() => {}} onDeleted={() => deleted++} save={(name, text) => saved.push({ name, text })} />)
-  return { store, saved, deleted: () => deleted }
+  render(<Account store={store} onBack={() => {}} onDeleted={() => deleted++} />)
+  return { store, deleted: () => deleted }
 }
 
 describe('Account page (T-042a5)', () => {
@@ -23,12 +22,14 @@ describe('Account page (T-042a5)', () => {
     expect(screen.getByText(/^Version \d{4}\.\d{2}\.\d{2}\.\d+/)).toBeTruthy()
   })
 
-  it('1. "Download my data" saves one file with all of it', async () => {
-    const { saved } = setup(memoryDataStore({ data: { food_logs: [{ food_name: 'Dal' }], progress_photos: [{ path: 'a/p1.jpg', link: 'https://x/p1' }] } }))
-    fireEvent.click(screen.getByRole('button', { name: 'Download my data' }))
-    await waitFor(() => expect(saved).toHaveLength(1))
-    expect(saved[0].name).toMatch(/^track-me-fit-data-\d{4}-\d{2}-\d{2}\.json$/)
-    expect(JSON.parse(saved[0].text)).toEqual({ food_logs: [{ food_name: 'Dal' }], progress_photos: [{ path: 'a/p1.jpg', link: 'https://x/p1' }] })
+  it('1 (T-189). there is no raw download; a summary request is sent once', async () => {
+    setup()
+    expect(screen.queryByRole('button', { name: 'Download my data' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Food log' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Send me a summary of my data' }))
+    const list = await screen.findByRole('list', { name: 'My requests' })
+    expect(list.textContent).toContain('Please send me a summary of my data.')
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Send me a summary of my data' })).toHaveProperty('disabled', true))
   })
 
   it('5. asks for a change with a note and shows the answer', async () => {

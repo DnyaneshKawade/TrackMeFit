@@ -25,6 +25,7 @@ import { markAlertsAsked } from '../settings/alerts'
 import { WaterCard } from './WaterCard'
 import type { WaterStore } from './water'
 import './log.css'
+import { useFeature } from '../features'
 
 // The food search loads when first opened, to keep the first load small.
 const AddFood = lazy(() => import('./AddFood').then((m) => ({ default: m.AddFood })))
@@ -211,6 +212,7 @@ export function FoodLog({
   hour?: number
   today?: string
 }) {
+  const alertsOn = useFeature('phone alerts')
   const [date, setDate] = useState(today)
   const [entries, setEntries] = useState<LogEntry[] | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -441,7 +443,7 @@ export function FoodLog({
         </section>
       ),
     })
-  if (askAlerts)
+  if (askAlerts && alertsOn)
     messages.push({
       key: 'alerts',
       node: (

@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { POSES, checkPhotoFile, shrinkImage, type Photo, type PhotoStore, type Pose } from './photoStore'
+import { useFeature } from '../features'
 
 const shortDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 const poseLabel = (pose: Pose) => POSES.find((p) => p.pose === pose)!.label
 
 /** Progress photos (T-022b): add today's front, side or back photo, see them by date, remove one.
  * A coach sees a client's photos read-only (T-026c), when the client shares them (T-096). */
-export function Photos({
+function PhotosShown({
   store,
   today,
   shrink = shrinkImage,
@@ -184,4 +185,9 @@ export function Photos({
       )}
     </section>
   )
+}
+
+/** Hidden while owners have "progress photos" switched off (T-187). */
+export function Photos(props: Parameters<typeof PhotosShown>[0]) {
+  return useFeature('progress photos') ? <PhotosShown {...props} /> : null
 }

@@ -161,3 +161,13 @@ details > summary { font-weight: 600; cursor: pointer; min-height: 28px; }
 
 /* A short message from the team (T-042c5). */
 .app-banner { margin: 8px 16px; padding: 8px 12px; border-radius: 8px; background: var(--warn-bg); border: 1px solid var(--warn-line); }
+
+/* "Save as PDF" for My report (T-188): only the report prints. */
+@media print {
+  body.print-report * { visibility: hidden; }
+  body.print-report .my-report, body.print-report .my-report * { visibility: visible; }
+  body.print-report .my-report { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  body.print-report .my-report .no-print { display: none; }
+}
+.my-report h5 { margin: 0.75rem 0 0.25rem; font-size: 1rem; }
+.my-report ul { margin: 0; padding-left: 1.2rem; }

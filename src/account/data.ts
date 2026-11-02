@@ -1,8 +1,9 @@
-// A person's own data (spec T-042a5): download it all, ask for a change, or
-// delete the account. The database and the delete-account function check
+// A person's own data (spec T-042a5): see a report of it (T-188), ask for
+// a change or a summary (T-189), or delete the account. The database and the delete-account function check
 // every rule; this only calls them.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import type { Report } from '../engine/report'
 
 export interface DataRequest {
   id: string
@@ -11,16 +12,18 @@ export interface DataRequest {
   answer: string
   createdAt: string
   closedAt: string | null
-  /** "coach" asks to become a coach (T-103); "change" fixes data. */
-  kind: 'change' | 'coach'
+  /** "coach" asks to become a coach (T-103); "change" fixes data; "summary" asks for a summary of their data (T-189). */
+  kind: 'change' | 'coach' | 'summary'
 }
 
 /** What a feedback note is about (T-140a). */
 export type FeedbackKind = 'problem' | 'idea' | 'other'
 
 export interface DataStore {
-  /** Every table's rows for this person, with photo links that last 7 days. */
-  exportAll(): Promise<Record<string, unknown>>
+  /** Totals for a period (T-188): `from` null means all time. Stats only, no rows. */
+  report(from: string | null, to: string): Promise<Report>
+  /** Asks the team for a summary of everything kept about this person (DPDP Act s.11). */
+  askSummary(): Promise<void>
   /** This person's requests, newest first. */
   requests(): Promise<DataRequest[]>
   ask(note: string): Promise<void>
@@ -33,12 +36,6 @@ export interface DataStore {
   /** Sends a short note to the team (T-140a). */
   sendFeedback(kind: FeedbackKind, note: string): Promise<void>
 }
-
-/** Photo links in the download last this long. */
-export const LINK_SECONDS = 7 * 24 * 3600
-
-/** The download's file name, such as track-me-fit-data-2026-10-18.json. */
-export const fileName = (today: string) => `track-me-fit-data-${today}.json`
 
 /** Saves text as a file on this device. */
 export function saveFile(name: string, text: string) {
@@ -62,9 +59,19 @@ export function dataError(e: unknown): string {
   return 'Something went wrong. Please try again.'
 }
 
+/** The note saved with a summary request. */
+export const SUMMARY_NOTE = 'Please send me a summary of my data.'
+
+/** A report with nothing logged. */
+export const EMPTY_REPORT: Report = {
+  food: { days: 0, first_day: null, avg_kcal: null, avg_protein: null, days_with_target: 0, days_near_target: 0, target: null, top_foods: [] },
+  workouts: { count: 0, first_day: null, sets: 0, best: [] },
+  progress: { weigh_ins: 0, first_weight: null, last_weight: null, first_waist: null, last_waist: null, photos: 0 },
+}
+
 /** An in-memory stand-in, for screen tests. */
 export function memoryDataStore(
-  opts: { data?: Record<string, unknown>; requests?: DataRequest[]; refuseDelete?: string } = {},
+  opts: { report?: (from: string | null, to: string) => Report; requests?: DataRequest[]; refuseDelete?: string } = {},
 ): DataStore & { deleted: boolean; feedback: { kind: FeedbackKind; note: string }[] } {
   const requests = [...(opts.requests ?? [])]
   const store = {
@@ -74,7 +81,11 @@ export function memoryDataStore(
       if (!note.trim() || note.length > 1000) throw new Error('violates check constraint')
       store.feedback.push({ kind, note: note.trim() })
     },
-    exportAll: async () => ({ ...(opts.data ?? {}) }),
+    report: async (from: string | null, to: string) => (opts.report ? opts.report(from, to) : EMPTY_REPORT),
+    async askSummary() {
+      if (requests.some((r) => r.kind === 'summary' && r.status === 'open')) throw new Error('duplicate key')
+      requests.push({ id: `r${requests.length + 1}`, note: SUMMARY_NOTE, status: 'open', answer: '', createdAt: new Date().toISOString(), closedAt: null, kind: 'summary' })
+    },
     requests: async () => [...requests].sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
     async ask(note: string) {
       if (!note.trim() || note.length > 1000) throw new Error('violates check constraint')
@@ -97,28 +108,16 @@ export function memoryDataStore(
 }
 
 /** Adds a 7-day link to each row that names a file in this bucket. */
-async function withLinks(sb: SupabaseClient, bucket: string, rows: unknown) {
-  const list = (Array.isArray(rows) ? rows : []) as { path?: string }[]
-  const paths = list.map((r) => r.path).filter((p): p is string => !!p)
-  if (!paths.length) return list
-  // One request signs every link.
-  const { data, error } = await sb.storage.from(bucket).createSignedUrls(paths, LINK_SECONDS)
-  if (error) throw error
-  const urls = new Map((data ?? []).map((s) => [s.path, s.signedUrl]))
-  return list.map((r) => ({ ...r, link: (r.path && urls.get(r.path)) || null }))
-}
-
 export function supabaseDataStore(sb: SupabaseClient, userId: string): DataStore {
   return {
-    async exportAll() {
-      const { data, error } = await sb.rpc('export_my_data')
+    async report(from, to) {
+      const { data, error } = await sb.rpc('my_report', { from_day: from, to_day: to })
       if (error) throw error
-      const all = data as Record<string, unknown>
-      const [photos, certificates] = await Promise.all([
-        withLinks(sb, 'progress-photos', all.progress_photos),
-        withLinks(sb, 'coach-certificates', all.coach_certificates),
-      ])
-      return { ...all, progress_photos: photos, coach_certificates: certificates }
+      return data as Report
+    },
+    async askSummary() {
+      const { error } = await sb.from('data_requests').insert({ note: SUMMARY_NOTE, kind: 'summary' })
+      if (error) throw error
     },
     async requests() {
       const { data, error } = await sb

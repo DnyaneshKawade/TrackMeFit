@@ -28,7 +28,7 @@ describe('water (T-144)', () => {
     expect((await t.as(ravi, (db) => db.query('select * from water_logs'))).rows).toEqual([])
     const mine = await t.as(asha, (db) => db.query<{ glasses: number; goal: number }>('select glasses, goal from water_logs order by logged_on'))
     expect(mine.rows).toEqual([{ glasses: 5, goal: 10 }, { glasses: 3, goal: 8 }])
-    const data = await t.as(asha, (db) => db.query<{ export_my_data: { water_logs: unknown[] } }>('select export_my_data()'))
+    const data = await t.db.query<{ export_my_data: { water_logs: unknown[] } }>('select person_data($1) as export_my_data', [asha])
     expect(data.rows[0].export_my_data.water_logs).toHaveLength(2)
   })
 })

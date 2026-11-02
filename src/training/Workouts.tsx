@@ -23,6 +23,7 @@ import './training.css'
 
 // Only opened once, so it loads when asked for (T-045).
 import type { FriendStore } from '../friends/store'
+import { useFeature } from '../features'
 const Friends = lazy(() => import('../friends/Friends').then((m) => ({ default: m.Friends })))
 const ImportWorkouts = lazy(() => import('./ImportWorkouts').then((m) => ({ default: m.ImportWorkouts })))
 
@@ -72,6 +73,7 @@ export function Workouts({
   /** Follow friends and see their workouts (T-145). */
   friends?: FriendStore
 }) {
+  const friendsOn = useFeature('friends')
   const [plans, setPlans] = useState<Plan[] | null>(null)
   const [favourites, setFavourites] = useState<Set<string>>(new Set())
   const [sessions, setSessions] = useState<Session[]>([])
@@ -299,7 +301,7 @@ export function Workouts({
     )
   }
 
-  if (view.kind === 'friends' && friends) {
+  if (view.kind === 'friends' && friends && friendsOn) {
     return (
       <Suspense fallback={<main className="log"><p className="muted">Loading…</p></main>}>
         <Friends store={friends} onClose={back} />
@@ -403,7 +405,7 @@ export function Workouts({
       </ul>
       <button className="primary" onClick={() => setView({ kind: 'start' })}>Start a workout</button>
       <button className="secondary records" onClick={() => setView({ kind: 'records' })}>Records and progress</button>
-      {friends && <button className="secondary records" onClick={() => setView({ kind: 'friends' })}>Friends</button>}
+      {friends && friendsOn && <button className="secondary records" onClick={() => setView({ kind: 'friends' })}>Friends</button>}
 
       <h2 className="plans-head">{name?.trim() ? `${owner(name)} plans` : 'My plans'}</h2>
       {plans === null && <p className="muted">Loading…</p>}

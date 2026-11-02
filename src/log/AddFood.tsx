@@ -20,6 +20,7 @@ import {
   type QuickForm,
   type RecentFood,
 } from './types'
+import { useFeature } from '../features'
 
 // The food and recipe forms load when first opened, to keep the first download small.
 /** How long a search must find nothing before it counts as a miss. */
@@ -67,6 +68,7 @@ export function AddFood({
   /** Offer "Quick add" (calories only, no weight). */
   quickAdd?: boolean
 }) {
+  const scanOn = useFeature('barcode scan')
   const to = target ?? MEAL_NAMES[meal]
   const [view, setView] = useState<View>('search')
   const [query, setQuery] = useState('')
@@ -166,7 +168,7 @@ export function AddFood({
           autoFocus
         />
         <div className="shortcuts">
-          <button className="chip" onClick={() => setView('scan')}>Scan</button>
+          {scanOn && <button className="chip" onClick={() => setView('scan')}>Scan</button>}
           {quickAdd && <button className="chip" onClick={() => setView('quick')}>Quick add</button>}
           <button className="chip" onClick={() => setView('create')}>New food</button>
           <button className="chip" onClick={() => setView('recipe')}>New recipe</button>

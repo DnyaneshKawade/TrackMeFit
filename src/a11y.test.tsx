@@ -78,7 +78,7 @@ describe('screen reader checks (T-055)', () => {
   })
 
   it('4. the Me page', async () => {
-    render(<Account store={memoryDataStore()} onBack={() => {}} onDeleted={() => {}} save={() => {}} />)
+    render(<Account store={memoryDataStore()} onBack={() => {}} onDeleted={() => {}} />)
     expect(await a11yProblems()).toEqual([])
   })
 

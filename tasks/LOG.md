@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-187 to T-189 feature switches, My report, no raw download
+
+- Owners turn any of 8 features off in Admin > Today, with a reason. The app hides it.
+- The database refuses friends, coach messages and progress photos while switched off.
+- Me now shows My report: food, workout and progress stats for 30 days, 90 days or all time.
+- "Save as PDF" uses the phone's print screen, so no new library.
+- The raw JSON download and the 3 CSV tables are gone. `export_my_data()` is refused for people.
+- People can ask for a summary of their data (DPDP Act s.11). Owners get it with a logged read.
+- The privacy policy's rights list now matches. DK must run the new migration before merging.
+- Tests: see TASKS.md.
+
 ## 2026-11-02: T-186 empty workouts don't count, and more browser tests
 
 - Found and fixed: an empty workout closed with nothing logged was kept and counted as a workout.

@@ -57,7 +57,7 @@ describe('friends (T-145)', () => {
     const ask = (await friends(asha)).find((f) => f.friend_id === meena)!
     await t.as(asha, (db) => db.query('select answer_follow($1, false)', [ask.link_id]))
     expect(await friends(meena)).toEqual([])
-    const data = await t.as(asha, (db) => db.query<{ export_my_data: { friend_codes: { code: string }; friend_links: unknown[] } }>('select export_my_data()'))
+    const data = await t.db.query<{ export_my_data: { friend_codes: { code: string }; friend_links: unknown[] } }>('select person_data($1) as export_my_data', [asha])
     expect(data.rows[0].export_my_data.friend_links).toHaveLength(1)
     expect(data.rows[0].export_my_data.friend_codes.code).toMatch(/^[A-Z2-9]{8}$/)
     const link = (await friends(ravi))[0]
