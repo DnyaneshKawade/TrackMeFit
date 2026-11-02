@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-02: T-031c khoya dishes
+- Khoya held back most of the hidden dishes. USDA has no khoya, and dry milk powder is too far off.
+- Khoya is buffalo milk cooked down. 1 kg of milk makes about 225 g, so it is 4.4 times USDA buffalo milk.
+- That gives 427 calories, 16.5 g protein, 22.8 g carbs and 30.3 g fat per 100 g, close to Indian tables.
+- 48 more dishes show in search, such as gulab jamun, peda and kalakand. Dishes waiting on labels went from 254 to 206.
+- SQL `20261224000000_khoya_dishes.sql` adds the 48 dishes.
+- Tests: `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts`.
+
 ## 2026-11-02: T-031b more dishes with stand-in values
 - DK asked to combine similar work. Other foods waiting on labels now use a close USDA food too, like paneer.
 - Jaggery uses brown sugar, poha uses white rice, ragi uses millet flour, and five millets use millet.

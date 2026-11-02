@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { buildCatalogue } from './catalogue'
 import { fromRow, splitBySource, toCsv, toRow } from './foodRows'
-import { usesStandIn } from './types'
+import { standInWords, usesStandIn } from './types'
 
 // The CSVs DK imports into Supabase (T-038) must match the bundled list.
 // If this fails, run `npm run export-foods` and commit the files.
@@ -17,8 +17,16 @@ describe('food export (T-038)', () => {
   it('the stand-in dishes migration holds the same stand-in rows as the bundled list (T-031a, T-031b)', () => {
     const sql = readFileSync('supabase/migrations/20261223000000_stand_in_dishes.sql', 'utf8')
     const json = sql.slice(sql.indexOf("'[") + 1, sql.indexOf("]'::jsonb") + 1).replace(/''/g, "'")
-    expect(JSON.parse(json)).toEqual(parts.foods.filter(usesStandIn).map(toRow))
-    expect(parts.foods.filter(usesStandIn).length).toBeGreaterThan(500)
+    // Khoya came later, in its own file below.
+    const before = parts.foods.filter((f) => usesStandIn(f) && !standInWords(f).includes('khoya'))
+    expect(JSON.parse(json)).toEqual(before.map(toRow))
+    expect(before.length).toBeGreaterThan(500)
+  })
+
+  it('the khoya dishes migration holds the same khoya rows as the bundled list (T-031c)', () => {
+    const sql = readFileSync('supabase/migrations/20261224000000_khoya_dishes.sql', 'utf8')
+    const json = sql.slice(sql.indexOf("'[") + 1, sql.indexOf("]'::jsonb") + 1).replace(/''/g, "'")
+    expect(JSON.parse(json)).toEqual(parts.foods.filter((f) => standInWords(f).includes('khoya')).map(toRow))
   })
 
   it('off_products.csv holds only Open Food Facts rows', () => {

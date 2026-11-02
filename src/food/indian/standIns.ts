@@ -8,6 +8,9 @@ export interface StandIn {
   usda: string
   /** The everyday name shown in "Jaggery numbers come from a similar food". */
   word: string
+  /** For a food made by cooking the water off: how many times stronger it
+   * is than the USDA food. Khoya is about 4.4 times buffalo milk. */
+  times?: number
 }
 
 const millet: StandIn = { usda: 'Millet, raw', word: 'millet' }
@@ -34,5 +37,8 @@ export const STAND_INS: Record<string, StandIn> = {
   'tmf:ing:soya-chunks': { usda: 'Soy flour, defatted', word: 'soya chunks' },
   'tmf:ing:vermicelli': { usda: 'Pasta, dry, enriched', word: 'vermicelli' },
   'tmf:ing:snacks-whey-protein': { usda: 'Beverages, Whey protein powder isolate', word: 'whey' },
+  // Khoya is buffalo milk cooked down: 1 kg of milk makes about 225 g, so
+  // 4.4 times the milk. That gives about 427 calories, close to Indian tables.
+  'tmf:ing:khoya': { usda: 'Milk, indian buffalo, fluid', word: 'khoya', times: 4.4 },
   'tmf:ing:south-matta-rice': { usda: 'Rice, brown, medium-grain, raw (Includes foods for USDA\'s Food Distribution Program)', word: 'matta rice' },
 }

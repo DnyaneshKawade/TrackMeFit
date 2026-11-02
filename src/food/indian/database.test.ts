@@ -42,6 +42,13 @@ describe('Indian food database built from USDA', () => {
     expect(db.pendingDishes.length).toBeLessThan(300)
   })
 
+  it('given khoya has no label yet, when dishes are built, then it is buffalo milk with the water cooked off (T-031c)', () => {
+    // 4.4 times "Milk, indian buffalo, fluid" (97 calories, 3.75 g protein, 5.18 g carbs, 6.89 g fat).
+    expect(db.ingredients.get('tmf:ing:khoya')).toMatchObject({ sourceId: 'standIn:khoya|usda:171280', per100g: { kcal: 427, proteinG: 16.5, carbG: 22.8, fatG: 30.3 } })
+    expect(db.pendingDishes.some((d) => d.missing.includes('tmf:ing:khoya'))).toBe(false)
+    expect(db.pendingDishes.length).toBeLessThan(220)
+  })
+
   it('given a paneer label arrives, when dishes are built, then paneer dishes use it and are no longer estimates (T-031a)', () => {
     const withLabel = buildIndianDatabase(usdaCsv, { 'tmf:ing:paneer': { kcal: 265, proteinG: 18.3, carbG: 1.2, fatG: 20.8 } })
     expect(withLabel.ingredients.get('tmf:ing:paneer')).toMatchObject({ sourceId: 'label', per100g: { kcal: 265 } })
