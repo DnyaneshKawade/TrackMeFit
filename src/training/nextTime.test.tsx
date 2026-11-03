@@ -6,7 +6,10 @@ import { Workouts } from './Workouts'
 import { memoryWorkoutStore } from './memoryStore'
 import type { Plan, RuleEvent, Session } from './types'
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  localStorage.clear()
+})
 
 const TODAY = '2026-10-12'
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', { name }))
@@ -75,6 +78,7 @@ describe('changes right after a workout (T-177)', () => {
     await screen.findByText('Today’s training')
     expect(applied).toEqual([{ sessionId: expect.any(String), muscle: 'chest', rule: 'noSoreAnswer', setsBefore: 3, change: 1, performance: 'up', applied: true }])
     cleanup()
+    localStorage.clear()
 
     const kept: (RuleEvent & { sessionId: string })[] = []
     await workout('62.5', kept)
@@ -82,6 +86,7 @@ describe('changes right after a workout (T-177)', () => {
     await screen.findByText('Today’s training')
     expect(kept).toMatchObject([{ rule: 'noSoreAnswer', change: 1, applied: false }])
     cleanup()
+    localStorage.clear()
 
     // Nothing to change: the rule that held sets is still saved.
     const held: (RuleEvent & { sessionId: string })[] = []

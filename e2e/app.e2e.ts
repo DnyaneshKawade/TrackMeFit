@@ -77,6 +77,14 @@ test('logs a bench press set and saves the workout', async ({ page }) => {
   await page.getByRole('button', { name: 'Done' }).click()
   await expect(page.getByRole('heading', { name: 'Workout done. Nice work!' })).toBeVisible()
   await expect(page.getByRole('definition').filter({ hasText: '400 kg' })).toBeVisible()
+  // Once finished, it stays finished when opened again (T-196).
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: 'Skip' }).click()
+  await expect(page.getByText('✓ Done')).toBeVisible()
+  await page.getByRole('button', { name: /^Workout/ }).click()
+  await expect(page.getByRole('timer', { name: 'Workout time' })).toHaveText(/^✓ Done in /)
+  await expect(page.getByRole('button', { name: 'Done' })).toHaveCount(0)
+  await page.getByRole('button', { name: 'Close' }).click()
   expect(errors).toEqual([])
 })
 

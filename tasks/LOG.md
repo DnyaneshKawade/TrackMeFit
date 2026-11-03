@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-11-03: T-196 finished workout fix
+
+- Bug from DK: the clock kept running after Done, and Done came back on reopening.
+- Cause: nothing marked a workout as finished. Only the start time was kept.
+- Done now keeps a finish time on the phone. The clock stops and Close replaces Done.
+- The workout list shows "✓ Done". A new set opens the workout again.
+- The finish screen has a trophy with a confetti burst. It stays still with reduce motion.
+- Tests: see TASKS.md.
+
 ## 2026-11-02: T-194 speak to log
 
 - Add food has a Speak button using the phone's own voice typing. Free, no library.

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { isFinished, readEnd } from './workoutClock'
 import { localDate } from '../log/types'
 import type { ExerciseLibrary } from './ExercisePicker'
 import type { ExerciseStore } from './exerciseStore'
@@ -398,6 +399,7 @@ export function Workouts({
               <button className="day-button" onClick={() => setView({ kind: 'session', session: s })}>
                 <strong>{s.name}</strong>
                 <span className="muted">{s.sets.length} sets logged</span>
+                {isFinished(readEnd(s.id), s.sets.length) && <span className="done-mark">✓ Done</span>}
               </button>
             )}
           </li>

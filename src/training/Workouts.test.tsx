@@ -13,6 +13,7 @@ import { exerciseById, setCustomExercises } from './exercises'
 afterEach(() => {
   cleanup()
   setCustomExercises([])
+  localStorage.clear()
 })
 
 const TODAY = '2026-10-12'

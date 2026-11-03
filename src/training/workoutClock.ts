@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 
 const START = 'tmf:workout-start:'
+const END = 'tmf:workout-end:'
 /** Start times older than this are cleared when a new workout starts. */
 export const KEEP_START_MS = 2 * 86400000
 
@@ -26,6 +27,7 @@ export function markStart(sessionId: string, now: number): number {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i)
       if (k?.startsWith(START) && now - Number(localStorage.getItem(k)) > KEEP_START_MS) old.push(k)
+      if (k?.startsWith(END) && now - (readEnd(k.slice(END.length))?.at ?? 0) > KEEP_START_MS) old.push(k)
     }
     for (const k of old) localStorage.removeItem(k)
     localStorage.setItem(START + sessionId, String(now))
@@ -34,6 +36,35 @@ export function markStart(sessionId: string, now: number): number {
   }
   return now
 }
+
+/** When Done was tapped (spec T-196), and how many sets the workout had then. */
+export interface WorkoutEnd {
+  at: number
+  sets: number
+}
+
+export function readEnd(sessionId: string): WorkoutEnd | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(END + sessionId) ?? 'null') as WorkoutEnd | null
+    return v && v.at > 0 && v.sets >= 0 ? { at: v.at, sets: v.sets } : null
+  } catch {
+    return null
+  }
+}
+
+/** Stops the clock: keeps when the workout was finished, with its set count. */
+export function markEnd(sessionId: string, at: number, sets: number): WorkoutEnd {
+  const end = { at, sets }
+  try {
+    localStorage.setItem(END + sessionId, JSON.stringify(end))
+  } catch {
+    // Not kept; the workout shows as open again after a reload.
+  }
+  return end
+}
+
+/** A workout is finished once Done was tapped, until a new set is logged. */
+export const isFinished = (end: WorkoutEnd | null, setCount: number): end is WorkoutEnd => !!end && setCount > 0 && setCount <= end.sets
 
 /** Seconds since `start`, ticking each second; null with no start. */
 export function useElapsed(start: number | null): number | null {
