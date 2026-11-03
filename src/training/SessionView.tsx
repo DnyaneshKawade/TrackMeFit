@@ -21,6 +21,7 @@ import { cardioById } from './cardio'
 import { CardioDetail, CardioLog, CardioPicker } from './CardioLog'
 import { ExerciseSettings } from './ExerciseSettings'
 import { WorkoutClock } from './WorkoutClock'
+import { isFinished, markEnd, readEnd } from './workoutClock'
 import { readFeel, readHidden, readOrder, saveFeel, saveHidden, saveOrder } from './hiddenExercises'
 import { inOrder, moveItem } from '../engine/reorder'
 import { DragHandle } from '../ui/DragHandle'
@@ -228,6 +229,8 @@ export function SessionView({
   const [reviewing, setReviewing] = useState(false)
   // The finish screen comes before the feedback questions (T-155).
   const [finishing, setFinishing] = useState(false)
+  // Done was tapped before: the clock stays still and Done becomes Close (T-196).
+  const [ended, setEnded] = useState(() => readEnd(initial.id))
   // "How did it heal?" answers given in this workout, per muscle (T-082g).
   const [healed, setHealed] = useState<Map<Muscle, Recovery>>(new Map())
   const answerHealed = async (muscle: Muscle, r: Recovery) => {
@@ -370,6 +373,11 @@ export function SessionView({
     }
     onClose()
   }
+  const finished = !past && isFinished(ended, session.sets.length)
+  const finish = () => {
+    setEnded(markEnd(session.id, Date.now(), session.sets.length))
+    setFinishing(true)
+  }
   return (
     <>
       {detail && (
@@ -385,7 +393,11 @@ export function SessionView({
       <section className="session" aria-label={session.name} hidden={!!detail} data-reorder>
         <header className="sheet-head">
           <h2>{session.name}</h2>
-          <button className="link" onClick={() => (trained.length && !past ? setFinishing(true) : void leaveEmpty())}>Done</button>
+          {finished ? (
+            <button className="link" onClick={onClose}>Close</button>
+          ) : (
+            <button className="link" onClick={() => (trained.length && !past ? finish() : void leaveEmpty())}>Done</button>
+          )}
         </header>
         {block && <p className="muted">{weekLabel(block.week, block.hardWeeks)}</p>}
         {block && isDeloadWeek(block.week, block.hardWeeks) && !block.beginner && (
@@ -400,7 +412,7 @@ export function SessionView({
         {past ? (
           <p className="muted">Past workout on {new Date(session.performedOn + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.</p>
         ) : (
-          <WorkoutClock sessionId={session.id} setCount={session.sets.length} startedEmpty={initial.sets.length === 0} />
+          <WorkoutClock sessionId={session.id} setCount={session.sets.length} startedEmpty={initial.sets.length === 0} endedAt={finished ? ended.at : null} />
         )}
         {!past && !lightWeekNow && planned.length > 0 && (feel ? (
           <p className="muted feel-note" role="status">
