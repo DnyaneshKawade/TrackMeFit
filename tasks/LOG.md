@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-21: T-202 meal plan history
+
+- Asked by DK: past days should keep the plan they had.
+- Every saved plan was already kept with its time. Now a past day shows the plan in use then.
+- Change plan has "See past plans" with dates, and "Use this plan again".
+- No database change.
+- Tests: see TASKS.md.
+
 ## 2026-12-21: T-201 copy targets from the meal plan
 
 - Asked by DK. Edit targets now has "Copy from my meal plan".

@@ -43,6 +43,7 @@ export default function TodayPlan({
   actionsFor,
   onAdd,
   onChangePlan,
+  olderPlan,
   byCoach = false,
   owner = 'Your',
   chips = [],
@@ -63,6 +64,8 @@ export default function TodayPlan({
   onAdd: (meal: Meal) => void
   /** Opens the plan editor (T-061). */
   onChangePlan?: () => void
+  /** On a past day with an older plan: says so (T-202). */
+  olderPlan?: boolean
   /** The person's coach saved this plan (T-078). */
   byCoach?: boolean
   /** "Riya’s", for "Riya’s meal plan" (T-159). */
@@ -163,6 +166,7 @@ export default function TodayPlan({
             </span>
           </span>
         </label>
+        {olderPlan && <p className="muted">This was your plan on this day. You changed it later.</p>}
         {chips.length > 0 && (
           <ul className="plan-chips" aria-label="Made for you">
             {chips.map((c) => (
