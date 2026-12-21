@@ -46,6 +46,35 @@ export function blockWeekByWorkouts(b: { startedOn: string; today: string; done:
   return (b.startWeek ?? 1) + Math.floor(b.done / Math.max(1, b.daysPerWeek))
 }
 
+/** A short week the app offers to count as the light week (T-198). */
+export interface ShortWeek {
+  /** Plan workouts done in the last 7 days. */
+  done: number
+  /** Workouts the plan has in a week. */
+  planned: number
+  /** The question the person sees, in plain words. */
+  why: string
+}
+
+/** Looks at the last 7 days (T-198): a week off, or half the plan's workouts
+ * or fewer, may have been rest enough for a light week. The app asks; it never
+ * decides. Asked only after a workout earlier in the block, and not in the
+ * light week. `dates` are days of plan workouts done, skips left out. */
+export function shortWeek(b: { startedOn: string; today: string; dates: string[]; daysPerWeek: number; week: number; hardWeeks: number }): ShortWeek | null {
+  if (isDeloadWeek(b.week, b.hardWeeks)) return null
+  const from = toDay(b.today) - 7
+  if (toDay(b.startedOn) > from) return null
+  const inBlock = b.dates.filter((d) => d >= b.startedOn && d < b.today)
+  if (!inBlock.some((d) => toDay(d) < from)) return null
+  const done = inBlock.filter((d) => toDay(d) >= from).length
+  if (done > Math.floor(b.daysPerWeek / 2)) return null
+  const why =
+    done === 0
+      ? 'You had a week off. Rest like that can count as your light week.'
+      : `You did ${done} of ${b.daysPerWeek} workouts in the last 7 days. That can count as your light week.`
+  return { done, planned: b.daysPerWeek, why }
+}
+
 /** Plan workouts done in the current block, from the person's workouts. */
 export function workoutsInBlock(plan: Plan, workouts: { performedOn: string; planDayId?: string | null }[], today: string): number {
   const start = plan.blockStartedOn ?? today

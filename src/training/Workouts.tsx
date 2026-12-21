@@ -6,7 +6,7 @@ import type { ExerciseStore } from './exerciseStore'
 import { customExercise, customExercises, allSettings, setCustomExercises, setExerciseSettings, type Exercise } from './exercises'
 import { PlanEditor } from './PlanEditor'
 import { BlockView } from './BlockView'
-import { blockCycleWeek, blockWeek, blockWeekByWorkouts, isDeloadWeek, nextPlanDay, skipNote, weekLabel, weeklySets, workoutsInBlock } from './progression'
+import { blockCycleWeek, blockWeek, blockWeekByWorkouts, isDeloadWeek, shortWeek, nextPlanDay, skipNote, weekLabel, weeklySets, workoutsInBlock } from './progression'
 import { RecordsView } from './RecordsView'
 import { ReviewView } from './ReviewView'
 import { SessionView } from './SessionView'
@@ -16,6 +16,7 @@ import { ReadyPlans } from './ReadyPlans'
 import { SyncNote } from '../sync/SyncNote'
 import type { Plan, PlanDay, Session, SessionSummary, WorkoutStore } from './types'
 import { shiftDate } from '../log/types'
+import { readShortWeekNo, saveShortWeekNo } from './shortWeekAsk'
 import { ageOn } from '../profile/types'
 import { OLDER_AGE } from '../engine/training'
 import { owner, trainingChips } from '../profile/chips'
@@ -76,6 +77,8 @@ export function Workouts({
 }) {
   const friendsOn = useFeature('friends')
   const [plans, setPlans] = useState<Plan[] | null>(null)
+  // Plans whose "count it as your light week?" got a No today (T-198).
+  const [saidNo, setSaidNo] = useState<Set<string>>(new Set())
   const [favourites, setFavourites] = useState<Set<string>>(new Set())
   const [sessions, setSessions] = useState<Session[]>([])
   // Workouts since the oldest block began; null when they couldn't load (T-107).
@@ -205,6 +208,19 @@ export function Workouts({
 
   const earliest = shiftDate(today, -PAST_DAYS)
 
+  // A week off or a half week: ask if it counts as the light week (T-198).
+  const shortWeekOf = (p: Plan) => {
+    if (!blockWorkouts || !p.id || saidNo.has(p.id)) return null
+    const no = readShortWeekNo(p.id)
+    if (no && no > shiftDate(today, -7)) return null
+    const days = new Set(p.days.map((d) => d.id))
+    const dates = blockWorkouts.filter((w) => !w.skipped && w.planDayId && days.has(w.planDayId)).map((w) => w.performedOn)
+    return shortWeek({ startedOn: p.blockStartedOn ?? today, today, dates, daysPerWeek: p.days.length, week: weekOf(p), hardWeeks: p.hardWeeks ?? 4 })
+  }
+  const keepWeek = (p: Plan) => {
+    saveShortWeekNo(p.id!, today)
+    setSaidNo(new Set(saidNo).add(p.id!))
+  }
   // Skip the light week: the next block starts at week 1 today (T-197).
   const skipLight = async (p: Plan) => {
     try {
@@ -448,6 +464,23 @@ export function Workouts({
                   <span className="muted">Changed by your coach{p.changedOn ? ` on ${shortDate(p.changedOn)}` : ''}.</span>
                 )}
               </button>
+              {(() => {
+                const short = shortWeekOf(p)
+                return (
+                  short && (
+                    <div className="info" role="group" aria-label={`Light week question for ${p.name}`}>
+                      <p>{short.why}</p>
+                      <p>Count it as your light week? Week 1 starts again today.</p>
+                      <button className="primary" onClick={() => void skipLight(p)}>
+                        Yes, start week 1
+                      </button>
+                      <button className="secondary" onClick={() => keepWeek(p)}>
+                        No, keep my week
+                      </button>
+                    </div>
+                  )
+                )
+              })()}
               {p.id && isDeloadWeek(b.week, b.hardWeeks) && (
                 <button className="link" aria-label={`Skip the light week for ${p.name}`} onClick={() => void skipLight(p)}>
                   Skip the light week
