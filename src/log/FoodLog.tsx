@@ -768,7 +768,7 @@ export function FoodLog({
     return (
       <main className="log">
         <Suspense fallback={<p className="muted">Loading…</p>}>
-          <TargetsForm initial={target ?? null} onSave={saveTargets} onCancel={() => setEditingTargets(false)} />
+          <TargetsForm initial={target ?? null} fromPlan={saved?.plan.totals ?? null} onSave={saveTargets} onCancel={() => setEditingTargets(false)} />
         </Suspense>
       </main>
     )

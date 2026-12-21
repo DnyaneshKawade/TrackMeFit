@@ -15,10 +15,13 @@ const toNum = (s: string) => (s.trim() === '' ? undefined : Number(s))
 
 export function TargetsForm({
   initial,
+  fromPlan,
   onSave,
   onCancel,
 }: {
   initial: TargetValues | null
+  /** The saved meal plan's totals, to copy into the boxes (T-201). */
+  fromPlan?: Pick<TargetValues, MacroKey> | null
   onSave: (v: TargetValues) => Promise<void>
   onCancel: () => void
 }) {
@@ -85,6 +88,15 @@ export function TargetsForm({
           {errors[f.key] && <small className="error">{errors[f.key]}</small>}
         </label>
       ))}
+      {fromPlan && fromPlan.kcal > 0 && (
+        <button
+          type="button"
+          className="link"
+          onClick={() => setText(Object.fromEntries(FIELDS.map((f) => [f.key, String(Math.round(fromPlan[f.key]))])) as Record<Field, string>)}
+        >
+          Copy from my meal plan
+        </button>
+      )}
       <button
         type="button"
         className="link"

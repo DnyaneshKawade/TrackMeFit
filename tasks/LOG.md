@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-21: T-201 copy targets from the meal plan
+
+- Asked by DK. Edit targets now has "Copy from my meal plan".
+- It fills the four boxes from the saved plan. The person still taps "Save targets".
+- Tests: see TASKS.md.
+
 ## 2026-12-21: T-200 targets follow the meal plan
 
 - Asked by DK, who chose "targets follow plan".
