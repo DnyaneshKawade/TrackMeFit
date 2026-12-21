@@ -2,6 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNo
 import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
 import { remaining, type DietTarget, type MacroKey, type TargetStore, type TargetValues } from '../targets/types'
+import { planTargetOffer, type PlanTargetOffer } from '../targets/planTargets'
 import { localDate, MEALS, repeatEntry, shiftDate, totals, type LogEntry, type LogStore, type Meal, type NewLogEntry } from './types'
 import { noAutoMealPlan, type DietPref, type GoalChoice } from '../profile/types'
 import { mealChips, owner } from '../profile/chips'
@@ -231,6 +232,8 @@ export function FoodLog({
   const [planning, setPlanning] = useState(false)
   const [choice, setChoice] = useState<DayChoice>(() => readChoice(date))
   const [offer, setOffer] = useState<StepOffer | null>(null)
+  // The saved meal plan's totals, offered as targets (T-200).
+  const [planOffer, setPlanOffer] = useState<PlanTargetOffer | null>(null)
   // Entries waiting on the phone to sync (T-027).
   const sync = store.sync
   const { pending } = useSync(sync)
@@ -517,6 +520,14 @@ export function FoodLog({
     setOffer(null)
   }
 
+  // The person's own choice, so it is kept as set by hand (T-200).
+  const takePlanTargets = async () => {
+    if (!planOffer) return
+    const saved = await targets!.save(keepDays(planOffer.values), today, 'manual')
+    setPlanOffer(null)
+    setTarget(saved)
+  }
+
   const saveTargets = async (v: TargetValues) => {
     const saved = await targets!.save(v, today)
     if (date >= today) setTarget(saved)
@@ -778,6 +789,7 @@ export function FoodLog({
             onSave={async (plan, picks) => {
               setSaved(await mealPlans.save(plan, picks))
               setPlanning(false)
+              if (targets) setPlanOffer(planTargetOffer(plan.totals, target ?? null))
             }}
             onDelete={
               mealPlans.remove
@@ -926,6 +938,13 @@ export function FoodLog({
             </>
           )}
         </p>
+      )}
+      {planOffer && (
+        <section className="info" role="status" aria-label="Targets from your meal plan">
+          <p>{planOffer.why}</p>
+          <button className="link" onClick={() => void takePlanTargets()}>Use these targets</button>{' '}
+          <button className="link" onClick={() => setPlanOffer(null)}>Keep my targets</button>
+        </section>
       )}
       {targets && target === null && (
         <button className="set-targets" onClick={() => setEditingTargets(true)}>Set your daily targets</button>
