@@ -12,7 +12,7 @@ import type { CustomFood, NewCustomFood } from '../food/custom'
 import type { FoodFinder } from '../food/finder'
 import type { Food } from '../food/types'
 import type { AcceptedMealPlan } from '../profile/MealPlanStep'
-import type { SavedMealPlan } from '../profile/mealPlanStore'
+import { savedOn, type SavedMealPlan } from '../profile/mealPlanStore'
 import { PLAN_FOODS_BY_ID, planFoodsFor } from '../profile/planFoods'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { DragHandle } from '../ui/DragHandle'
@@ -49,6 +49,7 @@ export default function PlanEditor({
   search,
   onSave,
   onDelete,
+  history,
   onClose,
 }: {
   saved: SavedMealPlan | null
@@ -68,6 +69,8 @@ export default function PlanEditor({
   onSave: (plan: MealPlan, picks: string[]) => Promise<void>
   /** Deletes the saved plan; only the person can, not their coach (T-129). */
   onDelete?: () => Promise<void>
+  /** Plans saved before, newest first (T-202). */
+  history?: () => Promise<SavedMealPlan[]>
   onClose: () => void
 }) {
   // A new plan first asks how to make it (T-131): build it or have one suggested.
@@ -176,6 +179,7 @@ export default function PlanEditor({
           <button className="link" onClick={() => setMode('choose')}>
             Make a new plan
           </button>
+          {saved && history && <PastPlans load={history} currentId={saved.id} onUse={(p) => setPlan(p.plan)} />}
           {saved && onDelete && (
             <ConfirmDelete label="Delete meal plan" danger question="Delete your meal plan? Foods you already logged stay. You can’t undo this." onConfirm={onDelete} />
           )}
@@ -184,6 +188,49 @@ export default function PlanEditor({
     </section>
   )
 }
+
+/** Plans saved before (T-202): each with its dates, and "Use this plan again"
+ * to load it into the editor. Read only when opened. */
+function PastPlans({ load, currentId, onUse }: { load: () => Promise<SavedMealPlan[]>; currentId: string; onUse: (p: SavedMealPlan) => void }) {
+  const [list, setList] = useState<SavedMealPlan[] | null>(null)
+  const [open, setOpen] = useState(false)
+  const [error, setError] = useState(false)
+  const show = () => {
+    setOpen(true)
+    setError(false)
+    load().then(setList, () => setError(true))
+  }
+  if (!open) return <button className="link" onClick={show}>See past plans</button>
+  // Newest first: each plan was in use until the next one was saved.
+  const rows = (list ?? []).map((p, i, all) => ({ p, until: i > 0 ? savedOn(all[i - 1].createdAt) : null })).filter((r) => r.p.id !== currentId)
+  return (
+    <section aria-label="Past meal plans">
+      <h3>Past meal plans</h3>
+      {error && <p className="error">Couldn’t load your past plans. Check your connection.</p>}
+      {!list && !error && <p className="muted">Loading…</p>}
+      {list && rows.length === 0 && <p className="muted">No past plans yet.</p>}
+      <ul className="session-list">
+        {rows.map(({ p, until }) => (
+          <li key={p.id}>
+            <strong>
+              {shortDay(savedOn(p.createdAt))}
+              {until ? ` to ${shortDay(until)}` : ''}
+            </strong>{' '}
+            <span className="muted">
+              {fmt(p.plan.totals.kcal)} calories, {Math.round(p.plan.totals.proteinG)} g protein
+            </span>{' '}
+            <button className="link" aria-label={`Use the plan from ${shortDay(savedOn(p.createdAt))} again`} onClick={() => onUse(p)}>
+              Use this plan again
+            </button>
+          </li>
+        ))}
+      </ul>
+      {rows.length > 0 && <p className="muted">Using an old plan loads it here. Save to keep it.</p>}
+    </section>
+  )
+}
+
+const shortDay = (date: string) => new Date(`${date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
 /** Calories, protein, carbs and fat at the top while making a plan (T-131). */
 function PlanMacros({ goal, totals }: { goal: Macros; totals?: Macros }) {

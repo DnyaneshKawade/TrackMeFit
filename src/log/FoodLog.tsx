@@ -229,6 +229,9 @@ export function FoodLog({
   const custom = foodStore ?? fallbackFoods
   const allFoods = useMemo(() => (index ? withMine(index, myFoods ?? []) : null), [index, myFoods])
   const [saved, setSaved] = useState<SavedMealPlan | null>(null)
+  // A past day shows the plan in use then (T-202); undefined while loading.
+  const [pastPlan, setPastPlan] = useState<SavedMealPlan | null | undefined>(undefined)
+  const pastDay = date < today && !!mealPlans?.forDate
   const [planning, setPlanning] = useState(false)
   const [choice, setChoice] = useState<DayChoice>(() => readChoice(date))
   const [offer, setOffer] = useState<StepOffer | null>(null)
@@ -261,6 +264,20 @@ export function FoodLog({
       live = false
     }
   }, [mealPlans])
+
+  useEffect(() => {
+    if (!pastDay) return
+    let live = true
+    setPastPlan(undefined)
+    mealPlans!.forDate!(date).then(
+      (p) => live && setPastPlan(p),
+      () => live && setPastPlan(null),
+    )
+    return () => {
+      live = false
+    }
+  }, [pastDay, mealPlans, date, saved?.id])
+  const shownPlan = pastDay ? (pastPlan ?? null) : saved
 
   const choose = (next: DayChoice) => {
     writeChoice(date, next)
@@ -768,7 +785,7 @@ export function FoodLog({
     return (
       <main className="log">
         <Suspense fallback={<p className="muted">Loading…</p>}>
-          <TargetsForm initial={target ?? null} onSave={saveTargets} onCancel={() => setEditingTargets(false)} />
+          <TargetsForm initial={target ?? null} fromPlan={saved?.plan.totals ?? null} onSave={saveTargets} onCancel={() => setEditingTargets(false)} />
         </Suspense>
       </main>
     )
@@ -800,6 +817,7 @@ export function FoodLog({
                   }
                 : undefined
             }
+            history={mealPlans.history ? () => mealPlans.history!() : undefined}
             onClose={() => setPlanning(false)}
           />
         </Suspense>
@@ -983,10 +1001,11 @@ export function FoodLog({
       {entries === null && <p className="muted">Loading…</p>}
 
       {entries &&
-        (saved ? (
+        (shownPlan ? (
           <Suspense fallback={plainMeals}>
             <TodayPlan
-              saved={saved}
+              saved={shownPlan}
+              olderPlan={pastDay && shownPlan.id !== saved?.id}
               excluded={excluded}
               vegWhy={vegWhy}
               date={date}
@@ -996,8 +1015,8 @@ export function FoodLog({
               onRemove={(id) => void remove(id)}
               actionsFor={actionsFor}
               onAdd={openAdd}
-              onChangePlan={mealPlans ? () => setPlanning(true) : undefined}
-              byCoach={!!userId && !!saved.createdBy && saved.createdBy !== userId}
+              onChangePlan={mealPlans && !(pastDay && shownPlan.id !== saved?.id) ? () => setPlanning(true) : undefined}
+              byCoach={!!userId && !!shownPlan.createdBy && shownPlan.createdBy !== userId}
               owner={owner(name)}
               chips={diet ? mealChips({ goal: diet.goal ?? null, dietPref: diet.dietPref }) : []}
             />

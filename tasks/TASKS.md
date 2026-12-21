@@ -48,6 +48,8 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-202 | Meal plan history ([spec](../specs/T-202-meal-plan-history.md)), asked by DK: a past day shows the plan in use then. Change plan has "See past plans" with dates, and "Use this plan again" | `src/log/mealPlanHistory.test.tsx` (3) |
+| T-201 | Copy targets from the meal plan ([spec](../specs/T-201-copy-plan-targets.md)), asked by DK: Edit targets has "Copy from my meal plan", which fills the four boxes; Save still needed | `src/log/PlanEditor.test.tsx` (+2) |
 | T-200 | Targets follow the meal plan ([spec](../specs/T-200-targets-follow-plan.md)), DK's choice: after saving a changed meal plan, the Food tab offers its totals as the daily targets. "Use these targets" saves them; "Keep my targets" leaves them | `src/targets/planTargets.test.ts` (2), `src/log/PlanEditor.test.tsx` (+2) |
 | T-199 | Calendar days and exercise sort ([spec](../specs/T-199-calendar-days.md)), asked by DK as in FitNotes: a tapped day shows "Go to workout" for each workout, and an empty past day offers "Log a workout on this day". Your exercises sort by last done, done most or name | `src/training/calendarDay.test.tsx` (4), `src/training/Records.test.tsx` (2 updated) |
 | T-198 | A week off or a half week can count as the light week ([spec](../specs/T-198-short-week.md)), asked by DK: after 7 days with no workouts, or half the plan or fewer, the plan card asks "Count it as your light week?" Yes starts week 1 today; No waits 7 days before asking again | `src/training/shortWeek.test.tsx` (5) |
