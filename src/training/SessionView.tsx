@@ -155,6 +155,7 @@ export function SessionView({
   past = false,
   next,
   nextTime,
+  onSkipLight,
   onClose,
 }: {
   store: WorkoutStore
@@ -171,6 +172,8 @@ export function SessionView({
   next?: string
   /** The plan this workout follows, for set changes right after it (T-177). */
   nextTime?: { plan: Plan; beginner?: boolean }
+  /** Skips the light week and starts the next block today (T-197). */
+  onSkipLight?: () => Promise<void>
   onClose: () => void
 }) {
   const [session, setSession] = useState(initial)
@@ -400,6 +403,14 @@ export function SessionView({
           )}
         </header>
         {block && <p className="muted">{weekLabel(block.week, block.hardWeeks)}</p>}
+        {block && isDeloadWeek(block.week, block.hardWeeks) && onSkipLight && (
+          <p className="muted">
+            Feel fresh? Skip it and start week 1 today.{' '}
+            <button className="link" onClick={() => void onSkipLight()}>
+              Skip the light week
+            </button>
+          </p>
+        )}
         {block && isDeloadWeek(block.week, block.hardWeeks) && !block.beginner && (
           <div className="choice" role="group" aria-label="Light week weights">
             {LIGHT_LOADS.map(([l, label]) => (

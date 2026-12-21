@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-21: T-197 light week ends
+
+- Bug from DK: the light week never went away, even after logging regular sets. It could not be skipped.
+- Cause: weeks are counted from workouts done, and every week past the hard weeks counted as light.
+- Now the light week lasts one week of workouts, then the next block starts at week 1.
+- "Skip the light week" on the plan card and in today's workout starts week 1 today.
+- Tests: see TASKS.md.
+
 ## 2026-11-03: T-196 finished workout fix
 
 - Bug from DK: the clock kept running after Done, and Done came back on reopening.

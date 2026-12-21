@@ -6,7 +6,7 @@ import type { ExerciseStore } from './exerciseStore'
 import { customExercise, customExercises, allSettings, setCustomExercises, setExerciseSettings, type Exercise } from './exercises'
 import { PlanEditor } from './PlanEditor'
 import { BlockView } from './BlockView'
-import { blockWeek, blockWeekByWorkouts, nextPlanDay, skipNote, weekLabel, weeklySets, workoutsInBlock } from './progression'
+import { blockCycleWeek, blockWeek, blockWeekByWorkouts, isDeloadWeek, nextPlanDay, skipNote, weekLabel, weeklySets, workoutsInBlock } from './progression'
 import { RecordsView } from './RecordsView'
 import { ReviewView } from './ReviewView'
 import { SessionView } from './SessionView'
@@ -170,8 +170,10 @@ export function Workouts({
   const planOf = (dayId: string | null) => plans?.find((p) => p.days.some((d) => d.id === dayId))
   const weekOf = (p: Plan) => {
     const startedOn = p.blockStartedOn ?? today
-    if (!blockWorkouts) return blockWeek(startedOn, today) + (p.blockStartWeek ?? 1) - 1
-    return blockWeekByWorkouts({ startedOn, today, done: workoutsInBlock(p, blockWorkouts, today), daysPerWeek: p.days.length, startWeek: p.blockStartWeek })
+    const week = !blockWorkouts
+      ? blockWeek(startedOn, today) + (p.blockStartWeek ?? 1) - 1
+      : blockWeekByWorkouts({ startedOn, today, done: workoutsInBlock(p, blockWorkouts, today), daysPerWeek: p.days.length, startWeek: p.blockStartWeek })
+    return blockCycleWeek(week, p.hardWeeks ?? 4)
   }
   const nextOf = (p: Plan) => nextPlanDay(p, blockWorkouts ?? [])
   // The plan day after this one, for the finish screen (T-155).
@@ -203,6 +205,15 @@ export function Workouts({
 
   const earliest = shiftDate(today, -PAST_DAYS)
 
+  // Skip the light week: the next block starts at week 1 today (T-197).
+  const skipLight = async (p: Plan) => {
+    try {
+      await store.startBlock(p.id!, today)
+      await load()
+    } catch {
+      setError('Couldn’t save. Check your connection and try again.')
+    }
+  }
   const back = () => {
     setView({ kind: 'home' })
     void load()
@@ -334,6 +345,10 @@ export function Workouts({
             const p = planOf(view.session.planDayId)
             return p?.id && view.session.performedOn === today ? { plan: p, beginner: answers?.experience === 'beginner' } : undefined
           })()}
+          onSkipLight={(() => {
+            const p = planOf(view.session.planDayId)
+            return p?.id && view.session.performedOn === today ? () => skipLight(p) : undefined
+          })()}
           onClose={view.fromRecords ? () => setView({ kind: 'records' }) : back}
         />
       </main>
@@ -433,6 +448,11 @@ export function Workouts({
                   <span className="muted">Changed by your coach{p.changedOn ? ` on ${shortDate(p.changedOn)}` : ''}.</span>
                 )}
               </button>
+              {p.id && isDeloadWeek(b.week, b.hardWeeks) && (
+                <button className="link" aria-label={`Skip the light week for ${p.name}`} onClick={() => void skipLight(p)}>
+                  Skip the light week
+                </button>
+              )}
               <button className="link" aria-label={`Review week for ${p.name}`} onClick={() => setView({ kind: 'review', plan: p })}>
                 Review week
               </button>
