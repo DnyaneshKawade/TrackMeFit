@@ -55,7 +55,7 @@ describe('records and strength graphs (T-044)', () => {
     expect(within(filter).getAllByRole('option').map((o) => o.textContent)).toEqual(['All exercises', 'Back squat', 'Bench press (barbell)', 'Dips'])
     fireEvent.change(filter, { target: { value: 'back-squat' } })
     expect(within(cal).getByText('1 workout with Back squat in October 2026.')).toBeTruthy()
-    expect(within(cal).queryByRole('button', { name: /5 October/ })).toBeNull()
+    expect(within(cal).queryByRole('button', { name: /5 October: \d workout/ })).toBeNull()
     expect(within(cal).getByRole('button', { name: /Friday, 9 October: 1 workout\. Legs$/ })).toBeTruthy()
     // The filter stays on in other months.
     fireEvent.click(within(cal).getByRole('button', { name: 'Month before' }))
@@ -66,7 +66,7 @@ describe('records and strength graphs (T-044)', () => {
     await open()
     fireEvent.click(await screen.findByRole('button', { name: /Friday, 9 October/ }))
     const list = screen.getByRole('list', { name: /Workouts on Friday, 9 October/ })
-    expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Legs · 1 exerciseOpenShare', 'Arms · 1 exerciseOpenShare'])
+    expect(within(list).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['Legs · 1 exerciseGo to workoutShare', 'Arms · 1 exerciseGo to workoutShare'])
   })
 
   it('3. lists the exercises done in the last year, the latest first', async () => {
