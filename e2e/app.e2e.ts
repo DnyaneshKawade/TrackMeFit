@@ -676,8 +676,10 @@ test('a friend follows by code, is allowed, and sees the workout; no one can fol
   await page.getByRole('tab', { name: 'Today' }).click()
   await page.getByRole('tab', { name: 'Workouts' }).click()
   await page.getByRole('button', { name: 'Friends' }).click()
-  const code = await page.getByRole('region', { name: 'Your friend code' }).locator('.friend-code').innerText()
-  expect(code).toMatch(/^[A-Z0-9]{8,12}$/)
+  // The code shows "…" while it loads; wait for the real one before reading it.
+  const codeBox = page.getByRole('region', { name: 'Your friend code' }).locator('.friend-code')
+  await expect(codeBox).toHaveText(/^[A-Z0-9]{8,12}$/)
+  const code = await codeBox.innerText()
   // Her own code is refused.
   await page.getByRole('textbox', { name: 'Friend code' }).fill(code)
   await page.getByRole('button', { name: 'Ask to follow' }).click()

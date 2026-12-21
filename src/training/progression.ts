@@ -73,6 +73,10 @@ export function skipNote(skips: { skipped?: { reason?: string } }[]): string | n
 
 export const isDeloadWeek = (week: number, hardWeeks: number) => week < 1 || week > hardWeeks
 
+/** The light week lasts one week (T-197). Workouts past it start the next
+ * block at week 1, so the light week never stays on. */
+export const blockCycleWeek = (week: number, hardWeeks: number) => (week > hardWeeks + 1 ? ((week - 1) % (hardWeeks + 1)) + 1 : week)
+
 /** Hard weeks a block can have before its light week (T-109). */
 export const HARD_WEEK_CHOICES = [3, 4, 5, 6, 7] as const
 
