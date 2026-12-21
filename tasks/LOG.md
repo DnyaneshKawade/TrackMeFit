@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-21: T-199 calendar days and exercise sort
+
+- Asked by DK, as in FitNotes. A tapped day now shows a "Go to workout" button for each workout.
+- An empty past day offers "Log a workout on this day". It opens Start a workout on that date.
+- Your exercises under the calendar sort by last done, done most or name.
+- Tests: see TASKS.md.
+
 ## 2026-12-21: T-198 short week as the light week
 
 - Asked by DK: a week off, or half a week, is rest like a light week, marked or not.

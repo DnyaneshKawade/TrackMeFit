@@ -340,7 +340,12 @@ export function Workouts({
   if (view.kind === 'records') {
     return (
       <main className="log">
-        <RecordsView store={store} today={today} onClose={() => setView({ kind: 'home' })} onOpen={(session) => setView({ kind: 'session', session, fromRecords: true })} />
+        <RecordsView store={store} today={today} onClose={() => setView({ kind: 'home' })} onOpen={(session) => setView({ kind: 'session', session, fromRecords: true })}
+          onLogOn={(date) => {
+            setOn(date)
+            setView({ kind: 'start' })
+          }}
+        />
       </main>
     )
   }
