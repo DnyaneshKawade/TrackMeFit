@@ -5,6 +5,21 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 
 
+
+
+## 2026-12-22: Add to home screen (T-226)
+
+- From the third day of use, Android Chrome users see a calm card to add the app to the home screen.
+- "Not now" hides it for 30 days. Tests: `src/install/install.test.tsx`.
+- T-222: water on Today is now one small card with compact buttons.
+
+## 2026-12-22: Play Store ready (T-219, T-224)
+
+- The app manifest now has an id, language, categories and 3 phone screenshots (1080 × 1920), as PWABuilder and Play want.
+- `docs/play-store.md` has every step for DK, the listing words, and answers for the Play forms.
+- Left open: T-219b (upload, when going live) and T-224b (welcome page and feature graphic).
+- Tests: `src/pwa.test.ts` checks the new fields and screenshot sizes.
+
 ## 2026-12-22: Badges and missed days (T-217, T-203, T-218)
 
 - Progress has a badge shelf: 12 badges, earned ones first, a tap says how to earn each.
