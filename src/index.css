@@ -203,3 +203,7 @@ details > summary { font-weight: 600; cursor: pointer; min-height: 28px; }
 label.switch-row, .account label.switch-row { display: flex; font-size: inherit; }
 input.switch, .account input.switch, .log input[type='checkbox'].switch { padding: 0; border: 0; border-radius: 14px; width: 48px; height: 28px; background: var(--field-line); }
 .log input[type='checkbox'].switch:checked, input.switch:checked { background: var(--p); }
+
+/* Add to home screen card (T-226). */
+.install-card p { margin: 0 0 10px; }
+.install-card .primary { min-height: 44px; }
