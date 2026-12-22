@@ -1,0 +1,13 @@
+/* Challenges (T-216). */
+.challenges .challenge-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; }
+.challenges .challenge { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.challenges .challenge.won { border-color: var(--p); background: var(--tint); }
+.challenges .challenge-emoji { flex-shrink: 0; width: 40px; height: 40px; display: grid; place-items: center; font-size: 22px; border-radius: 12px; background: var(--soft); }
+.challenges .challenge-body { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.challenges .bar { display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.challenges .bar span { display: block; height: 100%; border-radius: 4px; background: var(--pv); transition: width 0.4s ease-out; }
+.challenges .challenge-friends { font-size: 13px; color: var(--p-ink); }
+.challenges .challenge-invite { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0; }
+.challenges .challenge-pick { margin: 8px 0; }
+.challenges .challenge-pick > .link { margin: 8px 16px; }
+@media (prefers-reduced-motion: reduce) { .challenges .bar span { transition: none; } }

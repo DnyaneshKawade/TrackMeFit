@@ -79,6 +79,7 @@ import type { DataStore } from './account/data'
 import { memoryFamilyStore, supabaseFamilyStore, type FamilyStore } from './family/family'
 import { alertsAsked, memoryAlertStore, supabaseAlertStore, type AlertStore } from './settings/alerts'
 import { memoryWaterStore, supabaseWaterStore, type WaterStore } from './log/water'
+import { supabaseChallengeStore, type ChallengeStore } from './challenges/store'
 
 // The bundled food list, downloaded only when the database can't answer.
 const loadBundledFoods = (): Promise<FoodFinder> => import('./food/catalogueData').then((m) => localFinder(m.searchIndex))
@@ -118,6 +119,7 @@ export function AppShell({
   featuresFor,
   alertStoreFor = () => memoryAlertStore(),
   waterStoreFor = () => memoryWaterStore(),
+  challengeStoreFor,
   pushKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
 }: {
   auth: AuthService | null
@@ -158,6 +160,8 @@ export function AppShell({
   alertStoreFor?: (account: Account) => AlertStore
   /** Glasses of water a day (T-144). */
   waterStoreFor?: (account: Account) => WaterStore
+  /** Joined challenges (T-216). */
+  challengeStoreFor?: (account: Account) => ChallengeStore
   /** The server's public key for phone alerts; alerts stay off without it. */
   pushKey?: string
   /** A teen's parent, or an adult's children (T-086). */
@@ -348,6 +352,7 @@ export function AppShell({
   )
   // Phone alerts (T-163): the switches, and asking once after a few days of use.
   const waterStore = useMemo(() => (account ? waterStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const challengeStore = useMemo(() => (account && challengeStoreFor ? challengeStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const alertStore = useMemo(() => (account?.role === 'user' ? alertStoreFor(account) : null), [account?.id, account?.role]) // eslint-disable-line react-hooks/exhaustive-deps
   const alerts = useMemo(
     () =>
@@ -830,6 +835,7 @@ export function AppShell({
             chat={account.role === 'user' ? chat : undefined}
             workoutCount={workoutCount}
             workoutSummaries={workoutSummaries}
+            challenges={account.role === 'user' ? challengeStore : undefined}
             onSwitchPace={async (rate, target) => {
               const p = { ...profile!, goalRate: rate }
               await profiles!.save(p)
@@ -867,6 +873,7 @@ export default function App() {
       }}
       alertStoreFor={(a) => supabaseAlertStore(sb!, a.id)}
       waterStoreFor={(a) => supabaseWaterStore(sb!, a.id)}
+      challengeStoreFor={(a) => supabaseChallengeStore(sb!, a.id)}
       profileStoreFor={(a) => supabaseProfileStore(sb!, a.id)}
       progressStoreFor={(a) => supabaseProgressStore(sb!, a.id)}
       photoStoreFor={(a) => supabasePhotoStore(sb!, a.id)}

@@ -10,6 +10,14 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - An iPhone home-screen app blocks voice typing. We wrongly said to allow the mic. Now we point to the keyboard mic.
 - Tests: see TASKS.md.
 
+## 2026-12-22: Challenges (T-216)
+
+- Progress has a Challenges card with 5 ready-made goals, like "Log food 21 days".
+- Progress counts what people already log, worked out by a pure engine with reasons.
+- Friends see each other's challenge counts, and can join with one tap.
+- New feature switch "Challenges". Table `challenge_joins`, RPC `friend_challenges`; the migration runs on merge.
+- Tests: 7 engine, 6 database, 6 screen, 1 browser step.
+
 ## 2026-12-22: Friends' feed with cheers (T-215)
 
 - Friends now shows a feed of followed friends' workouts, newest first, with a one-tap 👏 cheer.
