@@ -100,6 +100,11 @@ test('a new account starts at the right place, then weighs in and drinks water',
   await page.getByLabel('Today’s weight').fill('62.5')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(page.getByText('62.5 kg').first()).toBeVisible()
+  // T-216: join a challenge; today's weigh-in counts at once.
+  const challenges = page.getByRole('region', { name: 'Challenges' })
+  await challenges.getByRole('button', { name: '+ Join one' }).click()
+  await challenges.getByRole('button', { name: 'Join Weigh in 8 times' }).click()
+  await expect(challenges.getByRole('progressbar', { name: 'Weigh in 8 times progress' })).toHaveAttribute('aria-valuenow', '1')
   await expectNoSideScroll(page)
   await page.getByRole('tab', { name: 'Today' }).click()
   await expect(page.getByRole('heading', { name: 'First steps: 1 of 5 done' })).toBeVisible()
