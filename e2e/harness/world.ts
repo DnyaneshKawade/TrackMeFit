@@ -7,7 +7,7 @@ import { memoryChatStore } from '../../src/coach/chat'
 import { memoryCheckInStore } from '../../src/coach/checkIns'
 import type { ClientStores } from '../../src/coach/ClientView'
 import { CLIENT_LIMIT, emptyClient, NO_SHARES, type CoachStore, type Invite, type LinkEnd, type Shares } from '../../src/coach/store'
-import { FRIEND_PAGE, type Friend, type FriendStore } from '../../src/friends/store'
+import { FEED_PAGE, FRIEND_PAGE, type CheerNote, type FeedItem, type Friend, type FriendStore } from '../../src/friends/store'
 import { memoryLogStore } from '../../src/log/memoryStore'
 import { memoryMealPlanStore, type MealPlanStore } from '../../src/profile/mealPlanStore'
 import { memoryProfileStore } from '../../src/profile/stores'
@@ -137,6 +137,8 @@ export function memoryWorld() {
   })
 
   /** Friend codes are made from the account id, so each stays the same (T-184). */
+  const cheers = new Map<string, Set<string>>()
+  const cheerOwner = new Map<string, { owner: string; title: string; performedOn: string }>()
   const friendCode = (id: string) => `FRND${id.replace(/[^a-z0-9]/gi, '').toUpperCase().padEnd(6, '0').slice(-6)}`
 
   const friendStore = (a: Account): FriendStore => ({
@@ -181,6 +183,49 @@ export function memoryWorld() {
         name: w.name,
         sets: (sets.get(w.id) ?? []).map((s) => ({ exerciseId: s.exerciseId, weightKg: s.weightKg, reps: s.reps, tag: s.tag ?? null, durationSec: s.seconds ?? null, distanceKm: s.distanceKm ?? null })),
       }))
+    },
+    // T-215: the feed reads each followed friend's workouts, as the database would.
+    async feed(before) {
+      const items: FeedItem[] = []
+      for (const f of follows.filter((x) => x.follower === a.id && x.status === 'allowed')) {
+        const store = own.workouts(f.followed)
+        const all = (await store.summaries('2000-01-01', '2099-12-31')).filter((w) => !w.skipped && (!before || w.performedOn < before))
+        for (const date of new Set(all.map((w) => w.performedOn)))
+          for (const s of await store.sessionsOn(date)) {
+            if (s.sets.length === 0 || s.skipped) continue
+            const who = cheers.get(s.id) ?? new Set<string>()
+            items.push({
+              sessionId: s.id,
+              friendId: f.followed,
+              name: (names.get(f.followed) ?? 'Friend').split(' ')[0],
+              performedOn: s.performedOn,
+              title: all.find((w) => w.id === s.id)?.name ?? 'Workout',
+              setCount: s.sets.length,
+              exerciseIds: [...new Set(s.sets.map((x) => x.exerciseId))].slice(0, 3),
+              cheers: who.size,
+              cheered: who.has(a.id),
+            })
+            cheerOwner.set(s.id, { owner: f.followed, title: all.find((w) => w.id === s.id)?.name ?? 'Workout', performedOn: s.performedOn })
+          }
+      }
+      return items.sort((x, y) => y.performedOn.localeCompare(x.performedOn)).slice(0, FEED_PAGE)
+    },
+    async cheer(sessionId, on) {
+      const w = cheerOwner.get(sessionId)
+      if (!w || !follows.some((f) => f.follower === a.id && f.followed === w.owner && f.status === 'allowed')) throw new Error('not allowed')
+      const who = cheers.get(sessionId) ?? new Set<string>()
+      if (on) who.add(a.id)
+      else who.delete(a.id)
+      cheers.set(sessionId, who)
+    },
+    async cheersForMe() {
+      const notes: CheerNote[] = []
+      for (const [id, who] of cheers) {
+        const w = cheerOwner.get(id)
+        if (w?.owner !== a.id) continue
+        for (const p of who) notes.push({ name: (names.get(p) ?? 'Friend').split(' ')[0], performedOn: w.performedOn, title: w.title, cheeredAt: new Date().toISOString() })
+      }
+      return notes
     },
   })
 
