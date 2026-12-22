@@ -25,6 +25,8 @@ export interface ChallengeStore {
   leave(challengeId: string, startedOn: string): Promise<void>
   /** Challenges of friends I follow; empty when friends are off. */
   friends(): Promise<FriendChallenge[]>
+  /** Whether I ever won a challenge, for the badge shelf (T-217). */
+  everWon(): Promise<boolean>
 }
 
 const key = (id: string, on: string) => `${id}@${on}`
@@ -48,6 +50,9 @@ export function memoryChallengeStore(init: Joined[] = [], friendRows: FriendChal
     },
     async friends() {
       return friendRows.map((f) => ({ ...f }))
+    },
+    async everWon() {
+      return [...rows.values()].some((j) => j.state === 'won')
     },
   }
 }
@@ -83,6 +88,11 @@ export function supabaseChallengeStore(sb: SupabaseClient, userId: string): Chal
         throw error
       }
       return (data as (Row & { friend_id: string; name: string })[]).map((r) => ({ ...fromRow(r), friendId: r.friend_id, name: r.name }))
+    },
+    async everWon() {
+      const { data, error } = await sb.from('challenge_joins').select('challenge_id').eq('user_id', userId).eq('state', 'won').limit(1)
+      if (error) throw error
+      return (data ?? []).length > 0
     },
   }
 }

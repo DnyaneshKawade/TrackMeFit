@@ -4,6 +4,15 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 
 
+
+## 2026-12-22: Badges and missed days (T-217, T-203, T-218)
+
+- Progress has a badge shelf: 12 badges, earned ones first, a tap says how to earn each.
+- Badges come from a pure engine and are kept on the phone per person, so none disappear.
+- Today's Food tab offers to open plan days from the last 3 days with nothing logged.
+- T-218 needed no work: the "Your week" card (T-149) already shows last week's wins and one next step.
+- Tests: 7 engine and 4 screen for badges, 5 for missed days.
+
 ## 2026-12-22: Challenges (T-216)
 
 - Progress has a Challenges card with 5 ready-made goals, like "Log food 21 days".
