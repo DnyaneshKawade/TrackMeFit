@@ -57,10 +57,13 @@ function PhoneAlertsShown({ store, enable }: { store: AlertStore; enable: () => 
         <ul className="alert-switches">
           {KINDS.map((k) => (
             <li key={k.kind}>
-              <label>
-                <input type="checkbox" checked={on[k.kind]} disabled={busy} onChange={() => void flip(k.kind)} /> {k.label}
+              <label className="switch-row">
+                <span>
+                  {k.label}
+                  <span className="muted switch-what"> {k.when}</span>
+                </span>
+                <input type="checkbox" role="switch" className="switch" aria-label={k.label} checked={on[k.kind]} disabled={busy} onChange={() => void flip(k.kind)} />
               </label>
-              <span className="muted"> {k.when}</span>
             </li>
           ))}
         </ul>

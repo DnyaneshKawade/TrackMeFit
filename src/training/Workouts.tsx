@@ -1,4 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { takeShortcut } from '../shortcuts'
+import { MenuRow } from '../ui/MenuRow'
+import { ICONS } from '../ui/icons'
 import { isFinished, readEnd } from './workoutClock'
 import { localDate } from '../log/types'
 import type { ExerciseLibrary } from './ExercisePicker'
@@ -83,7 +86,7 @@ export function Workouts({
   const [sessions, setSessions] = useState<Session[]>([])
   // Workouts since the oldest block began; null when they couldn't load (T-107).
   const [blockWorkouts, setBlockWorkouts] = useState<SessionSummary[] | null>(null)
-  const [view, setView] = useState<View>({ kind: 'home' })
+  const [view, setView] = useState<View>(() => (takeShortcut('workout') ? { kind: 'start' } : { kind: 'home' }))
   // The day a new workout is logged on; an earlier day for a past workout (T-126).
   const [on, setOn] = useState(today)
   const [error, setError] = useState<string | null>(null)
@@ -441,9 +444,11 @@ export function Workouts({
           </li>
         ))}
       </ul>
-      <button className="primary" onClick={() => setView({ kind: 'start' })}>Start a workout</button>
-      <button className="secondary records" onClick={() => setView({ kind: 'records' })}>Records and progress</button>
-      {friends && friendsOn && <button className="secondary records" onClick={() => setView({ kind: 'friends' })}>Friends</button>}
+      <button className="primary start-workout" onClick={() => setView({ kind: 'start' })}>Start a workout</button>
+      <div className="menu-card">
+        <MenuRow id="w-records" title="Records and progress" what="Your calendar, best lifts and graphs." icon={ICONS.chart} onClick={() => setView({ kind: 'records' })} />
+        {friends && friendsOn && <MenuRow id="w-friends" title="Friends" what="Follow friends and see their workouts." icon={ICONS.people} onClick={() => setView({ kind: 'friends' })} />}
+      </div>
 
       <h2 className="plans-head">{name?.trim() ? `${owner(name)} plans` : 'My plans'}</h2>
       {plans === null && <p className="muted">Loading…</p>}
@@ -501,13 +506,14 @@ export function Workouts({
           )
         })}
       </ul>
-      <button className="add" onClick={() => setView({ kind: 'plan', plan: { name: '', days: [{ dayIndex: 0, name: '', exercises: [] }] } })}>
-        + New plan
-      </button>
-      <button className="add" onClick={() => setView({ kind: 'suggest' })}>Suggest a plan</button>
-      <button className="add" onClick={() => setView({ kind: 'ready' })}>Ready-made plans</button>
-      <button className="add" onClick={() => setView({ kind: 'suggest', build: true })}>Build my own block</button>
-      <button className="add" onClick={() => setView({ kind: 'import' })}>Bring in workouts from another app</button>
+      <h3 className="menu-head">{plans?.length ? 'Add another plan' : 'Get a plan'}</h3>
+      <div className="menu-card">
+        <MenuRow id="w-ready" title="Ready-made plans" what="16 plans. The best fit for you comes first." icon={ICONS.trophy} onClick={() => setView({ kind: 'ready' })} />
+        <MenuRow id="w-suggest" title="Suggest a plan" what="Made from your answers in one minute." icon={ICONS.spark} onClick={() => setView({ kind: 'suggest' })} />
+        <MenuRow id="w-build" title="Build my own block" what="Pick the muscles to grow or keep." icon={ICONS.build} onClick={() => setView({ kind: 'suggest', build: true })} />
+        <MenuRow id="w-new" title="+ New plan" what="Start empty and add your own exercises." icon={ICONS.plus} onClick={() => setView({ kind: 'plan', plan: { name: '', days: [{ dayIndex: 0, name: '', exercises: [] }] } })} />
+        <MenuRow id="w-import" title="Bring in workouts from another app" what="From Strong, Hevy or FitNotes." icon={ICONS.import} onClick={() => setView({ kind: 'import' })} />
+      </div>
     </main>
   )
 }

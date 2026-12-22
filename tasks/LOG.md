@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-22: Look part 1 (T-210 plan, T-211 to T-214)
+
+- Asked by DK: bring habits, phone features, social and look to the level of the best apps. Plan and 18 tasks in `specs/T-210-world-class-plan.md`.
+- Me was one 5,000-pixel page. Now it is a menu of 6 rows; each opens its own page.
+- Phone alerts use switches. The Workouts tab has a Start card and rows with icons.
+- Long-press the app icon for Add food, Add water, Start a workout or Log weight.
+- Tests: see TASKS.md.
+
 ## 2026-12-22: T-053a SQL files run after merge
 
 - Asked by DK: stop running SQL by hand.

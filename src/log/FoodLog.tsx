@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { takeShortcut } from '../shortcuts'
 import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
 import { remaining, type DietTarget, type MacroKey, type TargetStore, type TargetValues } from '../targets/types'
@@ -656,6 +657,16 @@ export function FoodLog({
     setAdding(meal)
     prepareSearch()
   }
+  // App icon shortcuts (T-214): open Add food, or bring the water card into view.
+  useEffect(() => {
+    if (takeShortcut('add-food')) openAdd(mealNow(new Date()))
+    else if (takeShortcut('water')) {
+      const card = document.querySelector<HTMLElement>('section.water')
+      card?.scrollIntoView?.({ block: 'center' })
+      card?.querySelector<HTMLButtonElement>('.water-buttons .primary, .water-buttons button:last-child')?.focus()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const add = async (entry: NewLogEntry) => {
     const saved = await store.add(entry)
