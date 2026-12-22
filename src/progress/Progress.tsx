@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { takeShortcut } from '../shortcuts'
 import { Patterns } from './Patterns'
 import type { SessionSummary } from '../training/types'
 import { ImportWeights } from './ImportWeights'
@@ -228,6 +229,7 @@ export function Progress({
   workoutSummaries?: (from: string, to: string) => Promise<SessionSummary[]>
   today?: string
 }) {
+  const [focusWeight] = useState(() => takeShortcut('weight'))
   const [target, setTarget] = useState<DietTarget | null>(null)
   const [later, setLater] = useState(() => readLater())
   useEffect(() => {
@@ -359,7 +361,7 @@ export function Progress({
         <label className="field">
           <span>{day === today ? 'Today’s weight' : `Weight on ${shortDate(day)}`}</span>
           <span className="weigh-row">
-            <input aria-label={day === today ? 'Today’s weight (kg)' : `Weight on ${shortDate(day)} (kg)`} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
+            <input autoFocus={focusWeight} aria-label={day === today ? 'Today’s weight (kg)' : `Weight on ${shortDate(day)} (kg)`} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
             <span className="muted">kg</span>
             <button className="primary" disabled={busy}>
               {hasDay ? 'Update' : 'Save'}
