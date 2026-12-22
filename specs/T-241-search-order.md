@@ -17,7 +17,7 @@ Searching "roti" showed a packaged roti with no amounts above plain roti, and "2
 - Plain roti now answers "roti", and boiled egg answers "egg". Chicken skin answers "chicken skin", not "chicken".
 
 ## Data and privacy
-- Migration `20261229100000_search_order.sql` replaces `search_foods` and updates 7 foods' aliases. No personal data.
+- Migration `20261231500000_search_order.sql` replaces `search_foods` and updates 7 foods' aliases. No personal data.
 
 ## Out of scope
 - Adding household amounts to raw USDA foods.
