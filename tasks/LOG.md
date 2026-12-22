@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-22: T-053a SQL files run after merge
+
+- Asked by DK: stop running SQL by hand.
+- `.github/workflows/migrations.yml` runs `scripts/migrate.sh` after each merge that adds a migration.
+- First run marks the 74 files up to 20261228000000 as done. DK confirmed the last three were run.
+- Does nothing until DK adds the `SUPABASE_DB_URL` secret (steps in `docs/supabase-setup.md`).
+- Tried on a local Postgres 16 with Supabase CLI 3.7.0: marks old files, runs only the new one, stops on a bad file.
+- Tests: see TASKS.md.
+
 ## 2026-12-21: T-202 meal plan history
 
 - Asked by DK: past days should keep the plan they had.

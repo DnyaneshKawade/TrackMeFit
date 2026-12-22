@@ -1,0 +1,33 @@
+name: Database
+
+# After each merge to main, run any new SQL files in supabase/migrations on
+# the live Supabase database (T-053a). Needs the SUPABASE_DB_URL secret; see
+# docs/supabase-setup.md. Without it, this does nothing.
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/migrations/**', 'scripts/migrate.sh']
+  workflow_dispatch:
+
+concurrency:
+  group: database
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+      - name: psql
+        run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - name: Run new SQL files
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SUPABASE_TELEMETRY_DISABLED: '1'
+        run: ./scripts/migrate.sh
