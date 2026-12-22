@@ -11,7 +11,7 @@ How Track Me Fit is built. Every change follows this, whoever makes it. `CLAUDE.
 5. **Check locally.** `npm run check` (types, lint, tests), then `npm run build && npm run size`.
 6. **Pull request.** Fill in the template. CI must be green: types, lint, tests, build, size budget, dependency audit.
 7. **Review and merge.** Merging to `main` deploys to production on Vercel. Each PR also gets a preview link.
-8. **Database changes go first.** A migration is run in Supabase before its PR merges, and must work with the code already live (add columns, don't rename or drop in the same step).
+8. **Database changes must work with the code already live.** GitHub runs a migration right after its PR merges, at the same time as the app deploys (T-053a). So add columns or functions; don't rename or drop in the same step.
 9. **Log it.** `tasks/TASKS.md` and `tasks/LOG.md` change in the same PR.
 
 **Done** means: the spec's criteria are met, their tests pass in CI, the change is live, and it is logged.
@@ -102,7 +102,7 @@ Never skip or disable a test to get CI green.
 
 - `main` deploys to production; every PR gets a preview.
 - Roll back with Vercel's instant rollback to the previous deploy. Database changes are additive, so the previous app version still works.
-- Previews currently use the live Supabase project. A separate preview project with migrations run by the Supabase CLI is to do (T-053).
+- Previews currently use the live Supabase project. Migrations run on it by the Supabase CLI after each merge (T-053a). A separate preview project is to do (T-053).
 - Error monitoring with personal data scrubbed comes with admin phase 3 (T-042c).
 - Versions and a changelog from `tasks/LOG.md` are to do (T-056).
 
@@ -120,7 +120,8 @@ Never skip or disable a test to get CI green.
 | Security headers | Added now |
 | Map lookups for food by id | Added now |
 | Content security policy | T-052 |
-| Separate preview database, migrations by CLI | T-053 |
+| Migrations by CLI after merge | In place (T-053a) |
+| Separate preview database | T-053 |
 | End-to-end browser tests | In place, memory stores (T-054); preview database waits on T-053 |
 | Automated accessibility checks | T-055 |
 | Versions and changelog | T-056 |

@@ -41,13 +41,14 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
-| T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
+| T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
 | T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-053a | New SQL files run on Supabase by GitHub after each merge, with the Supabase CLI ([spec](../specs/T-053a-auto-migrations.md)). Files run by hand are marked done on the first run. Needs the `SUPABASE_DB_URL` secret | `src/db/migrationFiles.test.ts` (3); script tried on a local Postgres: first run, second run, failing file, no secret |
 | T-202 | Meal plan history ([spec](../specs/T-202-meal-plan-history.md)), asked by DK: a past day shows the plan in use then. Change plan has "See past plans" with dates, and "Use this plan again" | `src/log/mealPlanHistory.test.tsx` (3) |
 | T-201 | Copy targets from the meal plan ([spec](../specs/T-201-copy-plan-targets.md)), asked by DK: Edit targets has "Copy from my meal plan", which fills the four boxes; Save still needed | `src/log/PlanEditor.test.tsx` (+2) |
 | T-200 | Targets follow the meal plan ([spec](../specs/T-200-targets-follow-plan.md)), DK's choice: after saving a changed meal plan, the Food tab offers its totals as the daily targets. "Use these targets" saves them; "Keep my targets" leaves them | `src/targets/planTargets.test.ts` (2), `src/log/PlanEditor.test.tsx` (+2) |
