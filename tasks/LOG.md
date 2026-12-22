@@ -11,6 +11,13 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - The database search matches, through a new SQL file.
 - Tests: see TASKS.md.
 
+## 2026-12-22: Friends' feed with cheers (T-215)
+
+- Friends now shows a feed of followed friends' workouts, newest first, with a one-tap 👏 cheer.
+- "Cheers for you" shows who cheered your workouts.
+- New table `workout_cheers` and RPCs `friend_feed`, `cheer_workout`, `my_cheers`; the migration runs on merge.
+- Tests: 4 database, 4 screen, 1 browser.
+
 ## 2026-12-22: Look part 1 (T-210 plan, T-211 to T-214)
 
 - Asked by DK: bring habits, phone features, social and look to the level of the best apps. Plan and 18 tasks in `specs/T-210-world-class-plan.md`.

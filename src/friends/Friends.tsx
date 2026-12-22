@@ -6,7 +6,8 @@ import { workoutText, type ShareExercise } from '../engine/shareText'
 import { useWeightUnit } from '../settings/units'
 import { cardioById } from '../training/cardio'
 import { exerciseById } from '../training/exercises'
-import { FRIEND_PAGE, friendError, type Friend, type FriendStore, type FriendWorkout } from './store'
+import { FEED_PAGE, FRIEND_PAGE, friendError, type CheerNote, type FeedItem, type Friend, type FriendStore, type FriendWorkout } from './store'
+import { dayWord } from './dayWord'
 
 const info = (id: string): ShareExercise => {
   const c = cardioById.get(id)
@@ -68,6 +69,95 @@ function FriendWorkouts({ store, friend, onBack }: { store: FriendStore; friend:
         <button className="secondary" onClick={() => void load(list[list.length - 1].performedOn)}>Show older</button>
       )}
     </section>
+  )
+}
+
+
+/** "today", "yesterday" or "20 Dec", for inside a sentence. */
+const when = (iso: string) => {
+  const d = dayWord(iso)
+  return d === 'Today' || d === 'Yesterday' ? d.toLowerCase() : d
+}
+
+/** Friends' workouts, newest first, each with a 👏 (T-215). */
+function Feed({ store }: { store: FriendStore }) {
+  const [items, setItems] = useState<FeedItem[] | null>(null)
+  const [more, setMore] = useState(false)
+  const [cheersForMe, setCheersForMe] = useState<CheerNote[]>([])
+  const [error, setError] = useState<string | null>(null)
+  const load = async (before?: string) => {
+    try {
+      const page = await store.feed(before)
+      setItems((old) => (before ? [...(old ?? []), ...page] : page))
+      setMore(page.length === FEED_PAGE)
+    } catch (e) {
+      setError(friendError(e))
+      setItems((old) => old ?? [])
+    }
+  }
+  useEffect(() => {
+    void load()
+    store.cheersForMe().then(setCheersForMe, () => setCheersForMe([]))
+  }, [store]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const toggle = async (item: FeedItem) => {
+    const on = !item.cheered
+    // Show it at once; put it back if the server says no.
+    const flip = (cheered: boolean) => setItems((list) => list?.map((x) => (x.sessionId === item.sessionId ? { ...x, cheered, cheers: x.cheers + (cheered ? 1 : -1) } : x)) ?? null)
+    flip(on)
+    try {
+      await store.cheer(item.sessionId, on)
+    } catch (e) {
+      flip(!on)
+      setError(friendError(e))
+    }
+  }
+
+  return (
+    <>
+      {cheersForMe.length > 0 && (
+        <section aria-label="Cheers for you" className="cheers-for-you">
+          <h3>Cheers for you</h3>
+          <ul>
+            {cheersForMe.slice(0, 5).map((c, i) => (
+              <li key={i}>
+                👏 <strong>{c.name}</strong> cheered your {c.title} from {when(c.performedOn)}.
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      <section aria-label="Friends’ workouts">
+        <h3>Friends’ workouts</h3>
+        {error && <p className="error" role="alert">{error}</p>}
+        {items === null ? (
+          <p className="muted">Loading…</p>
+        ) : items.length === 0 ? (
+          <p className="muted">When friends you follow finish a workout, it shows here. You can cheer them with one tap.</p>
+        ) : (
+          <ul className="feed">
+            {items.map((w) => (
+              <li key={w.sessionId} className="feed-item">
+                <span className="feed-avatar" aria-hidden="true">{w.name.slice(0, 1).toUpperCase()}</span>
+                <span className="feed-text">
+                  <strong>{w.name}</strong> did {w.title === 'Workout' ? 'a workout' : w.title}
+                  <span className="muted feed-when"> · {dayWord(w.performedOn)}</span>
+                  <span className="muted feed-what">
+                    {w.setCount} {w.setCount === 1 ? 'set' : 'sets'}: {w.exerciseIds.map((id) => info(id).name).join(', ')}
+                  </span>
+                </span>
+                <button className={`cheer${w.cheered ? ' on' : ''}`} aria-pressed={w.cheered} aria-label={`Cheer ${w.name}’s workout`} onClick={() => void toggle(w)}>
+                  👏{w.cheers > 0 && <span className="cheer-count"> {w.cheers}</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {more && items && (
+          <button className="secondary" onClick={() => void load(items[items.length - 1].performedOn)}>Show older</button>
+        )}
+      </section>
+    </>
   )
 }
 
@@ -136,6 +226,7 @@ export function Friends({ store, onClose }: { store: FriendStore; onClose: () =>
       ) : (
         <>
           <p className="muted">Friends see your workouts only. Never your food, weight or photos.</p>
+          <Feed store={store} />
           {error && <p className="error" role="alert">{error}</p>}
           {note && <p role="status">{note}</p>}
           <section aria-label="Your friend code">
