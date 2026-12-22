@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useFeature } from '../features'
+import { Challenges } from '../challenges/Challenges'
+import type { ChallengeStore } from '../challenges/store'
 import { takeShortcut } from '../shortcuts'
 import { Patterns } from './Patterns'
 import type { SessionSummary } from '../training/types'
@@ -204,6 +207,7 @@ export function Progress({
   chat,
   workoutCount,
   workoutSummaries,
+  challenges,
   today = localDate(),
 }: {
   store: ProgressStore
@@ -227,9 +231,12 @@ export function Progress({
   workoutCount?: () => Promise<number>
   /** Workouts in a date range, for patterns (T-192). */
   workoutSummaries?: (from: string, to: string) => Promise<SessionSummary[]>
+  /** Joined challenges (T-216). */
+  challenges?: ChallengeStore
   today?: string
 }) {
   const [focusWeight] = useState(() => takeShortcut('weight'))
+  const challengesOn = useFeature('challenges')
   const [target, setTarget] = useState<DietTarget | null>(null)
   const [later, setLater] = useState(() => readLater())
   useEffect(() => {
@@ -407,6 +414,8 @@ export function Progress({
 
       <WeightChartView weighIns={weighIns} goalKg={profile?.targetWeightKg ?? null} />
       {profile?.targetWeightKg ? <GoalPace weighIns={weighIns} goalKg={profile.targetWeightKg} today={today} /> : null}
+
+      {challenges && challengesOn && <Challenges store={challenges} log={log} weighIns={weighIns} workoutSummaries={workoutSummaries} today={today} />}
 
       {recent.length > 0 && (
         <section aria-label="Recent weigh-ins">

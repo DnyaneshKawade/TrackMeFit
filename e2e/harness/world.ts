@@ -2,6 +2,7 @@
 // a coach's code links a client, and the coach then sees that client's own
 // data (T-183). Each account keeps its stores while the page is open.
 
+import { memoryChallengeStore } from '../../src/challenges/store'
 import type { Account } from '../../src/auth/types'
 import { memoryChatStore } from '../../src/coach/chat'
 import { memoryCheckInStore } from '../../src/coach/checkIns'
@@ -247,6 +248,7 @@ export function memoryWorld() {
       mealPlanStoreFor: (a: Account) => own.mealPlans(a.id),
       chatStoreFor: (a: Account) => once(`chat:${a.id}`, () => memoryChatStore(a.id, chatRows, undefined, chatListeners)),
       friendStoreFor: (a: Account) => once(`friends:${a.id}`, () => friendStore(a)),
+      challengeStoreFor: (a: Account) => once(`challenges:${a.id}`, () => memoryChallengeStore()),
       coachStoreFor: (a: Account) => once(`coach:${a.id}`, () => coachStore(a)),
       clientStoresFor: (clientId: string): ClientStores => ({
         log: own.log(clientId),
