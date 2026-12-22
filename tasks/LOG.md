@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-22: T-241 search order
+
+- "roti" now shows plain roti first, not a packaged roti or a plate.
+- Among equal matches, foods with household amounts come first.
+- A name match now beats the same word in an alias.
+- "egg" shows boiled egg first. Chicken skin no longer answers "chicken".
+- The database search matches, through a new SQL file.
+- Tests: see TASKS.md.
+
 ## 2026-12-22: T-053a SQL files run after merge
 
 - Asked by DK: stop running SQL by hand.
