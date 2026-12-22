@@ -41,7 +41,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
-| T-215 | Friends' feed with 👏 cheers | Store, RLS and screen tests |
 | T-216 | Challenges with friends | Engine, RLS and screen tests |
 | T-217 | Badge shelf on Progress | Engine and screen tests |
 | T-218 | New week card on Monday | Engine and screen tests |
@@ -62,6 +61,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-215 | Friends' feed with 👏 cheers and "Cheers for you" ([spec](../specs/T-215-friends-feed.md)) | src/db/friendFeed.test.ts, src/friends/friends.test.tsx (tests 5 to 7, dayWord), src/db/dataRequests.test.ts, e2e/app.e2e.ts friends test |
 | T-211, T-212, T-213, T-214 | Look part 1 ([plan](../specs/T-210-world-class-plan.md)), DK 22 Dec 2026: Me is a short menu (Settings, Sign-in and security, Coach and family, Help and feedback, Your data and privacy, About), each row opening its own page with Back; Sign out stays on Me. Phone alerts use on and off switches. Workouts tab: a big Start card, then rows with icons for records, friends and getting a plan, instead of a wall of dashed buttons. A long-press on the app icon offers Add food, Add water, Start a workout and Log weight | `src/account/Account.test.tsx` (updated), `src/account/phoneAlerts.test.tsx` (switches), `src/shortcuts.test.ts` (4), browser tests updated |
 | T-053a | New SQL files run on Supabase by GitHub after each merge, with the Supabase CLI ([spec](../specs/T-053a-auto-migrations.md)). Files run by hand are marked done on the first run. Needs the `SUPABASE_DB_URL` secret | `src/db/migrationFiles.test.ts` (3); script tried on a local Postgres: first run, second run, failing file, no secret |
 | T-202 | Meal plan history ([spec](../specs/T-202-meal-plan-history.md)), asked by DK: a past day shows the plan in use then. Change plan has "See past plans" with dates, and "Use this plan again" | `src/log/mealPlanHistory.test.tsx` (3) |
