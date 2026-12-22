@@ -93,3 +93,8 @@
 .story h3 { margin: 0 0 6px; font-size: 16px; }
 .story h3 span { font-weight: 400; color: var(--muted); font-size: 14px; }
 .story ul { margin: 0; padding-left: 18px; }
+
+/* Today's weight folds to one line once saved (T-221). */
+.progress .weigh-done { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.progress .weigh-done p { margin: 0; flex: 1 1 100%; font-size: 1.05rem; }
+.progress .weigh-done-mark { color: var(--p); font-weight: 700; }

@@ -256,6 +256,8 @@ export function Progress({
   const [weightError, setWeightError] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [measuring, setMeasuring] = useState(false)
+  /** The weight form folds away once today's weight is in (T-221). */
+  const [editing, setEditing] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const load = useCallback(async () => {
@@ -287,6 +289,8 @@ export function Progress({
     }
   }, [workoutCount])
 
+  const todayKg = weighIns?.find((x) => x.date === today)?.kg ?? null
+
   const saveWeight = async (e: React.FormEvent) => {
     e.preventDefault()
     const problem = checkDay(day, today) ?? checkWeight(weight)
@@ -295,9 +299,10 @@ export function Progress({
     setBusy(true)
     try {
       await store.saveWeighIn(day, Number(weight))
-      // Back to today after filling in a missed day.
+      // Back to today after filling in a missed day; the form folds away.
       setDay(today)
       setPicking(false)
+      setEditing(false)
       await load()
     } catch {
       setWeightError('Couldn’t save. Check your connection and try again.')
@@ -368,6 +373,19 @@ export function Progress({
         </section>
       )}
 
+      {todayKg !== null && day === today && !picking && !editing ? (
+        <section className="weigh-done" aria-label="Today’s weight">
+          <p>
+            <span className="weigh-done-mark" aria-hidden="true">✓</span> Today: <strong>{todayKg} kg</strong>
+          </p>
+          <button type="button" className="link" onClick={() => setEditing(true)}>
+            Change
+          </button>
+          <button type="button" className="link" onClick={() => setPicking(true)}>
+            Add an earlier day
+          </button>
+        </section>
+      ) : (
       <form className="weigh-in" onSubmit={saveWeight} noValidate>
         <label className="field">
           <span>{day === today ? 'Today’s weight' : `Weight on ${shortDate(day)}`}</span>
@@ -392,6 +410,7 @@ export function Progress({
         )}
         <p className="muted">Weigh yourself after waking up and using the toilet, before eating.</p>
       </form>
+      )}
 
       {summary && (
         <section aria-label="Average weight" className="trend">

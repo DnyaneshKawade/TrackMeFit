@@ -207,3 +207,9 @@ input.switch, .account input.switch, .log input[type='checkbox'].switch { paddin
 /* Add to home screen card (T-226). */
 .install-card p { margin: 0 0 10px; }
 .install-card .primary { min-height: 44px; }
+
+/* Drawings for empty screens (T-223). */
+.empty-art { display: block; margin: 8px auto 4px; fill: none; stroke: var(--p); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.empty-art .soft { stroke: var(--line); }
+.empty-art .fill { fill: var(--tint); }
+.empty { text-align: center; }

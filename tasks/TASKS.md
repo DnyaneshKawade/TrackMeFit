@@ -43,10 +43,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-220 | Phone alerts fix after DK's setup check | Function and screen tests |
-| T-221 | Progress tab: chart and story first, forms fold away | Progress tests |
-| T-223 | Small drawings for empty screens and food and exercise groups | Screen tests |
 | T-224b | Welcome page, and a 1024 × 500 feature graphic for the store | Words test; build test |
-| T-225 | Share a win as a picture card | Image builder tests |
 | T-227 | (Before launch, not now: DK 22 Dec 2026) Move hosting from Vercel to Cloudflare Pages (free, commercial use allowed), with the same headers and redirects; then connect DK's domain | Header and redirect tests; build check |
 | T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
@@ -56,6 +53,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-221, T-223, T-225 | Progress folds today's weight to one line; drawings for empty screens; share a badge or won challenge as a picture ([spec](../specs/T-221-look-part-2.md)) | src/progress/Progress.test.tsx, src/App.test.tsx, src/ui/emptyArt.test.tsx, src/share/winCard.test.tsx |
 | T-222 | Calmer Today: water is one small card with compact buttons, like the day list | src/log/water.test.tsx, e2e/app.e2e.ts water steps (look checked in screenshots) |
 | T-226 | "Add to home screen" card on Today from the third day of use ([spec](../specs/T-226-install-prompt.md)) | src/install/install.test.tsx |
 | T-219, T-224 | Store-ready app manifest (id, language, categories, 3 phone screenshots) and a Play Store guide with listing words and form answers ([guide](../docs/play-store.md)). Uploading waits on DK (T-219b). | src/pwa.test.ts (store fields and screenshot sizes), src/words.test.ts |
