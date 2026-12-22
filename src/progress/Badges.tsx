@@ -1,6 +1,7 @@
 // The badge shelf on Progress (spec T-217). Badges are worked out from the
 // person's data and also kept on this phone, so one never disappears.
 
+import { ShareWin } from '../share/ShareWin'
 import { useEffect, useState } from 'react'
 import { earnedBadges, hasFullWeek, shelf, type Badge } from '../engine/badges'
 import type { WeighIn } from '../engine/diet'
@@ -99,9 +100,10 @@ export function Badges({
         ))}
       </ul>
       {open && (
-        <p className="badge-how" role="status">
-          {earned.has(open.id) ? `“${open.name}” earned. Well done!` : `Not yet. ${open.how}`}
-        </p>
+        <div className="badge-how">
+          <p role="status">{earned.has(open.id) ? `“${open.name}” earned. Well done!` : `Not yet. ${open.how}`}</p>
+          {earned.has(open.id) && <ShareWin card={{ emoji: open.emoji, title: open.name, line: 'A new badge for me. Small steps add up.' }} />}
+        </div>
       )}
     </section>
   )

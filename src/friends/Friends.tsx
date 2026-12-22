@@ -1,6 +1,7 @@
 // Friends (spec T-145): share your friend code, ask to follow someone,
 // allow or refuse people who ask, and see a friend's workouts.
 
+import { EmptyArt } from '../ui/EmptyArt'
 import { useEffect, useState } from 'react'
 import { workoutText, type ShareExercise } from '../engine/shareText'
 import { useWeightUnit } from '../settings/units'
@@ -133,7 +134,10 @@ function Feed({ store }: { store: FriendStore }) {
         {items === null ? (
           <p className="muted">Loading…</p>
         ) : items.length === 0 ? (
-          <p className="muted">When friends you follow finish a workout, it shows here. You can cheer them with one tap.</p>
+          <div className="empty">
+            <EmptyArt kind="friends" />
+            <p className="muted">When friends you follow finish a workout, it shows here. You can cheer them with one tap.</p>
+          </div>
         ) : (
           <ul className="feed">
             {items.map((w) => (

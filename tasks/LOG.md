@@ -7,6 +7,14 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 
 
+
+## 2026-12-22: Look part 2 (T-221, T-223, T-225)
+
+- Progress folds today's weight to one line once saved, so results come first.
+- Empty screens (friends' feed, challenges, records, food search) get small drawings.
+- Earned badges and won challenges can be shared as a square picture.
+- Tests: Progress and App tests updated; `src/ui/emptyArt.test.tsx`; `src/share/winCard.test.tsx`.
+
 ## 2026-12-22: Add to home screen (T-226)
 
 - From the third day of use, Android Chrome users see a calm card to add the app to the home screen.
