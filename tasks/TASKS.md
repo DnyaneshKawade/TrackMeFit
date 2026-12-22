@@ -48,6 +48,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-240 | Mic in the search box ([spec](../specs/T-240-mic-search.md)), from DK: Speak didn't work, so a WhatsApp-style mic now sits inside food and exercise search. Words fill the box as you speak. Each failure has its own message. Where voice typing is blocked (like an iPhone home-screen app), it points to the keyboard mic | `src/ui/searchField.test.tsx` (2), `src/log/speak.test.tsx` (2, updated), `e2e/app.e2e.ts` (+1) |
 | T-053a | New SQL files run on Supabase by GitHub after each merge, with the Supabase CLI ([spec](../specs/T-053a-auto-migrations.md)). Files run by hand are marked done on the first run. Needs the `SUPABASE_DB_URL` secret | `src/db/migrationFiles.test.ts` (3); script tried on a local Postgres: first run, second run, failing file, no secret |
 | T-202 | Meal plan history ([spec](../specs/T-202-meal-plan-history.md)), asked by DK: a past day shows the plan in use then. Change plan has "See past plans" with dates, and "Use this plan again" | `src/log/mealPlanHistory.test.tsx` (3) |
 | T-201 | Copy targets from the meal plan ([spec](../specs/T-201-copy-plan-targets.md)), asked by DK: Edit targets has "Copy from my meal plan", which fills the four boxes; Save still needed | `src/log/PlanEditor.test.tsx` (+2) |

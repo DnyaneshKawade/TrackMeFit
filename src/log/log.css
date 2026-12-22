@@ -50,9 +50,6 @@
 .sheet-head { display: flex; justify-content: space-between; align-items: center; }
 .sheet-head h2 { margin: 0; font-size: 20px; }
 .search { width: 100%; box-sizing: border-box; font: inherit; padding: 12px; margin: 12px 0; border: 1.5px solid var(--field-line); border-radius: 10px; }
-.search-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.search-row .search { flex: 1 1 200px; width: auto; }
-.search-row .note, .search-row .error { flex-basis: 100%; }
 .results { list-style: none; padding: 0; margin: 0; }
 .results button { display: grid; gap: 2px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 4px; font: inherit; color: inherit; cursor: pointer; }
 .results .checked { color: var(--acc-ink); font-weight: 600; }
@@ -224,3 +221,15 @@ button.goal-strip { cursor: pointer; }
 .undo-bar { position: fixed; left: max(16px, calc(50% - 244px)); right: max(16px, calc(50% - 244px)); bottom: calc(152px + env(safe-area-inset-bottom)); z-index: 16; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 12px; background: var(--ink); color: var(--card); box-shadow: 0 6px 18px rgb(0 0 0 / 0.22); }
 .undo-bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .undo-bar button { border: 0; background: none; color: inherit; font: inherit; font-weight: 700; padding: 6px 8px; cursor: pointer; }
+
+/* Search with a mic inside the box, like WhatsApp (T-240). */
+.search-field { margin: 12px 0; }
+.search-box { position: relative; }
+.search-box .search { margin: 0; padding-right: 52px; }
+.search-box .mic { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: var(--p); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.search-box .mic.listening { background: var(--p); color: var(--on-p); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) .search-box .mic.listening { animation: tmf-mic 1.2s ease-in-out infinite; }
+}
+@keyframes tmf-mic { 0%, 100% { box-shadow: 0 0 0 0 rgb(31 95 173 / 0.45); } 50% { box-shadow: 0 0 0 8px rgb(31 95 173 / 0); } }
+.search-field .note, .search-field .error, .search-field [role='status'] { margin-top: 8px; }
