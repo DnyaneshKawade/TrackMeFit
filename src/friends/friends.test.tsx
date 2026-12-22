@@ -86,3 +86,56 @@ describe('friends (T-145)', () => {
     expect(screen.queryByRole('button', { name: 'Friends' })).toBeNull()
   })
 })
+
+describe("friends' feed and cheers (T-215)", () => {
+  const allowed = async () => {
+    const store = people()
+    await store.follow('ASHA2345')
+    const asha = store.as('asha')
+    const [ask] = await asha.list()
+    await asha.answer(ask.linkId, true)
+    return { store, asha }
+  }
+
+  it('5. the feed shows friends’ workouts newest first, with sets and exercises', async () => {
+    const { store } = await allowed()
+    render(<Friends store={store} onClose={() => {}} />)
+    const feed = await screen.findByRole('region', { name: 'Friends’ workouts' })
+    await waitFor(() => expect(within(feed).getAllByRole('listitem')).toHaveLength(11))
+    const first = within(feed).getAllByRole('listitem')[0]
+    expect(first.textContent).toContain('Asha did Push')
+    expect(first.textContent).toContain('29 Oct')
+    expect(first.textContent).toContain('3 sets: Bench press (barbell), Their own exercise')
+  })
+
+  it('6. one tap cheers and a second takes it back; the friend sees who cheered', async () => {
+    const { store, asha } = await allowed()
+    render(<Friends store={store} onClose={() => {}} />)
+    const feed = await screen.findByRole('region', { name: 'Friends’ workouts' })
+    const button = (await within(feed).findAllByRole('button', { name: 'Cheer Asha’s workout' }))[0]
+    fireEvent.click(button)
+    await waitFor(() => expect(button.getAttribute('aria-pressed')).toBe('true'))
+    expect(button.textContent).toBe('👏 1')
+    expect(await asha.cheersForMe()).toEqual([expect.objectContaining({ name: 'Ravi', title: 'Push' })])
+    fireEvent.click(button)
+    await waitFor(() => expect(button.getAttribute('aria-pressed')).toBe('false'))
+    fireEvent.click(button)
+    cleanup()
+    render(<Friends store={asha} onClose={() => {}} />)
+    expect((await screen.findByRole('region', { name: 'Cheers for you' })).textContent).toContain('Ravi cheered your Push from 29 Oct.')
+  })
+
+  it('7. with nobody followed, the feed says what will show', async () => {
+    render(<Friends store={people()} onClose={() => {}} />)
+    expect(await screen.findByText('When friends you follow finish a workout, it shows here. You can cheer them with one tap.')).toBeTruthy()
+  })
+})
+
+describe('dayWord (T-215)', () => {
+  it('says Today, Yesterday or the date', async () => {
+    const { dayWord } = await import('./dayWord')
+    expect(dayWord('2026-12-22', '2026-12-22')).toBe('Today')
+    expect(dayWord('2026-12-21', '2026-12-22')).toBe('Yesterday')
+    expect(dayWord('2026-12-01', '2026-12-22')).toBe('1 Dec')
+  })
+})
