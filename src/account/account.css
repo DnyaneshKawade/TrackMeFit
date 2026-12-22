@@ -13,3 +13,4 @@
 .account .security dd { margin: 0; overflow-wrap: anywhere; }
 .account .range { display: flex; flex-wrap: wrap; gap: 6px; }
 .account .chip[aria-pressed='true'] { background: var(--p); color: var(--on-p); border-color: var(--p); }
+

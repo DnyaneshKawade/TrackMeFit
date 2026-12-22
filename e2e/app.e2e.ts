@@ -769,6 +769,7 @@ test('gym weights in lb, then back to kg; an empty workout closed at once does n
   const errors = watchErrors(page)
   await createAccount(page)
   await page.getByRole('tab', { name: 'Me' }).click()
+  await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('button', { name: 'lb', exact: true }).click()
   await page.getByRole('tab', { name: 'Workouts' }).click()
   // Opened and closed with nothing logged: it is dropped.
@@ -791,6 +792,7 @@ test('gym weights in lb, then back to kg; an empty workout closed at once does n
   await expect(page.getByRole('heading', { name: 'Workout done. Nice work!' })).toBeVisible()
   // Back to kg: the old set shows in kg.
   await page.getByRole('tab', { name: 'Me' }).click()
+  await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('button', { name: 'kg', exact: true }).click()
   await page.getByRole('tab', { name: 'Workouts' }).click()
   await page.getByRole('button', { name: /1 sets? logged/ }).click()
@@ -819,6 +821,7 @@ test('Me shows My report with no raw download, and asks for a summary once', asy
   const errors = watchErrors(page)
   await createAccount(page)
   await page.getByRole('tab', { name: 'Me' }).click()
+  await page.getByRole('button', { name: 'Your data and privacy' }).click()
   const report = page.getByRole('region', { name: 'My report' })
   await expect(report.getByText('No food logged in this time.')).toBeVisible()
   await report.getByRole('button', { name: 'All time' }).click()

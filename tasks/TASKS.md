@@ -41,6 +41,20 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
+| T-215 | Friends' feed with 👏 cheers | Store, RLS and screen tests |
+| T-216 | Challenges with friends | Engine, RLS and screen tests |
+| T-217 | Badge shelf on Progress | Engine and screen tests |
+| T-218 | New week card on Monday | Engine and screen tests |
+| T-219 | Play Store package (Trusted Web Activity) built in CI; DK makes the Play Console account | CI build; assetlinks test |
+| T-220 | Phone alerts fix after DK's setup check | Function and screen tests |
+| T-221 | Progress tab: chart and story first, forms fold away | Progress tests |
+| T-222 | Today tab: smaller water row, calmer cards | Food log tests |
+| T-223 | Small drawings for empty screens and food and exercise groups | Screen tests |
+| T-224 | Welcome page and store listing words and screenshots | Words test; build test |
+| T-225 | Share a win as a picture card | Image builder tests |
+| T-226 | Install prompt after 3 days of use | Screen tests |
+| T-227 | (Before launch, not now: DK 22 Dec 2026) Move hosting from Vercel to Cloudflare Pages (free, commercial use allowed), with the same headers and redirects; then connect DK's domain | Header and redirect tests; build check |
+| T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
 | T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
 
@@ -49,6 +63,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | ID | Task | Tests |
 |---|---|---|
 | T-240 | Mic in the search box ([spec](../specs/T-240-mic-search.md)), from DK: Speak didn't work, so a WhatsApp-style mic now sits inside food and exercise search. Words fill the box as you speak. Each failure has its own message. Where voice typing is blocked (like an iPhone home-screen app), it points to the keyboard mic | `src/ui/searchField.test.tsx` (2), `src/log/speak.test.tsx` (2, updated), `e2e/app.e2e.ts` (+1) |
+| T-211, T-212, T-213, T-214 | Look part 1 ([plan](../specs/T-210-world-class-plan.md)), DK 22 Dec 2026: Me is a short menu (Settings, Sign-in and security, Coach and family, Help and feedback, Your data and privacy, About), each row opening its own page with Back; Sign out stays on Me. Phone alerts use on and off switches. Workouts tab: a big Start card, then rows with icons for records, friends and getting a plan, instead of a wall of dashed buttons. A long-press on the app icon offers Add food, Add water, Start a workout and Log weight | `src/account/Account.test.tsx` (updated), `src/account/phoneAlerts.test.tsx` (switches), `src/shortcuts.test.ts` (4), browser tests updated |
 | T-053a | New SQL files run on Supabase by GitHub after each merge, with the Supabase CLI ([spec](../specs/T-053a-auto-migrations.md)). Files run by hand are marked done on the first run. Needs the `SUPABASE_DB_URL` secret | `src/db/migrationFiles.test.ts` (3); script tried on a local Postgres: first run, second run, failing file, no secret |
 | T-202 | Meal plan history ([spec](../specs/T-202-meal-plan-history.md)), asked by DK: a past day shows the plan in use then. Change plan has "See past plans" with dates, and "Use this plan again" | `src/log/mealPlanHistory.test.tsx` (3) |
 | T-201 | Copy targets from the meal plan ([spec](../specs/T-201-copy-plan-targets.md)), asked by DK: Edit targets has "Copy from my meal plan", which fills the four boxes; Save still needed | `src/log/PlanEditor.test.tsx` (+2) |

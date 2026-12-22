@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
+import { startShortcut, tabFor } from './shortcuts'
 import { TabIcon } from './TabIcon'
 import { dayLine, greeting, initial } from './greeting'
 import type { Journey } from './engine/journey'
@@ -202,7 +203,10 @@ export function AppShell({
   useEffect(() => {
     if (account === null && view) void viewing?.exit().finally(() => setView(null))
   }, [account, view, viewing])
-  const [tab, setTab] = useState<'food' | 'training' | 'progress' | 'clients' | 'admin' | 'account'>('food')
+  const [tab, setTab] = useState<'food' | 'training' | 'progress' | 'clients' | 'admin' | 'account'>(() => {
+    const s = startShortcut()
+    return s ? tabFor(s) : 'food'
+  })
   const admin = useMemo(() => (account ? adminFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const [adminLevel, setAdminLevel] = useState<AdminLevel | null>(null)
   useEffect(() => {
