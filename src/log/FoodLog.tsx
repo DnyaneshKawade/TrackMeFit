@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { InstallCard } from '../install/InstallCard'
 import { takeShortcut } from '../shortcuts'
 import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
@@ -8,7 +9,8 @@ import { localDate, MEALS, repeatEntry, shiftDate, totals, type LogEntry, type L
 import { noAutoMealPlan, type DietPref, type GoalChoice } from '../profile/types'
 import { mealChips, owner } from '../profile/chips'
 import type { DietTag } from '../food/types'
-import type { MealPlanStore, SavedMealPlan } from '../profile/mealPlanStore'
+import { savedOn, type MealPlanStore, type SavedMealPlan } from '../profile/mealPlanStore'
+import { MISSED_BACK, missedDayName, missedDays, missedText } from './missedDays'
 import { SyncNote } from '../sync/SyncNote'
 import { useSync } from '../sync/useSync'
 import { excludedTags, hasNonvegOff } from '../profile/dietRules'
@@ -279,6 +281,36 @@ export function FoodLog({
     }
   }, [pastDay, mealPlans, date, saved?.id])
   const shownPlan = pastDay ? (pastPlan ?? null) : saved
+
+  // Plan days with nothing logged, for a quick catch-up (T-203). One read.
+  const [logged, setLogged] = useState<Set<string> | null>(null)
+  const [missedHidden, setMissedHidden] = useState(() => {
+    try {
+      return localStorage.getItem('tmf.missedHidden') === today
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    if (!saved || !store.listRange || missedHidden || date !== today) return
+    let live = true
+    store.listRange(shiftDate(today, -MISSED_BACK), shiftDate(today, -1)).then(
+      (list) => live && setLogged(new Set(list.map((e) => e.loggedOn))),
+      () => live && setLogged(null),
+    )
+    return () => {
+      live = false
+    }
+  }, [store, saved, today, missedHidden, date])
+  const missed = saved && logged && !missedHidden ? missedDays(today, savedOn(saved.createdAt), logged) : []
+  const hideMissed = () => {
+    setMissedHidden(true)
+    try {
+      localStorage.setItem('tmf.missedHidden', today)
+    } catch {
+      // Hidden until the page reloads.
+    }
+  }
 
   const choose = (next: DayChoice) => {
     writeChoice(date, next)
@@ -921,6 +953,18 @@ export function FoodLog({
       {split && split.kind !== 'same' && <p className="muted day-split">{split.reason}</p>}
       {checks && <TodayList checks={checks} week={week?.days.some((d) => d.mark === 'done') ? week : null} />}
       {peek && <p className="peek muted">{peek}</p>}
+      {date === today && missed.length > 0 && (
+        <section className="info" role="status" aria-label="Days not logged">
+          <p>{missedText(missed)}</p>
+          {missed.map((d) => (
+            <button key={d} className="link" onClick={() => setDate(d)}>
+              Open {missedDayName(d)}
+            </button>
+          ))}{' '}
+          <button className="link" onClick={hideMissed}>Not now</button>
+        </section>
+      )}
+      {date === today && <InstallCard today={today} />}
       {water && <WaterCard store={water} date={date} limitFluids={!!(diet?.medical?.kidney || diet?.medical?.heart)} />}
       {!bellOpen && messages[0]?.node}
       {offer?.checks && (

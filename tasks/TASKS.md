@@ -21,6 +21,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-012 | USDA search through our server | USDA API key from data.gov (DK) |
 | T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes. Until labels arrive, 37 of them use a close USDA food (T-031a to T-031e) and papad uses USDA; 96 dishes still wait | Packet label photos (DK) |
 | T-036 | Label-photo product adding (scan a pack, reviewed before public) to grow products past 10,000 total | Part of T-018/T-019 |
+| T-219b | Upload the Android app (TWA) to Play: make the package with PWABuilder, then add assetlinks.json ([guide](../docs/play-store.md)) | Going live (not now, DK 22 Dec 2026); Play Console account and package from DK |
 | T-032 | Verify cooked weights | Someone cooks each dish and weighs the pot |
 
 ## To do
@@ -41,16 +42,11 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
-| T-217 | Badge shelf on Progress | Engine and screen tests |
-| T-218 | New week card on Monday | Engine and screen tests |
-| T-219 | Play Store package (Trusted Web Activity) built in CI; DK makes the Play Console account | CI build; assetlinks test |
 | T-220 | Phone alerts fix after DK's setup check | Function and screen tests |
 | T-221 | Progress tab: chart and story first, forms fold away | Progress tests |
-| T-222 | Today tab: smaller water row, calmer cards | Food log tests |
 | T-223 | Small drawings for empty screens and food and exercise groups | Screen tests |
-| T-224 | Welcome page and store listing words and screenshots | Words test; build test |
+| T-224b | Welcome page, and a 1024 × 500 feature graphic for the store | Words test; build test |
 | T-225 | Share a win as a picture card | Image builder tests |
-| T-226 | Install prompt after 3 days of use | Screen tests |
 | T-227 | (Before launch, not now: DK 22 Dec 2026) Move hosting from Vercel to Cloudflare Pages (free, commercial use allowed), with the same headers and redirects; then connect DK's domain | Header and redirect tests; build check |
 | T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
@@ -61,6 +57,10 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | ID | Task | Tests |
 |---|---|---|
 | T-241 | Search order puts what people eat first ([spec](../specs/T-241-search-order.md)): among equal matches, foods with household amounts come first; a name match beats an alias match. "roti" shows plain roti, "egg" shows boiled egg, "chicken" no longer starts with skin. SQL `20261231500000_search_order.sql` | `src/food/searchOrder.test.ts` (3), `src/db/foodSearch.test.ts` (1 widened) |
+| T-222 | Calmer Today: water is one small card with compact buttons, like the day list | src/log/water.test.tsx, e2e/app.e2e.ts water steps (look checked in screenshots) |
+| T-226 | "Add to home screen" card on Today from the third day of use ([spec](../specs/T-226-install-prompt.md)) | src/install/install.test.tsx |
+| T-219, T-224 | Store-ready app manifest (id, language, categories, 3 phone screenshots) and a Play Store guide with listing words and form answers ([guide](../docs/play-store.md)). Uploading waits on DK (T-219b). | src/pwa.test.ts (store fields and screenshot sizes), src/words.test.ts |
+| T-217, T-203, T-218 | Badge shelf on Progress ([spec](../specs/T-217-badges.md)); catch-up card for plan days not logged ([spec](../specs/T-203-missed-days.md)). T-218 (new week card) was already built as "Your week" in T-149, so nothing new was needed. | src/engine/badges.test.ts, src/progress/badges.test.tsx, src/log/missedDays.test.tsx |
 | T-216 | Challenges on Progress, alone or with friends ([spec](../specs/T-216-challenges.md)) | src/engine/challenges.test.ts, src/db/challenges.test.ts, src/challenges/challenges.test.tsx, src/db/dataRequests.test.ts, src/db/featureSwitches.test.ts, e2e/app.e2e.ts weigh-in test |
 | T-215 | Friends' feed with 👏 cheers and "Cheers for you" ([spec](../specs/T-215-friends-feed.md)) | src/db/friendFeed.test.ts, src/friends/friends.test.tsx (tests 5 to 7, dayWord), src/db/dataRequests.test.ts, e2e/app.e2e.ts friends test |
 | T-211, T-212, T-213, T-214 | Look part 1 ([plan](../specs/T-210-world-class-plan.md)), DK 22 Dec 2026: Me is a short menu (Settings, Sign-in and security, Coach and family, Help and feedback, Your data and privacy, About), each row opening its own page with Back; Sign out stays on Me. Phone alerts use on and off switches. Workouts tab: a big Start card, then rows with icons for records, friends and getting a plan, instead of a wall of dashed buttons. A long-press on the app icon offers Add food, Add water, Start a workout and Log weight | `src/account/Account.test.tsx` (updated), `src/account/phoneAlerts.test.tsx` (switches), `src/shortcuts.test.ts` (4), browser tests updated |
