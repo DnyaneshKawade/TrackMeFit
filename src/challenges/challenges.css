@@ -11,3 +11,12 @@
 .challenges .challenge-pick { margin: 8px 0; }
 .challenges .challenge-pick > .link { margin: 8px 16px; }
 @media (prefers-reduced-motion: reduce) { .challenges .bar span { transition: none; } }
+
+/* Badge shelf (T-217). */
+.badges .badge-shelf { list-style: none; padding: 0; margin: 8px 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.badges .badge { width: 100%; min-height: 84px; display: grid; justify-items: center; align-content: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--soft); color: var(--muted); font: inherit; font-size: 12px; line-height: 1.2; cursor: pointer; }
+.badges .badge.got { background: var(--card); color: var(--ink); border-color: var(--p); }
+.badges .badge-emoji { font-size: 26px; }
+.badges .badge:not(.got) .badge-emoji { filter: grayscale(1); opacity: 0.35; }
+.badges .badge-name { text-align: center; }
+.badges .badge-how { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--tint); color: var(--p-ink); }

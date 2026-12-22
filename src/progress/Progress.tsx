@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Badges } from './Badges'
 import { useFeature } from '../features'
 import { Challenges } from '../challenges/Challenges'
 import type { ChallengeStore } from '../challenges/store'
@@ -208,6 +209,7 @@ export function Progress({
   workoutCount,
   workoutSummaries,
   challenges,
+  userId,
   today = localDate(),
 }: {
   store: ProgressStore
@@ -233,6 +235,8 @@ export function Progress({
   workoutSummaries?: (from: string, to: string) => Promise<SessionSummary[]>
   /** Joined challenges (T-216). */
   challenges?: ChallengeStore
+  /** Keeps earned badges on this phone (T-217). */
+  userId?: string
   today?: string
 }) {
   const [focusWeight] = useState(() => takeShortcut('weight'))
@@ -416,6 +420,7 @@ export function Progress({
       {profile?.targetWeightKg ? <GoalPace weighIns={weighIns} goalKg={profile.targetWeightKg} today={today} /> : null}
 
       {challenges && challengesOn && <Challenges store={challenges} log={log} weighIns={weighIns} workoutSummaries={workoutSummaries} today={today} />}
+      {userId && <Badges userId={userId} weighIns={weighIns} goal={goal === 'lose' || goal === 'gain' ? goal : null} log={log} workoutCount={workoutCount} challenges={challenges && challengesOn ? challenges : undefined} today={today} />}
 
       {recent.length > 0 && (
         <section aria-label="Recent weigh-ins">

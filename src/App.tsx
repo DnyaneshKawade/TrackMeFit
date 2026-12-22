@@ -836,6 +836,7 @@ export function AppShell({
             workoutCount={workoutCount}
             workoutSummaries={workoutSummaries}
             challenges={account.role === 'user' ? challengeStore : undefined}
+            userId={account.id}
             onSwitchPace={async (rate, target) => {
               const p = { ...profile!, goalRate: rate }
               await profiles!.save(p)
