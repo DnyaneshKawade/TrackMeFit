@@ -51,6 +51,7 @@ describe('My report (T-188)', () => {
     const asked: (string | null)[] = []
     const store = memoryDataStore({ report: (from) => (asked.push(from), REPORT) })
     render(<Account store={store} onDeleted={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Your data and privacy' }))
     const report = await screen.findByRole('region', { name: 'My report' })
     expect(await within(report).findByText('You logged food on 3 days.')).toBeTruthy()
     expect(within(report).getByText('Bench press (barbell): best 40 kg, over 8 sets.')).toBeTruthy()
@@ -65,6 +66,7 @@ describe('My report (T-188)', () => {
   it('4. the report is hidden while switched off', async () => {
     setFeatures({ ...ALL_ON, 'download my report': false })
     render(<Account store={memoryDataStore()} onDeleted={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Your data and privacy' }))
     await screen.findByRole('region', { name: 'Ask for a change' })
     expect(screen.queryByRole('region', { name: 'My report' })).toBeNull()
     expect(screen.getByRole('button', { name: 'Send me a summary of my data' })).toBeTruthy()

@@ -39,6 +39,7 @@ describe('kind week count on the Food tab (T-141)', () => {
   it('6. the switch on the Me page hides it', async () => {
     const store = { requests: async () => [], report: async () => EMPTY_REPORT } as unknown as DataStore
     render(<Account store={store} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
     fireEvent.click(screen.getByRole('button', { name: 'Hide' }))
     expect(readWeekCount()).toBe('hide')
     cleanup()
