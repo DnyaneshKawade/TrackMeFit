@@ -5,6 +5,10 @@
 -- Also fixes a few aliases: plain roti answers "roti", boiled egg answers
 -- "egg", and chicken skin no longer answers "chicken". Rows are the same as
 -- data/export/foods.csv, updated only when the foods table is loaded.
+-- Load pg_trgm in this session first. Until it loads, Postgres does not know
+-- the threshold setting below, and only a superuser may set an unknown one.
+select extensions.similarity('a', 'a');
+
 create or replace function public.search_foods(q text, lim int default 30)
 returns setof public.food_search
 language sql stable
