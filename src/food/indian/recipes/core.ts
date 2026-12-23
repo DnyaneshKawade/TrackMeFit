@@ -28,7 +28,7 @@ export const RECIPES_CORE: IndianRecipe[] = [
     [ing('rice', 100), ing('water', 220), ing('ghee', 8)], 300, [KATORI, PLATE]),
 
   // Breads
-  r('roti', 'Roti / phulka (no ghee)', ['chapati', 'phulka', 'fulka'],
+  r('roti', 'Roti / phulka (no ghee)', ['roti', 'plain roti', 'chapati', 'phulka', 'fulka'],
     [ing('atta', 30), ing('water', 18)], 40, [piece('1 roti', 40)]),
   r('ghee-roti', 'Roti with ghee', ['ghee chapati', 'tawa roti with ghee'],
     [ing('atta', 30), ing('water', 18), ing('ghee', 3)], 43, [piece('1 roti', 43)]),

@@ -59,16 +59,24 @@ const hasWord = (s: string, q: string) => (' ' + s + ' ').includes(' ' + q + ' '
 
 // Whole-word matches beat partial ones, so "dal" ranks "Dal makhani" and
 // "Moong dal" above "Dalgona coffee". A regional name counts the same as the
-// name, so "dahi" finds our curd before packaged products called "Dahi".
+// name when it matches exactly, so "dahi" finds our curd before packaged
+// products called "Dahi". For a word at the start or inside, the name beats
+// an alias, so "roti" ranks "Roti with ghee" above "2 roti + dal" (T-241).
 function score(e: Entry, q: string, tokens: string[]): number {
   if (e.name === q || e.aliases.includes(q)) return 100
-  if (startsWithWord(e.name, q) || e.aliases.some((a) => startsWithWord(a, q))) return 80
-  if (hasWord(e.name, q) || e.aliases.some((a) => hasWord(a, q))) return 65
+  if (startsWithWord(e.name, q)) return 82
+  if (e.aliases.some((a) => startsWithWord(a, q))) return 78
+  if (hasWord(e.name, q)) return 67
+  if (e.aliases.some((a) => hasWord(a, q))) return 63
   if (tokens.every((t) => e.words.includes(t))) return 60
   if (e.name.startsWith(q) || e.aliases.some((a) => a.startsWith(q))) return 50
   if (tokens.every((t) => e.words.some((w) => w.startsWith(t)))) return 40
   return 0
 }
+
+/** 0 for a food with household amounts (1 roti, 1 katori), else 1. Among
+ * equal matches it comes first, since it is easier to log (T-241). */
+const noAmount = (e: Entry) => (e.food.portions.length ? 0 : 1)
 
 // Typos allowed in one word: none under 4 letters, 1 up to 6, then 2.
 const typosAllowed = (n: number) => (n < 4 ? 0 : n < 7 ? 1 : 2)
@@ -126,7 +134,8 @@ function typoMatch(e: Entry, near: Map<string, number>[]): { typos: number; mean
   return { typos, meant }
 }
 
-/** Best matches first. Ties go to our own dishes, then shorter names, then id
+/** Best matches first. Ties go to foods with household amounts, then our own
+ * dishes, then shorter names, then id
  * (the same order as search_foods in the database, T-038). Close spellings
  * come last; `typos: false` leaves them out. */
 export function searchFoods(index: SearchIndex, query: string, limit = 30, typos = true): Food[] {
@@ -152,6 +161,7 @@ export function searchFoods(index: SearchIndex, query: string, limit = 30, typos
   hits.sort(
     (a, b) =>
       b.s - a.s ||
+      noAmount(a.e) - noAmount(b.e) ||
       a.typos - b.typos ||
       b.fit - a.fit ||
       (SOURCE_RANK[a.e.food.source] ?? 9) - (SOURCE_RANK[b.e.food.source] ?? 9) ||

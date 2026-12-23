@@ -435,7 +435,7 @@ const FISH: IndianRecipe[] = [
 
 // ------------------------------------------------------------------ EGGS
 const EGGS: IndianRecipe[] = [
-  r('boiled-egg', 'Boiled egg', ['anda', 'ubla anda', 'hard boiled egg', 'egg boiled'],
+  r('boiled-egg', 'Boiled egg', ['egg', 'eggs', 'anda', 'ubla anda', 'hard boiled egg', 'egg boiled'],
     [egg(50)], 50, [piece('1 egg (50 g)', 50)]),
   r('boiled-egg-white', 'Boiled egg white', ['egg white boiled', 'anda safedi'],
     [eggWhite(33)], 33, [piece('1 egg white (33 g)', 33)]),
