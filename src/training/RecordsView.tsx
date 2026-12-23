@@ -2,6 +2,7 @@
 // in the last year, each exercise's records, history and graph (T-106), and
 // a plate calculator with Indian gym plates.
 
+import { EmptyArt } from '../ui/EmptyArt'
 import { useEffect, useMemo, useState } from 'react'
 import { describePlates, gymFor, platesFor } from '../engine/plates'
 import { useWeightUnit } from '../settings/units'
@@ -253,7 +254,12 @@ function ExerciseList({ store, today, onPick }: { store: WorkoutStore; today: st
       <h3>Your exercises</h3>
       {error && <p className="error">Couldn’t load your exercises. Check your connection.</p>}
       {!error && !list && <p className="muted">Loading…</p>}
-      {list?.length === 0 && <p className="muted">Your records start with your first workout.</p>}
+      {list?.length === 0 && (
+        <div className="empty">
+          <EmptyArt kind="workout" />
+          <p className="muted">Your records start with your first workout.</p>
+        </div>
+      )}
       {list && list.length > 1 && (
         <label className="graph-kind">
           Sort by

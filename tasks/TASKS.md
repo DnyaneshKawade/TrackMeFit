@@ -21,6 +21,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-012 | USDA search through our server | USDA API key from data.gov (DK) |
 | T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes. Until labels arrive, 37 of them use a close USDA food (T-031a to T-031e) and papad uses USDA; 96 dishes still wait | Packet label photos (DK) |
 | T-036 | Label-photo product adding (scan a pack, reviewed before public) to grow products past 10,000 total | Part of T-018/T-019 |
+| T-219b | Upload the Android app (TWA) to Play: make the package with PWABuilder, then add assetlinks.json ([guide](../docs/play-store.md)) | Going live (not now, DK 22 Dec 2026); Play Console account and package from DK |
 | T-032 | Verify cooked weights | Someone cooks each dish and weighs the pot |
 
 ## To do
@@ -41,13 +42,31 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
-| T-053 | Separate Supabase project for previews, and migrations run by the Supabase CLI in CI instead of by hand | CI migration step; RLS tests still pass |
+| T-220 | Phone alerts fix after DK's setup check | Function and screen tests |
+| T-224b | Welcome page, and a 1024 × 500 feature graphic for the store | Words test; build test |
+| T-227 | (Before launch, not now: DK 22 Dec 2026) Move hosting from Vercel to Cloudflare Pages (free, commercial use allowed), with the same headers and redirects; then connect DK's domain | Header and redirect tests; build check |
+| T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
+| T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
 | T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
+| T-231 | Coach part 2: the training engine reads poor sleep and tiredness (no added sets that week), and "Only 30 minutes today" shortens a workout (coach plan C5, see specs/T-230-weekly-coach.md) | Engine tests; screen test |
+| T-232 | Coach part 3: a months plan (lose, break, hold, build) the coach moves through, and skipped weekdays offered a move (plan C4, C5) | Engine tests |
+| T-233 | Coach part 4: "Ask the coach" box that matches a question to our own topics and answers with the person's numbers, no chatbot (plan C7) | Matcher tests; screen test |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-240 | Mic in the search box ([spec](../specs/T-240-mic-search.md)), from DK: Speak didn't work, so a WhatsApp-style mic now sits inside food and exercise search. Words fill the box as you speak. Each failure has its own message. Where voice typing is blocked (like an iPhone home-screen app), it points to the keyboard mic | `src/ui/searchField.test.tsx` (2), `src/log/speak.test.tsx` (2, updated), `e2e/app.e2e.ts` (+1) |
+| T-230 | Weekly coach, part 1 ([spec](../specs/T-230-weekly-coach.md)), asked by DK: weekly check for everyone with a "feeling full" question; the coach picks one change a week with a reason, a small habit and a "Why?" card with the research; the Food tab holds calories when the coach says so | src/engine/coach.test.ts, src/coach/weeklyCoach.test.tsx, src/profile/profile.test.ts (6b), src/db/weeklyCoach.test.ts, src/coach/checkIns.test.ts |
+| T-221, T-223, T-225 | Progress folds today's weight to one line; drawings for empty screens; share a badge or won challenge as a picture ([spec](../specs/T-221-look-part-2.md)) | src/progress/Progress.test.tsx, src/App.test.tsx, src/ui/emptyArt.test.tsx, src/share/winCard.test.tsx |
+| T-222 | Calmer Today: water is one small card with compact buttons, like the day list | src/log/water.test.tsx, e2e/app.e2e.ts water steps (look checked in screenshots) |
+| T-226 | "Add to home screen" card on Today from the third day of use ([spec](../specs/T-226-install-prompt.md)) | src/install/install.test.tsx |
+| T-219, T-224 | Store-ready app manifest (id, language, categories, 3 phone screenshots) and a Play Store guide with listing words and form answers ([guide](../docs/play-store.md)). Uploading waits on DK (T-219b). | src/pwa.test.ts (store fields and screenshot sizes), src/words.test.ts |
+| T-217, T-203, T-218 | Badge shelf on Progress ([spec](../specs/T-217-badges.md)); catch-up card for plan days not logged ([spec](../specs/T-203-missed-days.md)). T-218 (new week card) was already built as "Your week" in T-149, so nothing new was needed. | src/engine/badges.test.ts, src/progress/badges.test.tsx, src/log/missedDays.test.tsx |
+| T-216 | Challenges on Progress, alone or with friends ([spec](../specs/T-216-challenges.md)) | src/engine/challenges.test.ts, src/db/challenges.test.ts, src/challenges/challenges.test.tsx, src/db/dataRequests.test.ts, src/db/featureSwitches.test.ts, e2e/app.e2e.ts weigh-in test |
+| T-215 | Friends' feed with 👏 cheers and "Cheers for you" ([spec](../specs/T-215-friends-feed.md)) | src/db/friendFeed.test.ts, src/friends/friends.test.tsx (tests 5 to 7, dayWord), src/db/dataRequests.test.ts, e2e/app.e2e.ts friends test |
+| T-211, T-212, T-213, T-214 | Look part 1 ([plan](../specs/T-210-world-class-plan.md)), DK 22 Dec 2026: Me is a short menu (Settings, Sign-in and security, Coach and family, Help and feedback, Your data and privacy, About), each row opening its own page with Back; Sign out stays on Me. Phone alerts use on and off switches. Workouts tab: a big Start card, then rows with icons for records, friends and getting a plan, instead of a wall of dashed buttons. A long-press on the app icon offers Add food, Add water, Start a workout and Log weight | `src/account/Account.test.tsx` (updated), `src/account/phoneAlerts.test.tsx` (switches), `src/shortcuts.test.ts` (4), browser tests updated |
+| T-053a | New SQL files run on Supabase by GitHub after each merge, with the Supabase CLI ([spec](../specs/T-053a-auto-migrations.md)). Files run by hand are marked done on the first run. Needs the `SUPABASE_DB_URL` secret | `src/db/migrationFiles.test.ts` (3); script tried on a local Postgres: first run, second run, failing file, no secret |
 | T-202 | Meal plan history ([spec](../specs/T-202-meal-plan-history.md)), asked by DK: a past day shows the plan in use then. Change plan has "See past plans" with dates, and "Use this plan again" | `src/log/mealPlanHistory.test.tsx` (3) |
 | T-201 | Copy targets from the meal plan ([spec](../specs/T-201-copy-plan-targets.md)), asked by DK: Edit targets has "Copy from my meal plan", which fills the four boxes; Save still needed | `src/log/PlanEditor.test.tsx` (+2) |
 | T-200 | Targets follow the meal plan ([spec](../specs/T-200-targets-follow-plan.md)), DK's choice: after saving a changed meal plan, the Food tab offers its totals as the daily targets. "Use these targets" saves them; "Keep my targets" leaves them | `src/targets/planTargets.test.ts` (2), `src/log/PlanEditor.test.tsx` (+2) |

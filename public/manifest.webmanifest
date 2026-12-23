@@ -1,10 +1,20 @@
 {
   "name": "Track Me Fit",
+  "id": "/",
   "short_name": "Track Me Fit",
-  "description": "Free diet and workout tracking for India.",
+  "description": "Free diet and workout tracker made for India. Indian foods, meal plans, gym plans and friends.",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": [
+    "health",
+    "fitness",
+    "food",
+    "lifestyle"
+  ],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f5f6f8",
   "theme_color": "#1f5fad",
   "icons": [
@@ -23,6 +33,79 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Add food",
+      "short_name": "Add food",
+      "url": "/?do=add-food",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Add water",
+      "short_name": "Water",
+      "url": "/?do=water",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Start a workout",
+      "short_name": "Workout",
+      "url": "/?do=workout",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Log weight",
+      "short_name": "Weight",
+      "url": "/?do=weight",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/today.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Today: food, water and your daily list"
+    },
+    {
+      "src": "/screenshots/workouts.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Workouts: plans, records and friends"
+    },
+    {
+      "src": "/screenshots/progress.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Progress: challenges and badges"
     }
   ]
 }

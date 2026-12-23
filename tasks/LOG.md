@@ -2,6 +2,84 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-22: T-240 mic in the search box
+
+- DK: the Speak button didn't work. He asked for a mic like WhatsApp, for foods and exercises.
+- A mic icon now sits inside both search boxes.
+- Words show while speaking. Each failure has its own message.
+- An iPhone home-screen app blocks voice typing. We wrongly said to allow the mic. Now we point to the keyboard mic.
+- Tests: see TASKS.md.
+
+
+## 2026-12-23: Weekly coach, part 1 (T-230)
+
+DK asked for coaching like the best research-based human coach.
+- Everyone gets "Your weekly check" on Progress: six scores, now with "Feeling full" (`check_ins.hunger`). With a coach, it also goes to them, as before; the old card under "Your coach" is gone.
+- `src/engine/coach.ts` picks one change a week: slow down, make the plan easier, think about a break, sleep first, fewer days, or keep going. Each has a habit and a "Why?" card from `src/engine/evidence.ts`.
+- The Food tab's weekly step holds when the coach keeps calories the same.
+- Tests: src/engine/coach.test.ts, src/coach/weeklyCoach.test.tsx, src/profile/profile.test.ts (6b), src/db/weeklyCoach.test.ts.
+- Next: T-231 to T-233.
+
+## 2026-12-22: Look part 2 (T-221, T-223, T-225)
+
+- Progress folds today's weight to one line once saved, so results come first.
+- Empty screens (friends' feed, challenges, records, food search) get small drawings.
+- Earned badges and won challenges can be shared as a square picture.
+- Tests: Progress and App tests updated; `src/ui/emptyArt.test.tsx`; `src/share/winCard.test.tsx`.
+
+## 2026-12-22: Add to home screen (T-226)
+
+- From the third day of use, Android Chrome users see a calm card to add the app to the home screen.
+- "Not now" hides it for 30 days. Tests: `src/install/install.test.tsx`.
+- T-222: water on Today is now one small card with compact buttons.
+
+## 2026-12-22: Play Store ready (T-219, T-224)
+
+- The app manifest now has an id, language, categories and 3 phone screenshots (1080 × 1920), as PWABuilder and Play want.
+- `docs/play-store.md` has every step for DK, the listing words, and answers for the Play forms.
+- Left open: T-219b (upload, when going live) and T-224b (welcome page and feature graphic).
+- Tests: `src/pwa.test.ts` checks the new fields and screenshot sizes.
+
+## 2026-12-22: Badges and missed days (T-217, T-203, T-218)
+
+- Progress has a badge shelf: 12 badges, earned ones first, a tap says how to earn each.
+- Badges come from a pure engine and are kept on the phone per person, so none disappear.
+- Today's Food tab offers to open plan days from the last 3 days with nothing logged.
+- T-218 needed no work: the "Your week" card (T-149) already shows last week's wins and one next step.
+- Tests: 7 engine and 4 screen for badges, 5 for missed days.
+
+## 2026-12-22: Challenges (T-216)
+
+- Progress has a Challenges card with 5 ready-made goals, like "Log food 21 days".
+- Progress counts what people already log, worked out by a pure engine with reasons.
+- Friends see each other's challenge counts, and can join with one tap.
+- New feature switch "Challenges". Table `challenge_joins`, RPC `friend_challenges`; the migration runs on merge.
+- Tests: 7 engine, 6 database, 6 screen, 1 browser step.
+
+## 2026-12-22: Friends' feed with cheers (T-215)
+
+- Friends now shows a feed of followed friends' workouts, newest first, with a one-tap 👏 cheer.
+- "Cheers for you" shows who cheered your workouts.
+- New table `workout_cheers` and RPCs `friend_feed`, `cheer_workout`, `my_cheers`; the migration runs on merge.
+- Tests: 4 database, 4 screen, 1 browser.
+
+## 2026-12-22: Look part 1 (T-210 plan, T-211 to T-214)
+
+- Asked by DK: bring habits, phone features, social and look to the level of the best apps. Plan and 18 tasks in `specs/T-210-world-class-plan.md`.
+- Me was one 5,000-pixel page. Now it is a menu of 6 rows; each opens its own page.
+- Phone alerts use switches. The Workouts tab has a Start card and rows with icons.
+- Long-press the app icon for Add food, Add water, Start a workout or Log weight.
+- Tests: see TASKS.md.
+
+## 2026-12-22: T-053a SQL files run after merge
+
+- Asked by DK: stop running SQL by hand.
+- `.github/workflows/migrations.yml` runs `scripts/migrate.sh` after each merge that adds a migration.
+- First run marks the 74 files up to 20261228000000 as done. DK confirmed the last three were run.
+- Does nothing until DK adds the `SUPABASE_DB_URL` secret (steps in `docs/supabase-setup.md`).
+- Tried on a local Postgres 16 with Supabase CLI 3.7.0: marks old files, runs only the new one, stops on a bad file.
+- Tests: see TASKS.md.
+
 ## 2026-12-21: T-202 meal plan history
 
 - Asked by DK: past days should keep the plan they had.

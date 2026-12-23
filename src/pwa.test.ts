@@ -25,6 +25,17 @@ describe('installable app', () => {
     expect(manifest.icons.some((i: { purpose?: string }) => i.purpose === 'maskable')).toBe(true)
     expect(pngSize('public/apple-touch-icon.png')).toEqual([180, 180])
   })
+  it('has store-ready fields and phone screenshots at the stated size (T-219)', () => {
+    expect(manifest).toMatchObject({ id: '/', lang: 'en-IN', orientation: 'portrait' })
+    expect(manifest.categories).toContain('fitness')
+    expect(manifest.screenshots.length).toBeGreaterThanOrEqual(3)
+    for (const s of manifest.screenshots) {
+      const [w, h] = pngSize(`public${s.src}`)
+      expect(`${w}x${h}`).toBe(s.sizes)
+      expect(s.form_factor).toBe('narrow')
+      expect(s.label.length).toBeGreaterThan(0)
+    }
+  })
   it('links the manifest and icons from the page', () => {
     const html = read('index.html').toString()
     for (const href of ['/manifest.webmanifest', '/icon.svg', '/apple-touch-icon.png']) expect(html).toContain(`href="${href}"`)

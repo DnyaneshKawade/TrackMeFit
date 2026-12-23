@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
+import { startShortcut, tabFor } from './shortcuts'
 import { TabIcon } from './TabIcon'
 import { dayLine, greeting, initial } from './greeting'
 import type { Journey } from './engine/journey'
@@ -78,6 +79,7 @@ import type { DataStore } from './account/data'
 import { memoryFamilyStore, supabaseFamilyStore, type FamilyStore } from './family/family'
 import { alertsAsked, memoryAlertStore, supabaseAlertStore, type AlertStore } from './settings/alerts'
 import { memoryWaterStore, supabaseWaterStore, type WaterStore } from './log/water'
+import { supabaseChallengeStore, type ChallengeStore } from './challenges/store'
 
 // The bundled food list, downloaded only when the database can't answer.
 const loadBundledFoods = (): Promise<FoodFinder> => import('./food/catalogueData').then((m) => localFinder(m.searchIndex))
@@ -117,6 +119,7 @@ export function AppShell({
   featuresFor,
   alertStoreFor = () => memoryAlertStore(),
   waterStoreFor = () => memoryWaterStore(),
+  challengeStoreFor,
   pushKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
 }: {
   auth: AuthService | null
@@ -157,6 +160,8 @@ export function AppShell({
   alertStoreFor?: (account: Account) => AlertStore
   /** Glasses of water a day (T-144). */
   waterStoreFor?: (account: Account) => WaterStore
+  /** Joined challenges (T-216). */
+  challengeStoreFor?: (account: Account) => ChallengeStore
   /** The server's public key for phone alerts; alerts stay off without it. */
   pushKey?: string
   /** A teen's parent, or an adult's children (T-086). */
@@ -202,7 +207,10 @@ export function AppShell({
   useEffect(() => {
     if (account === null && view) void viewing?.exit().finally(() => setView(null))
   }, [account, view, viewing])
-  const [tab, setTab] = useState<'food' | 'training' | 'progress' | 'clients' | 'admin' | 'account'>('food')
+  const [tab, setTab] = useState<'food' | 'training' | 'progress' | 'clients' | 'admin' | 'account'>(() => {
+    const s = startShortcut()
+    return s ? tabFor(s) : 'food'
+  })
   const admin = useMemo(() => (account ? adminFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const [adminLevel, setAdminLevel] = useState<AdminLevel | null>(null)
   useEffect(() => {
@@ -268,10 +276,19 @@ export function AppShell({
             const dayKcal = new Map<string, number>()
             for (const e of entries) dayKcal.set(e.loggedOn, (dayKcal.get(e.loggedOn) ?? 0) + e.kcal)
             const history = (await targets?.history().catch(() => [])) ?? []
-            return next(profile, weightKg, target, today, account.id, { weighIns, dayKcal, history })
+            // This week's coach advice can hold a step down (T-230).
+            const { adviceFrom, coachRange } = await import('./coach/weekCoach')
+            const range = coachRange(today)
+            const [checks, done] = await Promise.all([
+              checkIns?.list(3).catch(() => []) ?? [],
+              workouts?.summaries(range.from, range.to).catch(() => []) ?? [],
+            ])
+            const goal = profile.goal ?? null
+            const coach = adviceFrom({ checks, weighIns, food: entries, workouts: done, goal, plannedDays: profile.trainingDays, today })
+            return next(profile, weightKg, target, today, account.id, { weighIns, dayKcal, history, coach })
           }
         : undefined,
-    [profile, progress, store, account, targets],
+    [profile, progress, store, account, targets, checkIns, workouts],
   )
   // "Your week" and, in the first week of a month, "Your month" (T-149).
   // One range read for food and one for workouts, counted in the engine.
@@ -344,6 +361,7 @@ export function AppShell({
   )
   // Phone alerts (T-163): the switches, and asking once after a few days of use.
   const waterStore = useMemo(() => (account ? waterStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const challengeStore = useMemo(() => (account && challengeStoreFor ? challengeStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const alertStore = useMemo(() => (account?.role === 'user' ? alertStoreFor(account) : null), [account?.id, account?.role]) // eslint-disable-line react-hooks/exhaustive-deps
   const alerts = useMemo(
     () =>
@@ -826,6 +844,8 @@ export function AppShell({
             chat={account.role === 'user' ? chat : undefined}
             workoutCount={workoutCount}
             workoutSummaries={workoutSummaries}
+            challenges={account.role === 'user' ? challengeStore : undefined}
+            userId={account.id}
             onSwitchPace={async (rate, target) => {
               const p = { ...profile!, goalRate: rate }
               await profiles!.save(p)
@@ -863,6 +883,7 @@ export default function App() {
       }}
       alertStoreFor={(a) => supabaseAlertStore(sb!, a.id)}
       waterStoreFor={(a) => supabaseWaterStore(sb!, a.id)}
+      challengeStoreFor={(a) => supabaseChallengeStore(sb!, a.id)}
       profileStoreFor={(a) => supabaseProfileStore(sb!, a.id)}
       progressStoreFor={(a) => supabaseProgressStore(sb!, a.id)}
       photoStoreFor={(a) => supabasePhotoStore(sb!, a.id)}

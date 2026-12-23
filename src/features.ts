@@ -13,6 +13,7 @@ export const FEATURES = [
   { key: 'phone alerts', name: 'Phone alerts', what: 'Food, weekly check and coach alerts.' },
   { key: 'bring in weights', name: 'Bring in weights', what: 'Bring in weights from another app.' },
   { key: 'share a workout', name: 'Share a workout', what: 'Share a workout as text.' },
+  { key: 'challenges', name: 'Challenges', what: 'Join small goals, alone or with friends.' },
 ] as const
 
 export type FeatureKey = (typeof FEATURES)[number]['key']

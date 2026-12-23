@@ -67,6 +67,8 @@ test('logs a bench press set and saves the workout', async ({ page }) => {
   await page.getByRole('button', { name: 'Start a workout' }).click()
   await page.getByRole('button', { name: 'Empty workout' }).click()
   await page.getByRole('button', { name: '+ Add exercise' }).click()
+  // The mic sits inside the search box, for exercises and foods (T-240).
+  await expect(page.getByRole('button', { name: 'Search by voice' })).toBeVisible()
   await page.getByLabel('Search exercises').fill('bench press')
   await page.getByText('Bench press (barbell)').first().click()
   await page.getByLabel('Bench press (barbell) weight (kg)').fill('40')
@@ -100,6 +102,11 @@ test('a new account starts at the right place, then weighs in and drinks water',
   await page.getByLabel('Today’s weight').fill('62.5')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
   await expect(page.getByText('62.5 kg').first()).toBeVisible()
+  // T-216: join a challenge; today's weigh-in counts at once.
+  const challenges = page.getByRole('region', { name: 'Challenges' })
+  await challenges.getByRole('button', { name: '+ Join one' }).click()
+  await challenges.getByRole('button', { name: 'Join Weigh in 8 times' }).click()
+  await expect(challenges.getByRole('progressbar', { name: 'Weigh in 8 times progress' })).toHaveAttribute('aria-valuenow', '1')
   await expectNoSideScroll(page)
   await page.getByRole('tab', { name: 'Today' }).click()
   await expect(page.getByRole('heading', { name: 'First steps: 1 of 5 done' })).toBeVisible()
@@ -577,12 +584,14 @@ test('the coach answers a weekly check-in and makes a workout plan the client th
   const errors = watchErrors(page)
   await linkCoachAndClient(page)
   // Asha sends this week's check-in.
-  const checkIn = page.getByRole('region', { name: 'Weekly check-in' })
-  for (const q of ['Energy', 'Sleep', 'Mood', 'Sticking to your food plan', 'Training'])
+  const checkIn = page.getByRole('region', { name: 'Weekly check' })
+  for (const q of ['Energy', 'Sleep', 'Mood', 'Sticking to your food plan', 'Training', 'Feeling full'])
     await checkIn.getByRole('group', { name: q }).getByRole('button', { name: '4' }).click()
   await checkIn.getByLabel('Anything you need from your coach?').fill('Can I swap rice for roti?')
   await checkIn.getByRole('button', { name: 'Send check-in' }).click()
-  await expect(checkIn.getByText('Sent for this week.')).toBeVisible()
+  await expect(checkIn.getByText('Sent to your coach for this week.')).toBeVisible()
+  // The app's coach also gives one change for the week (T-230).
+  await expect(checkIn.getByRole('article', { name: 'This week’s change' })).toBeVisible()
   await signOut(page)
 
   // Ravi replies and makes a plan for Asha.
@@ -725,6 +734,20 @@ test('a friend follows by code, is allowed, and sees the workout; no one can fol
   await expect(theirs).toContainText('Bench press (barbell)')
   await expect(theirs).toContainText('40 kg')
   await expectNoSideScroll(page)
+  // T-215: the feed shows Asha's workout, and Ravi cheers it.
+  await page.getByRole('button', { name: 'Close' }).click()
+  await page.getByRole('button', { name: 'Friends' }).click()
+  const feed = page.getByRole('region', { name: 'Friends’ workouts' })
+  await expect(feed).toContainText('Asha did')
+  await feed.getByRole('button', { name: 'Cheer Asha’s workout' }).click()
+  await expect(feed.getByRole('button', { name: 'Cheer Asha’s workout' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Close' }).click()
+  await signOut(page)
+  await signIn(page, EMAIL, PASSWORD)
+  await page.getByRole('tab', { name: 'Workouts' }).click()
+  await page.getByRole('button', { name: 'Friends' }).click()
+  await expect(page.getByRole('region', { name: 'Cheers for you' })).toContainText('Ravi cheered your')
+  await expectNoSideScroll(page)
   expect(errors).toEqual([])
 })
 
@@ -767,6 +790,7 @@ test('gym weights in lb, then back to kg; an empty workout closed at once does n
   const errors = watchErrors(page)
   await createAccount(page)
   await page.getByRole('tab', { name: 'Me' }).click()
+  await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('button', { name: 'lb', exact: true }).click()
   await page.getByRole('tab', { name: 'Workouts' }).click()
   // Opened and closed with nothing logged: it is dropped.
@@ -789,6 +813,7 @@ test('gym weights in lb, then back to kg; an empty workout closed at once does n
   await expect(page.getByRole('heading', { name: 'Workout done. Nice work!' })).toBeVisible()
   // Back to kg: the old set shows in kg.
   await page.getByRole('tab', { name: 'Me' }).click()
+  await page.getByRole('button', { name: 'Settings' }).click()
   await page.getByRole('button', { name: 'kg', exact: true }).click()
   await page.getByRole('tab', { name: 'Workouts' }).click()
   await page.getByRole('button', { name: /1 sets? logged/ }).click()
@@ -817,6 +842,7 @@ test('Me shows My report with no raw download, and asks for a summary once', asy
   const errors = watchErrors(page)
   await createAccount(page)
   await page.getByRole('tab', { name: 'Me' }).click()
+  await page.getByRole('button', { name: 'Your data and privacy' }).click()
   const report = page.getByRole('region', { name: 'My report' })
   await expect(report.getByText('No food logged in this time.')).toBeVisible()
   await report.getByRole('button', { name: 'All time' }).click()

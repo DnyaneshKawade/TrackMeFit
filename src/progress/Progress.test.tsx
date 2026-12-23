@@ -31,12 +31,16 @@ describe('progress tab', () => {
 
     type('Today’s weight (kg)', '64.5')
     click('Save')
-    expect(await screen.findByRole('button', { name: 'Update' })).toBeTruthy()
+    // T-221: once saved, the form folds to one line.
+    const done = await screen.findByRole('region', { name: 'Today’s weight' })
+    expect(done.textContent).toContain('Today: 64.5 kg')
     expect(screen.getByText(/Weigh in most mornings this week/)).toBeTruthy()
 
+    click('Change')
+    expect(await screen.findByRole('button', { name: 'Update' })).toBeTruthy()
     type('Today’s weight (kg)', '64.2')
     click('Update')
-    await screen.findByText('64.2 kg')
+    expect((await screen.findByRole('region', { name: 'Today’s weight' })).textContent).toContain('Today: 64.2 kg')
     expect(await store.weighIns()).toEqual([{ date: TODAY, kg: 64.2 }])
   })
 
@@ -122,12 +126,12 @@ describe('missed days (T-104)', () => {
     const store = memoryProgressStore([{ date: TODAY, kg: 64 }])
     render(<Progress store={store} goal="lose" today={TODAY} />)
     await screen.findByRole('heading', { name: 'Progress' })
-    click('Missed a day? Add an earlier weight')
+    click('Add an earlier day')
     type('Day of the weigh-in', '2026-10-10')
     expect((screen.getByLabelText('Weight on 10 Oct (kg)') as HTMLInputElement).value).toBe('')
     type('Weight on 10 Oct (kg)', '64.8')
     click('Save')
-    await screen.findByLabelText('Today’s weight (kg)')
+    await screen.findByRole('region', { name: 'Today’s weight' })
     expect(await store.weighIns()).toEqual([
       { date: '2026-10-10', kg: 64.8 },
       { date: TODAY, kg: 64 },

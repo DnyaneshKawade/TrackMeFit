@@ -87,7 +87,7 @@ describe('first run', () => {
     expect(t).toMatchObject({ source: 'suggested', proteinG: 90 }) // 1.4 g per kg of the weight at BMI 25
 
     fireEvent.click(screen.getByRole('tab', { name: 'Progress' }))
-    expect(await screen.findByText('64.5 kg')).toBeTruthy()
+    expect((await screen.findAllByText('64.5 kg')).length).toBeGreaterThan(0)
   })
 
   it('remembers a skip so onboarding doesn’t come back', async () => {
