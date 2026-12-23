@@ -276,10 +276,19 @@ export function AppShell({
             const dayKcal = new Map<string, number>()
             for (const e of entries) dayKcal.set(e.loggedOn, (dayKcal.get(e.loggedOn) ?? 0) + e.kcal)
             const history = (await targets?.history().catch(() => [])) ?? []
-            return next(profile, weightKg, target, today, account.id, { weighIns, dayKcal, history })
+            // This week's coach advice can hold a step down (T-230).
+            const { adviceFrom, coachRange } = await import('./coach/weekCoach')
+            const range = coachRange(today)
+            const [checks, done] = await Promise.all([
+              checkIns?.list(3).catch(() => []) ?? [],
+              workouts?.summaries(range.from, range.to).catch(() => []) ?? [],
+            ])
+            const goal = profile.goal ?? null
+            const coach = adviceFrom({ checks, weighIns, food: entries, workouts: done, goal, plannedDays: profile.trainingDays, today })
+            return next(profile, weightKg, target, today, account.id, { weighIns, dayKcal, history, coach })
           }
         : undefined,
-    [profile, progress, store, account, targets],
+    [profile, progress, store, account, targets, checkIns, workouts],
   )
   // "Your week" and, in the first week of a month, "Your month" (T-149).
   // One range read for food and one for workouts, counted in the engine.

@@ -13,6 +13,8 @@ import { localDate, shiftDate, type LogStore } from '../log/types'
 import { DietStats } from './DietStats'
 import { Photos } from './Photos'
 import { YourCoach } from '../coach/YourCoach'
+import { WeeklyCoach } from '../coach/WeeklyCoach'
+import { coachRange } from '../coach/weekCoach'
 import type { CoachStore } from '../coach/store'
 import type { ChatStore } from '../coach/chat'
 import type { CheckInStore } from '../coach/checkIns'
@@ -291,6 +293,27 @@ export function Progress({
 
   const todayKg = weighIns?.find((x) => x.date === today)?.kg ?? null
 
+  const [coachLinked, setCoachLinked] = useState(false)
+  // The weekly coach (T-230): one read each for weight, food and workouts.
+  const plannedDays = profile?.trainingDays ?? null
+  const coachData = useCallback(async () => {
+    const { from, to } = coachRange(today)
+    const [w, food, done] = await Promise.all([
+      store.weighIns(),
+      log?.listRange?.(from, to).catch(() => []) ?? [],
+      workoutSummaries?.(from, to).catch(() => []) ?? [],
+    ])
+    return { weighIns: w, food, workouts: done, goal, plannedDays }
+  }, [store, log, workoutSummaries, goal, plannedDays, today])
+  const moreCalories = target
+    ? async () => {
+        const t = target
+        const values = { kcal: t.kcal + 150, proteinG: t.proteinG, carbG: t.carbG + 38, fatG: t.fatG, ...(t.trainingDays && { trainingDays: t.trainingDays }) }
+        const saved = await targets!.save(values, today, t.source)
+        setTarget(saved)
+      }
+    : undefined
+
   const saveWeight = async (e: React.FormEvent) => {
     e.preventDefault()
     const problem = checkDay(day, today) ?? checkWeight(weight)
@@ -412,6 +435,8 @@ export function Progress({
       </form>
       )}
 
+      {checkIns && <WeeklyCoach store={checkIns} linked={coachLinked} load={coachData} onMoreCalories={moreCalories} today={today} />}
+
       {summary && (
         <section aria-label="Average weight" className="trend">
           <p className="trend-message">{summary.message}</p>
@@ -496,7 +521,7 @@ export function Progress({
 
       {photos && <Photos store={photos} today={today} />}
 
-      {coach && <YourCoach store={coach} checkIns={checkIns} chat={chat} today={today} />}
+      {coach && <YourCoach store={coach} chat={chat} onLinked={setCoachLinked} />}
     </main>
   )
 }
