@@ -37,7 +37,7 @@ describe('set rule events (T-178)', () => {
     const rows = await t.as(asha, (db) => db.query<{ rule: string }>('select rule from set_rule_events'))
     expect(rows.rows.map((r) => r.rule)).toEqual(['healing'])
     expect((await t.as(ravi, (db) => db.query('select * from set_rule_events'))).rows).toEqual([])
-    const data = await t.as(asha, (db) => db.query<{ export_my_data: { set_rule_events: { rule: string }[] } }>('select export_my_data()'))
+    const data = await t.db.query<{ export_my_data: { set_rule_events: { rule: string }[] } }>('select person_data($1) as export_my_data', [asha])
     expect(data.rows[0].export_my_data.set_rule_events.map((e) => e.rule)).toEqual(['healing'])
   })
 

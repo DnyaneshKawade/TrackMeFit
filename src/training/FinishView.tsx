@@ -1,16 +1,23 @@
 // The finish screen after a workout, before the feedback questions (T-155).
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { byExercise, workoutSummary } from '../engine/workoutSummary'
 import { useWeightUnit } from '../settings/units'
 import { shownWeight } from '../engine/units'
 import type { StrengthSession } from '../engine/strength'
 import { exerciseById } from './exercises'
-import { readStart } from './workoutClock'
+import { readEnd, readStart } from './workoutClock'
 import type { Session, WorkoutStore } from './types'
 
 /** Records and the trend look back a year, in one read. */
 const LOOK_BACK_DAYS = 365
+
+/** Confetti bits around the trophy: angle, how far they fly, and colour. */
+const BITS = Array.from({ length: 24 }, (_, i) => ({
+  angle: i * 15,
+  far: 70 + (i % 3) * 22,
+  colour: ['var(--p)', 'var(--acc)', 'var(--blast-gold)', 'var(--blast-green)'][i % 4],
+}))
 
 const shift = (iso: string, days: number) => new Date(Date.parse(iso + 'T00:00:00Z') + days * 86_400_000).toISOString().slice(0, 10)
 
@@ -30,11 +37,13 @@ export function FinishView({ store, session, next, onNext }: { store: WorkoutSto
     }
   }, [store, session.performedOn])
   const start = readStart(session.id)
+  // The time stops when Done was tapped, not when this screen is read (T-196).
+  const end = readEnd(session.id)?.at ?? now
   const s = workoutSummary({
     today: session.performedOn,
     sets: session.sets,
     past,
-    seconds: start === null ? null : Math.max(0, Math.floor((now - start) / 1000)),
+    seconds: start === null ? null : Math.max(0, Math.floor((end - start) / 1000)),
     nameOf: (id) => exerciseById.get(id)?.name ?? 'Exercise',
     unit,
   })
@@ -45,6 +54,13 @@ export function FinishView({ store, session, next, onNext }: { store: WorkoutSto
   ]
   return (
     <section className="sheet finish" aria-label="Workout done">
+      {/* A short burst to cheer the person on (T-196); still when motion is off. */}
+      <div className="finish-blast" aria-hidden="true">
+        {BITS.map((b, i) => (
+          <i key={i} style={{ '--a': `${b.angle}deg`, '--d': `${b.far}px`, '--c': b.colour } as CSSProperties} />
+        ))}
+        <span className="finish-trophy">🏆</span>
+      </div>
       <h2>Workout done. Nice work!</h2>
       <dl className="macros finish-stats">
         {stats.map(([k, v]) => (

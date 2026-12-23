@@ -97,6 +97,19 @@ describe('weekly check (T-067d)', () => {
     expect(big.goalKcal).toBeGreaterThanOrEqual(1500)
   })
 
+  it('T-182: in the first 4 weeks of eating less, each kg lost counts as about 5,000 calories', () => {
+    // Ate 1,900 a day and lost 0.75 kg a week, early in the cut: much of it is water.
+    const input = { ...base, weighIns: weighIns(-0.75), dayKcal: logs(1900, 21) }
+    const early = weeklyCheck({ ...input, cutDays: 21 })!.learnedBurn!
+    const later = weeklyCheck({ ...input, cutDays: 60 })!.learnedBurn!
+    expect(early).toBeLessThan(later)
+    // Without a known start, the old 7,700 rule stays.
+    expect(weeklyCheck(input)!.learnedBurn).toBe(later)
+    // Weight going up is not water lost, so the cut age doesn't matter.
+    const gain = { ...base, weighIns: weighIns(0.3), dayKcal: logs(2600, 21) }
+    expect(weeklyCheck({ ...gain, cutDays: 21 })!.learnedBurn).toBe(weeklyCheck({ ...gain, cutDays: 60 })!.learnedBurn)
+  })
+
   it('5. fewer than 14 days of food logged: the goal level stays as planned', () => {
     const c = weeklyCheck({ ...base, weighIns: weighIns(0), dayKcal: logs(2200, 13) })!
     expect(c.learnedBurn).toBeNull()

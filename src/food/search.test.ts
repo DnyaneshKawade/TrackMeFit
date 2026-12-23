@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest'
 import usdaCsv from '../../data/usda/sr_legacy_macros.csv?raw'
 import offCsv from '../../data/off/india_products.csv?raw'
 import { buildCatalogue } from './catalogue'
-import { createSearchIndex, findFood, normalize, searchFoods, withFoods } from './search'
+import { createSearchIndex, editsWithin, findFood, normalize, rawFirst, searchFoods, withFoods } from './search'
+import { stateOf } from './catalogue'
 import type { Food } from './types'
 
 const food = (id: string, name: string, extra: Partial<Food> = {}): Food => ({
@@ -51,6 +52,32 @@ describe('food search', () => {
   })
 })
 
+describe('typos in food search (T-054e)', () => {
+  const index = createSearchIndex([
+    food('a', 'Paneer tikka'),
+    food('b', 'Chicken curry'),
+    food('c', 'Paneer, plain', { source: 'openFoodFacts', state: 'asSold' }),
+    food('d', 'Dal tadka'),
+    food('e', 'Chicken keema', { aliases: ['keema curry'] }),
+  ])
+  const names = (q: string) => searchFoods(index, q).map((f) => f.id)
+
+  it('given a misspelt food name, when searching on the phone, then close spellings are found', () => {
+    expect(names('chiken curry')).toEqual(['b', 'e'])
+    expect(names('panner tikka')).toEqual(['a'])
+    expect(names('panner')).toEqual(['a', 'c'])
+  })
+  it('given a correct spelling, when it matches, then typo matches rank below it', () => {
+    const more = createSearchIndex([food('x', 'Chiken tikka'), food('y', 'Chicken tikka')])
+    expect(searchFoods(more, 'chicken tikka').map((f) => f.id)).toEqual(['y', 'x'])
+  })
+  it('given a short word, when it has a typo, then nothing is guessed', () => {
+    expect(names('dsl')).toEqual([])
+    expect(editsWithin('dal', 'daal', 1)).toBe(1)
+    expect(editsWithin('paneer', 'chicken', 2)).toBe(-1)
+  })
+})
+
 describe('the bundled catalogue', () => {
   const catalogue = buildCatalogue(usdaCsv, offCsv)
   const index = createSearchIndex(catalogue)
@@ -86,5 +113,21 @@ describe('your own foods in search', () => {
     expect(index.byId.size).toBe(1)
     expect(findFood(index, 'custom:1')?.name).toBe('Poha v2')
     expect(findFood(index, 'missing')).toBeUndefined()
+  })
+})
+
+describe('raw first and cooked USDA foods (T-054f)', () => {
+  it('given a recipe ingredient search, when raw and packed foods match, then raw foods come first in search order', () => {
+    const list = [food('p', 'Toor Dal', { state: 'asSold', source: 'openFoodFacts' }), food('r', 'Toor dal, dry', { state: 'raw' }), food('c', 'Toor dal, boiled', { state: 'cooked' }), food('r2', 'Arhar, dry', { state: 'raw' })]
+    expect(rawFirst(list).map((f) => f.id)).toEqual(['r', 'r2', 'p', 'c'])
+  })
+  it('given a USDA food named boiled or roasted, when the list is built, then it is weighed as eaten, unless it says dry', () => {
+    expect(stateOf('Toor dal (pigeon peas), boiled')).toBe('cooked')
+    expect(stateOf('Peanuts, dry roasted')).toBe('cooked')
+    expect(stateOf('Toor dal (pigeon peas), dry')).toBe('raw')
+    expect(stateOf('Buckwheat groats (kuttu), roasted, dry')).toBe('raw')
+    const catalogue = buildCatalogue(usdaCsv, offCsv)
+    expect(catalogue.find((f) => f.name === 'Toor dal (pigeon peas), boiled')?.state).toBe('cooked')
+    expect(catalogue.find((f) => f.name === 'Toor dal (pigeon peas), dry')?.state).toBe('raw')
   })
 })

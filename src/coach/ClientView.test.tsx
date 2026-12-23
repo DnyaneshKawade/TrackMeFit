@@ -65,7 +65,7 @@ describe('chat on the client page (T-026f)', () => {
     expect(await within(chat).findByText('Is curd okay at night?')).toBeTruthy()
     expect(within(chat).getByLabelText('Message to Asha')).toBeTruthy()
     await waitFor(() => expect(rows[0].readAt).not.toBeNull())
-    fireEvent.click(screen.getByRole('button', { name: '← All clients' }))
+    fireEvent.click(screen.getByRole('button', { name: 'All clients' }))
     await screen.findByRole('button', { name: 'Invite a client' })
     expect(screen.queryByText('1 new message')).toBeNull()
   })
@@ -132,7 +132,7 @@ describe('opening a client (T-026c)', () => {
   it('4. "All clients" goes back to the list', async () => {
     setup()
     fireEvent.click(await screen.findByRole('button', { name: 'Asha Rao' }))
-    fireEvent.click(screen.getByRole('button', { name: '← All clients' }))
+    fireEvent.click(screen.getByRole('button', { name: 'All clients' }))
     expect(await screen.findByRole('button', { name: 'Invite a client' })).toBeTruthy()
   })
 })
@@ -234,7 +234,7 @@ describe('coach makes an exercise for a client (T-080)', () => {
 describe('check-ins on the client page (T-026e)', () => {
   it('4. the coach reads a check-in with the week’s weight and replies once', async () => {
     const checkIns = memoryCheckInStore(
-      [{ id: 'c1', weekStart: '2026-10-12', energy: 2, sleep: 3, mood: 4, diet: 2, training: 5, note: 'Office party', ask: 'Can I swap rice for roti?', reply: null, repliedOn: null }],
+      [{ id: 'c1', weekStart: '2026-10-12', energy: 2, sleep: 3, mood: 4, diet: 2, training: 5, hunger: null, note: 'Office party', ask: 'Can I swap rice for roti?', reply: null, repliedOn: null }],
       TODAY,
     )
     setup({ checkIns })

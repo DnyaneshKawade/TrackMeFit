@@ -50,6 +50,19 @@ export interface Food {
   tagsGuessed?: boolean
 }
 
+/** Starts the sourceId of a food whose numbers use a similar food until the
+ * real label values arrive (T-031a), such as paneer from queso fresco. The
+ * full form is "standIn:paneer+jaggery|<own id>", so the database keeps it. */
+const STAND_IN = 'standIn:'
+export const usesStandIn = (f: Food) => !!f.sourceId?.startsWith(STAND_IN)
+export const standInId = (words: string[], id: string) => `${STAND_IN}${[...new Set(words)].join('+')}|${id}`
+/** The everyday names of the stand-in foods, such as ["paneer"]. */
+export function standInWords(f: Food): string[] {
+  if (!usesStandIn(f)) return []
+  const rest = f.sourceId!.slice(STAND_IN.length)
+  return rest.includes('|') ? rest.slice(0, rest.indexOf('|')).split('+').filter(Boolean) : []
+}
+
 export interface MacroAmount extends Per100g {
   grams: number
 }

@@ -56,6 +56,7 @@ const list: (Omit<Ingredient, 'id'> & { key: string })[] = [
   // Dairy and protein
   { key: 'low-fat-paneer', name: 'Paneer, low fat', aliases: ['low fat paneer', 'high protein paneer'],
     values: { kind: 'label', note: 'Amul High Protein Paneer label.', from: 'https://www.amul.com/products/amul-HP-tin-paneer-info.php', per100g: { kcal: 170, proteinG: 25, carbG: 4, fatG: 6 } } },
+  // Until a label arrives, paneer uses a similar cheese (standIns.ts).
   { key: 'paneer', name: 'Paneer', aliases: ['cottage cheese'], values: { kind: 'label', note: 'Not in USDA. Take values from a common Indian paneer packet label.' } },
   { key: 'milk', name: 'Milk, whole (full cream)', aliases: ['doodh', 'full cream milk'], values: usda('Milk, whole, 3.25% milkfat, with added vitamin D') },
   { key: 'curd', name: 'Curd (dahi), whole milk', aliases: ['dahi', 'yogurt'], values: usda('Yogurt, plain, whole milk') },

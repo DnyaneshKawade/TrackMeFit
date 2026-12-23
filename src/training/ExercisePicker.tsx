@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { SearchField } from '../ui/SearchField'
+import type { Listen } from '../log/voice'
 import { lastTrainedText } from '../engine/lastTrained'
 import { LANDMARKS, type Muscle } from '../engine/training'
 import { BROWSE_ORDER, EQUIPMENT_NAMES, MUSCLE_NAMES, checkNewExercise, countByMuscle, customExercises, searchExercises, type Equipment, type Exercise, type ExerciseSetting, type NewExercise } from './exercises'
@@ -164,6 +166,7 @@ export function ExercisePicker({
   library,
   lastTrained,
   createFor,
+  listen,
 }: {
   onPick: (e: Exercise) => void
   onClose: () => void
@@ -172,6 +175,8 @@ export function ExercisePicker({
   createFor?: { name: string; add: (e: NewExercise) => Promise<Exercise> }
   /** Days since each muscle was trained, read over `period` days (T-176). */
   lastTrained?: { days: Map<Muscle, number>; period: number }
+  /** For tests; left out, the phone's own voice typing is used (T-240). */
+  listen?: Listen | null
 }) {
   const [q, setQ] = useState('')
   // 'new' adds an exercise; an Exercise is one of the person's own being edited.
@@ -221,7 +226,7 @@ export function ExercisePicker({
         />
       ) : (
         <>
-          <input className="search" aria-label="Search exercises" placeholder="Search: bench, squat, biceps…" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+          <SearchField value={q} onChange={setQ} label="Search exercises" placeholder="Search: bench, squat, biceps…" example="incline dumbbell press" listen={listen} autoFocus />
           <div className="set-extras muscle-chips" role="group" aria-label="Show by muscle">
             <button className="chip" aria-pressed={muscle === null} onClick={() => setMuscle(null)}>All</button>
             {BROWSE_ORDER.filter((m) => counts.has(m) || m === muscle).map((m) => (

@@ -12,6 +12,9 @@ export const MIN_PROTEIN_PER_KG = 1.2
 export const KIDNEY_PROTEIN_PER_KG = 0.8
 /** From this BMI, protein is worked out on the weight at BMI 25 (Weijs). */
 export const PROTEIN_BMI = 25
+/** From this age, protein is at least 1.2 g per kg of body weight, to
+ * keep muscle (PROT-AGE; ESPEN 2019), even when BMI is 25 or more (T-182). */
+export const OLDER_AGE = 65
 /** Carbs: at least 130 g and 40 % of calories. */
 export const MIN_CARB_G = 130
 export const MIN_CARB_SHARE = 0.4
@@ -28,6 +31,8 @@ export interface NutrientInput {
   weightKg: number
   heightCm: number
   kidneyDisease?: boolean
+  /** Whole years; 65 and over gets a protein floor on body weight. */
+  ageYears?: number
 }
 
 export interface DailyTargets {
@@ -55,7 +60,10 @@ const round1 = (n: number) => Math.round(n * 10) / 10
 export function dailyTargets(i: NutrientInput): DailyTargets {
   const dose = proteinWeight(i.weightKg, i.heightCm)
   const perKgWanted = i.kidneyDisease ? KIDNEY_PROTEIN_PER_KG : PROTEIN_PER_KG
-  let proteinG = perKgWanted * dose
+  const older = !i.kidneyDisease && (i.ageYears ?? 0) >= OLDER_AGE
+  // The lowest protein: 1.2 g/kg of the dose weight, or of body weight at 65+.
+  const proteinFloor = MIN_PROTEIN_PER_KG * (older ? i.weightKg : dose)
+  let proteinG = Math.max(perKgWanted * dose, older ? proteinFloor : 0)
   const minFat = Math.max(MIN_FAT_PER_KG * i.weightKg, (MIN_FAT_SHARE * i.kcal) / 9)
   let fatG = Math.max(MIN_FAT_PER_KG * i.weightKg, (FAT_SHARE * i.kcal) / 9)
   const carbMin = Math.max(MIN_CARB_G, (MIN_CARB_SHARE * i.kcal) / 4)
@@ -64,7 +72,7 @@ export function dailyTargets(i: NutrientInput): DailyTargets {
   if (carbsLeft(i.kcal, proteinG, fatG) < carbMin) fatG = Math.max(minFat, (i.kcal - proteinG * 4 - carbMin * 4) / 9)
   let proteinLowered = false
   if (!i.kidneyDisease && carbsLeft(i.kcal, proteinG, fatG) < carbMin) {
-    proteinG = Math.max(MIN_PROTEIN_PER_KG * dose, (i.kcal - fatG * 9 - carbMin * 4) / 4)
+    proteinG = Math.max(proteinFloor, (i.kcal - fatG * 9 - carbMin * 4) / 4)
     proteinLowered = true
   }
   const carbG = Math.max(0, carbsLeft(i.kcal, proteinG, fatG))
@@ -73,8 +81,10 @@ export function dailyTargets(i: NutrientInput): DailyTargets {
 
   const reasons: string[] = []
   if (i.kidneyDisease) reasons.push(`Protein is kept to ${perKg} g per kg because of kidney disease. Ask your doctor for your own limit.`)
-  else if (dose < i.weightKg) reasons.push(`Protein is ${perKg} g per kg of a healthy weight (${Math.round(dose)} kg).`)
+  else if (dose < i.weightKg) reasons.push(`Protein is ${perKg} g per kg of ${Math.round(dose)} kg. This is your weight at BMI 25, without extra body fat.`)
   else reasons.push(`Protein is ${perKg} g per kg of body weight. That is enough to build muscle.`)
+  if (older && proteinG >= proteinFloor && proteinG > perKgWanted * dose + 0.5)
+    reasons.push('You are 65 or older. So protein is at least 1.2 g per kg of your weight. This helps keep muscle.')
   if (proteinLowered) reasons.push(`Protein is a little lower for now. Carbs stay at ${Math.round(carbMin)} g or more.`)
   reasons.push('Fat is about a quarter of calories. Carbs fill the rest.')
   reasons.push(`Eat about ${fibreG} g of fibre a day. Dal, vegetables and fruit help.`)

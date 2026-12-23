@@ -40,7 +40,7 @@ describe('feedback (T-140a)', () => {
     await expect(t.as(ravi, (db) => db.query(`insert into feedback (kind, note) values ('rant', 'x')`))).rejects.toThrow()
     const mine = await t.as(asha, (db) => db.query<{ note: string }>('select note from feedback'))
     expect(mine.rows.map((r) => r.note)).toEqual(['Please add water tracking'])
-    const data = await t.as(asha, (db) => db.query<{ export_my_data: { feedback: { note: string }[] } }>('select export_my_data()'))
+    const data = await t.db.query<{ export_my_data: { feedback: { note: string }[] } }>('select person_data($1) as export_my_data', [asha])
     expect(data.rows[0].export_my_data.feedback.map((f) => f.note)).toEqual(['Please add water tracking'])
   })
 

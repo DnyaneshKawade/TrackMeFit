@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
-import { localDate } from '../log/types'
 import { Chat } from './Chat'
 import type { ChatStore } from './chat'
-import { CheckInCard } from './CheckIn'
-import type { CheckInStore } from './checkIns'
 import type { CoachLink, CoachStore, LinkEnd, Shares } from './store'
 
 export const SHARED_TEXT =
@@ -81,7 +78,7 @@ const joinError = (err: unknown) => {
 /** On the Progress tab: join a coach with their code, or stop sharing (T-026a).
  * The code first shows the coach's name and what they will see; nothing is
  * shared until the person taps "Share with ..." (T-087). */
-export function YourCoach({ store, checkIns, chat, today }: { store: CoachStore; checkIns?: CheckInStore; chat?: ChatStore; today?: string }) {
+export function YourCoach({ store, chat, onLinked }: { store: CoachStore; chat?: ChatStore; onLinked?: (linked: boolean) => void }) {
   const [coach, setCoach] = useState<CoachLink | null | undefined>(undefined)
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
@@ -90,6 +87,10 @@ export function YourCoach({ store, checkIns, chat, today }: { store: CoachStore;
   // The coach's name for the typed code, while the person decides.
   const [asking, setAsking] = useState<string | null>(null)
   const [ended, setEnded] = useState<LinkEnd | null>(null)
+  // Tells Progress whether a coach reads the weekly check (T-230).
+  useEffect(() => {
+    if (coach !== undefined) onLinked?.(!!coach && !coach.paused)
+  }, [coach, onLinked])
 
   useEffect(() => {
     store.myCoach().then(setCoach, () => {
@@ -173,7 +174,6 @@ export function YourCoach({ store, checkIns, chat, today }: { store: CoachStore;
             <button className="link" onClick={() => setConfirming(true)}>Stop sharing with your coach</button>
           )}
           {chat && !coach.paused && <Chat store={chat} linkId={coach.id} name={coach.name.split(' ')[0]} />}
-          {checkIns && <CheckInCard store={checkIns} today={today ?? localDate()} />}
         </>
       ) : asking !== null ? (
         <div className="share-ask">

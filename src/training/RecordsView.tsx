@@ -2,6 +2,7 @@
 // in the last year, each exercise's records, history and graph (T-106), and
 // a plate calculator with Indian gym plates.
 
+import { EmptyArt } from '../ui/EmptyArt'
 import { useEffect, useMemo, useState } from 'react'
 import { describePlates, gymFor, platesFor } from '../engine/plates'
 import { useWeightUnit } from '../settings/units'
@@ -24,7 +25,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 const kindOf = (id: string) => (cardioById.has(id) ? 'cardio' : exerciseById.get(id)?.primary ?? null)
 const GROUP_NAME = new Map(DOT_GROUPS)
 
-function Calendar({ store, today, onOpen }: { store: WorkoutStore; today: string; onOpen?: (s: Session) => void }) {
+function Calendar({ store, today, onOpen, onLogOn }: { store: WorkoutStore; today: string; onOpen?: (s: Session) => void; onLogOn?: (date: string) => void }) {
   const [month, setMonth] = useState(monthOf(today))
   const [list, setList] = useState<SessionSummary[] | null>(null)
   const [error, setError] = useState(false)
@@ -122,6 +123,16 @@ function Calendar({ store, today, onOpen }: { store: WorkoutStore; today: string
                       >
                         {day}
                       </button>
+                    ) : onLogOn && date <= today && date >= shiftDate(today, -365) ? (
+                      // Any past day opens, as in FitNotes: log a workout there (T-199).
+                      <button
+                        className={`day${date === today ? ' today' : ''}${date === picked ? ' on' : ''}`}
+                        aria-label={`${longDate(date)}: no workout`}
+                        aria-pressed={date === picked}
+                        onClick={() => setPicked(date === picked ? null : date)}
+                      >
+                        {day}
+                      </button>
                     ) : (
                       <span className={date === today ? 'day today' : 'day'}>{day}</span>
                     )}
@@ -163,6 +174,12 @@ function Calendar({ store, today, onOpen }: { store: WorkoutStore; today: string
           ))}
         </ul>
       )}
+      {picked && !byDay.get(picked) && <p className="muted">No workout on {longDate(picked)}.</p>}
+      {picked && onLogOn && (
+        <button className="secondary" onClick={() => onLogOn(picked)}>
+          {byDay.get(picked) ? 'Log another workout on this day' : 'Log a workout on this day'}
+        </button>
+      )}
     </section>
   )
 }
@@ -182,21 +199,41 @@ function OpenWorkout({ store, date, id, name, onOpen }: { store: WorkoutStore; d
   }
   return (
     <>
-      <button className="link" aria-label={`Open ${name}`} onClick={() => void open()}>Open</button>
+      <button className="secondary" aria-label={`Open ${name}`} onClick={() => void open()}>Go to workout</button>
       {error && <small className="error" role="alert">Couldn’t open it. Check your connection.</small>}
     </>
   )
 }
 
+type ExerciseSort = 'latest' | 'oldest' | 'most' | 'name'
+const EXERCISE_SORTS: [ExerciseSort, string][] = [
+  ['latest', 'Last done, newest first'],
+  ['oldest', 'Last done, oldest first'],
+  ['most', 'Done most'],
+  ['name', 'Name, A to Z'],
+]
+type ExerciseRow = { id: string; lastOn: string; times: number }
+
+/** Your exercises in the order picked (T-199). Ties keep the newest first. */
+function sortExercises(list: ExerciseRow[], sort: ExerciseSort): ExerciseRow[] {
+  const byDate = [...list].sort((a, b) => b.lastOn.localeCompare(a.lastOn))
+  if (sort === 'oldest') return byDate.reverse()
+  if (sort === 'most') return byDate.sort((a, b) => b.times - a.times)
+  if (sort === 'name') return byDate.sort((a, b) => nameOf(a.id).localeCompare(nameOf(b.id)))
+  return byDate
+}
+
 function ExerciseList({ store, today, onPick }: { store: WorkoutStore; today: string; onPick: (id: string) => void }) {
-  const [list, setList] = useState<{ id: string; lastOn: string; times: number }[] | null>(null)
+  const [list, setList] = useState<ExerciseRow[] | null>(null)
   const [error, setError] = useState(false)
+  const [sort, setSort] = useState<ExerciseSort>('latest')
+  const sorted = useMemo(() => (list ? sortExercises(list, sort) : null), [list, sort])
   useEffect(() => {
     let live = true
     store.summaries(shiftDate(today, -365), today).then(
       (sessions) => {
         // Newest first, so the first time an exercise is seen is its latest.
-        const seen = new Map<string, { id: string; lastOn: string; times: number }>()
+        const seen = new Map<string, ExerciseRow>()
         for (const s of sessions)
           for (const id of s.exerciseIds) {
             const e = seen.get(id)
@@ -217,9 +254,24 @@ function ExerciseList({ store, today, onPick }: { store: WorkoutStore; today: st
       <h3>Your exercises</h3>
       {error && <p className="error">Couldn’t load your exercises. Check your connection.</p>}
       {!error && !list && <p className="muted">Loading…</p>}
-      {list?.length === 0 && <p className="muted">Your records start with your first workout.</p>}
-      <ul className="session-list">
-        {list?.map((e) => (
+      {list?.length === 0 && (
+        <div className="empty">
+          <EmptyArt kind="workout" />
+          <p className="muted">Your records start with your first workout.</p>
+        </div>
+      )}
+      {list && list.length > 1 && (
+        <label className="graph-kind">
+          Sort by
+          <select value={sort} onChange={(e) => setSort(e.target.value as ExerciseSort)}>
+            {EXERCISE_SORTS.map(([key, label]) => (
+              <option key={key} value={key}>{label}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      <ul className="session-list" aria-label="Exercises done">
+        {sorted?.map((e) => (
           <li key={e.id}>
             <button className="day-button" onClick={() => onPick(e.id)}>
               <strong>{nameOf(e.id)}</strong>
@@ -272,7 +324,7 @@ export function PlateCalculator({ initial = '' }: { initial?: string }) {
   )
 }
 
-export function RecordsView({ store, today, onClose, onOpen }: { store: WorkoutStore; today: string; onClose: () => void; onOpen?: (s: Session) => void }) {
+export function RecordsView({ store, today, onClose, onOpen, onLogOn }: { store: WorkoutStore; today: string; onClose: () => void; onOpen?: (s: Session) => void; onLogOn?: (date: string) => void }) {
   const [exerciseId, setExerciseId] = useState<string | null>(null)
   return (
     <section className="sheet records-view" aria-label="Records and progress">
@@ -288,7 +340,7 @@ export function RecordsView({ store, today, onClose, onOpen }: { store: WorkoutS
         )
       ) : (
         <>
-          <Calendar store={store} today={today} onOpen={onOpen} />
+          <Calendar store={store} today={today} onOpen={onOpen} onLogOn={onLogOn} />
           <TrainingVolume store={store} today={today} onOpen={onOpen} />
           <ExerciseList store={store} today={today} onPick={setExerciseId} />
           <PlateCalculator />

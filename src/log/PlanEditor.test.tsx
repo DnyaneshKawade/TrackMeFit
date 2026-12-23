@@ -58,6 +58,7 @@ async function setup(opts: { plan?: boolean; diet?: DietAnswers; weight?: number
   const plan = buildMealPlan({ targets: TARGET, weightKg: 70, base: [], picks, foods: planFoodsFor(excludedTags('veg')) })
   if (opts.plan !== false) await mealPlans.save(plan, picks)
   const weight = opts.weight === undefined ? 70 : opts.weight
+  const targets = memoryTargetStore('me', opts.target === false ? [] : [TARGET])
   render(
     <FoodLog
       store={memoryLogStore()}
@@ -65,12 +66,12 @@ async function setup(opts: { plan?: boolean; diet?: DietAnswers; weight?: number
       today={DAY}
       diet={opts.diet ?? veg}
       mealPlans={mealPlans}
-      targets={memoryTargetStore('me', opts.target === false ? [] : [TARGET])}
+      targets={targets}
       userId="me"
       latestWeight={() => Promise.resolve(weight)}
     />,
   )
-  return { plan, mealPlans }
+  return { plan, mealPlans, targets }
 }
 const openEditor = async () => {
   fireEvent.click(await screen.findByRole('button', { name: 'Change plan' }))
@@ -233,5 +234,56 @@ describe('change the meal plan (T-061)', () => {
     await screen.findByRole('region', { name: 'Your meal plan' })
     const dinner = (await mealPlans.latest())!.plan.meals.find((m) => m.name === 'Dinner')!
     expect(dinner.items.some((i) => i.foodId === CHICKEN.id)).toBe(true)
+  })
+})
+
+describe('targets follow the meal plan (T-200)', () => {
+  it('1. after saving a changed plan, the app offers its totals as targets; Use these targets saves them', async () => {
+    const { targets } = await setup()
+    await openEditor()
+    await addFound('Dinner', 'chicken', 'Chicken curry')
+    fireEvent.click(screen.getByRole('button', { name: 'Save plan' }))
+    const offer = await screen.findByRole('status', { name: 'Targets from your meal plan' })
+    expect(offer.textContent).toMatch(/^Your new meal plan comes to [\d,]+ calories, \d+ g protein, \d+ g carbs and \d+ g fat\. Use these as your daily targets\?/)
+    const kcal = Number(offer.textContent!.match(/comes to ([\d,]+) calories/)![1].replace(/,/g, ''))
+    fireEvent.click(within(offer).getByRole('button', { name: 'Use these targets' }))
+    await waitFor(() => expect(screen.queryByRole('status', { name: 'Targets from your meal plan' })).toBeNull())
+    const now = await targets.forDate(DAY)
+    expect(now?.kcal).toBe(kcal)
+    expect(now?.source).toBe('manual')
+  })
+
+  it('2. Keep my targets leaves them as they were', async () => {
+    const { targets } = await setup()
+    await openEditor()
+    await addFound('Dinner', 'chicken', 'Chicken curry')
+    fireEvent.click(screen.getByRole('button', { name: 'Save plan' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Keep my targets' }))
+    expect(screen.queryByRole('status', { name: 'Targets from your meal plan' })).toBeNull()
+    expect((await targets.forDate(DAY))?.kcal).toBe(TARGET.kcal)
+  })
+})
+
+describe('copy targets from the meal plan (T-201)', () => {
+  it('1. Edit targets has "Copy from my meal plan", which fills the boxes from the plan; Save keeps them', async () => {
+    const { plan, targets } = await setup()
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit targets' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Copy from my meal plan' }))
+    const box = (label: string) => (screen.getByLabelText(label) as HTMLInputElement).value
+    expect(box('Calories')).toBe(String(Math.round(plan.totals.kcal)))
+    expect(box('Protein')).toBe(String(Math.round(plan.totals.proteinG)))
+    expect(box('Carbs')).toBe(String(Math.round(plan.totals.carbG)))
+    expect(box('Fat')).toBe(String(Math.round(plan.totals.fatG)))
+    // Nothing is saved until Save targets.
+    expect((await targets.forDate(DAY))?.kcal).toBe(TARGET.kcal)
+    fireEvent.click(screen.getByRole('button', { name: 'Save targets' }))
+    await waitFor(async () => expect((await targets.forDate(DAY))?.kcal).toBe(Math.round(plan.totals.kcal)))
+  })
+
+  it('2. no meal plan, no copy button', async () => {
+    await setup({ plan: false })
+    fireEvent.click(await screen.findByRole('button', { name: 'Edit targets' }))
+    await screen.findByRole('button', { name: 'Save targets' })
+    expect(screen.queryByRole('button', { name: 'Copy from my meal plan' })).toBeNull()
   })
 })

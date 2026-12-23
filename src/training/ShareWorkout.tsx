@@ -8,6 +8,7 @@ import { useWeightUnit } from '../settings/units'
 import { cardioById } from './cardio'
 import { exerciseById } from './exercises'
 import type { Session } from './types'
+import { useFeature } from '../features'
 
 const info = (id: string): ShareExercise | null => {
   const c = cardioById.get(id)
@@ -17,7 +18,7 @@ const info = (id: string): ShareExercise | null => {
 }
 
 /** One button. `load` gives the workout when tapped, so lists read nothing early. */
-export function ShareWorkout({ load, label = 'Share workout', ariaLabel }: { load: () => Promise<Session | undefined>; label?: string; ariaLabel?: string }) {
+function ShareWorkoutShown({ load, label = 'Share workout', ariaLabel }: { load: () => Promise<Session | undefined>; label?: string; ariaLabel?: string }) {
   const unit: WeightUnit = useWeightUnit()
   const [note, setNote] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
@@ -53,4 +54,9 @@ export function ShareWorkout({ load, label = 'Share workout', ariaLabel }: { loa
       {note && <small className="muted" role="status">{note}</small>}
     </span>
   )
+}
+
+/** Hidden while owners have "share a workout" switched off (T-187). */
+export function ShareWorkout(props: Parameters<typeof ShareWorkoutShown>[0]) {
+  return useFeature('share a workout') ? <ShareWorkoutShown {...props} /> : null
 }

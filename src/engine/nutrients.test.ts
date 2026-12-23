@@ -16,7 +16,7 @@ describe('protein, carbs, fat and fibre (T-068c)', () => {
     expect(proteinWeight(100, 170)).toBeCloseTo(72.25)
     const t = dailyTargets({ kcal: 2000, weightKg: 100, heightCm: 170 })
     expect(t.values.proteinG).toBe(101)
-    expect(t.reasons[0]).toBe('Protein is 1.4 g per kg of a healthy weight (72 kg).')
+    expect(t.reasons[0]).toBe('Protein is 1.4 g per kg of 72 kg. This is your weight at BMI 25, without extra body fat.')
   })
 
   it('3. kidney disease keeps protein to 0.8 g per kg, with a doctor note', () => {
@@ -46,5 +46,19 @@ describe('protein, carbs, fat and fibre (T-068c)', () => {
     const t = dailyTargets({ kcal: 2400, weightKg: 70, heightCm: 175 })
     expect(t.fibreG).toBe(34)
     expect(t.reasons).toContain('Eat about 34 g of fibre a day. Dal, vegetables and fruit help.')
+  })
+
+  it('T-182: from 65, protein is at least 1.2 g per kg of body weight, even from BMI 25', () => {
+    // 100 kg at 170 cm: BMI 25 weight gives 101 g; 1.2 × 100 kg is 120 g.
+    expect(dailyTargets({ kcal: 2000, weightKg: 100, heightCm: 170, ageYears: 64 }).values.proteinG).toBe(101)
+    const older = dailyTargets({ kcal: 2000, weightKg: 100, heightCm: 170, ageYears: 70 })
+    expect(older.values.proteinG).toBe(120)
+    expect(older.reasons).toContain('You are 65 or older. So protein is at least 1.2 g per kg of your weight. This helps keep muscle.')
+    // Under BMI 25, 1.4 g/kg is already above the floor: no change, no note.
+    const lean = dailyTargets({ kcal: 1800, weightKg: 60, heightCm: 165, ageYears: 70 })
+    expect(lean.values.proteinG).toBe(84)
+    expect(lean.reasons.some((r) => r.startsWith('You are 65'))).toBe(false)
+    // Kidney disease still comes first.
+    expect(dailyTargets({ kcal: 2000, weightKg: 100, heightCm: 170, ageYears: 70, kidneyDisease: true }).values.proteinG).toBe(58)
   })
 })

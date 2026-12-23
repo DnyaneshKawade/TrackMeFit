@@ -192,6 +192,20 @@
 .finish .finish-records { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; font-weight: 600; }
 .finish .finish-trend { margin: 8px 0; }
 .finish > .primary { width: 100%; margin-top: 12px; }
+/* The finish burst (T-196): a trophy with confetti flying out once. */
+.finish { --blast-gold: #d4a017; --blast-green: #2f8f5b; }
+.finish-blast { position: relative; height: 96px; display: grid; place-items: center; pointer-events: none; }
+.finish-trophy { font-size: 56px; line-height: 1; }
+.finish-blast i { position: absolute; left: 50%; top: 50%; width: 8px; height: 12px; margin: -6px 0 0 -4px; border-radius: 2px; background: var(--c); opacity: 0; }
+@keyframes tmf-blast {
+  0% { transform: rotate(var(--a)) translateY(0) scale(0.4); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: rotate(var(--a)) translateY(calc(-1 * var(--d))) rotate(200deg) scale(1); opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) .finish-trophy { display: inline-block; animation: tmf-pop 0.5s ease-out; }
+  :root:not([data-motion='off']) .finish-blast i { animation: tmf-blast 1.1s ease-out 0.1s both; }
+}
 
 /* Days take turns between two colours, so one day is easy to tell from the next (T-171). */
 .plan-day:nth-of-type(odd), .suggest-day:nth-of-type(odd), .start-plan .day-button:nth-of-type(odd) { background: var(--card); }
@@ -217,3 +231,17 @@
 .friends .friend-code { font-size: 1.6rem; font-weight: 600; letter-spacing: 0.15em; margin: 4px 0 8px; }
 .friends .friend-workouts { list-style: none; padding: 0; display: grid; gap: 12px; }
 .friends .friend-workout { white-space: pre-line; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.day-button .done-mark { color: var(--p); font-weight: 600; }
+
+/* Friends' feed (T-215). */
+.friends .feed { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 10px; }
+.friends .feed-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.friends .feed-avatar { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--tint); color: var(--p-ink); font-weight: 700; }
+.friends .feed-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.friends .feed-when { display: inline; }
+.friends .feed-what { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.friends .cheer { flex-shrink: 0; min-width: 56px; min-height: 44px; border-radius: 22px; border: 1.5px solid var(--line); background: var(--card); font: inherit; font-size: 18px; cursor: pointer; }
+.friends .cheer.on { background: var(--tint); border-color: var(--p); }
+.friends .cheer-count { font-size: 14px; font-weight: 600; color: var(--p-ink); }
+:root:not([data-motion='off']) .friends .cheer.on { animation: tmf-pop 0.3s ease-out; }
+.friends .cheers-for-you ul { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 6px; }

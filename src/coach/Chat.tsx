@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { checkMessage, MAX_MESSAGE, nudgeLink, PAGE, sentLabel, upsertMessage, type ChatStore, type Message } from './chat'
+import { useFeature } from '../features'
 
 /** Messages with the coach or a client (T-026f), oldest at the top. Opening it
  * marks the other side's messages as read. */
-export function Chat({
+function ChatShown({
   store,
   linkId,
   name,
@@ -118,4 +119,9 @@ export function Chat({
       {error && <p className="error" role="alert">{error}</p>}
     </section>
   )
+}
+
+/** Hidden while owners have "coach messages" switched off (T-187). */
+export function Chat(props: Parameters<typeof ChatShown>[0]) {
+  return useFeature('coach messages') ? <ChatShown {...props} /> : null
 }

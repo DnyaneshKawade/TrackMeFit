@@ -4,6 +4,7 @@ import { buildIndianDatabase } from './database'
 import { amountFor } from '../types'
 import { ingredientById } from './ingredients'
 import { RECIPES } from './recipes'
+import { STAND_INS } from './standIns'
 
 // Runs against the real USDA SR Legacy table in data/usda/.
 const db = buildIndianDatabase(usdaCsv)
@@ -14,12 +15,61 @@ describe('Indian food database built from USDA', () => {
     for (const u of db.unresolvedIngredients) expect(ingredientById.get(u.id)?.values.kind, u.id).toBe('label')
   })
 
+
   it('computes every dish except those waiting on label values', () => {
     for (const d of db.pendingDishes) {
       for (const id of d.missing) expect(ingredientById.get(id)?.values.kind, `${d.id}: ${id}`).toBe('label')
     }
-    expect(db.pendingDishes.map((d) => d.id)).toContain('tmf:dish:paneer-bhurji')
     expect(db.dishes.length).toBeGreaterThanOrEqual(22)
+  })
+
+  it('given paneer has no label yet, when dishes are built, then paneer dishes use queso fresco and are marked as estimates (T-031a)', () => {
+    const paneer = db.ingredients.get('tmf:ing:paneer')!
+    expect(paneer).toMatchObject({ sourceId: 'standIn:paneer|usda:172223', per100g: { kcal: 299, proteinG: 18.09 } })
+    expect(dish('paneer-bhurji').food.sourceId).toBe('standIn:paneer|tmf:dish:paneer-bhurji')
+    expect(dish('paneer-tikka').food.sourceId).toBe('standIn:paneer|tmf:dish:paneer-tikka')
+    expect(dish('rajma').food.sourceId).toBe('tmf:dish:rajma')
+    expect(db.pendingDishes.some((d) => d.missing.includes('tmf:ing:paneer'))).toBe(false)
+  })
+
+  it('given jaggery, poha, millets and other label foods have no label yet, when dishes are built, then they use a close USDA food and name it (T-031b)', () => {
+    for (const [id, s] of Object.entries(STAND_INS)) {
+      expect(db.ingredients.get(id)?.sourceId, id).toMatch(new RegExp(`^standIn:${s.word}\\|usda:\\d+$`))
+    }
+    expect(db.pendingDishes.some((d) => d.missing.some((m) => m in STAND_INS))).toBe(false)
+    const sweet = db.dishes.find((d) => d.food.sourceId?.includes('jaggery'))!
+    expect(sweet.food.sourceId).toMatch(/^standIn:[a-z +]*jaggery[a-z +]*\|tmf:dish:/)
+    expect(db.pendingDishes.length).toBeLessThan(300)
+  })
+
+  it('given khoya has no label yet, when dishes are built, then it is buffalo milk with the water cooked off (T-031c)', () => {
+    // 4.4 times "Milk, indian buffalo, fluid" (97 calories, 3.75 g protein, 5.18 g carbs, 6.89 g fat).
+    expect(db.ingredients.get('tmf:ing:khoya')).toMatchObject({ sourceId: 'standIn:khoya|usda:171280', per100g: { kcal: 427, proteinG: 16.5, carbG: 22.8, fatG: 30.3 } })
+    expect(db.pendingDishes.some((d) => d.missing.includes('tmf:ing:khoya'))).toBe(false)
+    expect(db.pendingDishes.length).toBeLessThan(220)
+  })
+
+  it('given greens, gourds and makhana have no label yet, when dishes are built, then they use a close USDA food (T-031d)', () => {
+    expect(db.ingredients.get('tmf:ing:methi-leaves')?.sourceId).toMatch(/^standIn:methi leaves\|usda:/)
+    expect(db.ingredients.get('tmf:ing:makhana')?.per100g.kcal).toBe(332)
+    expect(dish('parwal-sabzi').food.sourceId).toBe('standIn:parwal|tmf:dish:parwal-sabzi')
+    expect(db.pendingDishes.some((d) => d.missing.includes('tmf:ing:methi-leaves'))).toBe(false)
+    expect(db.pendingDishes.length).toBeLessThan(120)
+  })
+
+  it('given syrups and dried prawns have no label yet, when dishes are built, then they use a close USDA food; papad is a USDA food (T-031e)', () => {
+    expect(dish('rose-milk').food.sourceId).toBe('standIn:rose syrup|tmf:dish:rose-milk')
+    // 3 times USDA raw shrimp (85 calories, 20.1 g protein).
+    expect(db.ingredients.get('tmf:ing:nonveg2-dried-prawns')?.per100g).toMatchObject({ kcal: 255, proteinG: 60.3 })
+    expect(db.ingredients.get('tmf:ing:westeast-papad')?.source).toBe('usda')
+    expect(dish('masala-papad').food.sourceId).not.toMatch(/^standIn:/)
+    expect(db.pendingDishes.length).toBeLessThan(100)
+  })
+
+  it('given a paneer label arrives, when dishes are built, then paneer dishes use it and are no longer estimates (T-031a)', () => {
+    const withLabel = buildIndianDatabase(usdaCsv, { 'tmf:ing:paneer': { kcal: 265, proteinG: 18.3, carbG: 1.2, fatG: 20.8 } })
+    expect(withLabel.ingredients.get('tmf:ing:paneer')).toMatchObject({ sourceId: 'label', per100g: { kcal: 265 } })
+    expect(withLabel.dishes.find((d) => d.food.id === 'tmf:dish:paneer-bhurji')!.food.sourceId).toBe('tmf:dish:paneer-bhurji')
   })
 
   it('finds every usda:<fdc_id> ingredient used by a recipe', () => {

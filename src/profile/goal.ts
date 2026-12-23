@@ -1,6 +1,7 @@
 // BMI, goal pace and the end-of-onboarding plan. Pure; every result carries
 // the sentence the screen shows, so the reason is always visible.
 
+import type { CoachAdvice } from '../engine/coach'
 import {
   bmi,
   calorieTarget,
@@ -292,10 +293,10 @@ export function buildPlan(p: ProfileInfo, weightKg: number, today: string): Plan
     const k = p.currentDiet.kcal
     intakeNote =
       k < low
-        ? `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is less, or some foods were missed. Logging for a week will tell.`
+        ? `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is less than you burn, or some foods were missed. Logging for a week will tell.`
         : k > high
-          ? `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is more, so your weight may be going up.`
-          : `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is close, so your weight may be steady.`
+          ? `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is more than you burn, so your weight may go up.`
+          : `Your usual day is about ${k.toLocaleString('en-IN')} calories. That is about what you burn, so your weight may stay steady.`
   }
 
   const timeline =
@@ -322,7 +323,7 @@ export function buildPlan(p: ProfileInfo, weightKg: number, today: string): Plan
   // Losing: start at the burn and step down each week (T-067a).
   const steps = rate < 0 ? calorieSteps({ burn: tdee, weightKg, rate, sex: p.sex!, usualKcal: p.currentDiet?.kcal ?? null }) : null
   const kcal = steps ? steps.steps[0] : calorieTarget({ tdee, weightKg, rate, sex: p.sex! })
-  const daily = dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney })
+  const daily = dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney, ageYears: ageOn(p.birthDate!, today) })
   const suggested = daily.values
   if (steps) {
     reasons.push(...steps.reasons)
@@ -367,6 +368,9 @@ export interface CheckData {
   dayKcal: Map<string, number>
   /** Every target the person has had, oldest first, for diet breaks (T-083). */
   history?: DietTarget[]
+  /** This week's coach advice (T-230). When it keeps calories the same, a
+   * step down becomes a hold, so the Food tab and the coach agree. */
+  coach?: CoachAdvice | null
 }
 
 /** The suggested target before the current one, and days since calories
@@ -406,7 +410,9 @@ export function nextStep(p: ProfileInfo, weightKg: number, target: DietTarget, t
     dayKcal: data.dayKcal,
   })
   if (!check) return null
-  const values = (kcal: number) => dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney }).values
+  const values = (kcal: number) => dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney, ageYears: ageOn(p.birthDate!, today) }).values
+  if (check.kind === 'step' && data.coach?.holdCalories)
+    return { values: values(target.kcal), message: `Your weekly check says: ${data.coach.title.toLowerCase()}. Stay at ${target.kcal.toLocaleString('en-IN')} calories this week.`, hold: true }
   return {
     values: values(check.kcal),
     message: check.reason,

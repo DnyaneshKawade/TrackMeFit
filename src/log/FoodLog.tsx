@@ -1,12 +1,16 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { InstallCard } from '../install/InstallCard'
+import { takeShortcut } from '../shortcuts'
 import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
 import { remaining, type DietTarget, type MacroKey, type TargetStore, type TargetValues } from '../targets/types'
+import { planTargetOffer, type PlanTargetOffer } from '../targets/planTargets'
 import { localDate, MEALS, repeatEntry, shiftDate, totals, type LogEntry, type LogStore, type Meal, type NewLogEntry } from './types'
 import { noAutoMealPlan, type DietPref, type GoalChoice } from '../profile/types'
 import { mealChips, owner } from '../profile/chips'
 import type { DietTag } from '../food/types'
-import type { MealPlanStore, SavedMealPlan } from '../profile/mealPlanStore'
+import { savedOn, type MealPlanStore, type SavedMealPlan } from '../profile/mealPlanStore'
+import { MISSED_BACK, missedDayName, missedDays, missedText } from './missedDays'
 import { SyncNote } from '../sync/SyncNote'
 import { useSync } from '../sync/useSync'
 import { excludedTags, hasNonvegOff } from '../profile/dietRules'
@@ -25,6 +29,7 @@ import { markAlertsAsked } from '../settings/alerts'
 import { WaterCard } from './WaterCard'
 import type { WaterStore } from './water'
 import './log.css'
+import { useFeature } from '../features'
 
 // The food search loads when first opened, to keep the first load small.
 const AddFood = lazy(() => import('./AddFood').then((m) => ({ default: m.AddFood })))
@@ -211,9 +216,12 @@ export function FoodLog({
   hour?: number
   today?: string
 }) {
+  const alertsOn = useFeature('phone alerts')
   const [date, setDate] = useState(today)
   const [entries, setEntries] = useState<LogEntry[] | null>(null)
   const [error, setError] = useState<string | null>(null)
+  // The last removed entry, so a slip of the finger can be undone (T-054e).
+  const [removed, setRemoved] = useState<LogEntry | null>(null)
   const [adding, setAdding] = useState<Meal | null>(null)
   const [index, setIndex] = useState<FoodFinder | null>(null)
   const [target, setTarget] = useState<DietTarget | null | undefined>(undefined)
@@ -224,9 +232,14 @@ export function FoodLog({
   const custom = foodStore ?? fallbackFoods
   const allFoods = useMemo(() => (index ? withMine(index, myFoods ?? []) : null), [index, myFoods])
   const [saved, setSaved] = useState<SavedMealPlan | null>(null)
+  // A past day shows the plan in use then (T-202); undefined while loading.
+  const [pastPlan, setPastPlan] = useState<SavedMealPlan | null | undefined>(undefined)
+  const pastDay = date < today && !!mealPlans?.forDate
   const [planning, setPlanning] = useState(false)
   const [choice, setChoice] = useState<DayChoice>(() => readChoice(date))
   const [offer, setOffer] = useState<StepOffer | null>(null)
+  // The saved meal plan's totals, offered as targets (T-200).
+  const [planOffer, setPlanOffer] = useState<PlanTargetOffer | null>(null)
   // Entries waiting on the phone to sync (T-027).
   const sync = store.sync
   const { pending } = useSync(sync)
@@ -254,6 +267,50 @@ export function FoodLog({
       live = false
     }
   }, [mealPlans])
+
+  useEffect(() => {
+    if (!pastDay) return
+    let live = true
+    setPastPlan(undefined)
+    mealPlans!.forDate!(date).then(
+      (p) => live && setPastPlan(p),
+      () => live && setPastPlan(null),
+    )
+    return () => {
+      live = false
+    }
+  }, [pastDay, mealPlans, date, saved?.id])
+  const shownPlan = pastDay ? (pastPlan ?? null) : saved
+
+  // Plan days with nothing logged, for a quick catch-up (T-203). One read.
+  const [logged, setLogged] = useState<Set<string> | null>(null)
+  const [missedHidden, setMissedHidden] = useState(() => {
+    try {
+      return localStorage.getItem('tmf.missedHidden') === today
+    } catch {
+      return false
+    }
+  })
+  useEffect(() => {
+    if (!saved || !store.listRange || missedHidden || date !== today) return
+    let live = true
+    store.listRange(shiftDate(today, -MISSED_BACK), shiftDate(today, -1)).then(
+      (list) => live && setLogged(new Set(list.map((e) => e.loggedOn))),
+      () => live && setLogged(null),
+    )
+    return () => {
+      live = false
+    }
+  }, [store, saved, today, missedHidden, date])
+  const missed = saved && logged && !missedHidden ? missedDays(today, savedOn(saved.createdAt), logged) : []
+  const hideMissed = () => {
+    setMissedHidden(true)
+    try {
+      localStorage.setItem('tmf.missedHidden', today)
+    } catch {
+      // Hidden until the page reloads.
+    }
+  }
 
   const choose = (next: DayChoice) => {
     writeChoice(date, next)
@@ -439,7 +496,7 @@ export function FoodLog({
         </section>
       ),
     })
-  if (askAlerts)
+  if (askAlerts && alertsOn)
     messages.push({
       key: 'alerts',
       node: (
@@ -475,6 +532,13 @@ export function FoodLog({
   const byCoach = !!userId && !!target && target.setBy !== userId
   const split = target?.trainingDays?.length ? splitDay(target, date, target.trainingDays, diet?.sex ?? 'female', byCoach) : null
   const dayTarget = split && split.kind !== 'same' ? { ...target!, ...split.values } : null
+  // What is left today, for "What fits now" (T-190). Only for today.
+  const leftNow = useMemo(() => {
+    const t = dayTarget ?? target
+    if (!t || date !== today || entries === null) return null
+    const eaten = totals(entries)
+    return { kcal: t.kcal - eaten.kcal, proteinG: t.proteinG - eaten.proteinG }
+  }, [dayTarget?.kcal, dayTarget?.proteinG, target, date, today, entries]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // A new target keeps the person's training days (T-047).
   const keepDays = (v: TargetValues): TargetValues => (target?.trainingDays?.length ? { ...v, trainingDays: target.trainingDays } : v)
@@ -506,6 +570,14 @@ export function FoodLog({
     setOffer(null)
   }
 
+  // The person's own choice, so it is kept as set by hand (T-200).
+  const takePlanTargets = async () => {
+    if (!planOffer) return
+    const saved = await targets!.save(keepDays(planOffer.values), today, 'manual')
+    setPlanOffer(null)
+    setTarget(saved)
+  }
+
   const saveTargets = async (v: TargetValues) => {
     const saved = await targets!.save(v, today)
     if (date >= today) setTarget(saved)
@@ -514,6 +586,7 @@ export function FoodLog({
 
   const load = useCallback(async () => {
     setError(null)
+    setRemoved(null)
     try {
       setEntries(await store.listDay(date))
     } catch {
@@ -616,10 +689,30 @@ export function FoodLog({
     setAdding(meal)
     prepareSearch()
   }
+  // App icon shortcuts (T-214): open Add food, or bring the water card into view.
+  useEffect(() => {
+    if (takeShortcut('add-food')) openAdd(mealNow(new Date()))
+    else if (takeShortcut('water')) {
+      const card = document.querySelector<HTMLElement>('section.water')
+      card?.scrollIntoView?.({ block: 'center' })
+      card?.querySelector<HTMLButtonElement>('.water-buttons .primary, .water-buttons button:last-child')?.focus()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const add = async (entry: NewLogEntry) => {
     const saved = await store.add(entry)
     if (saved.loggedOn === date) setEntries((list) => [...(list ?? []), saved])
+    setAdding(null)
+  }
+
+  // A meal typed in one line (T-190): saved one by one, in order, so a lost
+  // connection keeps the foods saved so far.
+  const addMany = async (list: NewLogEntry[]) => {
+    for (const entry of list) {
+      const saved = await store.add(entry)
+      if (saved.loggedOn === date) setEntries((l) => [...(l ?? []), saved])
+    }
     setAdding(null)
   }
 
@@ -659,9 +752,23 @@ export function FoodLog({
   const remove = async (id: string) => {
     try {
       await store.remove(id)
+      setRemoved((entries ?? []).find((e) => e.id === id) ?? null)
       setEntries((list) => (list ?? []).filter((e) => e.id !== id))
     } catch {
       setError('Couldn’t remove that. Try again.')
+    }
+  }
+  // Undo puts back the same food, amount and meal as a new entry.
+  const undoRemove = async () => {
+    if (!removed) return
+    const again: Partial<LogEntry> = { ...removed }
+    delete again.id
+    setRemoved(null)
+    try {
+      const saved = await store.add(again as NewLogEntry)
+      if (saved.loggedOn === date) setEntries((list) => [...(list ?? []), saved])
+    } catch {
+      setError('Couldn’t put that back. Try again.')
     }
   }
 
@@ -721,7 +828,7 @@ export function FoodLog({
     return (
       <main className="log">
         <Suspense fallback={<p className="muted">Loading…</p>}>
-          <TargetsForm initial={target ?? null} onSave={saveTargets} onCancel={() => setEditingTargets(false)} />
+          <TargetsForm initial={target ?? null} fromPlan={saved?.plan.totals ?? null} onSave={saveTargets} onCancel={() => setEditingTargets(false)} />
         </Suspense>
       </main>
     )
@@ -742,6 +849,7 @@ export function FoodLog({
             onSave={async (plan, picks) => {
               setSaved(await mealPlans.save(plan, picks))
               setPlanning(false)
+              if (targets) setPlanOffer(planTargetOffer(plan.totals, target ?? null))
             }}
             onDelete={
               mealPlans.remove
@@ -752,6 +860,7 @@ export function FoodLog({
                   }
                 : undefined
             }
+            history={mealPlans.history ? () => mealPlans.history!() : undefined}
             onClose={() => setPlanning(false)}
           />
         </Suspense>
@@ -775,6 +884,10 @@ export function FoodLog({
             onShareFood={custom.share && shareFood}
             onClose={() => setAdding(null)}
             nonvegOff={nonvegNote}
+            onAddMany={addMany}
+            left={leftNow}
+            excluded={excluded}
+            dayEntries={entries}
           />
         </Suspense>
       </main>
@@ -840,6 +953,18 @@ export function FoodLog({
       {split && split.kind !== 'same' && <p className="muted day-split">{split.reason}</p>}
       {checks && <TodayList checks={checks} week={week?.days.some((d) => d.mark === 'done') ? week : null} />}
       {peek && <p className="peek muted">{peek}</p>}
+      {date === today && missed.length > 0 && (
+        <section className="info" role="status" aria-label="Days not logged">
+          <p>{missedText(missed)}</p>
+          {missed.map((d) => (
+            <button key={d} className="link" onClick={() => setDate(d)}>
+              Open {missedDayName(d)}
+            </button>
+          ))}{' '}
+          <button className="link" onClick={hideMissed}>Not now</button>
+        </section>
+      )}
+      {date === today && <InstallCard today={today} />}
       {water && <WaterCard store={water} date={date} limitFluids={!!(diet?.medical?.kidney || diet?.medical?.heart)} />}
       {!bellOpen && messages[0]?.node}
       {offer?.checks && (
@@ -887,6 +1012,13 @@ export function FoodLog({
           )}
         </p>
       )}
+      {planOffer && (
+        <section className="info" role="status" aria-label="Targets from your meal plan">
+          <p>{planOffer.why}</p>
+          <button className="link" onClick={() => void takePlanTargets()}>Use these targets</button>{' '}
+          <button className="link" onClick={() => setPlanOffer(null)}>Keep my targets</button>
+        </section>
+      )}
       {targets && target === null && (
         <button className="set-targets" onClick={() => setEditingTargets(true)}>Set your daily targets</button>
       )}
@@ -913,14 +1045,22 @@ export function FoodLog({
         </button>
       )}
       {error && <p className="error" role="alert">{error}</p>}
+      {removed && (
+        <div className="undo-bar" role="status">
+          <span>Removed {removed.foodName}.</span>
+          <button onClick={() => void undoRemove()}>Undo</button>
+          <button aria-label="Close" onClick={() => setRemoved(null)}>×</button>
+        </div>
+      )}
       <SyncNote sync={sync} noun={['entry', 'entries']} />
       {entries === null && <p className="muted">Loading…</p>}
 
       {entries &&
-        (saved ? (
+        (shownPlan ? (
           <Suspense fallback={plainMeals}>
             <TodayPlan
-              saved={saved}
+              saved={shownPlan}
+              olderPlan={pastDay && shownPlan.id !== saved?.id}
               excluded={excluded}
               vegWhy={vegWhy}
               date={date}
@@ -930,8 +1070,8 @@ export function FoodLog({
               onRemove={(id) => void remove(id)}
               actionsFor={actionsFor}
               onAdd={openAdd}
-              onChangePlan={mealPlans ? () => setPlanning(true) : undefined}
-              byCoach={!!userId && !!saved.createdBy && saved.createdBy !== userId}
+              onChangePlan={mealPlans && !(pastDay && shownPlan.id !== saved?.id) ? () => setPlanning(true) : undefined}
+              byCoach={!!userId && !!shownPlan.createdBy && shownPlan.createdBy !== userId}
               owner={owner(name)}
               chips={diet ? mealChips({ goal: diet.goal ?? null, dietPref: diet.dietPref }) : []}
             />

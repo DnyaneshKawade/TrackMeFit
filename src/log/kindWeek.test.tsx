@@ -7,7 +7,7 @@ import { memoryLogStore } from './memoryStore'
 import { createSearchIndex } from '../food/search'
 import { localFinder } from '../food/finder'
 import { Account } from '../account/Account'
-import type { DataStore } from '../account/data'
+import { EMPTY_REPORT, type DataStore } from '../account/data'
 import { readWeekCount } from '../settings/weekCount'
 
 afterEach(() => {
@@ -37,8 +37,9 @@ describe('kind week count on the Food tab (T-141)', () => {
   })
 
   it('6. the switch on the Me page hides it', async () => {
-    const store = { requests: async () => [] } as unknown as DataStore
+    const store = { requests: async () => [], report: async () => EMPTY_REPORT } as unknown as DataStore
     render(<Account store={store} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
     fireEvent.click(screen.getByRole('button', { name: 'Hide' }))
     expect(readWeekCount()).toBe('hide')
     cleanup()

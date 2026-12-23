@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import { adminError, type AdminService, type SafetyAlert, type SwitchKey, type Switches, type TodayCounts } from './service'
 import { ReasonForm } from './ReasonForm'
+import { FEATURES } from '../features'
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 /** Free plan limits on Supabase. */
@@ -19,6 +20,10 @@ export function alertText(a: SafetyAlert): string[] {
 }
 
 const TITLE: Record<SafetyAlert['kind'], string> = { 'low target': 'Very low target', 'fast loss': 'Losing fast', 'under 18': 'Under 18' }
+
+/** A switch's name as owners read it. */
+const labelOf = (key: SwitchKey) =>
+  key === 'new sign-ups' ? 'New sign-ups' : key === 'food sharing' ? 'Food sharing' : FEATURES.find((f) => `feature:${f.key}` === key)!.name
 
 type Change = { kind: 'switch'; key: SwitchKey; on: boolean } | { kind: 'banner'; text: string }
 
@@ -38,8 +43,12 @@ function SwitchPanel({ service, onError, onDone }: { service: AdminService; onEr
     try {
       if (change!.kind === 'switch') {
         await service.setSwitch(change!.key, change!.on, reason)
-        setS({ ...s, ...(change!.key === 'new sign-ups' ? { signUps: change!.on } : { foodSharing: change!.on }) })
-        onDone(`${change!.key === 'new sign-ups' ? 'New sign-ups' : 'Food sharing'} ${change!.on ? 'on' : 'off'}.`)
+        const key = change!.key
+        const on = change!.on
+        if (key === 'new sign-ups') setS({ ...s, signUps: on })
+        else if (key === 'food sharing') setS({ ...s, foodSharing: on })
+        else setS({ ...s, features: { ...s.features, [key.slice('feature:'.length)]: on } })
+        onDone(`${labelOf(key)} ${on ? 'on' : 'off'}.`)
       } else {
         await service.setBanner(change!.text, reason)
         setS({ ...s, banner: change!.text.trim() })
@@ -63,6 +72,14 @@ function SwitchPanel({ service, onError, onDone }: { service: AdminService; onEr
       <h3>Switches</h3>
       {row('new sign-ups', 'New sign-ups', s.signUps)}
       {row('food sharing', 'Food sharing', s.foodSharing)}
+      <h4>Features</h4>
+      <p className="muted">An off feature is hidden. The server refuses it too.</p>
+      {FEATURES.map((f) => (
+        <div key={f.key}>
+          {row(`feature:${f.key}`, f.name, s.features[f.key])}
+          <p className="muted">{f.what}</p>
+        </div>
+      ))}
       <form
         className="search"
         aria-label="Banner"
@@ -79,7 +96,7 @@ function SwitchPanel({ service, onError, onDone }: { service: AdminService; onEr
       </form>
       {change && (
         <ReasonForm
-          question={change.kind === 'banner' ? (change.text.trim() ? 'Show this banner to everyone?' : 'Remove the banner?') : `Turn ${change.key} ${change.on ? 'on' : 'off'}?`}
+          question={change.kind === 'banner' ? (change.text.trim() ? 'Show this banner to everyone?' : 'Remove the banner?') : `Turn ${labelOf(change.key).toLowerCase()} ${change.on ? 'on' : 'off'}?`}
           button="Save"
           onCancel={() => setChange(null)}
           onSave={(r) => void save(r)}

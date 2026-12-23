@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { summaryRows } from './summary'
+import { missingForPlan, summaryRows } from './summary'
 import { EMPTY_PROFILE, type ProfileInfo } from './types'
 
 // The signup answers as rows (spec T-084).
@@ -53,5 +53,14 @@ describe('profile summary (T-084)', () => {
     expect(rows[1]).toEqual([['Health', 'Nothing ticked']])
     expect(rows[4]).toContainEqual(['Fasting', 'None'])
     expect(rows[5]).toEqual([['Usual day', null]])
+  })
+})
+
+describe('answers a suggested plan needs (T-054d)', () => {
+  it('1. names what is missing and the step to change it', () => {
+    expect(missingForPlan(asha, 64)).toEqual({ step: 2, names: [] })
+    const skipped = { ...EMPTY_PROFILE, fullName: 'Asha', birthDate: '1995-06-15' }
+    expect(missingForPlan(skipped, null)).toEqual({ step: 0, names: ['sex', 'height', 'weight', 'normal day', 'workouts a week'] })
+    expect(missingForPlan({ ...asha, activity: null }, 64)).toEqual({ step: 2, names: ['normal day'] })
   })
 })

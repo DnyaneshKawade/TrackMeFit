@@ -193,6 +193,14 @@ describe('plan', () => {
     expect(plan.intakeNote).toMatch(/usual day/)
   })
 
+  it('says what the usual day is compared with: the calories burned (T-054d)', () => {
+    const at = (kcal: number) => buildPlan({ ...asha, currentDiet: { counts: {}, kcal, proteinG: 40 } }, 64, TODAY).intakeNote
+    expect(at(1000)).toMatch(/That is less than you burn, or some foods were missed\./)
+    expect(at(4000)).toMatch(/That is more than you burn, so your weight may go up\./)
+    const { low, high } = buildPlan(asha, 64, TODAY).maintenance
+    expect(at(Math.round((low + high) / 2))).toMatch(/That is about what you burn, so your weight may stay steady\./)
+  })
+
   it('caps protein for kidney disease and holds weight for maintenance', () => {
     const plan = buildPlan({ ...asha, goal: 'maintain', goalRate: 0, medical: { kidney: true } }, 64, TODAY)
     expect(plan.suggested!.proteinG).toBe(51)
@@ -402,6 +410,15 @@ describe('next calorie step (T-067a)', () => {
     expect(nextStep(asha, 64, target({ source: 'manual' }), TODAY, 'me')).toBeNull()
     expect(nextStep(asha, 64, target({ setBy: 'coach' }), TODAY, 'me')).toBeNull()
     expect(nextStep({ ...asha, goal: 'maintain', goalRate: 0 }, 64, target(), TODAY, 'me')).toBeNull()
+  })
+
+  it('6b. the weekly coach can hold a step down (T-230)', () => {
+    const coach = { kind: 'follow-plan', title: 'Make the plan easier to follow', reason: '', habit: '', evidence: 'follow-plan', holdCalories: true } as const
+    const held = nextStep(asha, 64, target(), TODAY, 'me', { weighIns: [], dayKcal: new Map(), coach })!
+    expect([held.hold, held.values.kcal]).toEqual([true, 1820])
+    expect(held.message).toBe('Your weekly check says: make the plan easier to follow. Stay at 1,820 calories this week.')
+    const keep = { ...coach, kind: 'keep-going', holdCalories: false } as const
+    expect(nextStep(asha, 64, target(), TODAY, 'me', { weighIns: [], dayKcal: new Map(), coach: keep })!.values.kcal).toBe(1570)
   })
 
   it('7. the last step says it is the goal level, and then steps stop', () => {

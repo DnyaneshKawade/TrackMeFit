@@ -30,6 +30,17 @@ describe('T-049 checked foods', () => {
   })
 })
 
+describe('T-031a paneer stand-in', () => {
+  it('given a dish made with stand-in paneer, when its source is shown, then it is a close estimate, not checked', () => {
+    const tikka = food({ source: 'trackMeFit', state: 'cooked', sourceId: 'standIn:paneer|tmf:dish:paneer-tikka' })
+    expect(foodCheck(tikka)).toEqual({ checked: false, reason: 'A close guess. Paneer numbers come from a similar food for now.' })
+    const two = food({ source: 'trackMeFit', sourceId: 'standIn:paneer+jaggery+poha|tmf:dish:x' })
+    expect(foodCheck(two).reason).toBe('A close guess. Paneer, jaggery and poha numbers come from similar foods for now.')
+    // Rows saved before the names were kept still say it plainly.
+    expect(foodCheck(food({ source: 'trackMeFit', sourceId: 'standIn:tmf:dish:x' })).reason).toBe('A close guess. Some numbers come from a similar food for now.')
+  })
+})
+
 describe('T-049 repeats in search', () => {
   it('3. the same food from two sources shows once, keeping the better source in the first place', () => {
     const usda = food({ id: 'usda:1', name: 'Rusk (toast)', source: 'usda' })

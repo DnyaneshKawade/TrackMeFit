@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { checkAnswers, describeWeekWeight, scoreLine, weekStart, weekWeight, type Answers } from './checkIns'
 
-const answers: Answers = { energy: 4, sleep: 3, mood: 4, diet: 2, training: 5, note: '', ask: '' }
+const answers: Answers = { energy: 4, sleep: 3, mood: 4, diet: 2, training: 5, hunger: 4, note: '', ask: '' }
 
 describe('check-in helpers (T-026e)', () => {
   it('finds the Monday of any day in the week', () => {
@@ -15,7 +15,8 @@ describe('check-in helpers (T-026e)', () => {
     expect(checkAnswers(answers)).toEqual([])
     expect(checkAnswers({ ...answers, sleep: undefined, training: undefined } as unknown as Answers)).toEqual(['Pick a number for sleep, training.'])
     expect(checkAnswers({ ...answers, note: 'x'.repeat(501) })).toEqual(['Keep each note to 500 letters.'])
-    expect(scoreLine(answers)).toBe('Energy 4 · Sleep 3 · Mood 4 · Sticking to your food plan 2 · Training 5')
+    expect(scoreLine(answers)).toBe('Energy 4 · Sleep 3 · Mood 4 · Sticking to your food plan 2 · Training 5 · Feeling full 4')
+    expect(scoreLine({ ...answers, hunger: null })).not.toMatch(/Feeling full/)
   })
 
   it('gives the week’s average weight and the change from the week before', () => {

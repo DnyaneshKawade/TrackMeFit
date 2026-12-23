@@ -161,3 +161,55 @@ details > summary { font-weight: 600; cursor: pointer; min-height: 28px; }
 
 /* A short message from the team (T-042c5). */
 .app-banner { margin: 8px 16px; padding: 8px 12px; border-radius: 8px; background: var(--warn-bg); border: 1px solid var(--warn-line); }
+
+/* "Save as PDF" for My report (T-188): only the report prints. */
+@media print {
+  body.print-report * { visibility: hidden; }
+  body.print-report .my-report, body.print-report .my-report * { visibility: visible; }
+  body.print-report .my-report { position: absolute; inset: 0 auto auto 0; width: 100%; }
+  body.print-report .my-report .no-print { display: none; }
+}
+.my-report h5 { margin: 0.75rem 0 0.25rem; font-size: 1rem; }
+.my-report ul { margin: 0; padding-left: 1.2rem; }
+
+/* On and off switches (T-212). Use on an <input type="checkbox" role="switch">. */
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; }
+.switch-row .switch-what { display: block; font-size: 13px; }
+.switch { appearance: none; -webkit-appearance: none; flex-shrink: 0; position: relative; width: 48px; height: 28px; margin: 0; border-radius: 14px; background: var(--line); border: 0; cursor: pointer; transition: background 0.15s; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 25%); transition: transform 0.15s; }
+.switch:checked { background: var(--p); }
+.switch:checked::after { transform: translateX(20px); }
+.switch:focus-visible { outline: 3px solid var(--p); outline-offset: 2px; }
+.switch:disabled { opacity: 0.5; cursor: default; }
+:root[data-motion='off'] .switch, :root[data-motion='off'] .switch::after { transition: none; }
+.alert-switches { list-style: none; padding: 0; margin: 4px 0; }
+.alert-switches li { border-bottom: 1px solid var(--line); padding: 4px 0; }
+.alert-switches li:last-child { border-bottom: 0; }
+
+/* Menu rows (T-211, T-213): one card, one row per choice, with an icon and a short line. */
+.menu-card { display: grid; margin: 12px 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+.menu-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.menu-row:last-child { border-bottom: 0; }
+.menu-row:active { background: var(--soft); }
+.menu-row:focus-visible { outline: 3px solid var(--p); outline-offset: -3px; }
+.menu-row-icon { flex-shrink: 0; width: 36px; height: 36px; padding: 7px; border-radius: 10px; background: var(--tint); color: var(--p-ink); }
+.menu-row-text { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.menu-row-title { font-weight: 600; }
+.menu-row-what { font-size: 13px; color: var(--muted); }
+.menu-row-go { font-size: 24px; color: var(--muted); line-height: 1; }
+.menu-head { margin: 20px 0 4px; font-size: 15px; color: var(--muted); font-weight: 600; }
+.start-workout { min-height: 56px; font-size: 17px; margin-top: 8px; }
+/* Forms elsewhere style labels as grids and inputs with padding; switches stay switches. */
+label.switch-row, .account label.switch-row { display: flex; font-size: inherit; }
+input.switch, .account input.switch, .log input[type='checkbox'].switch { padding: 0; border: 0; border-radius: 14px; width: 48px; height: 28px; background: var(--field-line); }
+.log input[type='checkbox'].switch:checked, input.switch:checked { background: var(--p); }
+
+/* Add to home screen card (T-226). */
+.install-card p { margin: 0 0 10px; }
+.install-card .primary { min-height: 44px; }
+
+/* Drawings for empty screens (T-223). */
+.empty-art { display: block; margin: 8px auto 4px; fill: none; stroke: var(--p); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.empty-art .soft { stroke: var(--line); }
+.empty-art .fill { fill: var(--tint); }
+.empty { text-align: center; }

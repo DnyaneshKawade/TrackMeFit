@@ -1,6 +1,14 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { EmptyArt } from '../ui/EmptyArt'
 import { amountFor, type Food } from '../food/types'
-import type { FoodFinder, FoodReportInput } from '../food/finder'
+import { smartFinder, type FoodFinder, type FoodReportInput } from '../food/finder'
+import { isSmart, parseSmartQuery, serving, smartSummary } from '../food/smart'
+import { looksLikeMeal, parseMealLine } from '../food/mealLine'
+import { MIN_KCAL_LEFT, whatFits, type FitPick } from '../engine/whatFits'
+import { usualMeal } from '../engine/usualMeal'
+import type { Listen } from './voice'
+import { SearchField } from '../ui/SearchField'
+import type { DietTag } from '../food/types'
 import { useFoodSearch } from '../food/useFoodSearch'
 import { foodCheck, mergeDuplicates, SOURCE_NAME } from '../food/trust'
 import { OFF_ATTRIBUTION } from '../food/off'
@@ -20,6 +28,7 @@ import {
   type QuickForm,
   type RecentFood,
 } from './types'
+import { useFeature } from '../features'
 
 // The food and recipe forms load when first opened, to keep the first download small.
 /** How long a search must find nothing before it counts as a miss. */
@@ -27,10 +36,11 @@ const MISS_WAIT_MS = 2000
 const CreateFood = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateFood })))
 const CreateRecipe = lazy(() => import('./CreateFood').then((m) => ({ default: m.CreateRecipe })))
 const ScanFood = lazy(() => import('./ScanFood').then((m) => ({ default: m.ScanFood })))
+const MealLine = lazy(() => import('./MealLine').then((m) => ({ default: m.MealLine })))
 
 const STATE_HINT = { raw: 'Weigh it raw', cooked: 'Cooked weight', asSold: 'As sold' } as const
 
-type View = 'search' | 'quick' | 'create' | 'recipe' | 'mine' | 'scan'
+type View = 'search' | 'quick' | 'create' | 'recipe' | 'mine' | 'scan' | 'meal'
 
 export function AddFood({
   meal,
@@ -46,6 +56,11 @@ export function AddFood({
   nonvegOff = null,
   target,
   quickAdd = true,
+  onAddMany,
+  left = null,
+  excluded,
+  dayEntries,
+  listen,
 }: {
   meal: Meal
   date: string
@@ -66,7 +81,18 @@ export function AddFood({
   target?: string
   /** Offer "Quick add" (calories only, no weight). */
   quickAdd?: boolean
+  /** Logs several foods at once, for a meal typed in one line (T-190). */
+  onAddMany?: (entries: NewLogEntry[]) => Promise<void>
+  /** Calories and protein left today, for "What fits now" (T-190). */
+  left?: { kcal: number; proteinG: number } | null
+  /** Foods the person's diet leaves out today. */
+  excluded?: Set<DietTag>
+  /** The day's entries so far; the usual meal hides once the meal has food. */
+  dayEntries?: LogEntry[] | null
+  /** Voice typing (T-194); the phone's own when left out, null for none. */
+  listen?: Listen | null
 }) {
+  const scanOn = useFeature('barcode scan')
   const to = target ?? MEAL_NAMES[meal]
   const [view, setView] = useState<View>('search')
   const [query, setQuery] = useState('')
@@ -75,7 +101,11 @@ export function AddFood({
   const [newBarcode, setNewBarcode] = useState<string | undefined>()
   const [repeatError, setRepeatError] = useState<string | null>(null)
   // Every food shows, whatever the diet: people sometimes eat outside it.
-  const found = useFoodSearch(index, query, 30)
+  // Wishes like "veg under 200 calories" are read on the phone (T-190).
+  const finder = useMemo(() => (index ? smartFinder(index) : null), [index])
+  const found = useFoodSearch(finder, query, 30)
+  const smart = useMemo(() => parseSmartQuery(query), [query])
+  const asMeal = useMemo(() => (looksLikeMeal(query) ? parseMealLine(query) : null), [query])
   const pending = found.pending
   // The same food from two places shows once (T-049).
   const results = useMemo(() => mergeDuplicates(found.results), [found.results])
@@ -107,10 +137,37 @@ export function AddFood({
     }
   }, [index, offered])
 
+  const fitsNow = useFitsNow(index, recent, left, excluded)
+  // The person's usual foods for this meal (T-191), until the meal has food.
+  const usual = useMemo(
+    () => (recent && !dayEntries?.some((e) => e.meal === meal) ? usualMeal(recent, meal, date, MEAL_NAMES[meal]) : null),
+    [recent, dayEntries, meal, date],
+  )
+  const addUsual = async () => {
+    if (!usual) return
+    setRepeatError(null)
+    const list = usual.entries.map((e) => repeatEntry(e, meal, date))
+    try {
+      if (onAddMany) await onAddMany(list)
+      else for (const e of list) await onAdd(e)
+    } catch {
+      setRepeatError('Couldn’t save. Check your connection and try again.')
+    }
+  }
+
   const repeat = async (e: LogEntry) => {
     setRepeatError(null)
     try {
       await onAdd(repeatEntry(e, meal, date))
+    } catch {
+      setRepeatError('Couldn’t save. Check your connection and try again.')
+    }
+  }
+
+  const addPick = async (p: FitPick) => {
+    setRepeatError(null)
+    try {
+      await onAdd(entryFor(p.food, p.grams, meal, date))
     } catch {
       setRepeatError('Couldn’t save. Check your connection and try again.')
     }
@@ -151,22 +208,36 @@ export function AddFood({
     )
   } else if (view === 'recipe') {
     body = <CreateRecipe index={index} onCreate={onCreate} onCreated={created} onBack={() => setView('search')} />
+  } else if (view === 'meal' && asMeal) {
+    body = (
+      <MealLine
+        items={asMeal}
+        finder={index}
+        target={to}
+        onLog={async (entries) => {
+          if (onAddMany) return onAddMany(entries.map((e) => entryFor(e.food, e.grams, meal, date)))
+          for (const e of entries) await onAdd(entryFor(e.food, e.grams, meal, date))
+        }}
+        onBack={() => setView('search')}
+      />
+    )
   } else if (view === 'mine') {
     body = <MyFoods foods={myFoods} onPick={setPicked} onRemove={onRemoveFood} onShare={onShareFood} onBack={() => setView('search')} />
   } else {
     const searching = query.trim() !== ''
     body = (
       <>
-        <input
-          className="search"
-          aria-label="Search foods"
-          placeholder="Search: dal, roti, paneer, Amul…"
+        <SearchField
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={setQuery}
+          label="Search foods"
+          placeholder="Search: dal, roti, paneer, Amul…"
+          example="2 roti, 1 katori dal and rice"
+          listen={listen}
           autoFocus
         />
         <div className="shortcuts">
-          <button className="chip" onClick={() => setView('scan')}>Scan</button>
+          {scanOn && <button className="chip" onClick={() => setView('scan')}>Scan</button>}
           {quickAdd && <button className="chip" onClick={() => setView('quick')}>Quick add</button>}
           <button className="chip" onClick={() => setView('create')}>New food</button>
           <button className="chip" onClick={() => setView('recipe')}>New recipe</button>
@@ -175,8 +246,15 @@ export function AddFood({
         {searching ? (
           <>
             {!index && <p className="muted">Loading foods…</p>}
+            {asMeal && asMeal.length > 0 && (
+              <button className="secondary meal-line" onClick={() => setView('meal')}>
+                Add as one meal: {asMeal.length} {asMeal.length === 1 ? 'food' : 'foods'}
+              </button>
+            )}
+            {isSmart(smart) && <p className="muted" role="note">{smartSummary(smart)}</p>}
             {index && !pending && results.length === 0 && (
-              <div className="not-found">
+              <div className="not-found empty">
+                <EmptyArt kind="search" />
                 <p className="muted">No match for “{query}”.</p>
                 <button className="link" onClick={() => setView('create')}>Add “{query.trim()}” as a new food</button>
               </div>
@@ -187,7 +265,7 @@ export function AddFood({
                   <button onClick={() => setPicked(f)}>
                     <span className="result-name">{f.name}{f.brand ? `, ${f.brand}` : ''}</span>
                     <span className="muted">
-                      {f.per100g.kcal} calories per 100 g · {SOURCE_NAME[f.source]}
+                      {isSmart(smart) ? servingLine(f) : `${f.per100g.kcal} calories per 100 g`} · {SOURCE_NAME[f.source]}
                       {foodCheck(f).checked && <span className="checked"> · ✓ Checked</span>}
                     </span>
                   </button>
@@ -198,6 +276,26 @@ export function AddFood({
         ) : (
           <>
             {repeatError && <p className="error" role="alert">{repeatError}</p>}
+            {usual && (
+              <section className="recent usual" aria-label={`Your usual ${MEAL_NAMES[meal].toLowerCase()}`}>
+                <h3>Your usual {MEAL_NAMES[meal].toLowerCase()}</h3>
+                <ul>
+                  {usual.entries.map((e) => (
+                    <li key={e.id}>
+                      <span className="result-name">{e.foodName}</span>
+                      <span className="muted">
+                        {amountLabel(e)} · {e.kcal} calories
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="muted">{usual.reason}</p>
+                <button className="secondary" onClick={() => void addUsual()}>
+                  Add {usual.entries.length === 1 ? 'it' : `all ${usual.entries.length}`} to {to}
+                </button>
+              </section>
+            )}
+            <FitsNow picks={fitsNow} onPick={setPicked} onAdd={(p) => addPick(p)} />
             <RecentList title="Often" items={offered.often} foods={recentFoodsById} onPick={setPicked} onRepeat={repeat} />
             <RecentList title="Recent" items={offered.recent} foods={recentFoodsById} onPick={setPicked} onRepeat={repeat} />
           </>
@@ -213,6 +311,61 @@ export function AddFood({
         <button className="link" onClick={onClose}>Close</button>
       </header>
       <Suspense fallback={<p className="muted">Loading…</p>}>{body}</Suspense>
+    </section>
+  )
+}
+
+/** One serving's calories and protein, for smart search results. */
+function servingLine(f: Food): string {
+  const one = serving(f)
+  return `${one.label}: ${one.kcal} calories, ${one.proteinG} g protein`
+}
+
+/** Suggestions for the calories and protein left today (T-190). Loads the
+ * foods on the phone once, then works without the internet. */
+function useFitsNow(index: FoodFinder | null, recent: LogEntry[] | null, left: { kcal: number; proteinG: number } | null, excluded?: Set<DietTag>): FitPick[] {
+  const [foods, setFoods] = useState<Food[] | null>(null)
+  const wanted = !!left && left.kcal >= MIN_KCAL_LEFT
+  useEffect(() => {
+    if (!wanted || !index?.pool) return
+    let live = true
+    index.pool().then(
+      (f) => live && setFoods(f),
+      () => undefined,
+    )
+    return () => {
+      live = false
+    }
+  }, [wanted, index])
+  return useMemo(() => {
+    if (!wanted || !foods || recent === null) return []
+    const times = new Map<string, number>()
+    for (const e of recent) times.set(e.foodId, (times.get(e.foodId) ?? 0) + 1)
+    return whatFits({ kcalLeft: left!.kcal, proteinLeft: left!.proteinG, foods, times, excluded: excluded ?? new Set() })
+  }, [wanted, foods, recent, left, excluded])
+}
+
+function FitsNow({ picks, onPick, onAdd }: { picks: FitPick[]; onPick: (f: Food) => void; onAdd: (p: FitPick) => void }) {
+  if (!picks.length) return null
+  return (
+    <section className="recent" aria-label="What fits now">
+      <h3>What fits now</h3>
+      <ul>
+        {picks.map((p) => (
+          <li key={p.food.id}>
+            <button className="recent-name" onClick={() => onPick(p.food)}>
+              <span className="result-name">{p.food.name}</span>
+              <span className="muted">
+                {p.amount} · {p.kcal} calories · {p.proteinG} g protein
+              </span>
+              <span className="muted">{p.reason}</span>
+            </button>
+            <button className="again" aria-label={`Add ${p.food.name}`} onClick={() => onAdd(p)}>
+              +
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

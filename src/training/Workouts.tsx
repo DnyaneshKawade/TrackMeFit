@@ -1,11 +1,15 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { takeShortcut } from '../shortcuts'
+import { MenuRow } from '../ui/MenuRow'
+import { ICONS } from '../ui/icons'
+import { isFinished, readEnd } from './workoutClock'
 import { localDate } from '../log/types'
 import type { ExerciseLibrary } from './ExercisePicker'
 import type { ExerciseStore } from './exerciseStore'
 import { customExercise, customExercises, allSettings, setCustomExercises, setExerciseSettings, type Exercise } from './exercises'
 import { PlanEditor } from './PlanEditor'
 import { BlockView } from './BlockView'
-import { blockWeek, blockWeekByWorkouts, nextPlanDay, skipNote, weekLabel, weeklySets, workoutsInBlock } from './progression'
+import { blockCycleWeek, blockWeek, blockWeekByWorkouts, isDeloadWeek, shortWeek, nextPlanDay, skipNote, weekLabel, weeklySets, workoutsInBlock } from './progression'
 import { RecordsView } from './RecordsView'
 import { ReviewView } from './ReviewView'
 import { SessionView } from './SessionView'
@@ -15,6 +19,7 @@ import { ReadyPlans } from './ReadyPlans'
 import { SyncNote } from '../sync/SyncNote'
 import type { Plan, PlanDay, Session, SessionSummary, WorkoutStore } from './types'
 import { shiftDate } from '../log/types'
+import { readShortWeekNo, saveShortWeekNo } from './shortWeekAsk'
 import { ageOn } from '../profile/types'
 import { OLDER_AGE } from '../engine/training'
 import { owner, trainingChips } from '../profile/chips'
@@ -23,6 +28,7 @@ import './training.css'
 
 // Only opened once, so it loads when asked for (T-045).
 import type { FriendStore } from '../friends/store'
+import { useFeature } from '../features'
 const Friends = lazy(() => import('../friends/Friends').then((m) => ({ default: m.Friends })))
 const ImportWorkouts = lazy(() => import('./ImportWorkouts').then((m) => ({ default: m.ImportWorkouts })))
 
@@ -72,12 +78,15 @@ export function Workouts({
   /** Follow friends and see their workouts (T-145). */
   friends?: FriendStore
 }) {
+  const friendsOn = useFeature('friends')
   const [plans, setPlans] = useState<Plan[] | null>(null)
+  // Plans whose "count it as your light week?" got a No today (T-198).
+  const [saidNo, setSaidNo] = useState<Set<string>>(new Set())
   const [favourites, setFavourites] = useState<Set<string>>(new Set())
   const [sessions, setSessions] = useState<Session[]>([])
   // Workouts since the oldest block began; null when they couldn't load (T-107).
   const [blockWorkouts, setBlockWorkouts] = useState<SessionSummary[] | null>(null)
-  const [view, setView] = useState<View>({ kind: 'home' })
+  const [view, setView] = useState<View>(() => (takeShortcut('workout') ? { kind: 'start' } : { kind: 'home' }))
   // The day a new workout is logged on; an earlier day for a past workout (T-126).
   const [on, setOn] = useState(today)
   const [error, setError] = useState<string | null>(null)
@@ -167,8 +176,10 @@ export function Workouts({
   const planOf = (dayId: string | null) => plans?.find((p) => p.days.some((d) => d.id === dayId))
   const weekOf = (p: Plan) => {
     const startedOn = p.blockStartedOn ?? today
-    if (!blockWorkouts) return blockWeek(startedOn, today) + (p.blockStartWeek ?? 1) - 1
-    return blockWeekByWorkouts({ startedOn, today, done: workoutsInBlock(p, blockWorkouts, today), daysPerWeek: p.days.length, startWeek: p.blockStartWeek })
+    const week = !blockWorkouts
+      ? blockWeek(startedOn, today) + (p.blockStartWeek ?? 1) - 1
+      : blockWeekByWorkouts({ startedOn, today, done: workoutsInBlock(p, blockWorkouts, today), daysPerWeek: p.days.length, startWeek: p.blockStartWeek })
+    return blockCycleWeek(week, p.hardWeeks ?? 4)
   }
   const nextOf = (p: Plan) => nextPlanDay(p, blockWorkouts ?? [])
   // The plan day after this one, for the finish screen (T-155).
@@ -200,6 +211,28 @@ export function Workouts({
 
   const earliest = shiftDate(today, -PAST_DAYS)
 
+  // A week off or a half week: ask if it counts as the light week (T-198).
+  const shortWeekOf = (p: Plan) => {
+    if (!blockWorkouts || !p.id || saidNo.has(p.id)) return null
+    const no = readShortWeekNo(p.id)
+    if (no && no > shiftDate(today, -7)) return null
+    const days = new Set(p.days.map((d) => d.id))
+    const dates = blockWorkouts.filter((w) => !w.skipped && w.planDayId && days.has(w.planDayId)).map((w) => w.performedOn)
+    return shortWeek({ startedOn: p.blockStartedOn ?? today, today, dates, daysPerWeek: p.days.length, week: weekOf(p), hardWeeks: p.hardWeeks ?? 4 })
+  }
+  const keepWeek = (p: Plan) => {
+    saveShortWeekNo(p.id!, today)
+    setSaidNo(new Set(saidNo).add(p.id!))
+  }
+  // Skip the light week: the next block starts at week 1 today (T-197).
+  const skipLight = async (p: Plan) => {
+    try {
+      await store.startBlock(p.id!, today)
+      await load()
+    } catch {
+      setError('Couldn’t save. Check your connection and try again.')
+    }
+  }
   const back = () => {
     setView({ kind: 'home' })
     void load()
@@ -299,7 +332,7 @@ export function Workouts({
     )
   }
 
-  if (view.kind === 'friends' && friends) {
+  if (view.kind === 'friends' && friends && friendsOn) {
     return (
       <Suspense fallback={<main className="log"><p className="muted">Loading…</p></main>}>
         <Friends store={friends} onClose={back} />
@@ -310,7 +343,12 @@ export function Workouts({
   if (view.kind === 'records') {
     return (
       <main className="log">
-        <RecordsView store={store} today={today} onClose={() => setView({ kind: 'home' })} onOpen={(session) => setView({ kind: 'session', session, fromRecords: true })} />
+        <RecordsView store={store} today={today} onClose={() => setView({ kind: 'home' })} onOpen={(session) => setView({ kind: 'session', session, fromRecords: true })}
+          onLogOn={(date) => {
+            setOn(date)
+            setView({ kind: 'start' })
+          }}
+        />
       </main>
     )
   }
@@ -330,6 +368,10 @@ export function Workouts({
           nextTime={(() => {
             const p = planOf(view.session.planDayId)
             return p?.id && view.session.performedOn === today ? { plan: p, beginner: answers?.experience === 'beginner' } : undefined
+          })()}
+          onSkipLight={(() => {
+            const p = planOf(view.session.planDayId)
+            return p?.id && view.session.performedOn === today ? () => skipLight(p) : undefined
           })()}
           onClose={view.fromRecords ? () => setView({ kind: 'records' }) : back}
         />
@@ -396,14 +438,17 @@ export function Workouts({
               <button className="day-button" onClick={() => setView({ kind: 'session', session: s })}>
                 <strong>{s.name}</strong>
                 <span className="muted">{s.sets.length} sets logged</span>
+                {isFinished(readEnd(s.id), s.sets.length) && <span className="done-mark">✓ Done</span>}
               </button>
             )}
           </li>
         ))}
       </ul>
-      <button className="primary" onClick={() => setView({ kind: 'start' })}>Start a workout</button>
-      <button className="secondary records" onClick={() => setView({ kind: 'records' })}>Records and progress</button>
-      {friends && <button className="secondary records" onClick={() => setView({ kind: 'friends' })}>Friends</button>}
+      <button className="primary start-workout" onClick={() => setView({ kind: 'start' })}>Start a workout</button>
+      <div className="menu-card">
+        <MenuRow id="w-records" title="Records and progress" what="Your calendar, best lifts and graphs." icon={ICONS.chart} onClick={() => setView({ kind: 'records' })} />
+        {friends && friendsOn && <MenuRow id="w-friends" title="Friends" what="Follow friends and see their workouts." icon={ICONS.people} onClick={() => setView({ kind: 'friends' })} />}
+      </div>
 
       <h2 className="plans-head">{name?.trim() ? `${owner(name)} plans` : 'My plans'}</h2>
       {plans === null && <p className="muted">Loading…</p>}
@@ -429,6 +474,28 @@ export function Workouts({
                   <span className="muted">Changed by your coach{p.changedOn ? ` on ${shortDate(p.changedOn)}` : ''}.</span>
                 )}
               </button>
+              {(() => {
+                const short = shortWeekOf(p)
+                return (
+                  short && (
+                    <div className="info" role="group" aria-label={`Light week question for ${p.name}`}>
+                      <p>{short.why}</p>
+                      <p>Count it as your light week? Week 1 starts again today.</p>
+                      <button className="primary" onClick={() => void skipLight(p)}>
+                        Yes, start week 1
+                      </button>
+                      <button className="secondary" onClick={() => keepWeek(p)}>
+                        No, keep my week
+                      </button>
+                    </div>
+                  )
+                )
+              })()}
+              {p.id && isDeloadWeek(b.week, b.hardWeeks) && (
+                <button className="link" aria-label={`Skip the light week for ${p.name}`} onClick={() => void skipLight(p)}>
+                  Skip the light week
+                </button>
+              )}
               <button className="link" aria-label={`Review week for ${p.name}`} onClick={() => setView({ kind: 'review', plan: p })}>
                 Review week
               </button>
@@ -439,13 +506,14 @@ export function Workouts({
           )
         })}
       </ul>
-      <button className="add" onClick={() => setView({ kind: 'plan', plan: { name: '', days: [{ dayIndex: 0, name: '', exercises: [] }] } })}>
-        + New plan
-      </button>
-      <button className="add" onClick={() => setView({ kind: 'suggest' })}>Suggest a plan</button>
-      <button className="add" onClick={() => setView({ kind: 'ready' })}>Ready-made plans</button>
-      <button className="add" onClick={() => setView({ kind: 'suggest', build: true })}>Build my own block</button>
-      <button className="add" onClick={() => setView({ kind: 'import' })}>Bring in workouts from another app</button>
+      <h3 className="menu-head">{plans?.length ? 'Add another plan' : 'Get a plan'}</h3>
+      <div className="menu-card">
+        <MenuRow id="w-ready" title="Ready-made plans" what="16 plans. The best fit for you comes first." icon={ICONS.trophy} onClick={() => setView({ kind: 'ready' })} />
+        <MenuRow id="w-suggest" title="Suggest a plan" what="Made from your answers in one minute." icon={ICONS.spark} onClick={() => setView({ kind: 'suggest' })} />
+        <MenuRow id="w-build" title="Build my own block" what="Pick the muscles to grow or keep." icon={ICONS.build} onClick={() => setView({ kind: 'suggest', build: true })} />
+        <MenuRow id="w-new" title="+ New plan" what="Start empty and add your own exercises." icon={ICONS.plus} onClick={() => setView({ kind: 'plan', plan: { name: '', days: [{ dayIndex: 0, name: '', exercises: [] }] } })} />
+        <MenuRow id="w-import" title="Bring in workouts from another app" what="From Strong, Hevy or FitNotes." icon={ICONS.import} onClick={() => setView({ kind: 'import' })} />
+      </div>
     </main>
   )
 }

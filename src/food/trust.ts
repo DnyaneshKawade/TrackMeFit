@@ -2,7 +2,7 @@
 // Search shows a "Checked" badge and the amount screen says why. Repeats of
 // the same food (same name, brand and numbers) show once in search. Pure.
 
-import { energyMismatch, type Food, type FoodSource } from './types'
+import { energyMismatch, standInWords, usesStandIn, type Food, type FoodSource } from './types'
 
 /** The short source name next to each search result. */
 export const SOURCE_NAME: Record<FoodSource, string> = {
@@ -28,9 +28,18 @@ export const numbersAddUp = (f: Food) => {
   return gap < 0.2 || gap * f.per100g.kcal < 15
 }
 
+/** "Paneer and jaggery numbers come from similar foods for now." */
+function standInReason(words: string[]): string {
+  if (!words.length) return 'A close guess. Some numbers come from a similar food for now.'
+  const list = words.length === 1 ? words[0] : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`
+  const one = words.length === 1
+  return `A close guess. ${list[0].toUpperCase()}${list.slice(1)} numbers come from ${one ? 'a similar food' : 'similar foods'} for now.`
+}
+
 /** Lab tables and our own recipes are checked. Pack labels, people's own
  * foods and estimates are not, and a label whose numbers don't add up says so. */
 export function foodCheck(f: Food): FoodCheck {
+  if (usesStandIn(f)) return { checked: false, reason: standInReason(standInWords(f)) }
   switch (f.source) {
     case 'usda':
       return { checked: true, reason: 'Checked. Lab numbers from USDA, a US food agency.' }

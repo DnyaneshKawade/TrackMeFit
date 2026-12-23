@@ -43,6 +43,22 @@ describe('switches and banner (T-042c5)', () => {
     expect(service.log).toEqual(['set switch new sign-ups false Spam sign-ups', 'set banner Logging is slow today. Server issue'])
   })
 
+  it('T-187. owners turn any feature off with a reason; each feature says what it does', async () => {
+    const service = memoryAdmin({ me: 'dk', level: 'owner', step: 'on', today: { joinedToday: 0, joinedWeek: 0, activeToday: 0, activeWeek: 0, coachesWaiting: 0, openRequests: 0, openFoodReports: 0, foodsWaiting: 0, databaseMb: 1, filesMb: 0 } })
+    render(<Today service={service} />)
+    const panel = await screen.findByRole('region', { name: 'Switches' })
+    expect(within(panel).getByText(/^Friends:/).textContent).toBe('Friends: On Turn off')
+    expect(within(panel).getByText('Follow friends and see their workouts.')).toBeTruthy()
+    fireEvent.click(within(within(panel).getByText(/^Download my report:/)).getByRole('button', { name: 'Turn off' }))
+    expect(within(panel).getByText('Turn download my report off?')).toBeTruthy()
+    fireEvent.change(within(panel).getByLabelText('Reason'), { target: { value: 'Numbers look wrong' } })
+    fireEvent.click(within(panel).getByRole('button', { name: 'Save' }))
+    expect((await screen.findByRole('status')).textContent).toBe('Download my report off.')
+    expect(within(panel).getByText(/^Download my report:/).textContent).toBe('Download my report: Off Turn on')
+    expect(service.log).toEqual(['set switch feature:download my report false Numbers look wrong'])
+    expect((await service.switches()).features['download my report']).toBe(false)
+  })
+
   it('5. with sign-ups paused, Create account says so; the banner shows before and after signing in', async () => {
     const a = auth({ notice: async () => ({ signUpsOpen: false, banner: 'Logging is slow today.' }) })
     render(<SignIn auth={a} switches={{ signUpsOpen: false, banner: 'Logging is slow today.' }} />)

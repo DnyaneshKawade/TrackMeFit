@@ -12,7 +12,18 @@ Then `npm run dev` shows the sign-in screen.
 
 ## When a new migration is added
 
-Each change to the database is a new file in `supabase/migrations/`, named by date. When a pull request adds one, open **SQL Editor**, paste the new file and click **Run** before using the app from that pull request. Run them in name order; each runs once.
+Each change to the database is a new file in `supabase/migrations/`, named by date. After a pull request merges into main, GitHub runs any new files on the live database by itself (`.github/workflows/migrations.yml`, T-053a). Each file runs once, in name order. If one fails, the **Database** run in the **Actions** tab turns red and GitHub emails you. Nothing after the failed file runs.
+
+### Turn on automatic SQL (one time)
+
+1. In Supabase, open the project and click **Connect** at the top.
+2. Under **Session pooler**, copy the connection string. It starts with `postgresql://postgres.` and ends with `:5432/postgres`. Use the Session pooler, not the Direct connection: GitHub can't reach the direct address.
+3. In the copied text, replace `[YOUR-PASSWORD]` with your database password. If the password has symbols like `@`, `#` or `/`, reset it under **Project Settings → Database** to one with only letters and numbers.
+4. On GitHub, open the repository, then **Settings → Secrets and variables → Actions → New repository secret**.
+5. Name it `SUPABASE_DB_URL`, paste the text, and click **Add secret**.
+6. Open the **Actions** tab, click **Database** on the left, then **Run workflow**. The first run marks every file up to `20261228000000` as already run, without running them again.
+
+Until the secret is added, nothing runs and new files still need the SQL Editor.
 
 | File | What it adds |
 |---|---|

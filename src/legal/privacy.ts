@@ -3,7 +3,7 @@
 // signed out.
 
 /** Change this date whenever the words below change. */
-export const UPDATED = '30 October 2026'
+export const UPDATED = '22 December 2026'
 
 /** The email people can write to (T-089). Empty would point to "Ask for a
  * change" only. */
@@ -48,6 +48,9 @@ export const SECTIONS: Section[] = [
       'For example, to show your log and work out your targets.',
       'We also count which set changes help people get stronger. These counts never show who you are.',
       'We count food searches that find nothing, by their words only.',
+      'You can speak to search foods and exercises. Your phone turns the sound into words.',
+      'On many phones, Google or Apple hears the sound to do this.',
+      'We never get or keep the sound. We only get the words.',
       'You can share a food you made. If we approve it, everyone can find it.',
       'Your name is not shown with it.',
       'It stays in the food list even if you delete it later.',
@@ -89,7 +92,8 @@ export const SECTIONS: Section[] = [
     heading: 'Your rights',
     lines: [
       'Open Account in the app to use these rights.',
-      '- Download my data: get one file with all of it.',
+      '- My report: see your food, workout and progress stats.',
+      '- Ask for a summary: we send a summary of your data.',
       '- Ask for a change: tell us what is wrong. We answer within 90 days.',
       '- Delete my account: this removes your account, data and photos.',
       'Without the app, see the page on deleting your account at /delete-account.html.',

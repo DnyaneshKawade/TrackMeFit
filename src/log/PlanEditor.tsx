@@ -12,7 +12,7 @@ import type { CustomFood, NewCustomFood } from '../food/custom'
 import type { FoodFinder } from '../food/finder'
 import type { Food } from '../food/types'
 import type { AcceptedMealPlan } from '../profile/MealPlanStep'
-import type { SavedMealPlan } from '../profile/mealPlanStore'
+import { savedOn, type SavedMealPlan } from '../profile/mealPlanStore'
 import { PLAN_FOODS_BY_ID, planFoodsFor } from '../profile/planFoods'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { DragHandle } from '../ui/DragHandle'
@@ -49,6 +49,7 @@ export default function PlanEditor({
   search,
   onSave,
   onDelete,
+  history,
   onClose,
 }: {
   saved: SavedMealPlan | null
@@ -68,6 +69,8 @@ export default function PlanEditor({
   onSave: (plan: MealPlan, picks: string[]) => Promise<void>
   /** Deletes the saved plan; only the person can, not their coach (T-129). */
   onDelete?: () => Promise<void>
+  /** Plans saved before, newest first (T-202). */
+  history?: () => Promise<SavedMealPlan[]>
   onClose: () => void
 }) {
   // A new plan first asks how to make it (T-131): build it or have one suggested.
@@ -135,6 +138,7 @@ export default function PlanEditor({
       {error && <p className="error" role="alert">{error}</p>}
       {mode === 'edit' && plan ? (
         <EditPlan
+          name={name}
           plan={plan}
           foods={foods}
           goal={targets ?? plan.targets}
@@ -147,22 +151,22 @@ export default function PlanEditor({
         />
       ) : mode === 'suggest' ? (
         <>
-          <NewPlan targets={targets} excluded={excluded} blocked={blocked} counts={counts} loadWeight={loadWeight} onAccept={(a) => void save(a.plan, a.picks)} />
+          <NewPlan name={name} targets={targets} excluded={excluded} blocked={blocked} counts={counts} loadWeight={loadWeight} onAccept={(a) => void save(a.plan, a.picks)} />
           <button className="link" onClick={() => setMode('choose')}>
             Back
           </button>
         </>
       ) : !targets ? (
-        <p className="info">Set your daily targets first. The plan is made to fit them.</p>
+        <p className="info">{noTargets(name)}</p>
       ) : (
         <div className="plan-choice" role="group" aria-label="How to make the plan">
           <div className="own-plan">
-            <button className="primary" onClick={buildOwn}>Build my own plan</button>
+            <button className="primary" onClick={buildOwn}>{name ? `Build ${name}’s plan` : 'Build my own plan'}</button>
             <p className="muted">Start with empty meals and add each food yourself.</p>
           </div>
           <div className="own-plan">
             <button className="secondary" onClick={() => setMode('suggest')}>Suggest a plan</button>
-            <p className="muted">Pick protein foods you like. We make a plan to fit your targets.</p>
+            <p className="muted">{name ? `Pick protein foods ${name} likes. We make a plan to fit ${name}’s targets.` : 'Pick protein foods you like. We make a plan to fit your targets.'}</p>
           </div>
         </div>
       )}
@@ -175,6 +179,7 @@ export default function PlanEditor({
           <button className="link" onClick={() => setMode('choose')}>
             Make a new plan
           </button>
+          {saved && history && <PastPlans load={history} currentId={saved.id} onUse={(p) => setPlan(p.plan)} />}
           {saved && onDelete && (
             <ConfirmDelete label="Delete meal plan" danger question="Delete your meal plan? Foods you already logged stay. You can’t undo this." onConfirm={onDelete} />
           )}
@@ -183,6 +188,49 @@ export default function PlanEditor({
     </section>
   )
 }
+
+/** Plans saved before (T-202): each with its dates, and "Use this plan again"
+ * to load it into the editor. Read only when opened. */
+function PastPlans({ load, currentId, onUse }: { load: () => Promise<SavedMealPlan[]>; currentId: string; onUse: (p: SavedMealPlan) => void }) {
+  const [list, setList] = useState<SavedMealPlan[] | null>(null)
+  const [open, setOpen] = useState(false)
+  const [error, setError] = useState(false)
+  const show = () => {
+    setOpen(true)
+    setError(false)
+    load().then(setList, () => setError(true))
+  }
+  if (!open) return <button className="link" onClick={show}>See past plans</button>
+  // Newest first: each plan was in use until the next one was saved.
+  const rows = (list ?? []).map((p, i, all) => ({ p, until: i > 0 ? savedOn(all[i - 1].createdAt) : null })).filter((r) => r.p.id !== currentId)
+  return (
+    <section aria-label="Past meal plans">
+      <h3>Past meal plans</h3>
+      {error && <p className="error">Couldn’t load your past plans. Check your connection.</p>}
+      {!list && !error && <p className="muted">Loading…</p>}
+      {list && rows.length === 0 && <p className="muted">No past plans yet.</p>}
+      <ul className="session-list">
+        {rows.map(({ p, until }) => (
+          <li key={p.id}>
+            <strong>
+              {shortDay(savedOn(p.createdAt))}
+              {until ? ` to ${shortDay(until)}` : ''}
+            </strong>{' '}
+            <span className="muted">
+              {fmt(p.plan.totals.kcal)} calories, {Math.round(p.plan.totals.proteinG)} g protein
+            </span>{' '}
+            <button className="link" aria-label={`Use the plan from ${shortDay(savedOn(p.createdAt))} again`} onClick={() => onUse(p)}>
+              Use this plan again
+            </button>
+          </li>
+        ))}
+      </ul>
+      {rows.length > 0 && <p className="muted">Using an old plan loads it here. Save to keep it.</p>}
+    </section>
+  )
+}
+
+const shortDay = (date: string) => new Date(`${date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
 /** Calories, protein, carbs and fat at the top while making a plan (T-131). */
 function PlanMacros({ goal, totals }: { goal: Macros; totals?: Macros }) {
@@ -222,7 +270,10 @@ function EditPlan({
   onChange,
   onMove,
   onAdd,
+  name,
 }: {
+  /** The client's first name when their coach edits the plan (T-185). */
+  name?: string
   plan: MealPlan
   foods: ReturnType<typeof planFoodsFor>
   goal: Macros
@@ -236,7 +287,7 @@ function EditPlan({
   return (
     <>
       <p className="info" role="status" aria-label="Plan check">
-        The day comes to about {fmt(plan.totals.kcal)} calories and {Math.round(plan.totals.proteinG)} g protein. {planCheck(plan.totals, goal)}
+        The day comes to about {fmt(plan.totals.kcal)} calories and {Math.round(plan.totals.proteinG)} g protein. {planCheck(plan.totals, goal, name)}
       </p>
       {MEALS.map((name: MealName) => {
         const items = byMeal.get(name)?.items ?? []
@@ -315,6 +366,9 @@ function EditPlan({
   )
 }
 
+/** Asks for targets first: the client's when a coach makes the plan (T-184). */
+const noTargets = (name?: string) => (name ? `Set ${name}’s daily targets first. The plan is made to fit them.` : 'Set your daily targets first. The plan is made to fit them.')
+
 function NewPlan({
   targets,
   excluded,
@@ -322,7 +376,10 @@ function NewPlan({
   counts,
   loadWeight,
   onAccept,
+  name,
 }: {
+  /** The client's first name when their coach makes the plan (T-184). */
+  name?: string
   targets: Macros | null
   excluded: Set<DietTag>
   blocked: boolean
@@ -343,7 +400,7 @@ function NewPlan({
     }
   }, [loadWeight])
 
-  if (!targets) return <p className="info">Set your daily targets first. The plan is made to fit them.</p>
+  if (!targets) return <p className="info">{noTargets(name)}</p>
   if (weight === undefined) return <p className="muted">Loading…</p>
   if (weight === null && !blocked) {
     const kg = Number(typed.replace(',', '.'))
@@ -356,7 +413,7 @@ function NewPlan({
         }}
       >
         <label>
-          Your weight today (kg){' '}
+          {name ? `${name}’s weight today (kg)` : 'Your weight today (kg)'}{' '}
           <input inputMode="decimal" value={typed} onChange={(e) => setTyped(e.target.value)} />
         </label>
         <button className="primary" disabled={!(kg >= 25 && kg <= 300)}>
@@ -375,6 +432,7 @@ function NewPlan({
         blocked={blocked}
         accepted={null}
         start="pick"
+        name={name}
         onAccept={(a) => a && onAccept(a)}
       />
     </Suspense>

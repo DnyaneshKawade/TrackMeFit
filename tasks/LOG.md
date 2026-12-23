@@ -2,6 +2,307 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-22: T-240 mic in the search box
+
+- DK: the Speak button didn't work. He asked for a mic like WhatsApp, for foods and exercises.
+- A mic icon now sits inside both search boxes.
+- Words show while speaking. Each failure has its own message.
+- An iPhone home-screen app blocks voice typing. We wrongly said to allow the mic. Now we point to the keyboard mic.
+- Tests: see TASKS.md.
+
+
+## 2026-12-23: Weekly coach, part 1 (T-230)
+
+DK asked for coaching like the best research-based human coach.
+- Everyone gets "Your weekly check" on Progress: six scores, now with "Feeling full" (`check_ins.hunger`). With a coach, it also goes to them, as before; the old card under "Your coach" is gone.
+- `src/engine/coach.ts` picks one change a week: slow down, make the plan easier, think about a break, sleep first, fewer days, or keep going. Each has a habit and a "Why?" card from `src/engine/evidence.ts`.
+- The Food tab's weekly step holds when the coach keeps calories the same.
+- Tests: src/engine/coach.test.ts, src/coach/weeklyCoach.test.tsx, src/profile/profile.test.ts (6b), src/db/weeklyCoach.test.ts.
+- Next: T-231 to T-233.
+
+## 2026-12-22: Look part 2 (T-221, T-223, T-225)
+
+- Progress folds today's weight to one line once saved, so results come first.
+- Empty screens (friends' feed, challenges, records, food search) get small drawings.
+- Earned badges and won challenges can be shared as a square picture.
+- Tests: Progress and App tests updated; `src/ui/emptyArt.test.tsx`; `src/share/winCard.test.tsx`.
+
+## 2026-12-22: Add to home screen (T-226)
+
+- From the third day of use, Android Chrome users see a calm card to add the app to the home screen.
+- "Not now" hides it for 30 days. Tests: `src/install/install.test.tsx`.
+- T-222: water on Today is now one small card with compact buttons.
+
+## 2026-12-22: Play Store ready (T-219, T-224)
+
+- The app manifest now has an id, language, categories and 3 phone screenshots (1080 × 1920), as PWABuilder and Play want.
+- `docs/play-store.md` has every step for DK, the listing words, and answers for the Play forms.
+- Left open: T-219b (upload, when going live) and T-224b (welcome page and feature graphic).
+- Tests: `src/pwa.test.ts` checks the new fields and screenshot sizes.
+
+## 2026-12-22: Badges and missed days (T-217, T-203, T-218)
+
+- Progress has a badge shelf: 12 badges, earned ones first, a tap says how to earn each.
+- Badges come from a pure engine and are kept on the phone per person, so none disappear.
+- Today's Food tab offers to open plan days from the last 3 days with nothing logged.
+- T-218 needed no work: the "Your week" card (T-149) already shows last week's wins and one next step.
+- Tests: 7 engine and 4 screen for badges, 5 for missed days.
+
+## 2026-12-22: Challenges (T-216)
+
+- Progress has a Challenges card with 5 ready-made goals, like "Log food 21 days".
+- Progress counts what people already log, worked out by a pure engine with reasons.
+- Friends see each other's challenge counts, and can join with one tap.
+- New feature switch "Challenges". Table `challenge_joins`, RPC `friend_challenges`; the migration runs on merge.
+- Tests: 7 engine, 6 database, 6 screen, 1 browser step.
+
+## 2026-12-22: Friends' feed with cheers (T-215)
+
+- Friends now shows a feed of followed friends' workouts, newest first, with a one-tap 👏 cheer.
+- "Cheers for you" shows who cheered your workouts.
+- New table `workout_cheers` and RPCs `friend_feed`, `cheer_workout`, `my_cheers`; the migration runs on merge.
+- Tests: 4 database, 4 screen, 1 browser.
+
+## 2026-12-22: Look part 1 (T-210 plan, T-211 to T-214)
+
+- Asked by DK: bring habits, phone features, social and look to the level of the best apps. Plan and 18 tasks in `specs/T-210-world-class-plan.md`.
+- Me was one 5,000-pixel page. Now it is a menu of 6 rows; each opens its own page.
+- Phone alerts use switches. The Workouts tab has a Start card and rows with icons.
+- Long-press the app icon for Add food, Add water, Start a workout or Log weight.
+- Tests: see TASKS.md.
+
+## 2026-12-22: T-053a SQL files run after merge
+
+- Asked by DK: stop running SQL by hand.
+- `.github/workflows/migrations.yml` runs `scripts/migrate.sh` after each merge that adds a migration.
+- First run marks the 74 files up to 20261228000000 as done. DK confirmed the last three were run.
+- Does nothing until DK adds the `SUPABASE_DB_URL` secret (steps in `docs/supabase-setup.md`).
+- Tried on a local Postgres 16 with Supabase CLI 3.7.0: marks old files, runs only the new one, stops on a bad file.
+- Tests: see TASKS.md.
+
+## 2026-12-21: T-202 meal plan history
+
+- Asked by DK: past days should keep the plan they had.
+- Every saved plan was already kept with its time. Now a past day shows the plan in use then.
+- Change plan has "See past plans" with dates, and "Use this plan again".
+- No database change.
+- Tests: see TASKS.md.
+
+## 2026-12-21: T-201 copy targets from the meal plan
+
+- Asked by DK. Edit targets now has "Copy from my meal plan".
+- It fills the four boxes from the saved plan. The person still taps "Save targets".
+- Tests: see TASKS.md.
+
+## 2026-12-21: T-200 targets follow the meal plan
+
+- Asked by DK, who chose "targets follow plan".
+- After saving a changed meal plan, the Food tab offers its totals as daily targets.
+- Nothing changes unless the person taps "Use these targets". Training days are kept.
+- Tests: see TASKS.md.
+
+## 2026-12-21: T-199 calendar days and exercise sort
+
+- Asked by DK, as in FitNotes. A tapped day now shows a "Go to workout" button for each workout.
+- An empty past day offers "Log a workout on this day". It opens Start a workout on that date.
+- Your exercises under the calendar sort by last done, done most or name.
+- Tests: see TASKS.md.
+
+## 2026-12-21: T-198 short week as the light week
+
+- Asked by DK: a week off, or half a week, is rest like a light week, marked or not.
+- The plan card now asks "Count it as your light week?" after 7 days with no workouts, or half the plan or fewer.
+- Yes starts week 1 today. No keeps the week and waits 7 days before asking again.
+- The app never restarts a block by itself.
+- Tests: see TASKS.md.
+
+## 2026-12-21: T-197 light week ends
+
+- Bug from DK: the light week never went away, even after logging regular sets. It could not be skipped.
+- Cause: weeks are counted from workouts done, and every week past the hard weeks counted as light.
+- Now the light week lasts one week of workouts, then the next block starts at week 1.
+- "Skip the light week" on the plan card and in today's workout starts week 1 today.
+- Tests: see TASKS.md.
+
+## 2026-11-03: T-196 finished workout fix
+
+- Bug from DK: the clock kept running after Done, and Done came back on reopening.
+- Cause: nothing marked a workout as finished. Only the start time was kept.
+- Done now keeps a finish time on the phone. The clock stops and Close replaces Done.
+- The workout list shows "✓ Done". A new set opens the workout again.
+- The finish screen has a trophy with a confetti burst. It stays still with reduce motion.
+- Tests: see TASKS.md.
+
+## 2026-11-02: T-194 speak to log
+
+- Add food has a Speak button using the phone's own voice typing. Free, no library.
+- Spoken words fill the search. A spoken meal with no commas still splits at each number.
+- The first tap shows who may hear the sound. The privacy policy says the same.
+- The microphone is now allowed for our own site only.
+- T-193 (label reader) parked by DK for later.
+- Tests: see TASKS.md.
+
+## 2026-11-02: T-191 and T-192 usual meal and patterns
+
+- Add food offers "Your usual breakfast" (or any meal) after 3 recent days with the same foods. One tap adds them all.
+- Progress shows Patterns: weekend vs weekday calories, the meal with least protein, the usual skip day and the most regular workout day.
+- Facts only, each with what it rests on. No blame, no advice.
+- All on the phone. No AI, no database change.
+- Tests: see TASKS.md.
+
+## 2026-11-02: T-190 smart food search, one-line meal, what fits now
+
+- Deep study of free-forever "AI" features: `trackmefit-notes/free-smart-features.md`. DK picked 1 to 3.
+- Search reads wishes: veg, vegan, Jain, high protein, low fat, low carbs, "under 200 calories", "20 g protein".
+- A meal typed in one line becomes foods to check, then one tap logs them. Hindi numbers work.
+- Add food shows "What fits now": up to 3 clean foods for the calories and protein left.
+- All rules run on the phone. No AI, no server change, no migration.
+- Ideas 4 to 7 added as T-191 to T-194.
+- Tests: see TASKS.md.
+
+## 2026-11-02: T-187 to T-189 feature switches, My report, no raw download
+
+- Owners turn any of 8 features off in Admin > Today, with a reason. The app hides it.
+- The database refuses friends, coach messages and progress photos while switched off.
+- Me now shows My report: food, workout and progress stats for 30 days, 90 days or all time.
+- "Save as PDF" uses the phone's print screen, so no new library.
+- The raw JSON download and the 3 CSV tables are gone. `export_my_data()` is refused for people.
+- People can ask for a summary of their data (DPDP Act s.11). Owners get it with a logged read.
+- The privacy policy's rights list now matches. DK must run the new migration before merging.
+- Tests: see TASKS.md.
+
+## 2026-11-02: T-186 empty workouts don't count, and more browser tests
+
+- Found and fixed: an empty workout closed with nothing logged was kept and counted as a workout.
+- Plan days and workouts with a note are still kept.
+- New browser tests: gym weights in lb and back to kg, and bringing in weights from another app.
+- There are now 21 browser tests.
+- Tests: `src/training/Workouts.test.tsx`, `e2e/app.e2e.ts`.
+
+## 2026-11-02: plan for feature switches and "Download my report"
+
+- DK asked for admin switches for any feature, and a stats report in place of the raw data download.
+- Study: switches already exist for 3 features (T-042c5); the raw export is `export_my_data()` plus 3 CSV tables.
+- India's DPDP Act gives a right to a summary of your data, not a copy, so the change is allowed.
+  A summary request must still work when the report is switched off.
+- Added T-187 (switches), T-188 (report) and T-189 (remove the raw download).
+- No code changed; no tests.
+
+## 2026-11-02: T-185 coach plan checks name the client, and a messages browser test
+
+- The plan's protein check and plan check now name the client when a coach makes the plan.
+- Item reasons still say "your", since the client reads them in the saved plan.
+- Found and fixed: the plan editor used `name` without the prop, so it read the empty `window.name`.
+- A lint rule now forbids the `name`, `status` and `event` browser globals.
+- A new browser test: a client and coach message each other, with "1 new message" and "Seen".
+- There are now 19 browser tests.
+- Tests: `src/engine/mealPlan.test.ts`, `e2e/app.e2e.ts`.
+
+## 2026-11-02: T-184 browser tests for coach meal plans and friends
+
+- Browser tests now share a friend store, so two accounts can follow each other.
+- A new test: the coach suggests a meal plan, and the client ticks off breakfast from it.
+- Found and fixed: the coach's plan screens said "Build my own plan" and "Your weight today". They now name the client.
+- A second test: a friend asks by code, is allowed, and sees the bench press. Your own code is refused.
+- Left open: the plan's protein note still says "you" when a coach reads it.
+- There are now 18 browser tests.
+- Tests: `e2e/app.e2e.ts`, `src/coach/ClientMealPlan.test.tsx`.
+
+## 2026-11-02: T-183 browser test for a coach and a client
+
+- Browser tests now share one world in memory, so a coach and a client can meet.
+- A new test: the coach makes a code, the client logs poha and joins, the coach sees it and sets targets, and the client sees them.
+- Found and fixed: the coach's food stats said "your calorie target", as if about the coach. They now name the client.
+- Found and fixed: the back button on a client's page showed two arrows.
+- A second test: the coach answers a weekly check-in and makes a workout plan; the client sees both. It found nothing wrong.
+- There are now 16 browser tests.
+- Tests: `e2e/app.e2e.ts`, `src/engine/dietStats.test.ts`, `src/coach/ClientView.test.tsx`.
+
+## 2026-11-02: T-182 diet engine checked against the research
+
+- The 36 diet rules in the research notes were checked against the code, as training was in T-179.
+- Most match, or were parked by DK. Two gaps were fixed.
+- In the first 4 weeks of eating less, each kg lost now counts as about 5,000 calories. Most of it is water, so the learned burn was too high.
+- From 65, protein is at least 1.2 g per kg of body weight, to keep muscle.
+- Kept as they are, with reasons in the spec: the learning blend, higher protein for lifters, and the waist rule for pace.
+- Tests: `src/engine/steps.test.ts` (1), `src/engine/nutrients.test.ts` (1).
+
+## 2026-11-02: T-031e syrups, dried prawns and papad
+
+- Rose, nannari, hazelnut and blue curacao syrups use USDA grenadine syrup until labels arrive. All are mostly sugar.
+- Dried prawns are USDA shrimp with most water gone (3 times), about 255 calories and 60 g protein.
+- Papad was marked "not in USDA", but USDA has it. Papad dishes now use it and stay "Checked".
+- 19 more dishes appear. Dishes still waiting: 115 became 96.
+- Schezwan sauce stays waiting: USDA chilli sauces have far less oil.
+- DK: run `supabase/migrations/20261227000000_syrup_papad_dishes.sql` in the SQL editor.
+- Tests: `src/food/indian/database.test.ts` (1), `src/food/exportFoods.test.ts` (1 new, 3 updated).
+
+## 2026-11-02: T-031d greens, gourds and more dishes
+
+- 15 more label ingredients use a close USDA food until labels arrive: methi leaves (spinach), Malabar spinach, gongura (dock), five gourds (towel gourd), gavar, raw mango, raw papaya, amla, makhana (lotus seeds), black rice and malt drink powder.
+- 91 more dishes appear, shown as close guesses. Dishes still waiting: 206 became 115.
+- Baby corn and raw jackfruit stay waiting: USDA has only the sweet or ripe kind, 2 to 3 times the calories.
+- DK: run `supabase/migrations/20261226000000_greens_gourds_dishes.sql` in the SQL editor.
+- Tests: `src/food/indian/database.test.ts` (1), `src/food/exportFoods.test.ts` (1 new, 2 updated).
+
+## 2026-11-02: T-054g browser test for copying and swaps
+- A new browser test logs poha yesterday, then copies it to today's breakfast in one tap.
+- It then swaps paneer for tofu in a suggested meal plan. Tofu keeps the same protein, and the saved plan shows it.
+- Another logs yesterday's workout late and fixes a set. Today's bench press then starts from last time.
+- They found nothing wrong. There are now 14 browser tests.
+- Tests: `e2e/app.e2e.ts`.
+
+## 2026-11-02: T-054f browser test for recipes
+- A new browser test makes a recipe of toor dal and ghee, then logs one serving.
+- "toor dal" in a recipe showed a dal packet first. Raw foods now come first, since a recipe is weighed raw.
+- Boiled toor dal said "Weigh it raw". 388 USDA foods named boiled, roasted or cooked were marked raw.
+- They now say "Cooked weight". Someone weighing boiled dal could have logged nearly 3 times the calories.
+- SQL `20261225000000_cooked_usda_foods.sql` fixes them in the database.
+- Tests: `src/food/search.test.ts`, `e2e/app.e2e.ts`.
+
+## 2026-11-02: T-031c khoya dishes
+- Khoya held back most of the hidden dishes. USDA has no khoya, and dry milk powder is too far off.
+- Khoya is buffalo milk cooked down. 1 kg of milk makes about 225 g, so it is 4.4 times USDA buffalo milk.
+- That gives 427 calories, 16.5 g protein, 22.8 g carbs and 30.3 g fat per 100 g, close to Indian tables.
+- 48 more dishes show in search, such as gulab jamun, peda and kalakand. Dishes waiting on labels went from 254 to 206.
+- SQL `20261224000000_khoya_dishes.sql` adds the 48 dishes.
+- Tests: `src/food/indian/database.test.ts`, `src/food/exportFoods.test.ts`.
+
+## 2026-11-02: T-031b more dishes with stand-in values
+- DK asked to combine similar work. Other foods waiting on labels now use a close USDA food too, like paneer.
+- Jaggery uses brown sugar, poha uses white rice, ragi uses millet flour, and five millets use millet.
+- Horse gram uses moth beans. Roasted gram and sattu use chickpeas. Soya chunks use defatted soy flour.
+- Vermicelli uses dry pasta, whey uses whey isolate, and matta rice uses brown rice.
+- 352 more dishes show in search. Dishes waiting on labels went from 606 to 254, mostly khoya now.
+- The note names the foods: "A close guess. Paneer and jaggery numbers come from similar foods for now."
+- All stand-ins live in one list, `src/food/indian/standIns.ts`. A label value replaces its stand-in at once.
+- SQL `20261223000000_stand_in_dishes.sql` adds all 523 stand-in dishes, paneer included.
+- Tests: `src/food/indian/database.test.ts`, `src/food/trust.test.ts`, `src/food/exportFoods.test.ts`.
+
+## 2026-11-02: T-031a paneer dishes in search
+- DK chose to show paneer dishes now, using a similar cheese's values.
+- Paneer uses USDA queso fresco until a paneer label arrives. 171 dishes now appear in search, like Paneer tikka.
+- They don't get the "Checked" badge. The amount screen says "A close guess. Paneer numbers come from a similar fresh cheese for now."
+- "paneer tikka" found Paneer burger first. Paneer tikka now has "paneer tikka" as a name, so it comes first.
+- SQL `20261222000000_paneer_dishes.sql` adds the 171 dishes to the database's food table, if it is loaded.
+- Tests: `src/food/indian/database.test.ts`, `src/food/trust.test.ts`, `src/food/exportFoods.test.ts`, `src/db/foodSearch.test.ts`, `e2e/app.e2e.ts`.
+
+## 2026-11-01: T-054e browser test for food logging
+- A new browser test searches with a typo, makes a new food, changes its amount, quick adds and removes a food.
+- Search on the phone found nothing for "chiken curry". It now finds close spellings, like the database search does. "Chicken curry (home style)" comes first.
+- The bin removed a food at once. A note now says "Removed Poha." with an Undo button.
+- The test also found 192 home paneer dishes missing from search, because paneer has no label values yet (T-031). DK was asked whether to use a similar cheese's values for now.
+- Tests: `src/food/search.test.ts`, `src/log/undoRemove.test.tsx`, `e2e/app.e2e.ts`.
+
+## 2026-11-01: T-054d browser test for setup
+- A new browser test walks all 7 setup steps and starts the plan.
+- Protein now says "1.4 g per kg of 64 kg. This is your weight at BMI 25". It used to call 64 kg "a healthy weight", right under a healthy range of 48 to 58 kg.
+- The usual-day note now says "less than you burn", not just "less".
+- Another browser test takes the suggested training plan, logs two squat sets and finishes the workout. It found nothing wrong.
+- A third adds today's weight, an earlier weight and a waist size on Progress. It found nothing wrong.
+- After skipping setup, "Suggest targets and meals" in Your details showed NaN for every number. It now names the missing answers and opens those steps first.
+- Tests: `src/engine/nutrients.test.ts`, `src/profile/profile.test.ts`, `src/profile/summary.test.ts`, `e2e/app.e2e.ts`.
+
 ## 2026-11-01: CI runs on Ubuntu 24.04
 - GitHub moved "ubuntu-latest" to Ubuntu 26.04. Playwright 1.56 can't install Chromium there, so the browser tests failed on main.
 - CI now runs on Ubuntu 24.04. Move up when Playwright supports 26.04.
@@ -72,6 +373,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Approved foods join the list as "Member food", with the reviewer kept. Every change goes in the admin log.
 - Needs SQL `20261216000000_food_admin.sql`.
 - Tests: `src/db/foodAdmin.test.ts` (5), `src/admin/foods.test.tsx` (2), `src/log/foodHelp.test.tsx` (3).
+
 ## 2026-10-30: T-179 to T-181 workout engine fixes from the research
 - Intermediate and advanced lifters now start chest, back, quads and hamstrings at 10 or more sets a week.
 - People 60 and over can pick 4 days. 3 stays our pick.
@@ -1260,6 +1562,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Google accounts made before this stay regular accounts; the admin People page will move them.
 - `tasks/TASKS.md`: admin work split into T-042a1 to a5 and T-042c1 to c5, from the updated admin plan. Coach approval stays off until the switch is built.
 - Tests: 4 in `src/auth/SignIn.test.tsx` (1 replaced), 1 in `src/db/rls.test.ts`.
+
 ## 2026-10-15: A coach edits a client's workout plan (T-026d)
 
 - Fourth part of the coach dashboard (T-026), next in order. Spec `specs/T-026d-coach-plans.md`.
@@ -1366,6 +1669,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Kept: meal plans the app makes, Swap choices and the usual day's everyday rows still follow the diet, since those are the app choosing for the person. A food added by hand stays in the plan; on a non-veg-free day it is still swapped.
 - Specs `specs/T-057-diet-rules.md` (criterion 8) and `specs/T-061-change-plan.md` (criteria 7, 8) updated.
 - Tests: 1 new in `src/log/PlanEditor.test.tsx`, 1 changed in `src/profile/Onboarding.test.tsx`.
+
 ## 2026-10-15: Edit and remove your own exercises (T-043c)
 
 - DK asked to add exercises that aren't listed, and to compare FitNotes and RP Hypertrophy. Adding was in T-043b; DK said "lets proceed" on editing and removing. Spec `specs/T-043-workout-logger.md`, criteria 14 to 16.
@@ -1472,6 +1776,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 - DK asked whether a meal plan can be set for weeks ahead and filled in each day. Today the saved plan is one day of meals shown every day as a guide; nothing is logged from it. A plan laid out by date would go stale when targets change and would fill the log with food not eaten, so DK chose tick boxes instead: tick an item, a meal or the whole day to log it with the planned amount; untick to remove it.
 - Draft spec `specs/T-060-tick-plan.md`, task T-060 added. A weekly plan with different days stays a separate, later idea.
+
 ## 2026-10-13: Workouts without a connection (T-027b)
 
 - Second part of offline logging, so a gym with no signal works like the Food tab. Starting a workout, logging and removing sets, and the how-did-it-feel answers all work offline. Waiting sets show "Not synced yet", and the Training tab and the workout say how many entries are waiting.
@@ -1496,6 +1801,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - DK: opening some foods from Add food search (packaged products named by barcode, and raw foods) showed a white screen. Cause: the CSV export wrote an empty portions list as `{}` instead of `[]`, so those foods arrived in the database with an object where the app expects a list, and the amount screen crashed.
 - Fixed the export (portions always JSON), re-exported both CSVs, made the app treat a non-list as no portions, and added migration `20261017000000_food_portions_fix.sql` to correct rows already imported.
 - Tests: 2 more in `src/food/exportFoods.test.ts`.
+
 ## 2026-10-13: More muscle-gain paces (T-059a, T-059b)
 
 - "Build muscle and gain weight" now offers Lean, Steady and Faster (0.25, 0.5 and 0.75 % of body weight a week; advanced lifters 0.125, 0.25 and 0.5 %), plus Catch up for underweight adults (up to 1 %, never more than 0.5 kg a week). The recommended pace is picked: Faster when underweight, Steady for healthy-weight beginners, Lean otherwise. A 50 kg beginner aiming for 60 kg now sees about 27 weeks at Faster or 20 at Catch up, instead of 40.
@@ -1508,6 +1814,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 - DK: the build-muscle goal shows a beginner only "Lean", so an underweight person sees a target far away. Studied the code and the evidence (Iraki 2019, Garthe 2013, Helms 2023, NHS) and wrote the draft spec `specs/T-059-gain-pace.md`: Lean, Steady, Faster, and Catch up for underweight adults (at most 0.5 kg a week), recommended by experience and BMI, with health and age limits, the extra calories in each note, and a first milestone in the goal date.
 - Tasks T-059a (engine), T-059b (goal step), T-059c (Progress suggestion) added. Nothing built yet; waiting on DK's OK.
+
 ## 2026-10-13: Food search from the database (T-038)
 
 - New migration `20261016000000_food_search.sql`: tables `foods` (our dishes and USDA) and `off_products` (Open Food Facts, ODbL, kept apart by a check), a trigram index, and functions `search_foods(q, lim)` and `foods_by_id(ids)`. Anyone can read; no app user can write.

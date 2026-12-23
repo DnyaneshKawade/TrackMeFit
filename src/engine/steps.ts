@@ -95,6 +95,12 @@ export const LEARN_LOGGED_DAYS = 14
 /** How far the pace check looks back. */
 export const PACE_DAYS = 14
 /** The learned burn moves halfway from the old number, and at most this far. */
+/** Weight lost in the first 4 weeks of eating less is mostly water and
+ * glycogen. Each kg holds about 5,000 calories then, not 7,700
+ * (Heymsfield 2012: about 4,860 at week 4). Counting 7,700 would make the
+ * learned burn too high (T-182). */
+export const EARLY_KCAL_PER_KG = 5000
+export const EARLY_CUT_DAYS = 28
 const LEARN_BLEND = 0.5
 const MAX_LEARN_KCAL = 500
 
@@ -185,14 +191,15 @@ const kgText = (kg: number) => `${Math.abs(Math.round(kg * 10) / 10).toLocaleStr
 
 /** The real burn from 21 days of weight and 14 days of food, moved halfway
  * from the first guess. Null until there is enough (T-067d, T-150). */
-export function learnBurn(burn: number, weighIns: WeighIn[], dayKcal: Map<string, number>, today: string): number | null {
+export function learnBurn(burn: number, weighIns: WeighIn[], dayKcal: Map<string, number>, today: string, cutDays?: number): number | null {
   const long = trendChange(weighIns, today, LEARN_DAYS)
   if (!long) return null
   const from = dayNo(today) - long.days
   const logged = [...dayKcal].filter(([d]) => dayNo(d) > from && d <= today).map(([, k]) => k)
   if (logged.length < LEARN_LOGGED_DAYS) return null
   const eaten = logged.reduce((a, b) => a + b, 0) / logged.length
-  const seen = eaten - (long.kg * KCAL_PER_KG) / long.days
+  const early = long.kg < 0 && cutDays !== undefined && cutDays <= EARLY_CUT_DAYS
+  const seen = eaten - (long.kg * (early ? EARLY_KCAL_PER_KG : KCAL_PER_KG)) / long.days
   const moved = Math.max(-MAX_LEARN_KCAL, Math.min(MAX_LEARN_KCAL, LEARN_BLEND * (seen - burn)))
   return round10(burn + moved)
 }
@@ -214,7 +221,7 @@ export function weeklyCheck(i: CheckInput): StepCheck | null {
     }
   }
   let goalKcal = i.goalKcal
-  const learnedBurn = learnBurn(i.burn, i.weighIns, i.dayKcal, i.today)
+  const learnedBurn = learnBurn(i.burn, i.weighIns, i.dayKcal, i.today, i.cutDays)
   if (learnedBurn !== null) goalKcal = calorieSteps({ ...i, burn: learnedBurn, usualKcal: null }).goalKcal
   const learnt = learnedBurn !== null ? `We now know your body. You burn about ${fmt(learnedBurn)} calories a day. ` : ''
 

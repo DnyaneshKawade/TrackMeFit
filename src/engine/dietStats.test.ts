@@ -42,6 +42,8 @@ describe('food stats (T-062)', () => {
     expect(s.daysOnTarget).toBe(2)
     expect(s.target!.kcal).toBe(1500)
     expect(s.notes[0]).toBe('On target means calories within 10% of your target.')
+    const forCoach = dietStats([entry('2026-10-10', 2300, 100)], [TARGET], FROM, TODAY, 5, 'Asha').notes
+    expect(forCoach.slice(0, 2)).toEqual(['On target means calories within 10% of Asha’s target.', 'Protein days count when Asha reaches 90% of the protein target.'])
   })
 
   it('4. counts the protein streak back from today; today counts once met', () => {
@@ -74,5 +76,8 @@ describe('food stats (T-062)', () => {
     expect(noTargets.daysOnTarget).toBeNull()
     expect(noTargets.proteinStreak).toBeNull()
     expect(noTargets.notes[0]).toBe('Set your daily targets to see days on target.')
+    // A coach looking at a client reads about the client (T-183).
+    expect(dietStats([entry('2026-10-10', 1000, 50)], [], FROM, TODAY, 5, 'Asha').notes[0]).toBe('Set Asha’s daily targets to see days on target.')
+    expect(dietStats([], [TARGET], FROM, TODAY, 5, 'Asha').notes).toEqual(['No food logged yet. You will see Asha’s progress here.'])
   })
 })

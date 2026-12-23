@@ -5,10 +5,11 @@ import { useState } from 'react'
 import { readText } from '../ui/readText'
 import { parseWeights, type WeightImport } from './importWeights'
 import type { ProgressStore, WeighIn } from './types'
+import { useFeature } from '../features'
 
 const shortDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
-export function ImportWeights({ store, have, today, onDone }: { store: ProgressStore; have: WeighIn[]; today: string; onDone: () => Promise<void> }) {
+function ImportWeightsShown({ store, have, today, onDone }: { store: ProgressStore; have: WeighIn[]; today: string; onDone: () => Promise<void> }) {
   const [open, setOpen] = useState(false)
   const [found, setFound] = useState<WeightImport | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -78,4 +79,9 @@ export function ImportWeights({ store, have, today, onDone }: { store: ProgressS
       <button className="link" onClick={() => (setOpen(false), setFound(null), setError(null))}>Close</button>
     </section>
   )
+}
+
+/** Hidden while owners have "bring in weights" switched off (T-187). */
+export function ImportWeights(props: Parameters<typeof ImportWeightsShown>[0]) {
+  return useFeature('bring in weights') ? <ImportWeightsShown {...props} /> : null
 }

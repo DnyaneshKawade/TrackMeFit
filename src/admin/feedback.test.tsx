@@ -24,6 +24,7 @@ describe('feedback (T-140a)', () => {
   it('4. people send feedback from Me, with what it is about', async () => {
     const store = memoryDataStore()
     render(<Account store={store} onDeleted={() => {}} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Help and feedback' }))
     const part = screen.getByRole('region', { name: 'Send feedback' })
     const send = within(part).getByRole('button', { name: 'Send feedback' }) as HTMLButtonElement
     expect(send.disabled).toBe(true)

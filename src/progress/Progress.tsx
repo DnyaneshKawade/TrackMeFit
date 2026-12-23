@@ -1,4 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Badges } from './Badges'
+import { useFeature } from '../features'
+import { Challenges } from '../challenges/Challenges'
+import type { ChallengeStore } from '../challenges/store'
+import { takeShortcut } from '../shortcuts'
+import { Patterns } from './Patterns'
+import type { SessionSummary } from '../training/types'
 import { ImportWeights } from './ImportWeights'
 import { sinceYouStarted } from '../engine/story'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
@@ -6,6 +13,8 @@ import { localDate, shiftDate, type LogStore } from '../log/types'
 import { DietStats } from './DietStats'
 import { Photos } from './Photos'
 import { YourCoach } from '../coach/YourCoach'
+import { WeeklyCoach } from '../coach/WeeklyCoach'
+import { coachRange } from '../coach/weekCoach'
 import type { CoachStore } from '../coach/store'
 import type { ChatStore } from '../coach/chat'
 import type { CheckInStore } from '../coach/checkIns'
@@ -200,6 +209,9 @@ export function Progress({
   checkIns,
   chat,
   workoutCount,
+  workoutSummaries,
+  challenges,
+  userId,
   today = localDate(),
 }: {
   store: ProgressStore
@@ -221,8 +233,16 @@ export function Progress({
   chat?: ChatStore
   /** How many workouts so far, for "Since you started" (T-158). */
   workoutCount?: () => Promise<number>
+  /** Workouts in a date range, for patterns (T-192). */
+  workoutSummaries?: (from: string, to: string) => Promise<SessionSummary[]>
+  /** Joined challenges (T-216). */
+  challenges?: ChallengeStore
+  /** Keeps earned badges on this phone (T-217). */
+  userId?: string
   today?: string
 }) {
+  const [focusWeight] = useState(() => takeShortcut('weight'))
+  const challengesOn = useFeature('challenges')
   const [target, setTarget] = useState<DietTarget | null>(null)
   const [later, setLater] = useState(() => readLater())
   useEffect(() => {
@@ -238,6 +258,8 @@ export function Progress({
   const [weightError, setWeightError] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [measuring, setMeasuring] = useState(false)
+  /** The weight form folds away once today's weight is in (T-221). */
+  const [editing, setEditing] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const load = useCallback(async () => {
@@ -269,6 +291,29 @@ export function Progress({
     }
   }, [workoutCount])
 
+  const todayKg = weighIns?.find((x) => x.date === today)?.kg ?? null
+
+  const [coachLinked, setCoachLinked] = useState(false)
+  // The weekly coach (T-230): one read each for weight, food and workouts.
+  const plannedDays = profile?.trainingDays ?? null
+  const coachData = useCallback(async () => {
+    const { from, to } = coachRange(today)
+    const [w, food, done] = await Promise.all([
+      store.weighIns(),
+      log?.listRange?.(from, to).catch(() => []) ?? [],
+      workoutSummaries?.(from, to).catch(() => []) ?? [],
+    ])
+    return { weighIns: w, food, workouts: done, goal, plannedDays }
+  }, [store, log, workoutSummaries, goal, plannedDays, today])
+  const moreCalories = target
+    ? async () => {
+        const t = target
+        const values = { kcal: t.kcal + 150, proteinG: t.proteinG, carbG: t.carbG + 38, fatG: t.fatG, ...(t.trainingDays && { trainingDays: t.trainingDays }) }
+        const saved = await targets!.save(values, today, t.source)
+        setTarget(saved)
+      }
+    : undefined
+
   const saveWeight = async (e: React.FormEvent) => {
     e.preventDefault()
     const problem = checkDay(day, today) ?? checkWeight(weight)
@@ -277,9 +322,10 @@ export function Progress({
     setBusy(true)
     try {
       await store.saveWeighIn(day, Number(weight))
-      // Back to today after filling in a missed day.
+      // Back to today after filling in a missed day; the form folds away.
       setDay(today)
       setPicking(false)
+      setEditing(false)
       await load()
     } catch {
       setWeightError('Couldn’t save. Check your connection and try again.')
@@ -350,11 +396,24 @@ export function Progress({
         </section>
       )}
 
+      {todayKg !== null && day === today && !picking && !editing ? (
+        <section className="weigh-done" aria-label="Today’s weight">
+          <p>
+            <span className="weigh-done-mark" aria-hidden="true">✓</span> Today: <strong>{todayKg} kg</strong>
+          </p>
+          <button type="button" className="link" onClick={() => setEditing(true)}>
+            Change
+          </button>
+          <button type="button" className="link" onClick={() => setPicking(true)}>
+            Add an earlier day
+          </button>
+        </section>
+      ) : (
       <form className="weigh-in" onSubmit={saveWeight} noValidate>
         <label className="field">
           <span>{day === today ? 'Today’s weight' : `Weight on ${shortDate(day)}`}</span>
           <span className="weigh-row">
-            <input aria-label={day === today ? 'Today’s weight (kg)' : `Weight on ${shortDate(day)} (kg)`} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
+            <input autoFocus={focusWeight} aria-label={day === today ? 'Today’s weight (kg)' : `Weight on ${shortDate(day)} (kg)`} inputMode="decimal" value={weight} onChange={(e) => setWeight(e.target.value)} />
             <span className="muted">kg</span>
             <button className="primary" disabled={busy}>
               {hasDay ? 'Update' : 'Save'}
@@ -374,6 +433,9 @@ export function Progress({
         )}
         <p className="muted">Weigh yourself after waking up and using the toilet, before eating.</p>
       </form>
+      )}
+
+      {checkIns && <WeeklyCoach store={checkIns} linked={coachLinked} load={coachData} onMoreCalories={moreCalories} today={today} />}
 
       {summary && (
         <section aria-label="Average weight" className="trend">
@@ -401,6 +463,9 @@ export function Progress({
       <WeightChartView weighIns={weighIns} goalKg={profile?.targetWeightKg ?? null} />
       {profile?.targetWeightKg ? <GoalPace weighIns={weighIns} goalKg={profile.targetWeightKg} today={today} /> : null}
 
+      {challenges && challengesOn && <Challenges store={challenges} log={log} weighIns={weighIns} workoutSummaries={workoutSummaries} today={today} />}
+      {userId && <Badges userId={userId} weighIns={weighIns} goal={goal === 'lose' || goal === 'gain' ? goal : null} log={log} workoutCount={workoutCount} challenges={challenges && challengesOn ? challenges : undefined} today={today} />}
+
       {recent.length > 0 && (
         <section aria-label="Recent weigh-ins">
           <h3>Recent weigh-ins</h3>
@@ -419,6 +484,8 @@ export function Progress({
       {weighIns && <ImportWeights store={store} have={weighIns} today={today} onDone={load} />}
 
       {log && <DietStats log={log} targets={targets} today={today} />}
+
+      <Patterns log={log} workouts={workoutSummaries} today={today} />
 
       <section aria-label="Measurements" className="measurements">
         <header className="sheet-head">
@@ -454,7 +521,7 @@ export function Progress({
 
       {photos && <Photos store={photos} today={today} />}
 
-      {coach && <YourCoach store={coach} checkIns={checkIns} chat={chat} today={today} />}
+      {coach && <YourCoach store={coach} chat={chat} onLinked={setCoachLinked} />}
     </main>
   )
 }
