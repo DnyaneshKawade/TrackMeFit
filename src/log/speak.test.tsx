@@ -31,16 +31,18 @@ function setup(listen: Listen | null) {
   )
 }
 
-describe('speak to log (T-194)', () => {
+describe('speak to log (T-194, mic in T-240)', () => {
   it('1. the first time, it says who hears the sound; then the words fill the search and offer the meal', async () => {
     let handlers: Parameters<Listen>[0] | null = null
     setup((h) => ((handlers = h), { stop: () => h.onEnd() }))
-    fireEvent.click(screen.getByRole('button', { name: 'Speak your food' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Search by voice' }))
     const note = screen.getByRole('dialog', { name: 'Before you speak' })
     expect(note.textContent).toContain('On many phones, Google or Apple hears the sound to do this.')
     expect(note.textContent).toContain('We never get or keep the sound.')
     fireEvent.click(screen.getByRole('button', { name: 'Start speaking' }))
-    expect(screen.getByRole('button', { name: 'Listening… Stop' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Stop listening' })).toBeTruthy()
+    act(() => handlers!.onText('two roti'))
+    expect((screen.getByLabelText('Search foods') as HTMLInputElement).value).toBe('two roti')
     act(() => {
       handlers!.onText('two roti one katori dal')
       handlers!.onEnd()
@@ -48,18 +50,20 @@ describe('speak to log (T-194)', () => {
     expect((screen.getByLabelText('Search foods') as HTMLInputElement).value).toBe('two roti one katori dal')
     expect(screen.getByRole('button', { name: 'Add as one meal: 2 foods' })).toBeTruthy()
     // The note shows only once.
-    fireEvent.click(screen.getByRole('button', { name: 'Speak your food' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Search by voice' }))
     expect(screen.queryByRole('dialog', { name: 'Before you speak' })).toBeNull()
   })
 
-  it('2. a blocked microphone says how to allow it; a phone with no voice typing shows no button', () => {
+  it('2. a blocked microphone says how to allow it; a phone with no voice typing points to the keyboard mic', () => {
     localStorage.setItem('tmf-voice-note-seen', '1')
     setup((h) => (h.onError('denied'), { stop: () => {} }))
-    fireEvent.click(screen.getByRole('button', { name: 'Speak your food' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Search by voice' }))
     expect(screen.getByRole('alert').textContent).toBe('Allow the microphone for this app in your phone settings.')
-    expect(screen.getByRole('button', { name: 'Speak your food' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Search by voice' })).toBeTruthy()
     cleanup()
     setup(null)
-    expect(screen.queryByRole('button', { name: 'Speak your food' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Search by voice' }))
+    expect(screen.getByRole('alert').textContent).toBe('Voice search doesn’t work here. Tap the mic on your keyboard instead.')
+    expect(document.activeElement).toBe(screen.getByLabelText('Search foods'))
   })
 })

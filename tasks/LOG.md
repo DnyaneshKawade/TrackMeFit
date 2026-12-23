@@ -2,10 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-22: T-240 mic in the search box
 
-
-
-
+- DK: the Speak button didn't work. He asked for a mic like WhatsApp, for foods and exercises.
+- A mic icon now sits inside both search boxes.
+- Words show while speaking. Each failure has its own message.
+- An iPhone home-screen app blocks voice typing. We wrongly said to allow the mic. Now we point to the keyboard mic.
+- Tests: see TASKS.md.
 
 
 ## 2026-12-23: Weekly coach, part 1 (T-230)
