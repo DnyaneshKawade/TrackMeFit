@@ -9,6 +9,13 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - The file now loads pg_trgm first. The failed run changed nothing.
 - Tests: the database tests and CI.
 
+## 2026-12-23: globals 17 for lint
+
+- Moved the lint word list "globals" from 15 to 17.
+- Dependabot's PR #20 came from old, unlinked history, so it could not merge.
+- Lint shows the same 3 warnings as before.
+- Tests: the full check and CI.
+
 ## 2026-12-22: T-241 search order
 
 - "roti" now shows plain roti first, not a packaged roti or a plate.
