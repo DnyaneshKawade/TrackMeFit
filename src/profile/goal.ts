@@ -1,6 +1,7 @@
 // BMI, goal pace and the end-of-onboarding plan. Pure; every result carries
 // the sentence the screen shows, so the reason is always visible.
 
+import type { CoachAdvice } from '../engine/coach'
 import {
   bmi,
   calorieTarget,
@@ -367,6 +368,9 @@ export interface CheckData {
   dayKcal: Map<string, number>
   /** Every target the person has had, oldest first, for diet breaks (T-083). */
   history?: DietTarget[]
+  /** This week's coach advice (T-230). When it keeps calories the same, a
+   * step down becomes a hold, so the Food tab and the coach agree. */
+  coach?: CoachAdvice | null
 }
 
 /** The suggested target before the current one, and days since calories
@@ -407,6 +411,8 @@ export function nextStep(p: ProfileInfo, weightKg: number, target: DietTarget, t
   })
   if (!check) return null
   const values = (kcal: number) => dailyTargets({ kcal, weightKg, heightCm: p.heightCm!, kidneyDisease: !!p.medical.kidney, ageYears: ageOn(p.birthDate!, today) }).values
+  if (check.kind === 'step' && data.coach?.holdCalories)
+    return { values: values(target.kcal), message: `Your weekly check says: ${data.coach.title.toLowerCase()}. Stay at ${target.kcal.toLocaleString('en-IN')} calories this week.`, hold: true }
   return {
     values: values(check.kcal),
     message: check.reason,

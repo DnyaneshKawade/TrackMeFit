@@ -1,6 +1,8 @@
 // Challenges on the Progress tab (spec T-216): join a ready-made goal, see
 // how far along you are, and see friends doing the same one.
 
+import { ShareWin } from '../share/ShareWin'
+import { EmptyArt } from '../ui/EmptyArt'
 import { useEffect, useState } from 'react'
 import { CHALLENGES, challengeById, endOf, progressOf, type Challenge, type ChallengeData } from '../engine/challenges'
 import type { LogStore } from '../log/types'
@@ -114,7 +116,12 @@ export function Challenges({ store, log, weighIns, workoutSummaries, today }: Pr
         )}
       </header>
       {error && <p className="error" role="alert">{error}</p>}
-      {shown.length === 0 && !picking && <p className="muted">A challenge gives you a small goal for the next few weeks. Friends can join too.</p>}
+      {shown.length === 0 && !picking && (
+        <div className="empty">
+          <EmptyArt kind="goal" />
+          <p className="muted">A challenge gives you a small goal for the next few weeks. Friends can join too.</p>
+        </div>
+      )}
       <ul className="challenge-list">
         {shown.map((j) => {
           const c = challengeById.get(j.challengeId)
@@ -139,6 +146,7 @@ export function Challenges({ store, log, weighIns, workoutSummaries, today }: Pr
                   </span>
                 )}
               </div>
+              {j.state === 'won' && <ShareWin card={{ emoji: '🏆', title: c.title, line: 'Challenge done! Small steps add up.' }} />}
               {j.state === 'going' ? (
                 <button className="link" disabled={busy} onClick={() => void leave(j)} aria-label={`Leave ${c.title}`}>
                   Leave

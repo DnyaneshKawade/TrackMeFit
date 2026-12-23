@@ -13,6 +13,8 @@ import { localDate, shiftDate, type LogStore } from '../log/types'
 import { DietStats } from './DietStats'
 import { Photos } from './Photos'
 import { YourCoach } from '../coach/YourCoach'
+import { WeeklyCoach } from '../coach/WeeklyCoach'
+import { coachRange } from '../coach/weekCoach'
 import type { CoachStore } from '../coach/store'
 import type { ChatStore } from '../coach/chat'
 import type { CheckInStore } from '../coach/checkIns'
@@ -256,6 +258,8 @@ export function Progress({
   const [weightError, setWeightError] = useState<string | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [measuring, setMeasuring] = useState(false)
+  /** The weight form folds away once today's weight is in (T-221). */
+  const [editing, setEditing] = useState(false)
   const [busy, setBusy] = useState(false)
 
   const load = useCallback(async () => {
@@ -287,6 +291,29 @@ export function Progress({
     }
   }, [workoutCount])
 
+  const todayKg = weighIns?.find((x) => x.date === today)?.kg ?? null
+
+  const [coachLinked, setCoachLinked] = useState(false)
+  // The weekly coach (T-230): one read each for weight, food and workouts.
+  const plannedDays = profile?.trainingDays ?? null
+  const coachData = useCallback(async () => {
+    const { from, to } = coachRange(today)
+    const [w, food, done] = await Promise.all([
+      store.weighIns(),
+      log?.listRange?.(from, to).catch(() => []) ?? [],
+      workoutSummaries?.(from, to).catch(() => []) ?? [],
+    ])
+    return { weighIns: w, food, workouts: done, goal, plannedDays }
+  }, [store, log, workoutSummaries, goal, plannedDays, today])
+  const moreCalories = target
+    ? async () => {
+        const t = target
+        const values = { kcal: t.kcal + 150, proteinG: t.proteinG, carbG: t.carbG + 38, fatG: t.fatG, ...(t.trainingDays && { trainingDays: t.trainingDays }) }
+        const saved = await targets!.save(values, today, t.source)
+        setTarget(saved)
+      }
+    : undefined
+
   const saveWeight = async (e: React.FormEvent) => {
     e.preventDefault()
     const problem = checkDay(day, today) ?? checkWeight(weight)
@@ -295,9 +322,10 @@ export function Progress({
     setBusy(true)
     try {
       await store.saveWeighIn(day, Number(weight))
-      // Back to today after filling in a missed day.
+      // Back to today after filling in a missed day; the form folds away.
       setDay(today)
       setPicking(false)
+      setEditing(false)
       await load()
     } catch {
       setWeightError('Couldn’t save. Check your connection and try again.')
@@ -368,6 +396,19 @@ export function Progress({
         </section>
       )}
 
+      {todayKg !== null && day === today && !picking && !editing ? (
+        <section className="weigh-done" aria-label="Today’s weight">
+          <p>
+            <span className="weigh-done-mark" aria-hidden="true">✓</span> Today: <strong>{todayKg} kg</strong>
+          </p>
+          <button type="button" className="link" onClick={() => setEditing(true)}>
+            Change
+          </button>
+          <button type="button" className="link" onClick={() => setPicking(true)}>
+            Add an earlier day
+          </button>
+        </section>
+      ) : (
       <form className="weigh-in" onSubmit={saveWeight} noValidate>
         <label className="field">
           <span>{day === today ? 'Today’s weight' : `Weight on ${shortDate(day)}`}</span>
@@ -392,6 +433,9 @@ export function Progress({
         )}
         <p className="muted">Weigh yourself after waking up and using the toilet, before eating.</p>
       </form>
+      )}
+
+      {checkIns && <WeeklyCoach store={checkIns} linked={coachLinked} load={coachData} onMoreCalories={moreCalories} today={today} />}
 
       {summary && (
         <section aria-label="Average weight" className="trend">
@@ -477,7 +521,7 @@ export function Progress({
 
       {photos && <Photos store={photos} today={today} />}
 
-      {coach && <YourCoach store={coach} checkIns={checkIns} chat={chat} today={today} />}
+      {coach && <YourCoach store={coach} chat={chat} onLinked={setCoachLinked} />}
     </main>
   )
 }

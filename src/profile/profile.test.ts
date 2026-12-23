@@ -412,6 +412,15 @@ describe('next calorie step (T-067a)', () => {
     expect(nextStep({ ...asha, goal: 'maintain', goalRate: 0 }, 64, target(), TODAY, 'me')).toBeNull()
   })
 
+  it('6b. the weekly coach can hold a step down (T-230)', () => {
+    const coach = { kind: 'follow-plan', title: 'Make the plan easier to follow', reason: '', habit: '', evidence: 'follow-plan', holdCalories: true } as const
+    const held = nextStep(asha, 64, target(), TODAY, 'me', { weighIns: [], dayKcal: new Map(), coach })!
+    expect([held.hold, held.values.kcal]).toEqual([true, 1820])
+    expect(held.message).toBe('Your weekly check says: make the plan easier to follow. Stay at 1,820 calories this week.')
+    const keep = { ...coach, kind: 'keep-going', holdCalories: false } as const
+    expect(nextStep(asha, 64, target(), TODAY, 'me', { weighIns: [], dayKcal: new Map(), coach: keep })!.values.kcal).toBe(1570)
+  })
+
   it('7. the last step says it is the goal level, and then steps stop', () => {
     expect(nextStep(asha, 64, target({ kcal: 1570 }), TODAY, 'me')!.message).toBe(
       'Ready for your next step? Eat about 1,470 calories a day from today. This is your goal level.',
