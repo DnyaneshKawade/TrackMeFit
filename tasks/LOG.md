@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-23: search order SQL fix
+
+- The Database workflow failed on the T-241 search SQL file.
+- Postgres refused the search threshold setting, because pg_trgm was not loaded yet.
+- The file now loads pg_trgm first. The failed run changed nothing.
+- Tests: the database tests and CI.
+
 ## 2026-12-22: T-241 search order
 
 - "roti" now shows plain roti first, not a packaged roti or a plate.
