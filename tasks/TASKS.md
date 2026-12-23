@@ -48,11 +48,15 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
 | T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
+| T-231 | Coach part 2: the training engine reads poor sleep and tiredness (no added sets that week), and "Only 30 minutes today" shortens a workout (coach plan C5, see specs/T-230-weekly-coach.md) | Engine tests; screen test |
+| T-232 | Coach part 3: a months plan (lose, break, hold, build) the coach moves through, and skipped weekdays offered a move (plan C4, C5) | Engine tests |
+| T-233 | Coach part 4: "Ask the coach" box that matches a question to our own topics and answers with the person's numbers, no chatbot (plan C7) | Matcher tests; screen test |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-230 | Weekly coach, part 1 ([spec](../specs/T-230-weekly-coach.md)), asked by DK: weekly check for everyone with a "feeling full" question; the coach picks one change a week with a reason, a small habit and a "Why?" card with the research; the Food tab holds calories when the coach says so | src/engine/coach.test.ts, src/coach/weeklyCoach.test.tsx, src/profile/profile.test.ts (6b), src/db/weeklyCoach.test.ts, src/coach/checkIns.test.ts |
 | T-221, T-223, T-225 | Progress folds today's weight to one line; drawings for empty screens; share a badge or won challenge as a picture ([spec](../specs/T-221-look-part-2.md)) | src/progress/Progress.test.tsx, src/App.test.tsx, src/ui/emptyArt.test.tsx, src/share/winCard.test.tsx |
 | T-222 | Calmer Today: water is one small card with compact buttons, like the day list | src/log/water.test.tsx, e2e/app.e2e.ts water steps (look checked in screenshots) |
 | T-226 | "Add to home screen" card on Today from the third day of use ([spec](../specs/T-226-install-prompt.md)) | src/install/install.test.tsx |

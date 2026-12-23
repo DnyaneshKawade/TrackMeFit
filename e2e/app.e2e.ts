@@ -582,12 +582,14 @@ test('the coach answers a weekly check-in and makes a workout plan the client th
   const errors = watchErrors(page)
   await linkCoachAndClient(page)
   // Asha sends this week's check-in.
-  const checkIn = page.getByRole('region', { name: 'Weekly check-in' })
-  for (const q of ['Energy', 'Sleep', 'Mood', 'Sticking to your food plan', 'Training'])
+  const checkIn = page.getByRole('region', { name: 'Weekly check' })
+  for (const q of ['Energy', 'Sleep', 'Mood', 'Sticking to your food plan', 'Training', 'Feeling full'])
     await checkIn.getByRole('group', { name: q }).getByRole('button', { name: '4' }).click()
   await checkIn.getByLabel('Anything you need from your coach?').fill('Can I swap rice for roti?')
   await checkIn.getByRole('button', { name: 'Send check-in' }).click()
-  await expect(checkIn.getByText('Sent for this week.')).toBeVisible()
+  await expect(checkIn.getByText('Sent to your coach for this week.')).toBeVisible()
+  // The app's coach also gives one change for the week (T-230).
+  await expect(checkIn.getByRole('article', { name: 'This week’s change' })).toBeVisible()
   await signOut(page)
 
   // Ravi replies and makes a plan for Asha.

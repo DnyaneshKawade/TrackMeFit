@@ -1,12 +1,13 @@
-// Weekly check-ins (T-026e): a person with a coach answers five short
-// questions once a week; the coach reads them and replies.
+// Weekly check-ins (T-026e): a person answers six short questions once a
+// week. Since T-230 everyone does it, for the app's weekly coach; a person
+// with a coach also sends it to them, and the coach replies.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { shiftDate } from '../log/types'
 import type { WeighIn } from '../progress/types'
 
 export type Score = 1 | 2 | 3 | 4 | 5
-export type Question = 'energy' | 'sleep' | 'mood' | 'diet' | 'training'
+export type Question = 'energy' | 'sleep' | 'mood' | 'diet' | 'training' | 'hunger'
 
 /** Each question is scored from 1 (poor) to 5 (great). */
 export const QUESTIONS: { key: Question; label: string }[] = [
@@ -15,12 +16,16 @@ export const QUESTIONS: { key: Question; label: string }[] = [
   { key: 'mood', label: 'Mood' },
   { key: 'diet', label: 'Sticking to your food plan' },
   { key: 'training', label: 'Training' },
+  // 1 means hungry a lot (T-230).
+  { key: 'hunger', label: 'Feeling full' },
 ]
 
 export const MAX_NOTE = 500
 export const MAX_REPLY = 1000
 
-export interface Answers extends Record<Question, Score> {
+export interface Answers extends Record<Exclude<Question, 'hunger'>, Score> {
+  /** Null on check-ins from before T-230. */
+  hunger: Score | null
   note: string
   ask: string
 }
@@ -53,7 +58,10 @@ const shortDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateStrin
 export const weekLabel = (monday: string) => `Week of ${shortDate(monday)}`
 
 /** "Energy 4 · Sleep 3 · …" */
-export const scoreLine = (c: Answers) => QUESTIONS.map((q) => `${q.label} ${c[q.key]}`).join(' · ')
+export const scoreLine = (c: Answers) =>
+  QUESTIONS.filter((q) => c[q.key] != null)
+    .map((q) => `${q.label} ${c[q.key]}`)
+    .join(' · ')
 
 /** Problems that stop a check-in being saved, in plain words. */
 export function checkAnswers(a: Partial<Answers>): string[] {
@@ -118,13 +126,14 @@ interface Row {
   mood: Score
   diet: Score
   training: Score
+  hunger: Score | null
   note: string
   ask: string
   coach_reply: string | null
   replied_at: string | null
 }
 
-const COLUMNS = 'id, week_start, energy, sleep, mood, diet, training, note, ask, coach_reply, replied_at'
+const COLUMNS = 'id, week_start, energy, sleep, mood, diet, training, hunger, note, ask, coach_reply, replied_at'
 
 export const checkInFromRow = (r: Row): CheckIn => ({
   id: r.id,
@@ -134,6 +143,7 @@ export const checkInFromRow = (r: Row): CheckIn => ({
   mood: r.mood,
   diet: r.diet,
   training: r.training,
+  hunger: r.hunger ?? null,
   note: r.note,
   ask: r.ask,
   reply: r.coach_reply,
@@ -153,7 +163,7 @@ export function supabaseCheckInStore(sb: SupabaseClient, userId: string): CheckI
       return (rows as Row[]).map(checkInFromRow)
     },
     async save(week, a) {
-      const values = { energy: a.energy, sleep: a.sleep, mood: a.mood, diet: a.diet, training: a.training, note: a.note.trim(), ask: a.ask.trim() }
+      const values = { energy: a.energy, sleep: a.sleep, mood: a.mood, diet: a.diet, training: a.training, hunger: a.hunger, note: a.note.trim(), ask: a.ask.trim() }
       const found = check(await sb.from('check_ins').select('id').eq('user_id', userId).eq('week_start', week).maybeSingle()) as { id: string } | null
       if (found) {
         // Nothing changes once the coach has replied.
