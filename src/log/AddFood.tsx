@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { EmptyArt } from '../ui/EmptyArt'
 import { amountFor, type Food } from '../food/types'
 import { smartFinder, type FoodFinder, type FoodReportInput } from '../food/finder'
 import { isSmart, parseSmartQuery, serving, smartSummary } from '../food/smart'
@@ -252,7 +253,8 @@ export function AddFood({
             )}
             {isSmart(smart) && <p className="muted" role="note">{smartSummary(smart)}</p>}
             {index && !pending && results.length === 0 && (
-              <div className="not-found">
+              <div className="not-found empty">
+                <EmptyArt kind="search" />
                 <p className="muted">No match for “{query}”.</p>
                 <button className="link" onClick={() => setView('create')}>Add “{query.trim()}” as a new food</button>
               </div>

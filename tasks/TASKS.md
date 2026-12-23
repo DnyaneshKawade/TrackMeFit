@@ -43,20 +43,22 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-220 | Phone alerts fix after DK's setup check | Function and screen tests |
-| T-221 | Progress tab: chart and story first, forms fold away | Progress tests |
-| T-223 | Small drawings for empty screens and food and exercise groups | Screen tests |
 | T-224b | Welcome page, and a 1024 × 500 feature graphic for the store | Words test; build test |
-| T-225 | Share a win as a picture card | Image builder tests |
 | T-227 | (Before launch, not now: DK 22 Dec 2026) Move hosting from Vercel to Cloudflare Pages (free, commercial use allowed), with the same headers and redirects; then connect DK's domain | Header and redirect tests; build check |
 | T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
 | T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
+| T-231 | Coach part 2: the training engine reads poor sleep and tiredness (no added sets that week), and "Only 30 minutes today" shortens a workout (coach plan C5, see specs/T-230-weekly-coach.md) | Engine tests; screen test |
+| T-232 | Coach part 3: a months plan (lose, break, hold, build) the coach moves through, and skipped weekdays offered a move (plan C4, C5) | Engine tests |
+| T-233 | Coach part 4: "Ask the coach" box that matches a question to our own topics and answers with the person's numbers, no chatbot (plan C7) | Matcher tests; screen test |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
 | T-240 | Mic in the search box ([spec](../specs/T-240-mic-search.md)), from DK: Speak didn't work, so a WhatsApp-style mic now sits inside food and exercise search. Words fill the box as you speak. Each failure has its own message. Where voice typing is blocked (like an iPhone home-screen app), it points to the keyboard mic | `src/ui/searchField.test.tsx` (2), `src/log/speak.test.tsx` (2, updated), `e2e/app.e2e.ts` (+1) |
+| T-230 | Weekly coach, part 1 ([spec](../specs/T-230-weekly-coach.md)), asked by DK: weekly check for everyone with a "feeling full" question; the coach picks one change a week with a reason, a small habit and a "Why?" card with the research; the Food tab holds calories when the coach says so | src/engine/coach.test.ts, src/coach/weeklyCoach.test.tsx, src/profile/profile.test.ts (6b), src/db/weeklyCoach.test.ts, src/coach/checkIns.test.ts |
+| T-221, T-223, T-225 | Progress folds today's weight to one line; drawings for empty screens; share a badge or won challenge as a picture ([spec](../specs/T-221-look-part-2.md)) | src/progress/Progress.test.tsx, src/App.test.tsx, src/ui/emptyArt.test.tsx, src/share/winCard.test.tsx |
 | T-222 | Calmer Today: water is one small card with compact buttons, like the day list | src/log/water.test.tsx, e2e/app.e2e.ts water steps (look checked in screenshots) |
 | T-226 | "Add to home screen" card on Today from the third day of use ([spec](../specs/T-226-install-prompt.md)) | src/install/install.test.tsx |
 | T-219, T-224 | Store-ready app manifest (id, language, categories, 3 phone screenshots) and a Play Store guide with listing words and form answers ([guide](../docs/play-store.md)). Uploading waits on DK (T-219b). | src/pwa.test.ts (store fields and screenshot sizes), src/words.test.ts |

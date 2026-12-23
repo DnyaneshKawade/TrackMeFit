@@ -10,6 +10,23 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - An iPhone home-screen app blocks voice typing. We wrongly said to allow the mic. Now we point to the keyboard mic.
 - Tests: see TASKS.md.
 
+
+## 2026-12-23: Weekly coach, part 1 (T-230)
+
+DK asked for coaching like the best research-based human coach.
+- Everyone gets "Your weekly check" on Progress: six scores, now with "Feeling full" (`check_ins.hunger`). With a coach, it also goes to them, as before; the old card under "Your coach" is gone.
+- `src/engine/coach.ts` picks one change a week: slow down, make the plan easier, think about a break, sleep first, fewer days, or keep going. Each has a habit and a "Why?" card from `src/engine/evidence.ts`.
+- The Food tab's weekly step holds when the coach keeps calories the same.
+- Tests: src/engine/coach.test.ts, src/coach/weeklyCoach.test.tsx, src/profile/profile.test.ts (6b), src/db/weeklyCoach.test.ts.
+- Next: T-231 to T-233.
+
+## 2026-12-22: Look part 2 (T-221, T-223, T-225)
+
+- Progress folds today's weight to one line once saved, so results come first.
+- Empty screens (friends' feed, challenges, records, food search) get small drawings.
+- Earned badges and won challenges can be shared as a square picture.
+- Tests: Progress and App tests updated; `src/ui/emptyArt.test.tsx`; `src/share/winCard.test.tsx`.
+
 ## 2026-12-22: Add to home screen (T-226)
 
 - From the third day of use, Android Chrome users see a calm card to add the app to the home screen.

@@ -19,4 +19,9 @@
 .badges .badge-emoji { font-size: 26px; }
 .badges .badge:not(.got) .badge-emoji { filter: grayscale(1); opacity: 0.35; }
 .badges .badge-name { text-align: center; }
-.badges .badge-how { margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--tint); color: var(--p-ink); }
+.badges .badge-how { display: flex; align-items: center; gap: 10px; margin: 4px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--tint); color: var(--p-ink); }
+.badges .badge-how p { margin: 0; flex: 1; }
+.share-win { flex: 0 0 auto; display: inline-flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: 100%; }
+.badges .badge-how { flex-wrap: wrap; }
+.share-win .secondary { width: auto; min-height: 40px; padding: 0 18px; }
+.share-win small { text-align: right; }
