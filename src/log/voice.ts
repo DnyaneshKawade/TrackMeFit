@@ -2,8 +2,22 @@
 // text of the food search. No library and no server of ours. The phone's
 // maker may hear the audio, so the screen says so before the first use.
 
-/** Starts listening once. Calls onText with what was heard, then onEnd. */
-export type Listen = (h: { onText: (text: string) => void; onEnd: () => void; onError: (why: 'denied' | 'other') => void }) => { stop: () => void }
+/** Why voice typing stopped early: the microphone is blocked, nothing was
+ * heard, or this phone or app cannot do it (T-240). */
+export type ListenError = 'denied' | 'noSpeech' | 'unavailable' | 'other'
+
+/** Starts listening once. Calls onText with the words so far, as they come,
+ * then onEnd. */
+export type Listen = (h: { onText: (text: string) => void; onEnd: () => void; onError: (why: ListenError) => void }) => { stop: () => void }
+
+/** Turns the browser's error names into ours. iPhone apps added to the home
+ * screen say "service-not-allowed": voice typing is off there, not the mic. */
+export function errorKind(error: string): ListenError {
+  if (error === 'not-allowed') return 'denied'
+  if (error === 'no-speech' || error === 'aborted') return 'noSpeech'
+  if (error === 'service-not-allowed' || error === 'language-not-supported' || error === 'network' || error === 'audio-capture') return 'unavailable'
+  return 'other'
+}
 
 interface Recognition {
   lang: string
@@ -34,19 +48,32 @@ export function phoneListen(): Listen | null {
     const r = new R()
     // Indian English understands Hinglish food names best.
     r.lang = 'en-IN'
-    r.interimResults = false
+    // Words show while the person speaks, like WhatsApp.
+    r.interimResults = true
     r.maxAlternatives = 1
     r.continuous = false
     r.onresult = (e) => {
       const said = Array.from(e.results)
         .map((x) => x[0]?.transcript ?? '')
         .join(' ')
+        .replace(/\s+/g, ' ')
         .trim()
       if (said) onText(said)
     }
-    r.onerror = (e) => onError(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'denied' : 'other')
-    r.onend = onEnd
-    r.start()
+    let failed = false
+    r.onerror = (e) => {
+      failed = true
+      onError(errorKind(e.error))
+    }
+    r.onend = () => {
+      if (!failed) onEnd()
+    }
+    try {
+      r.start()
+    } catch {
+      failed = true
+      onError('unavailable')
+    }
     return { stop: () => r.stop() }
   }
 }

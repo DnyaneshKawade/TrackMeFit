@@ -67,6 +67,8 @@ test('logs a bench press set and saves the workout', async ({ page }) => {
   await page.getByRole('button', { name: 'Start a workout' }).click()
   await page.getByRole('button', { name: 'Empty workout' }).click()
   await page.getByRole('button', { name: '+ Add exercise' }).click()
+  // The mic sits inside the search box, for exercises and foods (T-240).
+  await expect(page.getByRole('button', { name: 'Search by voice' })).toBeVisible()
   await page.getByLabel('Search exercises').fill('bench press')
   await page.getByText('Bench press (barbell)').first().click()
   await page.getByLabel('Bench press (barbell) weight (kg)').fill('40')
