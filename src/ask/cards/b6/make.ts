@@ -6,6 +6,9 @@ import type { AskCard, Sure } from '../../types'
 /** id, question, other ways to ask, answer, step, Hinglish question, Hinglish answer, Hinglish step, related ids. */
 export type Row = [string, string, string[], string[], string | null, string, string[], string | null, string[]]
 
+/** True when a card sends people to a doctor or physio, so the app shows its not-medical-advice note. */
+const SEES_DOCTOR = /\b(doctor|physio|dietitian|dentist)\b/i
+
 /** Turns rows into cards that share a topic, sources and how sure we are. */
 export function cards(topic: string, sources: string[], sure: Sure, rows: Row[]): AskCard[] {
   return rows.map(([id, q, ask, answer, step, hq, ha, hstep, related]) => ({
@@ -15,6 +18,7 @@ export function cards(topic: string, sources: string[], sure: Sure, rows: Row[])
     ask,
     answer,
     ...(step ? { step } : {}),
+    ...(SEES_DOCTOR.test([...answer, step ?? ''].join(' ')) ? { doctor: true } : {}),
     sure,
     sources,
     related,
