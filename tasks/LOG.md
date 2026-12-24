@@ -9,6 +9,14 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - "Clear" removes a group once a card answers it.
 - Tests: src/ask/missGroups.test.ts (1), src/admin/questions.test.tsx (2, 3).
 
+## 2026-12-24: T-243 Ask library batch 4
+
+- Added 23 cards. The library now has 103.
+- New: HIIT, skipping and cycling, bands, surya namaskar, flexibility, menopause, after a baby.
+- Also: cholesterol, fatty liver, back pain, gut problems, multivitamins, BCAA, drinks, toning, protein safety and timing, losing speed, loose skin, naps and habits.
+- Every way of asking finds its own card.
+- Tests: src/engine/ask.test.ts (2, 10); words test.
+
 ## 2026-12-24: Coach part 3 (T-232)
 - Progress shows "Your months plan": the goal in phases, like "Lose fat 12 weeks, then Diet break 2 weeks, then Hold your weight 4 weeks". It says the week you are in.
 - When a phase ends, it offers the next one with a reason and a "Why?" card. "Start it" moves on; "Not yet" waits a week. Nothing changes by itself.
