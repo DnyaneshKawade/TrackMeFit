@@ -6,7 +6,7 @@ import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
 import { remaining, type DietTarget, type MacroKey, type TargetStore, type TargetValues } from '../targets/types'
 import { planTargetOffer, type PlanTargetOffer } from '../targets/planTargets'
-import { localDate, MEALS, repeatEntry, shiftDate, totals, type LogEntry, type LogStore, type Meal, type NewLogEntry } from './types'
+import { localDate, MEAL_NAMES, MEALS, repeatEntry, shiftDate, totals, type LogEntry, type LogStore, type Meal, type NewLogEntry } from './types'
 import { noAutoMealPlan, type DietPref, type GoalChoice } from '../profile/types'
 import { mealChips, owner } from '../profile/chips'
 import type { DietTag } from '../food/types'
@@ -30,6 +30,9 @@ import { markAlertsAsked } from '../settings/alerts'
 import { WaterCard } from './WaterCard'
 import type { WaterStore } from './water'
 import './log.css'
+import { NextUpCard } from './NextUpCard'
+import { nextUp } from '../engine/nextUp'
+import { usualMeal } from '../engine/usualMeal'
 import { useFeature } from '../features'
 import { Skeleton } from '../ui/Skeleton'
 
@@ -164,6 +167,8 @@ export function FoodLog({
   goalKg = null,
   weighIns,
   onGoal,
+  onWorkout,
+  onWeigh,
   training,
   trainedDays,
   periodCards,
@@ -196,6 +201,10 @@ export function FoodLog({
   weighIns?: () => Promise<WeighIn[]>
   /** Opens the Progress tab. */
   onGoal?: () => void
+  /** Opens Workouts, from the Next up card (T-267). */
+  onWorkout?: () => void
+  /** Opens Progress to weigh in, from the Next up card (T-267). */
+  onWeigh?: () => void
   /** Today's workout and tomorrow's plan day, for the checklist (T-156). */
   training?: () => Promise<{ workout: WorkoutToday; tomorrow: string | null }>
   /** Workout days and planned rest days (skipped on purpose), for the kind week count (T-141). */
@@ -678,6 +687,20 @@ export function FoodLog({
     }
   }, [trainedDays, today])
   const [showWeek] = useState(() => readWeekCount() === 'show')
+  // Recent food for the usual meals on Next up (T-267): one read, today only.
+  useEffect(() => {
+    if (date !== today || recent) return
+    store.recent().then(setRecent, () => setRecent([]))
+  }, [date, today]) // eslint-disable-line react-hooks/exhaustive-deps
+  const usuals = useMemo(() => {
+    const out: Partial<Record<Meal, LogEntry[]>> = {}
+    if (!recent || date !== today) return out
+    for (const m of ['breakfast', 'lunch', 'dinner'] as const) {
+      const u = usualMeal(recent, m, today, MEAL_NAMES[m])
+      if (u) out[m] = u.entries
+    }
+    return out
+  }, [recent, date, today])
 
   /** Loads food search, recent foods and the person's own foods. */
   const prepareSearch = () => {
@@ -908,6 +931,27 @@ export function FoodLog({
       })
     : null
   const breakfast = saved?.plan.meals.find((m) => m.name === 'Breakfast')?.items.slice(0, 2).map((i) => i.name).join(', ') || null
+  const next = isToday
+    ? nextUp({
+        hour,
+        logged: new Set(entries.map((e) => e.meal)),
+        usual: Object.fromEntries(Object.entries(usuals).map(([m, list]) => [m, list!.slice(0, 3).map((e) => e.foodName).join(', ')])),
+        workout: trained?.workout ?? null,
+        workoutName: null,
+        weighedIn: !!weights?.some((w) => w.date === today),
+        weighs: !!weights?.some((w) => w.date >= shiftDate(today, -14)),
+      })
+    : null
+  const logUsual = async (meal: Meal) => {
+    try {
+      for (const e of usuals[meal] ?? []) {
+        const saved = await store.add(repeatEntry(e, meal, date))
+        setEntries((list) => [...(list ?? []), saved])
+      }
+    } catch {
+      setError('Couldn’t add all of that. Try again.')
+    }
+  }
   const peek = isToday ? tomorrowPeek({ hour, workout: trained?.tomorrow ?? null, breakfast }) : null
   const weekActive = showWeek && earlier && date === today && entries ? new Set([...earlier, ...(entries.length ? [today] : []), ...(weekTraining?.done ?? [])]) : null
   // Started on the earliest of the first food day and this week's active days; today if nothing yet.
@@ -953,6 +997,15 @@ export function FoodLog({
 
       {targets && target && <LeftToday target={dayTarget ?? target} eaten={day} checks={checks} byCoach={byCoach} onEdit={() => setEditingTargets(true)} />}
       {split && split.kind !== 'same' && <p className="muted day-split">{split.reason}</p>}
+      {next && (
+        <NextUpCard
+          next={next}
+          onUsual={next.meal && usuals[next.meal] ? () => logUsual(next.meal!) : undefined}
+          onAdd={() => openAdd(next.meal ?? mealNow(new Date()))}
+          onWorkout={onWorkout}
+          onWeigh={onWeigh}
+        />
+      )}
       {checks && <TodayList checks={checks} week={week?.days.some((d) => d.mark === 'done') ? week : null} />}
       {peek && <p className="peek muted">{peek}</p>}
       {date === today && missed.length > 0 && (
