@@ -55,6 +55,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-273 | Look, step 2 ([spec](../specs/T-273-look-step-2.md)): big counting weight on Progress, round letter picture and large name on Me, fewer words on Me and Workouts. | src/training/Workouts.test.tsx, src/account/Account.test.tsx |
 | T-272 | Your week as a story ([spec](../specs/T-272-week-story.md)): the "Your week" and "Your month" cards show one win per slide, then the weight, then the next step, with swipe, dots and Done. | src/log/weekCard.test.tsx (2) |
 | T-271 | A sudden jump on the scale ([spec](../specs/T-271-weight-jump.md)): Progress explains a 1 kg+ jump as water, and for women up to 52 that a period can add 1 to 2 kg. | src/engine/weightJump.test.ts (3), src/progress/Progress.test.tsx (1) |
 | T-270 | Sleep and hunger ([spec](../specs/T-270-sleep-hunger.md)): the weekly check points out when the person feels hungrier, or finds the plan harder, in weeks of poor sleep, from their own last 12 weeks. | src/engine/sleepLink.test.ts (4), src/coach/weeklyCoach.test.tsx (1) |

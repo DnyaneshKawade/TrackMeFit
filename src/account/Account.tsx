@@ -593,11 +593,16 @@ export function Account({
     <main className="log account">
       {onBack && <button className="link back" onClick={onBack}>Back</button>}
       <h2>Me</h2>
-      {who && <p className="me-name">{who}</p>}
+      {who && (
+        <div className="me-head">
+          <span className="me-avatar" aria-hidden="true">{who.trim().charAt(0).toUpperCase()}</span>
+          <p className="me-name">{who}</p>
+        </div>
+      )}
       {onDetails && (
-        <section aria-label="Your details">
+        <section aria-label="Your details" className="me-details">
           <h3>Your details</h3>
-          <p>Your answers from sign-up: about you, health, training, goal and food.</p>
+          <p className="muted">About you, health, training, goal and food.</p>
           <button className="link" onClick={onDetails}>See and change your details</button>
         </section>
       )}

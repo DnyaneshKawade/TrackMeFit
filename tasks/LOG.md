@@ -13,6 +13,12 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Some old phrasings moved to the new, more exact cards.
 - Tests: `src/engine/ask.test.ts` (4, 10), `src/ask/hinglish.test.tsx` (1-3), words test.
 
+## 2026-12-24: Look, step 2 (T-273)
+- Progress: today's weight is a big number that counts up.
+- Me: round letter picture and a large name; shorter details card.
+- Workouts: shorter empty-plan line.
+- Tests: src/training/Workouts.test.tsx (wording), src/account/Account.test.tsx.
+
 ## 2026-12-24: T-243 Ask library batch 5 (199 cards)
 
 - 199 new cards, each written in English and Hinglish. The library now has 302.

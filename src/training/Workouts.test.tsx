@@ -598,7 +598,7 @@ describe('own exercises (T-043c)', { timeout: 15000 }, () => {
 describe('suggested plan (T-041a)', () => {
   it('1, 5. "Suggest a plan" starts from the onboarding answers and shows the plan with reasons', async () => {
     render(<Workouts store={memoryWorkoutStore()} today={TODAY} answers={{ trainingDays: 4, experience: 'beginner', equipment: 'home' }} />)
-    expect(await screen.findByText(/Not sure where to start\? Get a suggested plan\./)).toBeTruthy()
+    expect(await screen.findByText(/No plan yet\. Making one takes a minute\./)).toBeTruthy()
     click('Suggest a plan')
     const sheet = screen.getByRole('region', { name: 'Suggested plan' })
     const pressed = (group: string) => within(within(sheet).getByRole('group', { name: group })).getByRole('button', { pressed: true }).textContent

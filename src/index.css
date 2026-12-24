@@ -151,7 +151,10 @@ body:has(.bottom-tabs) { padding-bottom: calc(80px + env(safe-area-inset-bottom)
 .account section section { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 4px; }
 .account > section > :last-child, .progress > section > :last-child, .profile-part > :last-child { margin-bottom: 0; }
 .secondary { width: 100%; font: inherit; font-weight: 600; padding: 12px; border-radius: 12px; border: 1px solid var(--field-line); background: var(--card); color: var(--pv); cursor: pointer; }
-.me-name { margin: 0 0 4px; color: var(--muted); }
+.me-head { display: flex; align-items: center; gap: 14px; margin: 4px 0 14px; }
+.me-avatar { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #3b82d6, var(--p)); box-shadow: var(--shadow); }
+.me-name { margin: 0; font-size: 22px; font-weight: 700; color: var(--text, inherit); }
+.me-details p { margin: 2px 0 8px; }
 .primary, .secondary { box-sizing: border-box; }
 .records { margin-top: 8px; }
 a { color: var(--pv); }
