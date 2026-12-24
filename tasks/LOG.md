@@ -9,6 +9,15 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - "metabolism" in a question now finds the card about a slow body.
 - Tests: src/engine/ask.test.ts (2, 10); words test.
 
+## 2026-12-24: T-260 speed check, and playbook gap tasks
+
+- DK asked for speed and feel on par with the best apps.
+- CI now times a production build on a slow phone: 4x slower CPU and Slow 4G.
+- Budgets: first screen under 2.5 s, tabs and Ask answers under 400 ms, taps under 200 ms.
+- Today: first screen 1.3 s, tab 70 ms, Ask answer 110 ms, slowest tap 50 ms.
+- Added playbook gaps T-263 to T-266. Press states and placeholder shapes are T-251 and T-252.
+- Tests: e2e/app.speed.ts (2).
+
 ## 2026-12-24: T-243 Ask library, batch 2
 
 - 30 new cards, 56 in all, across 21 topics.
