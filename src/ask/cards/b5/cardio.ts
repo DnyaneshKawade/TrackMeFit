@@ -314,7 +314,7 @@ export const B5_CARDIO: AskCard[] = [
     id: 'yoga-pranayam',
     topic: 'yoga',
     q: 'What are the benefits of pranayam?',
-    ask: ['pranayam benefits', 'breathing exercises', 'anulom vilom', 'kapalbhati weight loss', 'pranayam kaise kare', 'bhramari'],
+    ask: ['saans ki exercise', 'pranayam benefits', 'breathing exercises', 'anulom vilom', 'kapalbhati weight loss', 'pranayam kaise kare'],
     answer: [
       'Slow breathing calms the mind and can lower blood pressure.',
       'Anulom vilom is gentle and good for daily use.',
@@ -340,7 +340,7 @@ export const B5_CARDIO: AskCard[] = [
     id: 'yoga-back',
     topic: 'yoga',
     q: 'Which yoga poses help back pain?',
-    ask: ['yoga for back pain', 'cat cow', 'child pose', 'kamar dard yoga', 'bhujangasana', 'yoga lower back'],
+    ask: ['kamar ke liye yoga', 'yoga for back pain', 'cat cow', 'child pose', 'kamar dard yoga', 'yoga lower back'],
     answer: [
       'Cat cow, child pose and cobra are gentle for the back.',
       'Move slowly and stop if pain gets sharp.',
