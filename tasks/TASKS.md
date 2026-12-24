@@ -28,8 +28,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
-| T-261 | Press states and a light vibration on main buttons everywhere, so every tap answers in under 100 ms (playbook section 9) | Screen tests; speed check |
-| T-262 | Skeleton screens in place of "Loading…" text on Today, Workouts and Progress | Screen tests |
 | T-263 | Gym owner dashboard: members active this week and members at risk of leaving, with no health data | DB tests (RLS); screen test |
 | T-264 | Coach client list sorted by who needs help now: missed days, stalled weight, pain flagged | Engine test; screen test |
 | T-265 | Weekly "Did you know?" tip from the Ask cards, at most once a week | Engine test; screen test |
