@@ -4,11 +4,10 @@ import { describe, expect, it } from 'vitest'
 import { readShortcut, startShortcut, tabFor, takeShortcut } from './shortcuts'
 
 describe('app icon shortcuts (T-214)', () => {
-  it('1. the app icon offers Add food, Add water, Start a workout and Log weight', () => {
+  it('1. the app icon offers Add food, Start a workout and Log weight', () => {
     const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8')) as { shortcuts: { name: string; url: string }[] }
     expect(manifest.shortcuts.map((s) => [s.name, s.url])).toEqual([
       ['Add food', '/?do=add-food'],
-      ['Add water', '/?do=water'],
       ['Start a workout', '/?do=workout'],
       ['Log weight', '/?do=weight'],
     ])
@@ -19,7 +18,6 @@ describe('app icon shortcuts (T-214)', () => {
     expect(readShortcut('?do=delete-everything')).toBeNull()
     expect(readShortcut('')).toBeNull()
     expect(tabFor('add-food')).toBe('food')
-    expect(tabFor('water')).toBe('food')
     expect(tabFor('workout')).toBe('training')
     expect(tabFor('weight')).toBe('progress')
   })

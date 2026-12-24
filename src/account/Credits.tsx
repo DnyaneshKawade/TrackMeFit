@@ -14,9 +14,9 @@ const CREDITS = [
     text: 'Lab numbers for raw foods, from the US Department of Agriculture. Free for all to use.',
   },
   {
-    name: 'DM Sans',
-    href: 'https://github.com/googlefonts/dm-fonts',
-    text: 'The font you are reading, under the SIL Open Font License.',
+    name: 'Inter and Sora',
+    href: 'https://github.com/rsms/inter',
+    text: 'The fonts you are reading, under the SIL Open Font License.',
     licence: { name: 'SIL Open Font License', href: 'https://openfontlicense.org' },
   },
   {

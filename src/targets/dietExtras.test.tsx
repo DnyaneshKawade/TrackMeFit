@@ -36,11 +36,11 @@ describe('diet extras (T-047)', () => {
   it('7. the Food tab shows the training-day and rest-day targets, with a reason', async () => {
     const targets = memoryTargetStore('me', [mine])
     const { unmount } = render(<FoodLog store={memoryLogStore([])} loadFoods={loadFoods} targets={targets} userId="me" diet={{ dietPref: null, foodRules: [], allergies: [], sex: 'male' }} today={MON} />)
-    expect(await screen.findByText(/left of 2,200$/)).toBeTruthy()
+    expect(await screen.findByText(/ of 2,200 eaten$/)).toBeTruthy()
     expect(screen.getByText('Training day: 200 more calories, from carbs. Your week adds up the same.')).toBeTruthy()
     unmount()
     render(<FoodLog store={memoryLogStore([])} loadFoods={loadFoods} targets={targets} userId="me" diet={{ dietPref: null, foodRules: [], allergies: [], sex: 'male' }} today={TUE} />)
-    expect(await screen.findByText(/left of 1,850$/)).toBeTruthy()
+    expect(await screen.findByText(/ of 1,850 eaten$/)).toBeTruthy()
   })
 
   it('8. stuck: "Stop the diet" saves it as their own target, keeping training days', async () => {

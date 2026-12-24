@@ -31,7 +31,7 @@ const show = () =>
 describe('kind week count on the Food tab (T-141)', () => {
   it('5. workouts and planned rest days count, shown as dots with a kind line', async () => {
     show()
-    expect(await screen.findByText('3 of 7 days this week. Rest days count too.')).toBeTruthy()
+    expect((await screen.findByRole('status', { name: 'This week' })).textContent).toBe('3 of 7 days this week. Rest days count too.')
     expect(document.querySelectorAll('.week-dots .dot.done')).toHaveLength(2)
     expect(document.querySelectorAll('.week-dots .dot.rest')).toHaveLength(1)
   })

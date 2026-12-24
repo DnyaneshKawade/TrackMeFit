@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Bento tiles look, step 1 (T-275)
+- DK picked "Bento tiles" in Ocean blue, day and night, from ten mock-ups, and asked for the template's sizes, fonts and layout.
+- New colour tokens for day and night, Inter text and Sora headings and numbers, floating dark tab bar, dark main buttons.
+- The day ring shows calories left; parts show "eaten of target". Today's checklist became This week and Weight tiles.
+- Water tracking removed at DK's request (card, store, app shortcut). The journey bar moved to Progress.
+- Tests: src/log/bentoTiles.test.tsx (2), plus updated ring, week, shortcut and journey tests.
+
 ## 2026-12-24: UI pass 1 and welcome page on first visit (T-274, T-224b)
 - Off Today, the top bar is one slim line, so each tab's content starts higher.
 - The journey bar shows only the current step name; Add food shortcuts stay on one line.

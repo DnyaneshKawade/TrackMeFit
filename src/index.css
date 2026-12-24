@@ -1,20 +1,33 @@
-/* The Calm Ocean look (spec T-101b). Every colour is a token, so light and
-   dark only change the tokens. data-theme on <html> wins over the phone setting. */
+/* The Bento look (spec T-275), picked by DK: Ocean blue Bento tiles, day and
+   night. Each main box has its own soft tint, like a lunch box. Every colour is
+   a token, so light and dark only change the tokens. data-theme on <html> wins
+   over the phone setting. */
 :root {
-  --font: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --bg: #f5f6f8;
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --head: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
+  --bg: #f6f6f4;
   --card: #ffffff;
-  --ink: #0f1a2a;
-  --muted: #4a5a6e;
-  --line: #e1e7ef;
-  --border: #e1e7ef;
-  --field-line: #c9d3e0;
-  --soft: #eff3f8;
-  --tint: #e4edf8;
+  --card-solid: #ffffff;
+  --ink: #161616;
+  --muted: #595959;
+  --line: rgb(0 0 0 / 0.06);
+  --border: rgb(0 0 0 / 0.06);
+  --field-line: #cfcfca;
+  --soft: #efefec;
+  --tint: #dde7f3;
   --p: #1f5fad;
   --pv: #1f5fad;
   --p-ink: #173f73;
   --on-p: #ffffff;
+  --btn: #161616;
+  --on-btn: #ffffff;
+  --tab-bg: #161616;
+  --tab-ink: #9a9a9a;
+  --tab-on: #ffffff;
+  --tile-blue: #dde7f3;
+  --tile-amber: #fdf0d5;
+  --tile-cyan: #d9f5f9;
+  --tile-sky: #e2ecfb;
   --chart-muted: #9db0c8;
   --danger: #b42318;
   --warn-bg: #fff6e0;
@@ -24,60 +37,80 @@
   --acc: #b45309;
   --acc-tint: #fdf3e7;
   --acc-ink: #7a3a06;
-  --shadow: 0 1px 2px rgb(15 26 42 / 0.05);
+  --shadow: none;
   color-scheme: light;
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 :root[data-theme='dark'] {
-  --bg: #0d131b;
-  --card: #151e2a;
-  --ink: #e6edf6;
-  --muted: #9daec4;
-  --line: #243142;
-  --border: #243142;
-  --field-line: #33445a;
-  --soft: #1b2636;
-  --tint: #15263d;
-  --pv: #7fb0f0;
-  --p-ink: #a9c9f3;
-  --chart-muted: #4a5d78;
-  --danger: #f97066;
-  --warn-bg: #3a2e12;
-  --warn-line: #8a6420;
+  --bg: #0c0c0c;
+  --card: #1a1a1a;
+  --card-solid: #1a1a1a;
+  --ink: #f3f3f3;
+  --muted: #a8a8a8;
+  --line: rgb(255 255 255 / 0.08);
+  --border: rgb(255 255 255 / 0.08);
+  --field-line: #3a3a3a;
+  --soft: #242424;
+  --tint: #1d2a3c;
+  --pv: #8ab8ff;
+  --p-ink: #b5d1ff;
+  --btn: #f3f3f3;
+  --on-btn: #0c0c0c;
+  --tab-bg: #1a1a1a;
+  --tab-ink: #8a8a8a;
+  --tab-on: #ffffff;
+  --tile-blue: #1a2a40;
+  --tile-amber: #34280f;
+  --tile-cyan: #10302f;
+  --tile-sky: #182436;
+  --chart-muted: #5b6f8e;
+  --danger: #ff8a80;
+  --warn-bg: #34280f;
+  --warn-line: #6b4f14;
   --warn-ink: #ffd88a;
   --flag: #fdba74;
   --acc: #f4b54a;
-  --acc-tint: #2e2412;
+  --acc-tint: #34280f;
   --acc-ink: #f7cb7a;
   --shadow: none;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0d131b;
-    --card: #151e2a;
-    --ink: #e6edf6;
-    --muted: #9daec4;
-    --line: #243142;
-    --border: #243142;
-    --field-line: #33445a;
-    --soft: #1b2636;
-    --tint: #15263d;
-    --pv: #7fb0f0;
-    --p-ink: #a9c9f3;
-    --chart-muted: #4a5d78;
-    --danger: #f97066;
-    --warn-bg: #3a2e12;
-    --warn-line: #8a6420;
+    --bg: #0c0c0c;
+    --card: #1a1a1a;
+    --card-solid: #1a1a1a;
+    --ink: #f3f3f3;
+    --muted: #a8a8a8;
+    --line: rgb(255 255 255 / 0.08);
+    --border: rgb(255 255 255 / 0.08);
+    --field-line: #3a3a3a;
+    --soft: #242424;
+    --tint: #1d2a3c;
+    --pv: #8ab8ff;
+    --p-ink: #b5d1ff;
+    --btn: #f3f3f3;
+    --on-btn: #0c0c0c;
+    --tab-bg: #1a1a1a;
+    --tab-ink: #8a8a8a;
+    --tab-on: #ffffff;
+    --tile-blue: #1a2a40;
+    --tile-amber: #34280f;
+    --tile-cyan: #10302f;
+    --tile-sky: #182436;
+    --chart-muted: #5b6f8e;
+    --danger: #ff8a80;
+    --warn-bg: #34280f;
+    --warn-line: #6b4f14;
     --warn-ink: #ffd88a;
     --flag: #fdba74;
     --acc: #f4b54a;
-    --acc-tint: #2e2412;
+    --acc-tint: #34280f;
     --acc-ink: #f7cb7a;
     --shadow: none;
     color-scheme: dark;
-  }
+}
 }
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; }
 input, select, textarea { background: var(--card); color: var(--ink); }
@@ -255,3 +288,53 @@ button.link:not(:disabled):active { transform: none; opacity: 0.6; }
 @keyframes sk-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 :root[data-motion='off'] .skeleton .sk { animation: none; }
 @media (prefers-reduced-motion: reduce) { .skeleton .sk { animation: none; } }
+
+/* The Bento look (spec T-275). */
+:root .topbar .ask-ask { background: var(--btn); color: var(--on-btn); }
+:root .topbar .ask-ask:active { box-shadow: none; }
+:root .topbar .avatar { background: var(--soft); color: var(--ink); }
+/* Floating dark tab bar, one thumb away. */
+:root .bottom-tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 496px; margin: 0 auto; padding: 6px; border: 0; border-radius: 26px; background: var(--tab-bg); }
+:root .bottom-tabs button { border-radius: 20px; min-height: 52px; color: var(--tab-ink); }
+:root .bottom-tabs button[aria-selected='true'] { color: var(--tab-on); background: rgb(255 255 255 / 0.1); }
+body:has(.bottom-tabs) { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+:root .fab { bottom: calc(92px + env(safe-area-inset-bottom)); }
+/* Rounder tiles, no hard lines. */
+:root .card, :root .account > section, :root .progress > section, :root .progress > form, :root .progress > .weight-chart, :root .clients > section, :root .profile-part, :root .today-plan, :root .menu-card, :root .exercise, :root .trend, :root .goal-strip, :root .next-up { border-radius: 24px; border-color: transparent; }
+/* Each main tile on Today has its own soft tint. */
+:root .left { background: var(--tile-blue); }
+:root .next-up { background: var(--tile-amber); border-left-color: transparent; }
+/* One main button style: a solid dark pill (light pill at night). */
+:root .primary, :root .fab { background: var(--btn); color: var(--on-btn); }
+:root .primary { border-radius: 16px; }
+:root .fab { box-shadow: 0 8px 20px rgb(0 0 0 / 0.18); }
+/* Numbers first: a bigger day ring and bold numbers. */
+:root .left { border-radius: 26px; grid-template-columns: 136px 1fr; }
+:root .left .ring, :root .left .ring svg { width: 136px; height: 136px; }
+:root .left .ring-text strong { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+:root .left .ring-track, :root .left .bar { stroke: rgb(0 0 0 / 0.08); }
+:root .left .bar { background: rgb(127 127 127 / 0.18); }
+:root .left .ring-track { stroke: rgb(127 127 127 / 0.18); }
+:root .left .ring-fill { stroke: var(--pv); }
+/* Today's small tiles, two side by side (T-275). */
+:root .today-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 12px; padding: 0; border: 0; background: none; box-shadow: none; }
+.tile { display: grid; align-content: start; gap: 2px; min-height: 96px; box-sizing: border-box; padding: 14px 16px; border: 0; border-radius: 24px; background: var(--card); color: var(--ink); font: inherit; text-align: left; }
+button.tile { cursor: pointer; }
+.tile p { margin: 0; }
+.tile-cyan { background: var(--tile-cyan); }
+.tile-sky { background: var(--tile-sky); }
+.tile-k { font-size: 12px; font-weight: 600; color: var(--muted); }
+.tile-big { display: block; font-family: var(--head); font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+:root .today-list .week-dots { margin-top: 6px; }
+/* Headings and big numbers use Sora, like the template. */
+h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .weigh-big, .me-name, .next-up strong { font-family: var(--head); }
+.left .bar-name { display: block; font-size: 12px; color: var(--muted); }
+.left .bars strong { display: block; font-size: 15px; font-weight: 700; }
+:root .today-list .tile.week { display: grid; align-items: start; gap: 2px; padding: 14px 16px; margin: 0; border-top: 0; border-radius: 24px; background: var(--tile-cyan); color: var(--ink); font-size: inherit; }
+:root .today-list .tile.week p { margin: 0; }
+:root .left { border-color: transparent; }
+:root .topbar .ask-ask.ask-new { animation-name: ask-glow-plain; }
+@keyframes ask-glow-plain {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(127 127 127 / 0.45); }
+  50% { box-shadow: 0 0 0 8px rgb(127 127 127 / 0); }
+}

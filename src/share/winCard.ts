@@ -56,13 +56,13 @@ export async function drawWinCard(c: WinCard, doc: Document = document): Promise
   g.font = '220px sans-serif'
   g.fillText(c.emoji, CARD_SIZE / 2, 330)
   g.fillStyle = ink
-  g.font = `700 88px "DM Sans Variable", sans-serif`
+  g.font = `700 88px "Sora Variable", sans-serif`
   wrap(c.title, 780, (s) => g.measureText(s).width).forEach((l, i) => g.fillText(l, CARD_SIZE / 2, 560 + i * 100))
-  g.font = `48px "DM Sans Variable", sans-serif`
+  g.font = `48px "Sora Variable", sans-serif`
   g.fillStyle = ink
   wrap(c.line, 760, (s) => g.measureText(s).width).forEach((l, i) => g.fillText(l, CARD_SIZE / 2, 720 + i * 64))
   g.fillStyle = brand
-  g.font = `600 40px "DM Sans Variable", sans-serif`
+  g.font = `600 40px "Sora Variable", sans-serif`
   g.fillText(APP_LINE, CARD_SIZE / 2, CARD_SIZE - 150)
   return new Promise((ok, fail) => canvas.toBlob((b) => (b ? ok(b) : fail(new Error('no picture'))), 'image/png'))
 }

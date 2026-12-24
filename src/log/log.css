@@ -213,12 +213,6 @@ button.goal-strip { cursor: pointer; }
 .scan-video { width: 100%; max-height: 50vh; object-fit: cover; border-radius: 12px; background: #000; }
 .scan-type { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
 
-/* The water card (T-144): a row of small glasses, filled in blue. */
-.water .water-glasses { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
-.water .glass { width: 14px; height: 18px; border: 1.5px solid var(--p); border-radius: 2px 2px 5px 5px; box-sizing: border-box; }
-.water .glass.full { background: var(--p); }
-.water .water-buttons { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
-.water .water-buttons .secondary { min-width: 44px; }
 /* Undo after removing a food (T-054e): sits above the Add food button. */
 .undo-bar { position: fixed; left: max(16px, calc(50% - 244px)); right: max(16px, calc(50% - 244px)); bottom: calc(152px + env(safe-area-inset-bottom)); z-index: 16; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 12px; background: var(--ink); color: var(--card); box-shadow: 0 6px 18px rgb(0 0 0 / 0.22); }
 .undo-bar span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -236,14 +230,6 @@ button.goal-strip { cursor: pointer; }
 @keyframes tmf-mic { 0%, 100% { box-shadow: 0 0 0 0 rgb(31 95 173 / 0.45); } 50% { box-shadow: 0 0 0 8px rgb(31 95 173 / 0); } }
 .search-field .note, .search-field .error, .search-field [role='status'] { margin-top: 8px; }
 
-/* Calmer Today (T-222): water is one small card like the day list. */
-.log section.water { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-.log section.water h3 { margin: 0 0 2px; font-size: 1rem; }
-.log section.water > p[role='status'] { margin: 0 0 4px; }
-.log section.water > .link { font-size: 14px; padding: 4px 0; }
-.log section.water .water-buttons { margin-top: 6px; }
-.log section.water .water-buttons > button { flex: 0 0 auto; width: auto; min-width: 44px; min-height: 40px; padding: 0 14px; white-space: nowrap; }
-.log section.water .water-buttons > .link { margin-left: auto; padding: 0; }
 
 /* Next up (T-267). */
 .next-up { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--p); border-radius: 14px; padding: 12px 14px; margin: 8px 0 12px; box-shadow: var(--shadow); }
