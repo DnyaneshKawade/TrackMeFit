@@ -7,6 +7,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Each meal has a line icon: sunrise, bowl, cup and moon.
 - Nothing moves when motion is off or the phone asks for less motion.
 - Tests: src/ui/countUp.test.tsx (2).
+
 ## 2026-12-24: T-247 Ask answers in Hinglish or English
 
 - All 103 cards now have a Hinglish version in a warm, local tone.
