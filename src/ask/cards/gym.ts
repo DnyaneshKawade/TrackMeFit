@@ -158,7 +158,7 @@ export const GYM_CARDS: AskCard[] = [
     id: 'loss-fasting',
     topic: 'loss',
     q: 'Does intermittent fasting work?',
-    ask: ['intermittent fasting', '16 8 fasting', '16 hour fast', 'one meal a day', 'skip breakfast weight loss', 'time restricted eating'],
+    ask: ['intermittent fasting', '16 8 fasting', '16 hour fast', 'one meal a day', '16 8 fasting', 'time restricted eating'],
     answer: [
       'It can work, if it helps you eat less overall.',
       'Studies show it works about the same as other diets. It is not magic.',

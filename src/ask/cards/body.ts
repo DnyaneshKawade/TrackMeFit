@@ -41,7 +41,7 @@ export const BODY_CARDS: AskCard[] = [
     id: 'train-walk',
     topic: 'train',
     q: 'How many steps should I walk a day?',
-    ask: ['how many steps a day', 'kitna chalna chahiye', '10000 steps', 'is walking enough', 'daily walk for weight loss', 'walking benefits', 'subah walk', 'steps per day'],
+    ask: ['how many steps a day', 'kitna chalna chahiye', 'walking every day', 'is walking enough', 'daily walk for weight loss', 'walking benefits', 'subah walk', 'steps per day'],
     answer: [
       'More steps help, up to a point. Studies see big health gains up to about 8,000 steps a day.',
       'You do not need exactly 10,000. That number came from an old Japanese ad, not a study.',
@@ -117,7 +117,7 @@ export const BODY_CARDS: AskCard[] = [
     id: 'water-weight',
     topic: 'water',
     q: 'Why does my weight jump up overnight?',
-    ask: ['weight increased overnight', 'weight jumped 1 kg', 'raat bhar me vajan badh gaya', 'water weight', 'weight up after salty food', 'weight up during periods', 'why weight changes daily'],
+    ask: ['weight increased overnight', 'weight jumped 1 kg', 'raat bhar me vajan badh gaya', 'water weight', 'weight up after salty food', 'weight up after salty food', 'why weight changes daily'],
     answer: [
       'A quick 1 to 2 kg jump is water, not fat.',
       'Salty food or more carbs can make your body hold water. So can a hard workout or your period.',

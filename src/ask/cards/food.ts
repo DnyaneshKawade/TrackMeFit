@@ -188,7 +188,7 @@ export const FOOD_CARDS: AskCard[] = [
     id: 'indian-sweets',
     topic: 'indian',
     q: 'Can I eat sweets on a diet?',
-    ask: ['can I eat sweets', 'mithai kha sakte hai', 'sugar in diet', 'cheeni band karni padegi', 'sweet craving', 'meetha khane ka man', 'festival sweets diet', 'dessert on diet'],
+    ask: ['can I eat sweets', 'mithai kha sakte hai', 'sweets in diet', 'cheeni band karni padegi', 'sweet craving', 'meetha khane ka man', 'festival sweets diet', 'dessert on diet'],
     answer: [
       'Yes, a small sweet fits in most plans. Banning a food often makes you want it more.',
       'Plan it. One gulab jamun has about 150 calories. Count it like any other food.',

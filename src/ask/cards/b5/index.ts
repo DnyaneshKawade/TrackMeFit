@@ -1,0 +1,6 @@
+// Batch 5 cards (spec T-243), each with its Hinglish version (T-247).
+
+import type { AskCard } from '../../types'
+import { B5_LOSS } from './loss'
+
+export const B5_CARDS: AskCard[] = [...B5_LOSS]
