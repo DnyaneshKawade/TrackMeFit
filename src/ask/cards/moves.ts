@@ -57,7 +57,7 @@ export const MOVE_CARDS: AskCard[] = [
     id: 'move-deadlift',
     topic: 'moves',
     q: 'Are deadlifts bad for my back?',
-    ask: ['are deadlifts safe', 'deadlift back pain', 'deadlift form', 'deadlift kaise kare', 'should beginners deadlift', 'lower back pain deadlift', 'romanian deadlift'],
+    ask: ['are deadlifts safe', 'deadlift back pain', 'deadlift form', 'deadlift kaise kare', 'should beginners deadlift', 'lower back pain deadlift'],
     answer: [
       'Done well, deadlifts make your back stronger. They are not bad for it.',
       'Keep the bar close to your legs. Push your hips back. Keep your back flat, not rounded.',

@@ -115,6 +115,10 @@ export interface AskIndex {
   avgAsk: number
   avgAnswer: number
   askDocs: number
+  /** Word -> how many phrasing docs hold it, so a search need not count. */
+  askHolding: Map<string, number>
+  /** Per doc: its word and BM25 length factor, worked out once. */
+  norm: Float64Array
 }
 
 /** Builds the search index once. Each way of asking is its own short doc,
@@ -140,7 +144,16 @@ export function buildIndex(cards: AskCard[]): AskIndex {
   const ask = docs.filter((d) => !d.answer)
   const ans = docs.filter((d) => d.answer)
   const avg = (ds: Doc[]) => ds.reduce((n, d) => n + d.len, 0) / Math.max(1, ds.length)
-  return { cards, byId: new Map(cards.map((c) => [c.id, c])), docs, postings, avgAsk: avg(ask), avgAnswer: avg(ans), askDocs: ask.length }
+  const avgAsk = avg(ask)
+  const avgAnswer = avg(ans)
+  const askHolding = new Map<string, number>()
+  for (const [w, list] of postings) askHolding.set(w, list.reduce((n, d) => n + (docs[d].answer ? 0 : 1), 0))
+  const norm = new Float64Array(docs.length)
+  docs.forEach((doc, d) => {
+    const a = doc.answer ? avgAnswer : avgAsk
+    norm[d] = ((K1 + 1) / (1 + K1 * (1 - B + B * doc.len / a))) * (doc.answer ? ANSWER_WEIGHT : 1)
+  })
+  return { cards, byId: new Map(cards.map((c) => [c.id, c])), docs, postings, avgAsk, avgAnswer, askDocs: ask.length, askHolding, norm }
 }
 
 export interface AskResult {
@@ -168,6 +181,23 @@ export const MIN_COVER = 0.6
 const DOCTOR = /chest pain|seene me dard|faint|behosh|blood in|khoon aa|khoon nikal|can'?t breathe|saans nahi|suicid|starv|vomit after|throw up after|ulti karna/i
 
 /** Finds the best card for a question. */
+/** The k best scores, highest first, ties to the lower card number. Keeps a
+ * small list instead of sorting every match. */
+function topK(scores: Map<number, number>, k: number): [number, number][] {
+  const out: [number, number][] = []
+  const better = (a: [number, number], b: [number, number]) => a[1] > b[1] || (a[1] === b[1] && a[0] < b[0])
+  for (const e of scores) {
+    if (out.length === k && !better(e, out[k - 1])) continue
+    let i = out.length < k ? out.length : k - 1
+    out[i] = e
+    while (i > 0 && better(out[i], out[i - 1])) {
+      ;[out[i], out[i - 1]] = [out[i - 1], out[i]]
+      i--
+    }
+  }
+  return out
+}
+
 export function ask(index: AskIndex, question: string): AskResult {
   if (DOCTOR.test(question)) {
     const card = index.byId.get('safety-see-doctor') ?? null
@@ -175,54 +205,53 @@ export function ask(index: AskIndex, question: string): AskResult {
   }
   const qWords = [...new Set(words(question))]
   if (!qWords.length) return { card: null, also: [], reason: 'Type a few words about your question.', score: 0 }
-  // BM25 for every doc that shares a word with the question.
-  const docScore = new Map<number, number>()
-  const docHits = new Map<number, string[]>()
+  // BM25 for every doc that shares a word with the question. Flat arrays
+  // keep this fast with 10,000+ cards: a score and a bit per question word.
+  const docScore = new Float64Array(index.docs.length)
+  const docHits = new Uint32Array(index.docs.length)
+  const touched: number[] = []
   // How rare each word is. A word the library never uses counts as the
   // rarest, so "sodium" in "how much sodium" can't be ignored.
   const weight = new Map<string, number>()
   const rarest = Math.log(1 + (index.askDocs + 0.5) / 0.5)
-  for (const w of qWords) {
+  qWords.forEach((w, bit) => {
     const list = index.postings.get(w)
     if (!list) {
       weight.set(w, rarest)
-      continue
+      return
     }
-    const askHolding = list.reduce((n, d) => n + (index.docs[d].answer ? 0 : 1), 0)
+    const askHolding = index.askHolding.get(w)!
     const idf = Math.log(1 + (index.askDocs - askHolding + 0.5) / (askHolding + 0.5))
     weight.set(w, idf)
+    const mask = bit < 32 ? 1 << bit : 0
     for (const d of list) {
-      const doc = index.docs[d]
-      const avg = doc.answer ? index.avgAnswer : index.avgAsk
-      const norm = (K1 + 1) / (1 + K1 * (1 - B + B * doc.len / avg))
-      docScore.set(d, (docScore.get(d) ?? 0) + idf * norm * (doc.answer ? ANSWER_WEIGHT : 1))
-      const h = docHits.get(d)
-      if (h) h.push(w)
-      else docHits.set(d, [w])
+      if (!docHits[d] && !docScore[d]) touched.push(d)
+      docScore[d] += idf * index.norm[d]
+      docHits[d] |= mask
     }
-  }
+  })
   // A card scores its best way of asking, plus a little from its answer.
-  const scores = new Map<number, number>()
   const best = new Map<number, number>()
   const bonus = new Map<number, number>()
-  const hits = new Map<number, Set<string>>()
-  for (const [d, sc] of docScore) {
+  for (const d of touched) {
     const doc = index.docs[d]
-    // Words matched anywhere in the card count toward coverage.
-    const h = hits.get(doc.card) ?? new Set<string>()
-    for (const w of docHits.get(d)!) h.add(w)
-    hits.set(doc.card, h)
+    const sc = docScore[d]
     if (doc.answer) bonus.set(doc.card, sc)
     else if (sc > (best.get(doc.card) ?? -1)) best.set(doc.card, sc)
   }
+  const scores = new Map<number, number>()
   for (const [c, sc] of best) scores.set(c, sc + (bonus.get(c) ?? 0))
-  const ranked = [...scores.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])
+  const ranked = topK(scores, 4)
   const top = ranked[0]
   if (!top) return { card: null, also: [], reason: OFF_TOPIC, score: 0, offTopic: true }
   // Half the question's meaning, by word rarity, must be in the card. "Is
   // ashwagandha safe?" should not get the creatine card just for "safe".
   const sum = (ws: Iterable<string>) => [...ws].reduce((n, w) => n + weight.get(w)!, 0)
-  const covered = sum(hits.get(top[0])!) / sum(qWords)
+  // Words matched anywhere in the top card count toward coverage.
+  let topMask = 0
+  for (const d of touched) if (index.docs[d].card === top[0]) topMask |= docHits[d]
+  const topHits = qWords.filter((_, bit) => bit < 32 && topMask & (1 << bit))
+  const covered = sum(topHits) / sum(qWords)
   if (top[1] < MIN_SCORE || covered < MIN_COVER) {
     return { card: null, also: ranked.slice(0, 3).map(([i]) => index.cards[i]), reason: "We don't have an answer for this yet.", score: top[1] }
   }
@@ -230,5 +259,5 @@ export function ask(index: AskIndex, question: string): AskResult {
   const related = (card.related ?? []).map((id) => index.byId.get(id)).filter((c): c is AskCard => !!c)
   const close = ranked.slice(1, 4).map(([i]) => index.cards[i])
   const also = [...new Map([...related, ...close].filter((c) => c.id !== card.id).map((c) => [c.id, c])).values()].slice(0, 3)
-  return { card, also, reason: `It matched these words: ${[...hits.get(top[0])!].join(', ')}.`, score: top[1] }
+  return { card, also, reason: `It matched these words: ${[...topHits].join(', ')}.`, score: top[1] }
 }
