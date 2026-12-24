@@ -384,3 +384,33 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 :root .ready-plans .plan-card { margin: 12px 0; padding: 16px; border-radius: 24px; background: var(--card); }
 :root .ready-plans .plan-card:first-of-type { background: var(--tile-blue); }
 :root .ready-plans .plan-card .secondary { border: 0; background: var(--btn); color: var(--on-btn); }
+
+/* Bento step 4 (T-278): Progress, Me and Settings. */
+:root .progress > form:first-of-type { background: var(--tile-blue); }
+:root .progress .weigh-done { border: 0; border-radius: 24px; background: var(--tile-blue); }
+:root .weigh-big { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+:root .story { border-radius: 20px; background: var(--tile-amber); color: var(--ink); }
+:root .diet-stats .chip.on, :root .photos .chip.on, :root .account .chip[aria-pressed='true'] { background: var(--btn); color: var(--on-btn); border-color: transparent; }
+:root .months-plan .phase-row li.now { background: var(--btn); color: var(--on-btn); }
+:root .client-list .open-client { background: var(--btn); color: var(--on-btn); }
+:root .progress-bar span { background: var(--pv); }
+:root .me-head { padding: 16px; border-radius: 24px; background: var(--tile-blue); }
+:root .me-avatar { background: var(--p); box-shadow: none; }
+:root .menu-card { border: 0; border-radius: 24px; }
+:root .menu-row-icon { border-radius: 12px; background: var(--soft); color: var(--ink); }
+:root .menu-row:focus-visible { outline-color: var(--pv); }
+:root .account > section { border: 0; }
+:root .switch:checked, :root .log input[type='checkbox'].switch:checked, :root input.switch:checked { background: var(--pv); }
+:root .tabs button[aria-selected='true'] { background: var(--btn); color: var(--on-btn); }
+
+/* Bento step 5 (T-279): sign in, setup and the other pages. */
+:root .auth-primary { background: var(--btn); color: var(--on-btn); border-radius: 16px; min-height: 52px; }
+:root .auth-google { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); }
+.google-g { width: 20px; height: 20px; flex: none; }
+:root .auth-tabs { border-radius: 16px; }
+:root .auth-tabs button { border-radius: 12px; }
+:root details.coach-own, :root details.about-client { border: 0; border-radius: 24px; }
+:root .challenges .challenge, :root .friends .feed-item { border: 0; border-radius: 20px; }
+:root .badges .badge.got { border-color: var(--pv); }
+/* Chips inside a white tile get a soft fill, so their shape shows. */
+:root :is(.card, .progress > section, .progress > form, .account > section, .profile-part, .exercise, .plan-card, .clients > section) .chip:not([aria-pressed='true']):not(.on) { background: var(--soft); }

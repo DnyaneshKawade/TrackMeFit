@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Saving GitHub Actions minutes (T-282)
+
+DK's free minutes were nearly used up (1,803 of 2,000). One run took about 10 to 12 minutes, with unit tests 7 minutes and browser tests 2. Each PR ran twice: once on the PR and again on main after the merge. Now it runs once. A newer push stops the older run. Drafts, notes-only changes and `[wip]` previews run nothing. Ask-card-only changes skip the browser and speed checks. About 22 minutes per PR becomes about 11.
+
+## 2026-12-24: Bento tiles look, steps 4 and 5 (T-278, T-279)
+- Progress, Me, Settings, sign in, setup, coach and social pages now use the tiles, dark main buttons and soft chips.
+- Continue with Google shows Google's coloured G, as Google's button rules ask.
+- CSS plus the G icon; existing tests pass.
+
 ## 2026-12-24: Bento tiles look, step 3 (T-277)
 - Workouts and the running workout now use tiles: plan cards, a blue timer tile, soft set boxes and dark chosen chips.
 - CSS only; training tests pass.

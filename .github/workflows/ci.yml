@@ -1,16 +1,48 @@
 name: CI
 
+# Saving free Actions minutes (the repo is private, 2,000 a month):
+# - Runs once per pull request push. Merges to main do not run it again:
+#   the pull request already ran every check on the merged code.
+# - A newer push cancels the older run of the same pull request.
+# - Draft pull requests skip it until they are marked ready for review.
+# - Pull requests that only change notes (tasks, specs, docs) skip it.
+# - When only Ask answer cards change, it runs the card and word checks, not
+#   the browser and speed checks, which those files cannot affect.
 on:
-  push:
-    branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths-ignore:
+      - 'tasks/**'
+      - 'specs/**'
+      - 'docs/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
+    # Draft pull requests (unfinished work) skip the checks until marked ready.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.draft == false
     # Pinned: ubuntu-latest moved to 26.04, which Playwright 1.56 cannot install browsers on.
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: What changed
+        id: changed
+        run: |
+          base="${{ github.event.pull_request.base.sha }}"
+          if [ -n "$base" ] && git diff --name-only "$base" HEAD | grep -qv -E '^(src/ask/cards/|tasks/|specs/|docs/)|\.md$'; then
+            echo "cards_only=false" >> "$GITHUB_OUTPUT"
+          elif [ -n "$base" ]; then
+            echo "cards_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "cards_only=false" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -18,13 +50,20 @@ jobs:
       - run: npm ci
       - run: npx tsc -b
       - run: npm run lint
-      - run: npm test
+      - name: Ask card and word checks only (only cards changed)
+        if: steps.changed.outputs.cards_only == 'true'
+        run: npx vitest run src/ask src/engine/ask src/words.test.ts
+      - name: All unit tests
+        if: steps.changed.outputs.cards_only != 'true'
+        run: npm test
       - run: npm run build
       - name: Size budget
         run: npm run size
       - name: Browser tests (sign in, log food, log a set)
+        if: steps.changed.outputs.cards_only != 'true'
         run: npx playwright install --with-deps chromium && npm run e2e
       - name: Speed check on a slow phone (CPU 4x slower, Slow 4G)
+        if: steps.changed.outputs.cards_only != 'true'
         run: npm run speed
       - name: No high or critical vulnerabilities in app dependencies
         run: npm audit --omit=dev --audit-level=high
