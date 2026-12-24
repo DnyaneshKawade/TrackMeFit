@@ -689,6 +689,11 @@ export function AppShell({
       )}
     </div>
   )
+  // The big greeting and journey bar show on Today only; other tabs get a
+  // slim bar so their own content starts higher (T-274).
+  const onToday = tab === 'food' && !details && !editing
+  // First-run setup has no Ask button; Me stays for signing out (T-274).
+  const inSetup = !!profile && account.role === 'user' && !isOnboarded(profile)
   const topbar = (
     <>
       {viewBar}
@@ -697,7 +702,7 @@ export function AppShell({
           {viewNote}
         </p>
       )}
-      <header className="topbar">
+      <header className={onToday ? 'topbar' : 'topbar compact'}>
         <div className="topbar-hello">
           <span>
             {dayLine(now)}
@@ -705,7 +710,7 @@ export function AppShell({
           </span>
           <strong>{greeting(now, account.name)}</strong>
         </div>
-        {!view && (
+        {!view && !inSetup && (
           <button
             className={askNew ? 'ask-ask ask-new' : 'ask-ask'}
             onClick={() => {
@@ -739,7 +744,7 @@ export function AppShell({
         )}
       </header>
       {notice?.banner && <p className="app-banner" role="note">{notice.banner}</p>}
-      {journey && !view && (
+      {journey && !view && onToday && (
         <Suspense fallback={null}>
           <JourneyBar journey={journey} />
         </Suspense>

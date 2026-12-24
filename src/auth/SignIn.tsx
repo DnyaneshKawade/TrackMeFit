@@ -1,4 +1,5 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import { START_HASH, showWelcomeFirst } from '../welcome/firstVisit'
 import { friendlyAuthError, type AuthService, type Notice, type Role } from './types'
 import { checkEmail, checkName, checkPassword } from './validate'
 import './auth.css'
@@ -6,7 +7,11 @@ import './auth.css'
 type Mode = 'signIn' | 'signUp' | 'reset'
 
 export function SignIn({ auth, switches = null }: { auth: AuthService; switches?: Notice | null }) {
-  const [mode, setMode] = useState<Mode>('signIn')
+  // Back from the welcome page's "Start free": open Create account (T-224b).
+  const [mode, setMode] = useState<Mode>(() => (location.hash === START_HASH ? 'signUp' : 'signIn'))
+  useEffect(() => {
+    if (showWelcomeFirst(localStorage, location.hash, import.meta.env.PROD)) location.replace('/welcome.html')
+  }, [])
   const [role, setRole] = useState<Role>('user')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -67,7 +72,7 @@ export function SignIn({ auth, switches = null }: { auth: AuthService; switches?
   return (
     <main className="auth">
       <h1 className="auth-brand">Track Me Fit</h1>
-      <p className="auth-tagline">Your diet and training, made simple.</p>
+      <p className="auth-tagline">Your diet and training, made simple. <a href="/welcome.html">See what it does</a></p>
       {switches?.banner && <p className="app-banner" role="note">{switches.banner}</p>}
 
       {mode !== 'reset' && (

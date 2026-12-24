@@ -103,7 +103,9 @@ button.goal-strip { cursor: pointer; }
 .targets .link:disabled { opacity: 0.4; }
 
 /* Shortcuts, recent foods, quick add and your own foods */
-.shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.shortcuts { display: flex; gap: 8px; margin: 0 -20px 8px; padding: 2px 20px; overflow-x: auto; scrollbar-width: none; }
+.shortcuts::-webkit-scrollbar { display: none; }
+.shortcuts .chip { flex-shrink: 0; white-space: nowrap; }
 .chip { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 12px; border-radius: 999px; border: 1.5px solid var(--field-line); background: none; color: var(--pv); cursor: pointer; }
 .recent h3 { font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 16px 0 4px; }
 .recent ul, ul.recent { list-style: none; padding: 0; margin: 0; }
