@@ -85,7 +85,11 @@ import { memoryWaterStore, supabaseWaterStore, type WaterStore } from './log/wat
 import { supabaseChallengeStore, type ChallengeStore } from './challenges/store'
 import { supabaseGymStore, type GymStore } from './gym/store'
 import { ASK_EVENT, openAsk } from './ask/openAsk'
+import type { AskMe } from './engine/askForYou'
 import { Skeleton } from './ui/Skeleton'
+
+/** Set once the person has opened Ask, so the button stops glowing. */
+const ASK_SEEN = 'tmf-ask-seen'
 
 // The bundled food list, downloaded only when the database can't answer.
 const loadBundledFoods = (): Promise<FoodFinder> => import('./food/catalogueData').then((m) => localFinder(m.searchIndex))
@@ -220,6 +224,8 @@ export function AppShell({
     if (account === null && view) void viewing?.exit().finally(() => setView(null))
   }, [account, view, viewing])
   const [askQ, setAskQ] = useState<string | null>(null)
+  // The Ask button glows until the person tries it once (T-246).
+  const [askNew, setAskNew] = useState(() => localStorage.getItem(ASK_SEEN) !== '1')
   useEffect(() => {
     const open = (e: Event) => {
       // The Me page has its own layout, so the box opens over Today.
@@ -272,6 +278,21 @@ export function AppShell({
   const [profile, setProfile] = useState<ProfileInfo | null | undefined>(undefined)
   // Under 18, a parent says yes first (T-086). undefined while checking.
   const teen = !!profile?.birthDate && ageOn(profile.birthDate, localDate()) < 18
+  // What Ask knows to fit its answers (T-246). Read on the phone only, when the box opens.
+  const [askMe, setAskMe] = useState<AskMe>({})
+  useEffect(() => {
+    if (askQ === null || !account) return
+    let live = true
+    const firstName = (profile?.fullName || account.name || '').trim().split(/\s+/)[0] || undefined
+    const base: AskMe = { firstName, goal: profile?.goal ?? null, diet: profile?.dietPref ?? null, medical: profile?.medical ?? {} }
+    setAskMe(base)
+    void Promise.all([latestWeight().catch(() => null), targets?.forDate(localDate()).catch(() => null) ?? null]).then(([weightKg, target]) => {
+      if (live) setAskMe({ ...base, weightKg, kcal: target?.kcal ?? null, proteinG: target?.proteinG ?? null })
+    })
+    return () => {
+      live = false
+    }
+  }, [askQ === null, account?.id, profile, latestWeight, targets]) // eslint-disable-line react-hooks/exhaustive-deps
   const [parentOk, setParentOk] = useState<boolean | undefined>(undefined)
   useEffect(() => {
     setParentOk(undefined)
@@ -685,7 +706,21 @@ export function AppShell({
           <strong>{greeting(now, account.name)}</strong>
         </div>
         {!view && (
-          <button className="ask-ask" onClick={() => openAsk()}>
+          <button
+            className={askNew ? 'ask-ask ask-new' : 'ask-ask'}
+            onClick={() => {
+              if (askNew) {
+                localStorage.setItem(ASK_SEEN, '1')
+                setAskNew(false)
+              }
+              openAsk()
+            }}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4,6.5A2.5,2.5,0,0,1,6.5,4h7M20,11v2.5a2.5,2.5,0,0,1-2.5,2.5H9l-5,4V10" />
+              <path d="M18 2.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" />
+              <path d="M9 10h5M9 13h3" />
+            </svg>
             Ask
           </button>
         )}
@@ -847,7 +882,7 @@ export function AppShell({
       {tabs}
       {askQ !== null && (
         <Suspense fallback={<main className="ask"><Skeleton /></main>}>
-          <AskBox key={askQ} initial={askQ} onClose={() => setAskQ(null)} onMiss={askMiss} />
+          <AskBox key={askQ} initial={askQ} onClose={() => setAskQ(null)} onMiss={askMiss} me={askMe} />
         </Suspense>
       )}
       {askQ === null && tab === 'food' && (

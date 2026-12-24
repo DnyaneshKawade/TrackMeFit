@@ -12,4 +12,5 @@
 .ask-step { padding: 10px 12px; border-radius: 10px; background: var(--tint); }
 .ask-doctor { padding: 10px 12px; border-radius: 10px; background: var(--tint); font-weight: 600; }
 .ask-answer details summary { cursor: pointer; color: var(--p-ink); }
-.ask-ask { flex-shrink: 0; height: 44px; padding: 0 14px; border-radius: 22px; border: 0; background: var(--tint); color: var(--p-ink); font: inherit; font-weight: 600; cursor: pointer; }
+.ask-hi { margin: 0; color: var(--p-ink); font-weight: 600; }
+.ask-mine { display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; border-left: 4px solid var(--p); background: var(--soft); }

@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-246 personal Ask answers and a new Ask button
+
+- Answers greet people by first name and add a "For you" box.
+- The box uses their weight, targets, goal, diet and health answers, on the phone only.
+- Kidney trouble, diabetes, pregnancy and eating disorders change or hide lines.
+- The Ask button was plain because its style loaded only with the Ask box. It now lives in the main styles.
+- New look: blue gradient pill, sparkle chat icon, and a soft glow until first use.
+- Tests: src/engine/askForYou.test.ts (1-3), src/ask/askBox.test.tsx (17, 18).
+
 ## 2026-12-24: Coach part 3 (T-232)
 - Progress shows "Your months plan": the goal in phases, like "Lose fat 12 weeks, then Diet break 2 weeks, then Hold your weight 4 weeks". It says the week you are in.
 - When a phase ends, it offers the next one with a reason and a "Why?" card. "Start it" moves on; "Not yet" waits a week. Nothing changes by itself.

@@ -59,6 +59,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-246 | Ask answers fit the person ([spec](../specs/T-246-ask-for-you.md)), from DK's 24 Dec ask: a "For you" box from weight, targets, goal, diet and health answers, a greeting by first name, and a new Ask button (blue pill, sparkle chat icon, glows until first use) | `src/engine/askForYou.test.ts` (1-3), `src/ask/askBox.test.tsx` (17, 18) |
 | T-232 | Coach part 3 ([spec](../specs/T-232-coach-part-3.md)): a months plan on Progress (lose, break, hold, build) the person moves through with a tap, and a move offered for the most-skipped weekday | src/engine/phasePlan.test.ts (3), src/progress/monthsPlan.test.tsx (3), src/engine/patterns.test.ts (3, 4) |
 | T-263 | Gym owner dashboard: a coach makes a gym with a code; members join; the owner sees who is active and who may leave, never health data | src/engine/gymDashboard.test.ts (2), src/gym/gym.test.tsx (3), src/db/gyms.test.ts (4) |
 | T-265 | Weekly "Did you know?" tip from the Ask cards on the Food tab, at most once a week, picked for the person's goal | src/engine/weeklyTip.test.ts (3), src/ask/weeklyTip.test.tsx (2) |

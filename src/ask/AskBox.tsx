@@ -4,6 +4,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ask, buildIndex, type AskIndex, type AskResult } from '../engine/ask'
+import { forYou, hello, type AskMe } from '../engine/askForYou'
 import { SearchField } from '../ui/SearchField'
 import type { Listen } from '../log/voice'
 import { ASK_CARDS } from './cards'
@@ -27,12 +28,15 @@ export function AskBox({
   onClose,
   onMiss,
   listen,
+  me = {},
 }: {
   initial?: string
   onClose: () => void
   /** Saves a question we had no answer for, with no name attached. */
   onMiss?: (question: string) => void
   listen?: Listen | null
+  /** What the app knows about this person, to fit the answer. Stays on the phone. */
+  me?: AskMe
 }) {
   const [text, setText] = useState(initial)
   const [asked, setAsked] = useState(initial)
@@ -84,7 +88,7 @@ export function AskBox({
         </section>
       )}
 
-      {result?.card && <Answer card={result.card} />}
+      {result?.card && <Answer card={result.card} me={me} />}
 
       {result && !result.card && (
         <section className="card ask-none" role="status">
@@ -107,14 +111,25 @@ export function AskBox({
   )
 }
 
-function Answer({ card }: { card: AskCard }) {
+function Answer({ card, me }: { card: AskCard; me: AskMe }) {
+  const hi = hello(me)
+  const mine = forYou(card, me)
   return (
     <article className="card ask-answer" aria-label={card.q}>
+      {hi && <p className="ask-hi">{hi}</p>}
       <h2>{card.q}</h2>
       {card.doctor && <p className="ask-doctor">This is not medical advice. A doctor can check what is right for you.</p>}
       {card.answer.map((p) => (
         <p key={p}>{p}</p>
       ))}
+      {mine.length > 0 && (
+        <div className="ask-mine" aria-label="For you">
+          <strong>For you</strong>
+          {mine.map((l) => (
+            <p key={l}>{l}</p>
+          ))}
+        </div>
+      )}
       {card.step && (
         <p className="ask-step">
           <strong>Try this today:</strong> {card.step}
