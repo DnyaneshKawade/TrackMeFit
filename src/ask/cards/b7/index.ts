@@ -6,5 +6,7 @@ import { B7_VITAMINS, B7_WATER, B7_DRINKS } from './fuel'
 import { B7_WEST } from './west'
 import { B7_SOUTH } from './south'
 import { B7_MOVES } from './moves'
+import { B7_TRAIN } from './train'
+import { B7_CARDIO, B7_YOGA, B7_HOME } from './cardio'
 
-export const B7_CARDS: AskCard[] = [...B7_PROTEIN, ...B7_GAIN, ...B7_VITAMINS, ...B7_WATER, ...B7_DRINKS, ...B7_WEST, ...B7_SOUTH, ...B7_MOVES]
+export const B7_CARDS: AskCard[] = [...B7_PROTEIN, ...B7_GAIN, ...B7_VITAMINS, ...B7_WATER, ...B7_DRINKS, ...B7_WEST, ...B7_SOUTH, ...B7_MOVES, ...B7_TRAIN, ...B7_CARDIO, ...B7_YOGA, ...B7_HOME]
