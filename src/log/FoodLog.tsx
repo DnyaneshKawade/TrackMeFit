@@ -31,6 +31,10 @@ import { WaterCard } from './WaterCard'
 import type { WaterStore } from './water'
 import './log.css'
 import { NextUpCard } from './NextUpCard'
+import { WeekStory } from './WeekStory'
+import { BalanceCard } from './BalanceCard'
+import { readBalance, readBalanceNo, saveBalance, saveBalanceNo } from './balanceStore'
+import { balancedKcal, balanceOffer } from '../engine/balance'
 import { CountUp } from '../ui/CountUp'
 import { nextUp } from '../engine/nextUp'
 import { usualMeal } from '../engine/usualMeal'
@@ -491,21 +495,7 @@ export function FoodLog({
     messages.push({
       key: 'card',
       node: (
-        <section className="info period" aria-label={card.title}>
-          <h3>{card.title}</h3>
-          <ul>
-            {card.wins.map((w) => (
-              <li key={w}>{w}</li>
-            ))}
-          </ul>
-          {card.before && card.after && (
-            <p className="before-after">
-              <span>Before: {card.before}</span> <span>Now: {card.after}</span>
-            </p>
-          )}
-          <p>{card.next}</p>
-          <button className="link" onClick={cardOk}>OK</button>
-        </section>
+        <WeekStory card={card} onDone={cardOk} />
       ),
     })
   if (askAlerts && alertsOn)
@@ -543,7 +533,12 @@ export function FoodLog({
   // More on training days, less on rest days, when the person turned it on (T-047).
   const byCoach = !!userId && !!target && target.setBy !== userId
   const split = target?.trainingDays?.length ? splitDay(target, date, target.trainingDays, diet?.sex ?? 'female', byCoach) : null
-  const dayTarget = split && split.kind !== 'same' ? { ...target!, ...split.values } : null
+  const splitTarget = split && split.kind !== 'same' ? { ...target!, ...split.values } : null
+  // A big day balanced over the next two, when the person said yes (T-269).
+  const [balance, setBalance] = useState(() => readBalance(userId))
+  const [balanceNo, setBalanceNo] = useState(() => readBalanceNo(userId))
+  const balancedTo = splitTarget ?? target
+  const dayTarget = balancedTo && balance ? { ...balancedTo, kcal: balancedKcal(balancedTo.kcal, date, balance) } : splitTarget
   // What is left today, for "What fits now" (T-190). Only for today.
   const leftNow = useMemo(() => {
     const t = dayTarget ?? target
@@ -615,6 +610,7 @@ export function FoodLog({
   // The last earlier day with food, to copy a meal from in one tap (T-160).
   // Looks back up to 30 days in one read. Optional: no offer if it fails.
   const [before, setBefore] = useState<{ day: string; entries: LogEntry[] } | null>(null)
+  const [yesterdayKcal, setYesterdayKcal] = useState(0)
   useEffect(() => {
     let live = true
     setBefore(null)
@@ -623,6 +619,8 @@ export function FoodLog({
       (es) => {
         const day = es.reduce<string | null>((last, e) => (last === null || e.loggedOn > last ? e.loggedOn : last), null)
         if (live && day) setBefore({ day, entries: es.filter((e) => e.loggedOn === day) })
+        const yesterday = shiftDate(date, -1)
+        if (live) setYesterdayKcal(es.filter((e) => e.loggedOn === yesterday).reduce((n, e) => n + e.kcal, 0))
       },
       () => {},
     )
@@ -926,7 +924,7 @@ export function FoodLog({
     ? todayChecks({
         mealsLogged: (['breakfast', 'lunch', 'dinner'] as const).filter((m) => entries.some((e) => e.meal === m)).length,
         kcal: day.kcal,
-        targetKcal: target?.kcal ?? null,
+        targetKcal: (dayTarget ?? target)?.kcal ?? null,
         workout: trained?.workout ?? null,
         weighedIn: !!weights?.some((w) => w.date === today),
       })
@@ -998,6 +996,16 @@ export function FoodLog({
 
       {targets && target && <LeftToday target={dayTarget ?? target} eaten={day} checks={checks} byCoach={byCoach} onEdit={() => setEditingTargets(true)} />}
       {split && split.kind !== 'same' && <p className="muted day-split">{split.reason}</p>}
+      {isToday && target && !byCoach && (() => {
+        const offer = balance?.from === today || balanceNo === today ? null : balanceOffer(yesterdayKcal, (splitTarget ?? target).kcal, diet?.sex === 'male' ? 1500 : 1200)
+        return offer && (
+          <BalanceCard
+            offer={offer}
+            onYes={() => setBalance(saveBalance(userId, { from: today, less: offer.less }))}
+            onNo={() => setBalanceNo(saveBalanceNo(userId, today))}
+          />
+        )
+      })()}
       {next && (
         <NextUpCard
           next={next}

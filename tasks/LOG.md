@@ -2,6 +2,22 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Weight jump note and week story (T-271, T-272)
+- Progress calmly explains a 1 kg+ jump on the scale; women also read about periods.
+- "Your week" and "Your month" are now stories: one win per slide, then the next step.
+- Tests: src/engine/weightJump.test.ts (3), src/progress/Progress.test.tsx (1), src/log/weekCard.test.tsx (2).
+
+## 2026-12-24: Sleep and hunger (T-270)
+- The weekly check has a "Something we noticed" box when poor-sleep weeks feel hungrier or harder.
+- Based on the person's own last 12 weekly checks; says what it is based on.
+- Tests: src/engine/sleepLink.test.ts (4), src/coach/weeklyCoach.test.tsx (1).
+
+## 2026-12-24: Balance a big day (T-269)
+- After a day well over target, the Food tab offers to spread the extra over the next 2 days.
+- At most 15% less a day, never under the floor, and only when the person says yes.
+- Not shown when a coach set the targets.
+- Tests: src/engine/balance.test.ts (3), src/log/balanceCard.test.tsx (2).
+
 ## 2026-12-24: Today look, step 1 (T-268)
 - Calorie and macro numbers count up to their new value; the ring and bars fill smoothly; cards rise in gently.
 - Each meal has a line icon: sunrise, bowl, cup and moon.

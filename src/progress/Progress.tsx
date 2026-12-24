@@ -20,7 +20,8 @@ import type { ChatStore } from '../coach/chat'
 import type { CheckInStore } from '../coach/checkIns'
 import type { PhotoStore } from './photoStore'
 import { steadySwitch, type PaceSwitch } from '../profile/steady'
-import type { GoalChoice, ProfileInfo } from '../profile/types'
+import { ageOn, type GoalChoice, type ProfileInfo } from '../profile/types'
+import { weightJump } from '../engine/weightJump'
 import type { DietTarget, TargetStore, TargetValues } from '../targets/types'
 import {
   MEASURE_FIELDS,
@@ -365,6 +366,8 @@ export function Progress({
 
   const summary = weightSummary(weighIns)
   const note = summary ? goalNote(goal, summary.weekRate) : null
+  // A sudden jump today, explained kindly (T-271).
+  const jump = weighIns ? weightJump(weighIns, today, profile?.sex ?? null, profile?.birthDate ? ageOn(profile.birthDate, today) : null) : null
   const hasDay = weighIns.some((w) => w.date === day)
   const pickDay = (d: string) => {
     setDay(d)
@@ -445,6 +448,14 @@ export function Progress({
         <MonthsPlan userId={userId} goal={goal} weightKg={latestKg(weighIns ?? [])} goalKg={profile?.targetWeightKg ?? null} today={today} />
       )}
 
+      {jump && (
+        <section aria-label="Weight jump" className="trend jump-note">
+          <h3>{jump.title}</h3>
+          {jump.lines.map((l) => (
+            <p key={l}>{l}</p>
+          ))}
+        </section>
+      )}
       {summary && (
         <section aria-label="Average weight" className="trend">
           <p className="trend-message">{summary.message}</p>

@@ -4,6 +4,7 @@ import { EVIDENCE, SURE_WORD, type EvidenceId } from '../engine/evidence'
 import { CheckInForm, CheckInView } from './CheckIn'
 import { weekLabel, weekStart, type Answers, type CheckIn, type CheckInStore } from './checkIns'
 import { adviceFrom, type CoachData } from './weekCoach'
+import { sleepLink } from '../engine/sleepLink'
 
 /** "Why?" under a coach decision: what the studies say and how sure (T-230). */
 export function WhyCard({ advice, evidence }: { advice?: CoachAdvice; evidence?: EvidenceId }) {
@@ -70,6 +71,8 @@ export function WeeklyCoach({
   const now = list.find((c) => c.weekStart === monday)
   const earlier = list.filter((c) => c.weekStart !== monday).slice(0, 4)
   const advice = now && data ? adviceFrom({ ...data, checks: list, today }) : null
+  // Something the person may not see: poor sleep and hunger (T-270).
+  const link = now ? sleepLink(list) : null
 
   const save = async (a: Answers) => {
     const saved = await store.save(monday, a)
@@ -108,6 +111,15 @@ export function WeeklyCoach({
                 <strong>Small habit this week:</strong> {advice.habit}
               </p>
               <WhyCard advice={advice} />
+            </article>
+          )}
+          {link && (
+            <article className="coach-advice coach-noticed" aria-label="Something we noticed">
+              <h4>Something we noticed</h4>
+              <p>{link.text}</p>
+              <p>{link.tip}</p>
+              <p className="muted">{link.basis}</p>
+              <WhyCard evidence="sleep" />
             </article>
           )}
           {linked && (
