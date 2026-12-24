@@ -84,7 +84,7 @@ export const B7_WEST = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024'], 'good', [
   ['dish-shahi-paneer', 'Which paneer curry is lightest?', ['paneer lababdar', 'paneer butter masala', 'kadai paneer', 'paneer curry calories', 'matar paneer', 'paneer bhurji'],
     ['Paneer bhurji, matar paneer and kadai paneer are lighter.', 'Shahi and butter masala have cream and cashew.', 'Ask for less butter and cream when ordering.'], null,
     'Kaunsi paneer sabzi sabse halki hai?', ['Paneer bhurji, matar paneer aur kadai paneer halke hain.', 'Shahi aur butter masala me cream aur kaju hai.', 'Order karte time makhan aur cream kam maango.'], null, ['indian-paneer', 'dish-palak-paneer']],
-  ['dish-dal-tadka', 'Is dal tadka or dal fry better?', ['dal tadka', 'dal fry', 'dal fry restaurant', 'dal tadka calories', 'restaurant dal', 'arhar dal'],
+  ['dish-dal-tadka', 'Is dal tadka or dal fry better?', ['tadka dal healthy', 'dal tadka', 'dal fry', 'dal fry restaurant', 'restaurant dal', 'arhar dal'],
     ['Both are good protein choices.', 'Dal tadka is often lighter than dal makhani.', 'Ask for less ghee in the tadka.'], null,
     'Dal tadka ya dal fry, kaunsi behtar hai?', ['Dono achhe protein options hain.', 'Dal tadka aksar dal makhani se halki hoti hai.', 'Tadke me kam ghee maango.'], null, ['indian-dal', 'dish-dal-makhani']],
   ['dish-thali', 'How do I eat a thali without overeating?', ['thali', 'unlimited thali', 'gujarati thali', 'rajasthani thali', 'thali calories', 'veg thali diet'],

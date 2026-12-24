@@ -158,7 +158,7 @@ export const FOOD_CARDS: AskCard[] = [
     id: 'indian-roti',
     topic: 'indian',
     q: 'How many rotis can I eat?',
-    ask: ['how many roti', 'kitni roti khani chahiye', 'roti per day', 'chapati calories', 'roti in diet', 'how many chapatis for weight loss', 'roti kitni', 'phulka calories'],
+    ask: ['how many roti', 'kitni roti khani chahiye', 'roti per day', 'roti in diet', 'how many chapatis for weight loss', 'roti kitni'],
     answer: [
       'There is no one number for all. It depends on your calories for the day.',
       'A plain roti without ghee has about 100 calories. With a spoon of ghee it has about 145.',
@@ -173,7 +173,7 @@ export const FOOD_CARDS: AskCard[] = [
     id: 'indian-paneer',
     topic: 'indian',
     q: 'Is paneer good for weight loss?',
-    ask: ['paneer for weight loss', 'paneer good or bad', 'paneer protein', 'paneer calories', 'kitna paneer khaye', 'paneer daily', 'paneer at night', 'low fat paneer'],
+    ask: ['paneer daily ok', 'paneer for weight loss', 'paneer good or bad', 'kitna paneer khaye', 'paneer daily', 'paneer at night'],
     answer: [
       'Paneer is high in protein, which helps you stay full. So it can help.',
       'It is also high in fat. 100 g of full fat paneer has about 260 calories. It has 18 g protein.',

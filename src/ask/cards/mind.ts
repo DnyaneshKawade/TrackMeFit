@@ -59,7 +59,7 @@ export const MIND_CARDS: AskCard[] = [
     id: 'indian-dal',
     topic: 'indian',
     q: 'Is dal a good source of protein?',
-    ask: ['dal protein', 'is dal enough protein', 'dal kitna protein', 'moong dal protein', 'dal calories', 'dal at night', 'which dal is best', 'dal chawal healthy'],
+    ask: ['dal protein', 'is dal enough protein', 'dal kitna protein', 'moong dal protein', 'dal at night', 'which dal is best', 'dal chawal healthy'],
     answer: [
       'Dal has some protein, but less than many think. One katori of cooked dal has about 6 to 9 g.',
       'It also has carbs and lots of fibre. These help you stay full.',
@@ -74,7 +74,7 @@ export const MIND_CARDS: AskCard[] = [
     id: 'indian-eggs',
     topic: 'indian',
     q: 'How many eggs can I eat a day?',
-    ask: ['how many eggs a day', 'eggs and cholesterol', 'ande kitne khaye', 'egg yolk bad', 'boiled egg protein', 'egg white or whole egg', 'eggs for muscle', 'egg calories'],
+    ask: ['anda roz kitne', 'how many eggs a day', 'eggs and cholesterol', 'ande kitne khaye', 'egg yolk bad', 'boiled egg protein', 'egg white or whole egg', 'eggs for muscle'],
     answer: [
       'For most healthy people, 1 to 3 eggs a day is fine.',
       'One egg has about 6 g of protein and 70 calories. The yolk has vitamins too.',

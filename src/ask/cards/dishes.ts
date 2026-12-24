@@ -24,7 +24,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-idli-dosa',
     topic: 'indian',
     q: 'Are idli and dosa good for weight loss?',
-    ask: ['idli for weight loss', 'is dosa healthy', 'masala dosa calories', 'south Indian food diet', 'idli sambar healthy', 'how many idli can I eat'],
+    ask: ['south indian breakfast healthy', 'idli for weight loss', 'is dosa healthy', 'south Indian food diet', 'idli sambar healthy', 'how many idli can I eat'],
     answer: [
       'Yes, they can fit well. Idli is steamed, so it has very little oil.',
       'Sambar adds dal and vegetables. That gives protein and fibre.',
@@ -41,7 +41,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-biryani',
     topic: 'indian',
     q: 'Can I eat biryani on a diet?',
-    ask: ['biryani on diet', 'biryani calories', 'biryani weight loss', 'kya diet me biryani kha sakte hai', 'biryani plate size', 'eating biryani at a party'],
+    ask: ['biryani on diet', 'biryani on diet', 'biryani weight loss', 'kya diet me biryani kha sakte hai', 'biryani plate size', 'eating biryani at a party'],
     answer: [
       'Yes, you can. No single food stops your progress.',
       'Biryani has a lot of rice and oil. One plate can be a full meal or more.',
@@ -58,7 +58,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-samosa-snacks',
     topic: 'indian',
     q: 'Are samosa and pakora okay sometimes?',
-    ask: ['samosa calories', 'pakode khane se mota', 'fried snacks on diet', 'evening snacks India', 'healthy chai snack', 'namkeen on diet', 'vada pav calories'],
+    ask: ['pakode khane se mota', 'fried snacks on diet', 'evening snacks India', 'healthy chai snack', 'namkeen on diet', 'vada pav calories'],
     answer: [
       'Yes, sometimes is fine. Fried snacks are high in calories for their size.',
       'One samosa is about the calories of two rotis. It fills you much less.',
@@ -74,7 +74,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-chole-rajma',
     topic: 'indian',
     q: 'Are rajma and chole good for protein?',
-    ask: ['rajma protein', 'chole protein', 'chickpeas protein', 'is rajma chawal healthy', 'beans for muscle', 'legumes for weight loss'],
+    ask: ['kidney beans healthy', 'rajma chole for muscle', 'chole rajma weekly', 'is rajma chawal healthy', 'beans for muscle', 'legumes for weight loss'],
     answer: [
       'Yes, they are good. A katori of either gives 7 to 9 grams of protein.',
       'They are also high in fibre. That keeps you full for a long time.',
@@ -173,7 +173,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-vrat',
     topic: 'indian',
     q: 'How do I eat well on fasting days?',
-    ask: ['vrat food', 'upvas diet', 'navratri fasting weight loss', 'sabudana calories', 'fasting day food India', 'ekadashi food', 'roza diet tips'],
+    ask: ['soft roti at home', 'vrat food', 'upvas diet', 'navratri fasting weight loss', 'sabudana calories', 'fasting day food India', 'ekadashi food', 'roza diet tips'],
     answer: [
       'Vrat food can be heavy. Sabudana, aloo and fried snacks have lots of calories.',
       'Add protein you are allowed. Curd, milk, paneer, peanuts and makhana are good.',

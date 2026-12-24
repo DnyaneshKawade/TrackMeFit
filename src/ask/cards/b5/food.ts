@@ -7,7 +7,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-paratha',
     topic: 'indian',
     q: 'Can I eat paratha on a diet?',
-    ask: ['aloo paratha diet', 'paratha calories', 'paratha healthy or not', 'paratha kha sakte hai', 'stuffed paratha breakfast', 'paneer paratha weight loss'],
+    ask: ['paratha for breakfast', 'aloo paratha diet', 'paratha healthy or not', 'paratha kha sakte hai', 'stuffed paratha breakfast', 'paneer paratha weight loss'],
     answer: [
       'Yes, sometimes. One paratha has about as much as two rotis.',
       'Use less ghee or oil on the tawa.',
@@ -85,7 +85,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-soya',
     topic: 'protein',
     q: 'Is soya chunks safe to eat?',
-    ask: ['soya chunks protein', 'soya safe for men', 'soya bean hormone', 'nutrela', 'soya chunks daily', 'soya khana theek hai'],
+    ask: ['soya side effects', 'soya safe for men', 'soya bean hormone', 'nutrela', 'soya chunks daily', 'soya khana theek hai'],
     answer: [
       'Yes. Soya chunks are one of the best veg protein foods.',
       'A small bowl of dry chunks gives about 25 g protein.',

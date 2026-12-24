@@ -63,7 +63,7 @@ export const B7_OUT = cards('indian', ['ICMR-NIN 2024', 'FSSAI 2022'], 'good', [
   ['cook-salad-ideas', 'How do I make salads less boring?', ['salad ideas', 'indian salad', 'kachumber', 'tasty salad', 'salad recipes protein', 'boring salad'],
     ['Add chana, paneer, sprouts or eggs for protein.', 'Use chaat masala, lemon and roasted peanuts.', 'Try kachumber, koshimbir or sprout chaat.'], null,
     'Salad ko boring kaise na banayein?', ['Protein ke liye chana, paneer, sprouts ya ande daalo.', 'Chaat masala, nimbu aur bhuni moongfali use karo.', 'Kachumber, koshimbir ya sprout chaat try karo.'], null, ['loss-salad-dinner', 'food-sprouts']],
-  ['cook-roti-soft', 'How do I add protein to roti?', ['protein roti', 'besan roti', 'soya atta', 'roti protein increase', 'missi roti', 'high protein atta'],
+  ['cook-roti-soft', 'How do I add protein to roti?', ['roti soft kaise', 'besan roti', 'soya atta', 'roti protein increase', 'missi roti', 'high protein atta'],
     ['Mix besan or soya flour into your atta.', 'Missi roti is a tasty option.', 'Paneer or dal filled parathas add more.'], null,
     'Roti me protein kaise badhayein?', ['Atte me besan ya soya atta milao.', 'Missi roti swaadisht option hai.', 'Paneer ya dal bhare parathe aur badhate hain.'], null, ['indian-roti', 'grain-atta']],
   ['cook-dal-thick', 'How do I get more protein from dal?', ['dal ko gaadha karna', 'thick dal', 'dal protein increase', 'dal paani jaisi', 'dal ka protein badhaye', 'dal serving size'],
