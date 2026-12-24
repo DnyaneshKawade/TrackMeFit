@@ -132,7 +132,7 @@ export const BODY_CARDS: AskCard[] = [
     id: 'safety-pain',
     topic: 'safety',
     q: 'Should I work out with pain?',
-    ask: ['workout with pain', 'knee pain while squatting', 'ghutne me dard', 'back pain in gym', 'kamar dard exercise', 'shoulder pain while lifting', 'pain during exercise', 'injury what to do'],
+    ask: ['workout with pain', 'knee pain while squatting', 'ghutne me dard', 'shoulder pain while lifting', 'pain during exercise', 'injury what to do'],
     answer: [
       'Normal muscle soreness is fine to train with. Sharp pain, pain in a joint, or swelling is not.',
       'If a move hurts, stop it. Try a lighter weight or a different move for that muscle.',
