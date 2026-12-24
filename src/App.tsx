@@ -866,6 +866,8 @@ export function AppShell({
             goalKg={profile?.targetWeightKg ?? null}
             weighIns={weighIns}
             onGoal={() => go('progress')}
+            onWorkout={() => go('training')}
+            onWeigh={() => go('progress')}
             training={training}
             trainedDays={trainedDays}
             periodCards={weekCards}
