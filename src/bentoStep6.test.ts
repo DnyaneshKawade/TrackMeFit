@@ -15,5 +15,7 @@ describe('Bento look step 6 (T-283)', () => {
   it('3. gym and admin sections are round tiles', () => {
     expect(step6).toMatch(/:root \.gym \{[^}]*border-radius: 24px/)
     expect(step6).toMatch(/:root \.admin > section[^{]*\{[^}]*border-radius: 24px/)
+    expect(step6).toMatch(/:root \.install-card \{[^}]*border-radius: 24px/)
+    expect(step6).toMatch(/:root \.empty \{[^}]*border-radius: 24px/)
   })
 })

@@ -438,3 +438,9 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 :root .admin h2 { font-family: var(--head); }
 :root .auth .auth-brand { font-family: var(--head); letter-spacing: -0.02em; }
 :root .auth { background: var(--bg); }
+:root .friends .results > li, :root .friends .friend-workouts > li, :root .challenge-list > li { background: var(--card); border-radius: 20px; border: 0; }
+:root .friends h1, :root .challenges h1, :root .error-screen h1 { font-family: var(--head); letter-spacing: -0.02em; }
+:root .install-card { background: var(--tile-blue); border-radius: 24px; padding: 16px; }
+:root .empty { background: var(--card); border-radius: 24px; padding: 20px 16px; }
+:root .empty-art { stroke: var(--pv); }
+:root .error-screen .primary { min-height: 52px; border-radius: 16px; }

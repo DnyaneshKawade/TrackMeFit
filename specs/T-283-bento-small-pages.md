@@ -9,7 +9,7 @@ The setup questions, the welcome page, the gym page, the family sign-in and the 
 ## Acceptance criteria
 1. Setup fields are 48 px tall with 14 px corners (CSS rule check).
 2. Setup headings use the heading font (CSS rule check).
-3. Gym and admin sections are round tiles (CSS rule check).
+3. Gym, admin, friends, challenges, install and empty boxes are round tiles (CSS rule check).
 4. All setup, gym and admin tests still pass.
 
 ## Tests
