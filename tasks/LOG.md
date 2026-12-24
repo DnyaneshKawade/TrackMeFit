@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-243 Ask library batch 6 (197 cards)
+
+- 197 new cards, each in English and Hinglish. The library now has 499.
+- Topics: Indian dishes one by one, exercises move by move, carbs, fats and calories, how the body works, pain and injuries, single foods, veg, vegan, Jain and fasting diets, habits, training methods, women and older adults.
+- New cards live in `src/ask/cards/b6/`, written as short rows through `make.ts`.
+- New topic: "How the body works".
+- Faster search: word counts and length factors are worked out once, and scoring uses flat arrays. A 10,000-card search went from about 21 ms to about 6 ms.
+- The Ask box builds its index while the phone is idle, so pressing Ask only searches. On the slow-phone speed check, the answer now shows in about 120 ms, down from about 300 ms.
+- Some old phrasings moved to the new, more exact cards.
+- Tests: `src/engine/ask.test.ts` (4, 10), `src/ask/hinglish.test.tsx` (1-3), words test.
+
 ## 2026-12-24: T-243 Ask library batch 5 (199 cards)
 
 - 199 new cards, each written in English and Hinglish. The library now has 302.

@@ -12,8 +12,14 @@ import type { AskCard, Sure } from './types'
 import './ask.css'
 
 let built: AskIndex | null = null
-/** The index is built once, the first time the box opens. */
+/** The index is built once. The box starts it while the phone is idle, so
+ * pressing Ask only has to search (T-243). */
 const index = () => (built ??= buildIndex(ASK_CARDS))
+const whenIdle = (fn: () => void) => {
+  const w = window as Window & { requestIdleCallback?: (cb: () => void) => number }
+  if (w.requestIdleCallback) w.requestIdleCallback(fn)
+  else setTimeout(fn, 50)
+}
 
 /** Screen words in each language. The question's language picks one (T-247). */
 const WORDS = {
@@ -61,6 +67,7 @@ export function AskBox({
   const [asked, setAsked] = useState(initial)
   const result: AskResult | null = useMemo(() => (asked.trim() ? ask(index(), asked) : null), [asked])
   const hin = useMemo(() => isHinglish(asked), [asked])
+  useEffect(() => whenIdle(index), [])
   const w: Words = hin ? WORDS.hi : WORDS.en
 
   // Each missed question is saved once, however often the screen draws.
