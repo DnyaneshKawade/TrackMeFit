@@ -54,7 +54,7 @@ export const B5_SUPPS: AskCard[] = [
   {
     id: 'supp-creatine-loading',
     topic: 'supplements',
-    q: 'How should I take creatine?',
+    q: 'Should I do a creatine loading phase?',
     ask: ['creatine dose', 'creatine loading', 'creatine timing', 'creatine kaise le', 'creatine with water', 'creatine daily'],
     answer: [
       'Take 3 to 5 g every day, any time.',
