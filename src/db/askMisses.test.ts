@@ -16,14 +16,14 @@ beforeAll(async () => {
 
 describe('missed questions (T-242)', () => {
   it('12. people add a missed question with no name; only admins read or clear them', async () => {
-    await t.as(asha, (db) => db.query(`insert into ask_misses (question) values ('is creatine safe for teens')`))
+    await t.as(asha, (db) => db.query(`insert into ask_misses (question) values ('is ashwagandha good for muscle')`))
     const cols = await t.db.query<{ column_name: string }>(`select column_name from information_schema.columns where table_name = 'ask_misses' order by ordinal_position`)
     expect(cols.rows.map((c) => c.column_name)).toEqual(['id', 'question', 'asked_on'])
     expect((await t.as(asha, (db) => db.query('select * from ask_misses'))).rows).toEqual([])
     await expect(t.as(asha, (db) => db.query(`insert into ask_misses (question) values ('hi')`))).rejects.toThrow()
     await expect(t.as(asha, (db) => db.query(`insert into ask_misses (question, asked_on) values ('old question here', '2020-01-01')`))).rejects.toThrow()
     const seen = await t.as(editor, (db) => db.query<{ question: string }>('select question from ask_misses'), true)
-    expect(seen.rows).toEqual([{ question: 'is creatine safe for teens' }])
+    expect(seen.rows).toEqual([{ question: 'is ashwagandha good for muscle' }])
     await t.as(editor, (db) => db.query('delete from ask_misses'), true)
     expect((await t.db.query('select * from ask_misses')).rows).toEqual([])
   })
