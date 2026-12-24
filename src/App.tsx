@@ -1,3 +1,4 @@
+import { RestWeekContext } from './training/restWeek'
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { startShortcut, tabFor } from './shortcuts'
 import { TabIcon } from './TabIcon'
@@ -421,6 +422,28 @@ export function AppShell({
   )
   // How many workouts so far, for "Since you started" on Progress (T-158).
   const workoutCount = useMemo(() => (workouts?.countWorkouts ? () => workouts.countWorkouts!() : undefined), [workouts])
+  // "Sleep and rest first" this week: workouts add no sets (T-231). Read
+  // when the Workouts tab opens: one read each for checks, weight, food and workouts.
+  const [restWeek, setRestWeek] = useState(false)
+  useEffect(() => {
+    if (tab !== 'training' || !checkIns || account?.role !== 'user') return
+    let live = true
+    const today = localDate()
+    import('./coach/weekCoach').then(async ({ adviceFrom, coachRange }) => {
+      const { from, to } = coachRange(today)
+      const [checks, weighIns, food, done] = await Promise.all([
+        checkIns.list(3),
+        progress?.weighIns() ?? [],
+        store?.listRange?.(from, to) ?? [],
+        workouts?.summaries(from, to) ?? [],
+      ])
+      const advice = adviceFrom({ checks, weighIns, food, workouts: done, goal: profile?.goal ?? null, plannedDays: profile?.trainingDays ?? null, today })
+      if (live) setRestWeek(advice?.kind === 'rest')
+    }).catch(() => undefined)
+    return () => {
+      live = false
+    }
+  }, [tab, checkIns, account?.role, progress, store, workouts, profile?.goal, profile?.trainingDays])
   const workoutSummaries = useMemo(() => (workouts ? (from: string, to: string) => workouts.summaries(from, to) : undefined), [workouts])
   // Workout days and days skipped on purpose count in the kind week (T-141).
   const trainedDays = useMemo(
@@ -850,7 +873,9 @@ export function AppShell({
       {askQ === null && <Suspense fallback={<main className="log">Loading…</main>}>
         {tab === 'training' && (
           <UnitContext.Provider value={profile?.weightUnit ?? 'kg'}>
+            <RestWeekContext.Provider value={restWeek}>
             <Workouts store={workouts!} exercises={exerciseStore} answers={profile ?? undefined} userId={account.id} name={account.name} friends={friends} />
+            </RestWeekContext.Provider>
           </UnitContext.Provider>
         )}
         {tab === 'admin' && admin && adminLevel && <AdminTab access={admin} me={account.id} level={adminLevel} />}

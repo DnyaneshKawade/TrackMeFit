@@ -69,4 +69,14 @@ describe('readiness (T-082m)', () => {
     await screen.findByText('Set 1: 40 kg × 8')
     expect(screen.queryByRole('group', { name: ASK })).toBeNull()
   })
+
+  it('6. only 30 minutes keeps 2 sets of each main exercise, and can be undone (T-231)', async () => {
+    await start()
+    fireEvent.click(await screen.findByRole('button', { name: 'Only 30 minutes today' }))
+    expect(screen.getByText(/Only 30 minutes: main exercises first, 2 hard sets each./)).toBeTruthy()
+    expect(card('Bench press (barbell)').getByText(/^2 × 6–10/)).toBeTruthy()
+    expect(card('Lat pulldown').getByText(/^1 × 8–12/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Full workout' }))
+    expect(card('Bench press (barbell)').getByText(/^3 × 6–10/)).toBeTruthy()
+  })
 })

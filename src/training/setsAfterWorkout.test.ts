@@ -64,3 +64,12 @@ describe('the week review once sets change after each workout (T-177)', () => {
     expect(reviewWeek({ ...base, week: 5, histories: {}, feedback: [] }).deload).toBe(true)
   })
 })
+
+describe('poor sleep from the weekly coach (T-231)', () => {
+  const base = { plan, week: 2, hardWeeks: 4, runDown: false, after: new Set(['chest' as const]) }
+  it('7. adds no sets after a workout, and says why', () => {
+    const r = reviewWeek({ ...base, histories: stronger, feedback: easyChest, holdSets: true })
+    expect(r.muscles[0]).toMatchObject({ sets: 3, nextSets: 3, why: 'Your sleep was poor, so sets stay the same this week.' })
+    expect(r.proposed.days[0].exercises[0].sets).toBe(3)
+  })
+})

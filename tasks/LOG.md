@@ -9,6 +9,13 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - "metabolism" in a question now finds the card about a slow body.
 - Tests: src/engine/ask.test.ts (2, 10); words test.
 
+## 2026-12-24: Coach part 2 (T-231)
+
+- A week the coach says "Sleep and rest first", the after-workout review adds no sets (cuts and swaps still happen).
+- "Only 30 minutes today" on a workout: main exercises first, 2 hard sets each, about 12 sets; the rest wait.
+- T-233 dropped: the Ask box from the market research thread covers it.
+- Tests: src/training/setsAfterWorkout.test.ts (7), src/engine/shortWorkout.test.ts, src/training/readiness.test.tsx (6).
+
 ## 2026-12-24: T-260 speed check, and playbook gap tasks
 
 - DK asked for speed and feel on par with the best apps.

@@ -30,7 +30,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 |---|---|---|
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics. Batch 3 done (24 Dec): 80 cards, adding Indian dishes, gym training, sleep and diet myths | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-263 | Gym owner dashboard: members active this week and members at risk of leaving, with no health data | DB tests (RLS); screen test |
-| T-264 | Coach client list sorted by who needs help now: missed days, stalled weight, pain flagged | Engine test; screen test |
 | T-265 | Weekly "Did you know?" tip from the Ask cards, at most once a week | Engine test; screen test |
 | T-266 | Play Store listing in Hindi and English, with real screenshots | Checklist in docs/play-store.md |
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first | Library and self-match tests in `src/engine/ask.test.ts`; words test |
@@ -57,14 +56,14 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
 | T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
-| T-231 | Coach part 2: the training engine reads poor sleep and tiredness (no added sets that week), and "Only 30 minutes today" shortens a workout (coach plan C5, see specs/T-230-weekly-coach.md) | Engine tests; screen test |
 | T-232 | Coach part 3: a months plan (lose, break, hold, build) the coach moves through, and skipped weekdays offered a move (plan C4, C5) | Engine tests |
-| T-233 | Coach part 4: "Ask the coach" box that matches a question to our own topics and answers with the person's numbers, no chatbot (plan C7) | Matcher tests; screen test |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-264 | Coach client list sorted by who needs help now: already built in T-026b (missed food, weigh-ins and workouts; weight off pace), checked 24 Dec 2026. Pain is not one of the flags | src/engine/attention.test.ts, src/coach/Clients.test.tsx |
+| T-231 | Coach part 2 ([spec](../specs/T-231-coach-part-2.md)): no added sets in a week the coach says "Sleep and rest first"; "Only 30 minutes today" keeps the main exercises at 2 sets each. T-233 ("Ask the coach") is covered by the Ask box built in the market research thread | src/training/setsAfterWorkout.test.ts (7), src/engine/shortWorkout.test.ts, src/training/readiness.test.tsx (6) |
 | T-260 | Speed check in CI ([spec](../specs/T-260-speed-check.md)), from DK's 24 Dec ask for speed on par with the best apps: a production build timed on a slow phone (CPU 4x slower, Slow 4G). It fails CI if the first screen takes over 2.5 s, the layout jumps, a tab or Ask answer takes over 400 ms, or a tap takes over 200 ms. Today: 1.3 s, 0.002, 70 ms, 110 ms, 50 ms | `e2e/app.speed.ts` (2) |
 | T-242 | Ask box, part 1 ([spec](../specs/T-242-ask-box.md)), asked by DK: ask any fitness question in English or Hinglish, answered from our own library, no chat AI. One question, one answer, no history kept. A BM25 matcher with a Hinglish word map, doctor and off-topic checks; 26 first cards; Ask in the top bar; missed questions kept with no name. SQL `20270101000000_ask_misses.sql`. Covers coach plan C7 (T-233) | `src/engine/ask.test.ts` (11), `src/db/askMisses.test.ts` (1), `src/ask/askBox.test.tsx` (4) |
 | T-241 | Search order puts what people eat first ([spec](../specs/T-241-search-order.md)): among equal matches, foods with household amounts come first; a name match beats an alias match. "roti" shows plain roti, "egg" shows boiled egg, "chicken" no longer starts with skin. SQL `20261231500000_search_order.sql` | `src/food/searchOrder.test.ts` (3), `src/db/foodSearch.test.ts` (1 widened) |

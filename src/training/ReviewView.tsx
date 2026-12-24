@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
+import { RestWeekContext } from './restWeek'
 import { shiftDate } from '../log/types'
 import { learnLandmarks, muscleWeeks } from '../engine/learnedLandmarks'
 import { LANDMARKS, type Landmarks, type Muscle } from '../engine/training'
@@ -167,9 +168,10 @@ export function NextTimeView({
   onDone: () => void
 }) {
   const { data, error, setError } = useReviewData(store, plan, today)
+  const holdSets = useContext(RestWeekContext)
   const landmarks = data ? Object.fromEntries([...data.learned].map(([m, l]) => [m, l.landmarks])) : undefined
   const review = data
-    ? reviewWeek({ plan, week: 1, hardWeeks: plan.hardWeeks ?? 4, histories: data.histories, feedback: data.feedback, runDown: false, beginner, landmarks, after: new Set(trained) })
+    ? reviewWeek({ plan, week: 1, hardWeeks: plan.hardWeeks ?? 4, histories: data.histories, feedback: data.feedback, runDown: false, beginner, landmarks, after: new Set(trained), holdSets })
     : null
   const changes = review ? review.muscles.filter((m) => m.nextSets !== m.sets || m.swaps.some((s) => s.to)) : []
   // Called once only: onDone may be a new function on every render.
