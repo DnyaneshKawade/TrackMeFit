@@ -3,7 +3,8 @@
 // passed to onMiss, with no name, so we know which card to write next.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ask, buildIndex, type AskIndex, type AskResult } from '../engine/ask'
+import { ask, buildIndex, isHinglish, type AskIndex, type AskResult } from '../engine/ask'
+import { forYou, hello, type AskMe } from '../engine/askForYou'
 import { SearchField } from '../ui/SearchField'
 import type { Listen } from '../log/voice'
 import { ASK_CARDS } from './cards'
@@ -14,11 +15,30 @@ let built: AskIndex | null = null
 /** The index is built once, the first time the box opens. */
 const index = () => (built ??= buildIndex(ASK_CARDS))
 
-const SURE: Record<Sure, string> = {
-  strong: 'Many good studies agree.',
-  good: 'Some good studies agree.',
-  early: 'Only a few small studies so far.',
+/** Screen words in each language. The question's language picks one (T-247). */
+const WORDS = {
+  en: {
+    sure: { strong: 'Many good studies agree.', good: 'Some good studies agree.', early: 'Only a few small studies so far.' } as Record<Sure, string>,
+    doctor: 'This is not medical advice. A doctor can check what is right for you.',
+    forYou: 'For you',
+    step: 'Try this today:',
+    howSure: 'How sure is this?',
+    studies: 'Studies',
+    also: 'You can also ask',
+    close: 'Close to your question',
+  },
+  hi: {
+    sure: { strong: 'Kayi achhi studies yahi kehti hain.', good: 'Kuch achhi studies yahi kehti hain.', early: 'Abhi bas kuch chhoti studies hain.' } as Record<Sure, string>,
+    doctor: 'Ye doctor ki salah nahi hai. Aapke liye kya sahi hai, doctor bata sakte hain.',
+    forYou: 'Aapke liye',
+    step: 'Aaj ye try karo:',
+    howSure: 'Ye kitna pakka hai?',
+    studies: 'Studies',
+    also: 'Ye bhi pooch sakte ho',
+    close: 'Aapke sawaal ke paas',
+  },
 }
+type Words = (typeof WORDS)['en']
 
 const STARTERS = ['How do I lose belly fat?', 'Kitna protein chahiye?', 'Can I eat rice on a diet?', 'Why is my weight not going down?']
 
@@ -27,16 +47,21 @@ export function AskBox({
   onClose,
   onMiss,
   listen,
+  me = {},
 }: {
   initial?: string
   onClose: () => void
   /** Saves a question we had no answer for, with no name attached. */
   onMiss?: (question: string) => void
   listen?: Listen | null
+  /** What the app knows about this person, to fit the answer. Stays on the phone. */
+  me?: AskMe
 }) {
   const [text, setText] = useState(initial)
   const [asked, setAsked] = useState(initial)
   const result: AskResult | null = useMemo(() => (asked.trim() ? ask(index(), asked) : null), [asked])
+  const hin = useMemo(() => isHinglish(asked), [asked])
+  const w: Words = hin ? WORDS.hi : WORDS.en
 
   // Each missed question is saved once, however often the screen draws.
   const saved = useRef(new Set<string>())
@@ -53,7 +78,7 @@ export function AskBox({
   }
 
   return (
-    <main className="ask">
+    <main className="ask" lang={hin ? 'hi-Latn' : 'en'}>
       <header className="ask-head">
         <button className="link back" onClick={onClose}>
           Back
@@ -84,7 +109,7 @@ export function AskBox({
         </section>
       )}
 
-      {result?.card && <Answer card={result.card} />}
+      {result?.card && <Answer card={result.card} me={me} hin={hin} />}
 
       {result && !result.card && (
         <section className="card ask-none" role="status">
@@ -95,10 +120,10 @@ export function AskBox({
 
       {result && result.also.length > 0 && (
         <section className="ask-also" aria-label="You can also ask">
-          <h2>{result.card ? 'You can also ask' : 'Close to your question'}</h2>
+          <h2>{result.card ? w.also : w.close}</h2>
           {result.also.map((c) => (
-            <button key={c.id} className="chip" onClick={() => go(c.q)}>
-              {c.q}
+            <button key={c.id} className="chip" onClick={() => go(hin && c.hi ? c.hi.q : c.q)}>
+              {hin && c.hi ? c.hi.q : c.q}
             </button>
           ))}
         </section>
@@ -107,23 +132,41 @@ export function AskBox({
   )
 }
 
-function Answer({ card }: { card: AskCard }) {
+function Answer({ card, me, hin }: { card: AskCard; me: AskMe; hin: boolean }) {
+  const w: Words = hin ? WORDS.hi : WORDS.en
+  const h = hin ? card.hi : undefined
+  const greet = hello(me, !!h)
+  const mine = forYou(card, me, !!h)
+  const q = h?.q ?? card.q
+  const answer = h?.answer ?? card.answer
+  const step = h ? h.step : card.step
   return (
-    <article className="card ask-answer" aria-label={card.q}>
-      <h2>{card.q}</h2>
-      {card.doctor && <p className="ask-doctor">This is not medical advice. A doctor can check what is right for you.</p>}
-      {card.answer.map((p) => (
+    <article className="card ask-answer" aria-label={q}>
+      {greet && <p className="ask-hi">{greet}</p>}
+      <h2>{q}</h2>
+      {card.doctor && <p className="ask-doctor">{w.doctor}</p>}
+      {answer.map((p) => (
         <p key={p}>{p}</p>
       ))}
-      {card.step && (
+      {mine.length > 0 && (
+        <div className="ask-mine" aria-label={w.forYou}>
+          <strong>{w.forYou}</strong>
+          {mine.map((l) => (
+            <p key={l}>{l}</p>
+          ))}
+        </div>
+      )}
+      {step && (
         <p className="ask-step">
-          <strong>Try this today:</strong> {card.step}
+          <strong>{w.step}</strong> {step}
         </p>
       )}
       <details>
-        <summary>How sure is this?</summary>
-        <p>{SURE[card.sure]}</p>
-        <p className="muted">Studies: {card.sources.join(', ')}</p>
+        <summary>{w.howSure}</summary>
+        <p>{w.sure[card.sure]}</p>
+        <p className="muted">
+          {w.studies}: {card.sources.join(', ')}
+        </p>
       </details>
     </article>
   )

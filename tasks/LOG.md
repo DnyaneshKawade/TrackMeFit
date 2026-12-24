@@ -7,6 +7,29 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Each meal has a line icon: sunrise, bowl, cup and moon.
 - Nothing moves when motion is off or the phone asks for less motion.
 - Tests: src/ui/countUp.test.tsx (2).
+## 2026-12-24: T-247 Ask answers in Hinglish or English
+
+- All 103 cards now have a Hinglish version in a warm, local tone.
+- A Hinglish question gets a Hinglish answer. An English question gets English.
+- There is no switch. People choose by how they ask.
+- Labels, greeting and "For you" lines follow the same language.
+- Tests: src/ask/hinglish.test.tsx (1-6), src/ask/askBox.test.tsx (13).
+
+## 2026-12-24: T-246 personal Ask answers and a new Ask button
+
+- Answers greet people by first name and add a "For you" box.
+- The box uses their weight, targets, goal, diet and health answers, on the phone only.
+- Kidney trouble, diabetes, pregnancy and eating disorders change or hide lines.
+- The Ask button was plain because its style loaded only with the Ask box. It now lives in the main styles.
+- New look: blue gradient pill, sparkle chat icon, and a soft glow until first use.
+- Tests: src/engine/askForYou.test.ts (1-3), src/ask/askBox.test.tsx (17, 18).
+
+## 2026-12-24: T-245 admin list of unanswered Ask questions
+
+- New "Questions" tab on Admin, for content admins and owners.
+- Shows questions with no card, grouped by match words, most asked first.
+- "Clear" removes a group once a card answers it.
+- Tests: src/ask/missGroups.test.ts (1), src/admin/questions.test.tsx (2, 3).
 
 ## 2026-12-24: Next up on Today (T-267)
 - Today shows a "Next up" card with one thing to do now. It changes through the day: weigh in, each meal, then the workout.

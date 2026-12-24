@@ -5,6 +5,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { memoryFoodAdmin, type FoodAdmin } from './foodAdmin'
 import { ALL_ON, type FeatureKey, type FeatureSet } from '../features'
+import type { AskMissRow } from '../ask/missGroups'
+
+export type { AskMissRow }
 
 export type AdminLevel = 'content' | 'owner'
 
@@ -106,6 +109,9 @@ export interface FeedbackRow {
 
 /** Feedback shown per page. */
 export const FEEDBACK_PAGE = 50
+
+/** Newest Ask questions with no answer that the Questions page loads (T-245). */
+export const ASK_MISS_LIMIT = 500
 
 /** People who joined in one week, and how many came back (T-140a). */
 export interface ComeBackWeek {
@@ -235,6 +241,10 @@ export interface AdminService {
   makeCoach(id: string, answer: string): Promise<void>
   /** Feedback newest first, FEEDBACK_PAGE at a time (T-140a). */
   feedback(after?: FeedbackRow): Promise<FeedbackRow[]>
+  /** The newest ASK_MISS_LIMIT Ask questions with no answer (T-245). Content admins too. */
+  askMisses(): Promise<AskMissRow[]>
+  /** Removes saved questions once a card answers them. */
+  clearAskMisses(ids: number[]): Promise<void>
   /** The last 8 weeks of people joining, newest first, with week 2 and 4 return counts. */
   comeBack(): Promise<ComeBackWeek[]>
   rules(): Promise<RuleCount[]>
@@ -307,6 +317,7 @@ export function memoryAdmin(opts: {
   coachApproval?: boolean
   requests?: RequestRow[]
   feedback?: FeedbackRow[]
+  askMisses?: AskMissRow[]
   comeBack?: ComeBackWeek[]
   rules?: RuleCount[]
   food?: FoodAdmin
@@ -316,6 +327,7 @@ export function memoryAdmin(opts: {
   switches?: Switches
 }): AdminService & { log: string[] } {
   let step: SecondStep = opts.step ?? 'not set up'
+  let misses = [...(opts.askMisses ?? [])]
   const team = new Map((opts.team ?? []).map((m) => [m.userId, { ...m }]))
   const log: string[] = []
   const need = (reason: string) => {
@@ -383,6 +395,15 @@ export function memoryAdmin(opts: {
       const all = [...(opts.feedback ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id))
       const start = after ? all.findIndex((f) => f.id === after.id) + 1 : 0
       return all.slice(start, start + FEEDBACK_PAGE)
+    },
+    async askMisses() {
+      if (!opts.level || step !== 'on') throw new Error('not allowed')
+      return [...misses].sort((a, b) => b.id - a.id).slice(0, ASK_MISS_LIMIT)
+    },
+    async clearAskMisses(ids) {
+      if (!opts.level || step !== 'on') throw new Error('not allowed')
+      const gone = new Set(ids)
+      misses = misses.filter((m) => !gone.has(m.id))
     },
     async comeBack() {
       need('x')
