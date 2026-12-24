@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
+import googleG from './google-g.svg' // Google's coloured G, as its sign-in button rules ask (T-279)
 import { START_HASH, showWelcomeFirst } from '../welcome/firstVisit'
 import { friendlyAuthError, type AuthService, type Notice, type Role } from './types'
 import { checkEmail, checkName, checkPassword } from './validate'
@@ -127,7 +128,12 @@ export function SignIn({ auth, switches = null }: { auth: AuthService; switches?
         </button>
       </form>
 
-      {mode !== 'reset' && <button className="auth-google" onClick={google}>Continue with Google</button>}
+      {mode !== 'reset' && (
+        <button className="auth-google" onClick={google}>
+          <img className="google-g" src={googleG} alt="" width="20" height="20" />
+          Continue with Google
+        </button>
+      )}
       {mode === 'signUp' && <p className="auth-hint">With Google, you pick coach or not on the next screen.</p>}
       <p className="auth-hint">
         {mode === 'signUp' && 'See what we keep and why: '}
@@ -151,3 +157,4 @@ function Field({ label, error, children }: { label: string; error?: string; chil
     </label>
   )
 }
+

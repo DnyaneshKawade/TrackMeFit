@@ -86,11 +86,12 @@ describe('plans feel made for you (T-159)', () => {
     expect(within(bar).getByText('We are learning how much you burn. Keep logging food and weight.')).toBeTruthy()
   })
 
-  it('4. the app shows the journey bar under the greeting after setup', async () => {
+  it('4. after setup, the journey bar shows on Progress, not on Today (T-275)', async () => {
     const account = { id: 'u1', email: 'asha@gmail.com', name: 'Asha', role: 'user' as const }
     const auth = { current: vi.fn().mockResolvedValue(account), onChange: vi.fn().mockReturnValue(() => {}) } as unknown as AuthService
     const done = { fullName: 'Asha', sex: 'female' as const, birthDate: '1995-06-15', heightCm: 160, activity: 'desk' as const, trainingDays: 3, goal: 'lose' as const, onboardedAt: '2026-10-12T10:00:00Z' }
     render(<AppShell auth={auth} profileStoreFor={() => memoryProfileStore(done)} />)
+    fireEvent.click(await screen.findByRole('tab', { name: 'Progress' }))
     const bar = await screen.findByRole('region', { name: 'Your journey' })
     expect(within(bar).getByText('Start').getAttribute('aria-current')).toBe('step')
     fireEvent.click(within(bar).getByRole('button'))

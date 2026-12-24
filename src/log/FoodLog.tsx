@@ -27,8 +27,6 @@ import { winToShow, type Win } from '../engine/wins'
 import type { PeriodCard } from '../engine/weekCard'
 import { firstSteps, type FirstStepsDone } from '../engine/firstSteps'
 import { markAlertsAsked } from '../settings/alerts'
-import { WaterCard } from './WaterCard'
-import type { WaterStore } from './water'
 import './log.css'
 import { NextUpCard } from './NextUpCard'
 import { WeekStory } from './WeekStory'
@@ -182,7 +180,6 @@ export function FoodLog({
   alertAsk,
   turnOnAlerts,
   name,
-  water,
   hour = new Date().getHours(),
   today = localDate(),
 }: {
@@ -226,8 +223,6 @@ export function FoodLog({
   turnOnAlerts?: () => Promise<string | null>
   /** The person's name, for "Riya’s meal plan" (T-159). */
   name?: string
-  /** Glasses of water a day (T-144). */
-  water?: WaterStore
   /** The hour now, for the evening peek at tomorrow. */
   hour?: number
   today?: string
@@ -713,14 +708,9 @@ export function FoodLog({
     setAdding(meal)
     prepareSearch()
   }
-  // App icon shortcuts (T-214): open Add food, or bring the water card into view.
+  // App icon shortcuts (T-214): open Add food.
   useEffect(() => {
     if (takeShortcut('add-food')) openAdd(mealNow(new Date()))
-    else if (takeShortcut('water')) {
-      const card = document.querySelector<HTMLElement>('section.water')
-      card?.scrollIntoView?.({ block: 'center' })
-      card?.querySelector<HTMLButtonElement>('.water-buttons .primary, .water-buttons button:last-child')?.focus()
-    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -1015,7 +1005,9 @@ export function FoodLog({
           onWeigh={onWeigh}
         />
       )}
-      {checks && <TodayList checks={checks} week={week?.days.some((d) => d.mark === 'done') ? week : null} />}
+      {checks && (
+        <TodayList checks={checks} week={week?.days.some((d) => d.mark === 'done') ? week : null} weight={date === today ? weightTile(weights, today) : null} onWeigh={onWeigh} />
+      )}
       {peek && <p className="peek muted">{peek}</p>}
       {date === today && missed.length > 0 && (
         <section className="info" role="status" aria-label="Days not logged">
@@ -1030,7 +1022,6 @@ export function FoodLog({
       )}
       {date === today && <InstallCard today={today} />}
       {date === today && <WeeklyTip monday={weekStart(today)} goal={diet?.goal ?? null} seed={userId} />}
-      {water && <WaterCard store={water} date={date} limitFluids={!!(diet?.medical?.kidney || diet?.medical?.heart)} />}
       {!bellOpen && messages[0]?.node}
       {offer?.checks && (
         <section className="info stuck" role="status" aria-label="Weight not moving">
@@ -1177,11 +1168,79 @@ function GoalStrip({ goal, onOpen }: { goal: GoalWeight; onOpen?: () => void }) 
 }
 
 /** "Today: 2 of 4 done" with a tick for each (T-156). */
-function TodayList({ checks, week }: { checks: TodayChecks; week: KindWeek | null }) {
+/** The newest weight and its change over the last week or so, for the Weight tile (T-275). */
+function weightTile(weights: WeighIn[] | null, today: string): { kg: number; change: number | null } | null {
+  if (!weights?.length) return null
+  const sorted = [...weights].sort((x, y) => (x.date < y.date ? -1 : 1))
+  const last = sorted[sorted.length - 1]
+  const weekAgo = shiftDate(today, -7)
+  const before = [...sorted].reverse().find((w) => w.date <= weekAgo)
+  return { kg: last.kg, change: before ? Math.round((last.kg - before.kg) * 10) / 10 : null }
+}
+
+/** Today's small tiles (T-275): this week, weight, and the day's checklist.
+ * Two tiles show; the checklist items stay for screen readers. */
+function TodayList({
+  checks,
+  week,
+  weight,
+  onWeigh,
+}: {
+  checks: TodayChecks
+  week: KindWeek | null
+  weight: { kg: number; change: number | null } | null
+  onWeigh?: () => void
+}) {
+  const done = checks.items.filter((i) => i.done).length
+  const weekSplit = week?.line.match(/^(\d+ of \d+) (.*)$/)
+  const tiles: ReactNode[] = []
+  if (week)
+    tiles.push(
+      <div key="week" className="tile tile-cyan week">
+        <span className="tile-k">This week</span>
+        <p role="status" aria-label="This week">
+          {weekSplit ? (
+            <>
+              <strong className="tile-big">{weekSplit[1]}</strong> <span className="tile-k">{weekSplit[2]}</span>
+            </>
+          ) : (
+            week.line
+          )}
+        </p>
+        <span className="week-dots" aria-hidden="true">
+          {week.days.map((d) => (
+            <span key={d.date} className={`dot ${d.mark}`} />
+          ))}
+        </span>
+      </div>,
+    )
+  if (!week)
+    tiles.push(
+      <div key="today" className="tile tile-cyan" aria-hidden="true">
+        <span className="tile-k">Today</span>
+        <strong className="tile-big">{done} of {checks.items.length}</strong>
+        <span className="tile-k">done</span>
+      </div>,
+    )
+  tiles.push(
+    <button
+      key="weight"
+      type="button"
+      className="tile tile-sky weight-tile"
+      onClick={onWeigh}
+      aria-label={weight ? `Weight ${num(weight.kg)} kg. Open Progress` : 'Weight. Log your weight'}
+    >
+      <span className="tile-k">Weight</span>
+      <strong className="tile-big">{weight ? num(weight.kg) : '—'}</strong>
+      <span className="tile-k">
+        {!weight ? 'Tap to log' : weight.change === null || weight.change === 0 ? 'kg' : `kg, ${weight.change < 0 ? 'down' : 'up'} ${num(Math.abs(weight.change))}`}
+      </span>
+    </button>,
+  )
   return (
     <section className="today-list" aria-label="Today checklist">
-      <h3>{checks.text}</h3>
-      <ul>
+      <h3 className="sr-only">{checks.text}</h3>
+      <ul className="sr-only">
         {checks.items.map((i) => (
           <li key={i.key} data-done={i.done ? '' : undefined}>
             <span aria-hidden="true">{i.done ? '✓' : '○'}</span> {i.label}
@@ -1189,16 +1248,7 @@ function TodayList({ checks, week }: { checks: TodayChecks; week: KindWeek | nul
           </li>
         ))}
       </ul>
-      {week && (
-        <div className="week">
-          <span className="week-dots" aria-hidden="true">
-            {week.days.map((d) => (
-              <span key={d.date} className={`dot ${d.mark}`} />
-            ))}
-          </span>
-          <p role="status" aria-label="This week">{week.line}</p>
-        </div>
-      )}
+      {tiles}
     </section>
   )
 }
@@ -1255,9 +1305,8 @@ function LeftToday({
   onEdit: () => void
 }) {
   const left = remaining(target, eaten)
-  // What is eaten, then how far it is from the target (T-133).
-  const gap = (key: MacroKey, unit: string) =>
-    `${num(Math.abs(left[key]))}${unit} ${left[key] >= 0 ? 'left' : 'over'} of ${num(target[key])}${unit}`
+  // Calories left sit big in the ring; each part shows "eaten of target" (T-275).
+  const over = left.kcal < 0
   const bars: [string, MacroKey][] = [
     ['Protein', 'proteinG'],
     ['Carbs', 'carbG'],
@@ -1272,29 +1321,28 @@ function LeftToday({
             <circle className="ring-fill" cx="60" cy="60" r="52" pathLength="100" strokeDasharray={`${share(eaten.kcal, target.kcal)} 100`} />
           </svg>
           <span className="ring-text">
-            <strong><CountUp value={eaten.kcal} format={(n) => num(Math.round(n))} /></strong>
-            <span>calories eaten</span>
+            <strong><CountUp value={Math.abs(left.kcal)} format={(n) => num(Math.round(n))} /></strong>
+            <span>{over ? 'calories over' : 'calories left'}</span>
           </span>
         </div>
         {checks?.dayDone && <strong className="day-done">Day done ✓</strong>}
-        <small className="gap" data-over={left.kcal < 0 ? '' : undefined}>{gap('kcal', '')}</small>
+        <small className="gap" data-over={over ? '' : undefined}>{num(eaten.kcal)} of {num(target.kcal)} eaten</small>
         {checks?.overNote && <small className="kind">{checks.overNote}</small>}
       </div>
       <div className="bars">
         {bars.map(([name, key]) => (
           <div key={key} aria-label={name}>
-            <span>
-              <strong>{name} {num(eaten[key])} g</strong> eaten
-            </span>
+            <span className="bar-name">{name}</span>
+            <strong>{num(eaten[key])} of {num(target[key])} g</strong>
             <span className="bar" aria-hidden="true">
               <span style={{ width: `${share(eaten[key], target[key])}%` }} />
             </span>
-            <small className="gap" data-over={left[key] < 0 ? '' : undefined}>{gap(key, ' g')}</small>
+            {left[key] < 0 && <small className="gap" data-over="">{num(-left[key])} g over</small>}
           </div>
         ))}
       </div>
       <footer>
-        <span className="muted">{byCoach ? 'Targets set by your coach' : 'Your daily targets'}</span>
+        <span className="muted">{byCoach ? 'Targets set by your coach' : ''}</span>
         <button className="link" onClick={onEdit}>Edit targets</button>
       </footer>
     </section>

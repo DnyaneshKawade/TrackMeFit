@@ -41,7 +41,7 @@ describe('stuck at the floor card on the Food tab (T-083)', () => {
     render(<FoodLog store={memoryLogStore([])} loadFoods={loadFoods} targets={targets} userId="me" nextStep={vi.fn(async () => offer)} today={TODAY} />)
     const card = await screen.findByRole('status', { name: 'Weight not moving' })
     fireEvent.click(within(card).getByRole('button', { name: 'Take a 2-week break' }))
-    expect(await screen.findByText(/left of 1,350$/)).toBeTruthy()
+    expect(await screen.findByText(/ of 1,350 eaten$/)).toBeTruthy()
     expect(await targets.forDate(TODAY)).toMatchObject({ kcal: 1350, startsOn: TODAY, source: 'suggested' })
   })
 })

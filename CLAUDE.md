@@ -13,6 +13,7 @@ React + TypeScript + Vite (installable web app), Supabase (Postgres, auth, Mumba
 - Log the work: update `tasks/TASKS.md` (move the task, list its tests) and add an entry to `tasks/LOG.md` in the same change.
 - Write tests with the code and run `npm test` and `npx tsc -b` before pushing. A task is done only when its tests pass.
 - Work on a branch and open a pull request; CI must be green before merging.
+- Save GitHub Actions minutes (private repo, 2,000 free a month): run every check locally first, put related work in one PR, and push only when it is ready. Unfinished work goes in a draft PR (CI skips drafts) with `[wip]` in the commit message (Vercel skips its preview).
 - Engines in `src/engine/` stay pure functions (no I/O) and every decision returns a plain-language reason.
 - Text people read follows [docs/words.md](docs/words.md): everyday words, no idioms, sentences of 20 words or fewer (`src/words.test.ts` checks it).
 - Food records always carry `source` and `state`; follow `docs/food-data.md` (ODbL data stays separate, API keys stay server-side).

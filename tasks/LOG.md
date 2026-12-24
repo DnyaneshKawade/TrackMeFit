@@ -2,6 +2,30 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Saving GitHub Actions minutes (T-282)
+
+DK's free minutes were nearly used up (1,803 of 2,000). One run took about 10 to 12 minutes, with unit tests 7 minutes and browser tests 2. Each PR ran twice: once on the PR and again on main after the merge. Now it runs once. A newer push stops the older run. Drafts, notes-only changes and `[wip]` previews run nothing. Ask-card-only changes skip the browser and speed checks. About 22 minutes per PR becomes about 11.
+
+## 2026-12-24: Bento tiles look, steps 4 and 5 (T-278, T-279)
+- Progress, Me, Settings, sign in, setup, coach and social pages now use the tiles, dark main buttons and soft chips.
+- Continue with Google shows Google's coloured G, as Google's button rules ask.
+- CSS plus the G icon; existing tests pass.
+
+## 2026-12-24: Bento tiles look, step 3 (T-277)
+- Workouts and the running workout now use tiles: plan cards, a blue timer tile, soft set boxes and dark chosen chips.
+- CSS only; training tests pass.
+
+## 2026-12-24: Bento tiles look, step 2 (T-276)
+- Add food and Ask now match the page mock-ups: rounded search, pill chips, list tiles, amber usual-meal tile, blue answer tile.
+- CSS only; existing Add food and Ask tests pass.
+
+## 2026-12-24: Bento tiles look, step 1 (T-275)
+- DK picked "Bento tiles" in Ocean blue, day and night, from ten mock-ups, and asked for the template's sizes, fonts and layout.
+- New colour tokens for day and night, Inter text and Sora headings and numbers, floating dark tab bar, dark main buttons.
+- The day ring shows calories left; parts show "eaten of target". Today's checklist became This week and Weight tiles.
+- Water tracking removed at DK's request (card, store, app shortcut). The journey bar moved to Progress.
+- Tests: src/log/bentoTiles.test.tsx (2), plus updated ring, week, shortcut and journey tests.
+
 ## 2026-12-24: UI pass 1 and welcome page on first visit (T-274, T-224b)
 - Off Today, the top bar is one slim line, so each tab's content starts higher.
 - The journey bar shows only the current step name; Add food shortcuts stay on one line.

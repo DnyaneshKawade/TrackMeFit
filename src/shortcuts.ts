@@ -1,11 +1,11 @@
 // App icon shortcuts (T-214): a long-press on the app icon offers Add food,
-// Add water, Start a workout and Log weight. Each opens the app at /?do=...;
+// Start a workout and Log weight. Each opens the app at /?do=...;
 // the screen it lands on takes the shortcut once.
 
-export type Shortcut = 'add-food' | 'water' | 'workout' | 'weight'
+export type Shortcut = 'add-food' | 'workout' | 'weight'
 export type ShortcutTab = 'food' | 'training' | 'progress'
 
-const KNOWN: ReadonlySet<string> = new Set<Shortcut>(['add-food', 'water', 'workout', 'weight'])
+const KNOWN: ReadonlySet<string> = new Set<Shortcut>(['add-food', 'workout', 'weight'])
 
 /** The shortcut in a page address's search part, or null. */
 export function readShortcut(search: string): Shortcut | null {
