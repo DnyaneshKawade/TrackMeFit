@@ -3,6 +3,7 @@
 import type { AskCard } from '../../types'
 import { B5_FOOD } from './food'
 import { B5_GYM } from './gym'
+import { B5_HEALTH } from './health'
 import { B5_LOSS } from './loss'
 
-export const B5_CARDS: AskCard[] = [...B5_LOSS, ...B5_FOOD, ...B5_GYM]
+export const B5_CARDS: AskCard[] = [...B5_LOSS, ...B5_FOOD, ...B5_GYM, ...B5_HEALTH]

@@ -25,7 +25,7 @@ export const MIND_CARDS: AskCard[] = [
     id: 'mind-motivation-lost',
     topic: 'mind',
     q: 'I have lost my motivation. What do I do?',
-    ask: ['lost motivation', 'no motivation to workout', 'feeling demotivated', 'mann nahi karta exercise ka', 'how to restart after break', 'gave up diet', 'started again after months', 'I quit gym'],
+    ask: ['lost motivation', 'lost motivation for gym', 'feeling demotivated', 'mann nahi karta exercise ka', 'how to restart after break', 'gave up diet', 'started again after months', 'I quit gym'],
     answer: [
       'Motivation goes up and down for everyone. Habits carry you on the low days.',
       'Make today tiny. Five minutes of walking or one set of squats still counts.',

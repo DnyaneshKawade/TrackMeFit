@@ -242,7 +242,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'supp-multivitamin',
     topic: 'supplements',
     q: 'Should I take a multivitamin?',
-    ask: ['multivitamin', 'daily vitamin tablet', 'vitamin B12', 'B12 for vegetarians', 'omega 3', 'fish oil'],
+    ask: ['multivitamin', 'daily vitamin tablet', 'vitamin B12', 'vitamin tablets daily', 'omega 3', 'fish oil'],
     answer: [
       'Most people with a mixed diet do not need one.',
       'Vegetarians and vegans often need vitamin B12. A blood test can check.',
