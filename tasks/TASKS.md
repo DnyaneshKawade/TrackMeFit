@@ -28,6 +28,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
+| T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics. Batch 3 done (24 Dec): 80 cards, adding Indian dishes, gym training, sleep and diet myths | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-263 | Gym owner dashboard: members active this week and members at risk of leaving, with no health data | DB tests (RLS); screen test |
 | T-265 | Weekly "Did you know?" tip from the Ask cards, at most once a week | Engine test; screen test |
 | T-266 | Play Store listing in Hindi and English, with real screenshots | Checklist in docs/play-store.md |

@@ -20,6 +20,10 @@ describe('Ask matcher (T-242)', () => {
     expect(ask(index, 'mera vajan kam nahi ho raha').card?.id).toBe('loss-slow')
     expect(ask(index, 'khoon ki kami').card?.id).toBe('vit-iron')
     expect(ask(index, 'ghutne me dard').card?.id).toBe('safety-pain')
+    expect(ask(index, 'neend nahi aati').card?.id).toBe('sleep-cant-sleep')
+    expect(ask(index, 'kitne badam khaye').card?.id).toBe('dish-nuts')
+    expect(ask(index, 'six pack kaise banaye').card?.id).toBe('gym-abs')
+    expect(ask(index, 'what is metabolism').card?.id).toBe('myth-metabolism')
     expect(words('Vajan KAM karna hai!!')).toEqual(['weight', 'lose'])
   })
 

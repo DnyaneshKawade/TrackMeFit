@@ -1,0 +1,1 @@
+const l="tmf-week-count";function c(e=globalThis.localStorage){try{return(e==null?void 0:e.getItem(l))==="hide"?"hide":"show"}catch{return"show"}}function h(e,n=globalThis.localStorage){try{e==="show"?n==null||n.removeItem(l):n==null||n.setItem(l,e)}catch{}}export{c as r,h as s};

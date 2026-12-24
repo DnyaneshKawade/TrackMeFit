@@ -72,7 +72,7 @@ export const BODY_CARDS: AskCard[] = [
     id: 'sleep-how-much',
     topic: 'sleep',
     q: 'How much sleep do I need?',
-    ask: ['how much sleep', 'kitna sona chahiye', 'sleep hours', 'is 6 hours sleep enough', 'neend kitni', 'sleep for muscle', 'how to sleep better', 'neend nahi aati'],
+    ask: ['how much sleep', 'kitna sona chahiye', 'sleep hours', 'is 6 hours sleep enough', 'neend kitni', 'sleep for muscle'],
     answer: [
       'Most adults need 7 to 9 hours. Teens need 8 to 10.',
       'Sleep is when muscles repair. It also keeps hunger in check.',
