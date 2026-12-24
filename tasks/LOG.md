@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Stop tracking the speed-check build
+
+- The batch 3 PR added dist-e2e/ to git by mistake. It is build output and is in .gitignore.
+- Removed it from git. Local files stay.
+- Tests: none needed; no app code changed.
+
 ## 2026-12-24: T-243 Ask library batch 3
 
 - Added 24 cards: Indian dishes, eating out, gym training, sleep and diet myths. The library now has 80 cards.
