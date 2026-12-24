@@ -250,3 +250,22 @@ button.goal-strip { cursor: pointer; }
 .next-up .muted { margin: 0; }
 .next-up .next-label { margin: 0; font-size: 0.75em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink); }
 .next-up .next-actions { display: grid; gap: 4px; justify-items: end; flex-shrink: 0; }
+
+/* Today look (T-268): meal icons, bigger numbers, smooth fills, cards that rise in. */
+.meal .meal-icon { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--tint); color: var(--p); flex-shrink: 0; vertical-align: middle; }
+.meal .meal-icon svg { width: 18px; height: 18px; }
+.meal header h3.tick { display: flex; align-items: center; }
+.macros dd { font-size: 22px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.left .ring-text strong, .meal-kcal { font-variant-numeric: tabular-nums; }
+.left .ring-fill { transition: stroke-dasharray 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.left .bar span, .goal-strip .bar span { transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes tmf-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) main.log > section,
+  :root:not([data-motion='off']) main.log > dl { animation: tmf-rise 0.24s ease-out both; }
+  :root:not([data-motion='off']) main.log > :nth-child(3) { animation-delay: 30ms; }
+  :root:not([data-motion='off']) main.log > :nth-child(4) { animation-delay: 60ms; }
+  :root:not([data-motion='off']) main.log > :nth-child(5) { animation-delay: 90ms; }
+  :root:not([data-motion='off']) main.log > :nth-child(n + 6) { animation-delay: 120ms; }
+}
+:root[data-motion='off'] .left .bar span, :root[data-motion='off'] .goal-strip .bar span { transition: none; }

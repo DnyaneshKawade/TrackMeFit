@@ -58,6 +58,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-268 | Today look, step 1 ([spec](../specs/T-268-today-look.md)): numbers count up, ring and bars fill smoothly, cards rise in, and each meal has a line icon; all off when motion is off | src/ui/countUp.test.tsx (2) |
 | T-267 | Next up on Today ([spec](../specs/T-267-next-up.md)): one card with the one thing to do now (weigh in, a meal, the workout), and the usual meal logged with one tap | src/engine/nextUp.test.ts (4), src/log/nextUpCard.test.tsx (2) |
 | T-015 | USDA bulk foods in search ([spec](../specs/T-015-usda-bulk.md)): about 5,000 generic SR Legacy and Foundation foods in table `usda_foods`, ranked after our own; fast food, baby food and US brands left out | src/food/usdaBulk.test.ts (2), src/db/usdaBulk.test.ts (2) |
 | T-232 | Coach part 3 ([spec](../specs/T-232-coach-part-3.md)): a months plan on Progress (lose, break, hold, build) the person moves through with a tap, and a move offered for the most-skipped weekday | src/engine/phasePlan.test.ts (3), src/progress/monthsPlan.test.tsx (3), src/engine/patterns.test.ts (3, 4) |

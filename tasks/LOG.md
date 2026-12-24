@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Today look, step 1 (T-268)
+- Calorie and macro numbers count up to their new value; the ring and bars fill smoothly; cards rise in gently.
+- Each meal has a line icon: sunrise, bowl, cup and moon.
+- Nothing moves when motion is off or the phone asks for less motion.
+- Tests: src/ui/countUp.test.tsx (2).
+
 ## 2026-12-24: Next up on Today (T-267)
 - Today shows a "Next up" card with one thing to do now. It changes through the day: weigh in, each meal, then the workout.
 - If you eat the same foods for a meal most days, it asks "Your usual lunch?" and logs them with one tap.

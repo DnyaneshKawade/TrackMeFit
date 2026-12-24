@@ -31,6 +31,7 @@ import { WaterCard } from './WaterCard'
 import type { WaterStore } from './water'
 import './log.css'
 import { NextUpCard } from './NextUpCard'
+import { CountUp } from '../ui/CountUp'
 import { nextUp } from '../engine/nextUp'
 import { usualMeal } from '../engine/usualMeal'
 import { useFeature } from '../features'
@@ -989,10 +990,10 @@ export function FoodLog({
 
       {/* With targets, the ring card shows the day, so the totals are for screen readers only. */}
       <dl className="macros day-total" data-quiet={targets && target ? '' : undefined} aria-label="Day total">
-        <div><dt>Calories</dt><dd>{day.kcal}</dd></div>
-        <div><dt>Protein</dt><dd>{day.proteinG} g</dd></div>
-        <div><dt>Carbs</dt><dd>{day.carbG} g</dd></div>
-        <div><dt>Fat</dt><dd>{day.fatG} g</dd></div>
+        <div><dt>Calories</dt><dd><CountUp value={day.kcal} /></dd></div>
+        <div><dt>Protein</dt><dd><CountUp value={day.proteinG} format={num} /> g</dd></div>
+        <div><dt>Carbs</dt><dd><CountUp value={day.carbG} format={num} /> g</dd></div>
+        <div><dt>Fat</dt><dd><CountUp value={day.fatG} format={num} /> g</dd></div>
       </dl>
 
       {targets && target && <LeftToday target={dayTarget ?? target} eaten={day} checks={checks} byCoach={byCoach} onEdit={() => setEditingTargets(true)} />}
@@ -1263,7 +1264,7 @@ function LeftToday({
             <circle className="ring-fill" cx="60" cy="60" r="52" pathLength="100" strokeDasharray={`${share(eaten.kcal, target.kcal)} 100`} />
           </svg>
           <span className="ring-text">
-            <strong>{num(eaten.kcal)}</strong>
+            <strong><CountUp value={eaten.kcal} format={(n) => num(Math.round(n))} /></strong>
             <span>calories eaten</span>
           </span>
         </div>
