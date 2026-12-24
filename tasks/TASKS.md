@@ -28,6 +28,11 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
+| T-263 | Gym owner dashboard: members active this week and members at risk of leaving, with no health data | DB tests (RLS); screen test |
+| T-264 | Coach client list sorted by who needs help now: missed days, stalled weight, pain flagged | Engine test; screen test |
+| T-265 | Weekly "Did you know?" tip from the Ask cards, at most once a week | Engine test; screen test |
+| T-266 | Play Store listing in Hindi and English, with real screenshots | Checklist in docs/play-store.md |
+| T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-244 | Ask cards move to the database past about 1,000 cards, with one gte-small meaning-match per card (pgvector) and phrasings as text search | DB search tests; parity with the app matcher |
 | T-245 | Admin list of Ask questions we had no answer for, grouped by words, with clear | Screen test; DB test |
@@ -59,6 +64,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-260 | Speed check in CI ([spec](../specs/T-260-speed-check.md)), from DK's 24 Dec ask for speed on par with the best apps: a production build timed on a slow phone (CPU 4x slower, Slow 4G). It fails CI if the first screen takes over 2.5 s, the layout jumps, a tab or Ask answer takes over 400 ms, or a tap takes over 200 ms. Today: 1.3 s, 0.002, 70 ms, 110 ms, 50 ms | `e2e/app.speed.ts` (2) |
 | T-242 | Ask box, part 1 ([spec](../specs/T-242-ask-box.md)), asked by DK: ask any fitness question in English or Hinglish, answered from our own library, no chat AI. One question, one answer, no history kept. A BM25 matcher with a Hinglish word map, doctor and off-topic checks; 26 first cards; Ask in the top bar; missed questions kept with no name. SQL `20270101000000_ask_misses.sql`. Covers coach plan C7 (T-233) | `src/engine/ask.test.ts` (11), `src/db/askMisses.test.ts` (1), `src/ask/askBox.test.tsx` (4) |
 | T-241 | Search order puts what people eat first ([spec](../specs/T-241-search-order.md)): among equal matches, foods with household amounts come first; a name match beats an alias match. "roti" shows plain roti, "egg" shows boiled egg, "chicken" no longer starts with skin. SQL `20261231500000_search_order.sql` | `src/food/searchOrder.test.ts` (3), `src/db/foodSearch.test.ts` (1 widened) |
 | T-240 | Mic in the search box ([spec](../specs/T-240-mic-search.md)), from DK: Speak didn't work, so a WhatsApp-style mic now sits inside food and exercise search. Words fill the box as you speak. Each failure has its own message. Where voice typing is blocked (like an iPhone home-screen app), it points to the keyboard mic | `src/ui/searchField.test.tsx` (2), `src/log/speak.test.tsx` (2, updated), `e2e/app.e2e.ts` (+1) |

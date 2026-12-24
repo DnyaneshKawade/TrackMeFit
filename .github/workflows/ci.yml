@@ -24,5 +24,7 @@ jobs:
         run: npm run size
       - name: Browser tests (sign in, log food, log a set)
         run: npx playwright install --with-deps chromium && npm run e2e
+      - name: Speed check on a slow phone (CPU 4x slower, Slow 4G)
+        run: npm run speed
       - name: No high or critical vulnerabilities in app dependencies
         run: npm audit --omit=dev --audit-level=high
