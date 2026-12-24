@@ -13,7 +13,7 @@ export interface Evidence {
   studies: string[]
 }
 
-export type EvidenceId = 'loss-pace' | 'follow-plan' | 'diet-break' | 'sleep' | 'fewer-days' | 'steady' | 'habit' | 'hold' | 'build'
+export type EvidenceId = 'loss-pace' | 'follow-plan' | 'diet-break' | 'sleep' | 'fewer-days' | 'steady' | 'habit' | 'hold' | 'build' | 'balance'
 
 export const EVIDENCE: Record<EvidenceId, Evidence> = {
   'loss-pace': {
@@ -55,6 +55,11 @@ export const EVIDENCE: Record<EvidenceId, Evidence> = {
     says: ['Gaining slowly adds more muscle and less fat.', 'Short rests from gaining let you check how you look and feel.'],
     sure: 'early',
     studies: ['Iraki 2019', 'Slater 2019'],
+  },
+  balance: {
+    says: ['Your weight follows the week, not one day.', 'Flexible plans are easier to keep than strict ones.'],
+    sure: 'good',
+    studies: ['Westenhoefer 1999', 'Smith 1999'],
   },
   habit: {
     says: ['A small habit tied to a time and place sticks best.', 'Most habits take about 2 months to feel easy.'],

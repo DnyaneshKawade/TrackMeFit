@@ -111,3 +111,5 @@
 .months-plan .phase-row li.now .muted { color: inherit; }
 .months-plan .phase-row li.done { opacity: 0.6; }
 .months-plan .phase-move { background: var(--tint); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
+.jump-note { background: var(--acc-tint); border-color: transparent; }
+.jump-note h3 { margin: 0 0 6px; color: var(--acc-ink); }

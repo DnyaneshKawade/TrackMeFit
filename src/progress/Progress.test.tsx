@@ -165,3 +165,14 @@ describe('missed days (T-104)', () => {
     await waitFor(async () => expect(await store.measurements()).toEqual([{ date: '2026-10-06', waistCm: 82 }]))
   })
 })
+
+describe('weight jump note (T-271)', () => {
+  it('4. a jump today shows a calm note on Progress, with periods for women', async () => {
+    const weighIns = [60, 60.1, 59.9, 60, 61.3].map((kg, i) => ({ date: shiftDate(TODAY, i - 4), kg }))
+    const profile: ProfileInfo = { ...EMPTY_PROFILE, sex: 'female', birthDate: '1995-01-01' }
+    render(<Progress store={memoryProgressStore(weighIns)} goal="lose" today={TODAY} profile={profile} />)
+    const box = await screen.findByRole('region', { name: 'Weight jump' })
+    expect(box.textContent).toContain("Up 1.3 kg today? Don't worry.")
+    expect(box.textContent).toContain('around a period')
+  })
+})
