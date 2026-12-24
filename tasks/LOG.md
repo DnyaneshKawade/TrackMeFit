@@ -19,6 +19,18 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - New look: blue gradient pill, sparkle chat icon, and a soft glow until first use.
 - Tests: src/engine/askForYou.test.ts (1-3), src/ask/askBox.test.tsx (17, 18).
 
+## 2026-12-24: T-245 admin list of unanswered Ask questions
+
+- New "Questions" tab on Admin, for content admins and owners.
+- Shows questions with no card, grouped by match words, most asked first.
+- "Clear" removes a group once a card answers it.
+- Tests: src/ask/missGroups.test.ts (1), src/admin/questions.test.tsx (2, 3).
+
+## 2026-12-24: Next up on Today (T-267)
+- Today shows a "Next up" card with one thing to do now. It changes through the day: weigh in, each meal, then the workout.
+- If you eat the same foods for a meal most days, it asks "Your usual lunch?" and logs them with one tap.
+- Tests: src/engine/nextUp.test.ts (4), src/log/nextUpCard.test.tsx (2).
+
 ## 2026-12-24: T-243 Ask library batch 4
 
 - Added 23 cards. The library now has 103.
@@ -26,6 +38,13 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Also: cholesterol, fatty liver, back pain, gut problems, multivitamins, BCAA, drinks, toning, protein safety and timing, losing speed, loose skin, naps and habits.
 - Every way of asking finds its own card.
 - Tests: src/engine/ask.test.ts (2, 10); words test.
+
+## 2026-12-24: USDA bulk foods in search (T-015)
+- Search now finds about 5,000 more plain foods from USDA SR Legacy and the new Foundation list (2026-10-29), like kale or walleye.
+- Fast food, restaurant meals, baby foods and US brand products are left out. Foods we already list keep our Indian names.
+- They rank after our own foods, so Indian dishes still come first. The app's offline list and download size are unchanged.
+- About 6.5 MB in the database, against the 500 MB free limit.
+- Tests: src/food/usdaBulk.test.ts (2), src/db/usdaBulk.test.ts (2).
 
 ## 2026-12-24: Coach part 3 (T-232)
 - Progress shows "Your months plan": the goal in phases, like "Lose fat 12 weeks, then Diet break 2 weeks, then Hold your weight 4 weeks". It says the week you are in.

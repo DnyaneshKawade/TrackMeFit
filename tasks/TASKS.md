@@ -33,7 +33,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-244 | Ask cards move to the database past about 1,000 cards, with one gte-small meaning-match per card (pgvector) and phrasings as text search | DB search tests; parity with the app matcher |
-| T-245 | Admin list of Ask questions we had no answer for, grouped by words, with clear | Screen test; DB test |
 | T-193 | (Parked by DK, 2 Nov 2026, for later) Nutrition label reader: photo of a pack's table read on the phone (tesseract-wasm, about 2 MB, loaded only when used) fills a new food to check | Parser tests on sample label text |
 | T-018e | (Parked by DK, 30 Oct 2026, for later) A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
@@ -43,7 +42,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-140b | Real-user test: 20 to 50 people for a month, using "Send feedback" and the "Who comes back" counts (T-140a) | Counts match a seeded database (done in T-140a) |
 | T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
-| T-015 | USDA bulk importer (Foundation + SR Legacy) into our foods table | Mapper tests (started in T-007), import count check |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
@@ -61,6 +59,9 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 |---|---|---|
 | T-246 | Ask answers fit the person ([spec](../specs/T-246-ask-for-you.md)), from DK's 24 Dec ask: a "For you" box from weight, targets, goal, diet and health answers, a greeting by first name, and a new Ask button (blue pill, sparkle chat icon, glows until first use) | `src/engine/askForYou.test.ts` (1-3), `src/ask/askBox.test.tsx` (17, 18) |
 | T-247 | Ask answers in the language asked ([spec](../specs/T-247-ask-hinglish.md)), from DK's 24 Dec ask: Hinglish versions of all 103 cards, Hinglish labels, greeting and "For you" lines; no switch | `src/ask/hinglish.test.tsx` (1-6), `src/ask/askBox.test.tsx` (13) |
+| T-245 | Admin "Questions" page ([spec](../specs/T-245-ask-misses-admin.md)): Ask questions with no answer, grouped by match words, most asked first, with Clear. Content admins and owners | `src/ask/missGroups.test.ts` (1), `src/admin/questions.test.tsx` (2, 3), `src/db/askMisses.test.ts` (12) |
+| T-267 | Next up on Today ([spec](../specs/T-267-next-up.md)): one card with the one thing to do now (weigh in, a meal, the workout), and the usual meal logged with one tap | src/engine/nextUp.test.ts (4), src/log/nextUpCard.test.tsx (2) |
+| T-015 | USDA bulk foods in search ([spec](../specs/T-015-usda-bulk.md)): about 5,000 generic SR Legacy and Foundation foods in table `usda_foods`, ranked after our own; fast food, baby food and US brands left out | src/food/usdaBulk.test.ts (2), src/db/usdaBulk.test.ts (2) |
 | T-232 | Coach part 3 ([spec](../specs/T-232-coach-part-3.md)): a months plan on Progress (lose, break, hold, build) the person moves through with a tap, and a move offered for the most-skipped weekday | src/engine/phasePlan.test.ts (3), src/progress/monthsPlan.test.tsx (3), src/engine/patterns.test.ts (3, 4) |
 | T-263 | Gym owner dashboard: a coach makes a gym with a code; members join; the owner sees who is active and who may leave, never health data | src/engine/gymDashboard.test.ts (2), src/gym/gym.test.tsx (3), src/db/gyms.test.ts (4) |
 | T-265 | Weekly "Did you know?" tip from the Ask cards on the Food tab, at most once a week, picked for the person's goal | src/engine/weeklyTip.test.ts (3), src/ask/weeklyTip.test.tsx (2) |

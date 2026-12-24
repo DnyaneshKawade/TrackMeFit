@@ -4,7 +4,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { supabaseFoodAdmin } from './foodAdmin'
 import { VIEW_KEY, type ViewMarker } from './viewing'
-import { COACH_PAGE, FEEDBACK_PAGE, PEOPLE_PAGE, REQUEST_PAGE, type AdminLevel, type AdminService, type CoachRow, type SafetyAlert, type CoachStatus, type FeedbackRow } from './service'
+import { ASK_MISS_LIMIT, COACH_PAGE, FEEDBACK_PAGE, PEOPLE_PAGE, REQUEST_PAGE, type AdminLevel, type AdminService, type CoachRow, type SafetyAlert, type CoachStatus, type FeedbackRow } from './service'
 import { featuresFrom } from '../features'
 
 /** Starts a view from the Admin tab. Runs as the owner. */
@@ -176,6 +176,16 @@ export function supabaseAdmin(sb: SupabaseClient): AdminService {
         note: r.note as string,
         createdAt: r.created_at as string,
       }))
+    },
+    async askMisses() {
+      const { data, error } = await sb.from('ask_misses').select('id, question, asked_on').order('id', { ascending: false }).limit(ASK_MISS_LIMIT)
+      if (error) throw error
+      return ((data ?? []) as Record<string, unknown>[]).map((r) => ({ id: r.id as number, question: r.question as string, askedOn: r.asked_on as string }))
+    },
+    async clearAskMisses(ids) {
+      if (!ids.length) return
+      const { error } = await sb.from('ask_misses').delete().in('id', ids)
+      if (error) throw error
     },
     async comeBack() {
       const { data, error } = await sb.rpc('admin_come_back', { weeks: 8 })

@@ -242,3 +242,11 @@ button.goal-strip { cursor: pointer; }
 .log section.water .water-buttons { margin-top: 6px; }
 .log section.water .water-buttons > button { flex: 0 0 auto; width: auto; min-width: 44px; min-height: 40px; padding: 0 14px; white-space: nowrap; }
 .log section.water .water-buttons > .link { margin-left: auto; padding: 0; }
+
+/* Next up (T-267). */
+.next-up { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--p); border-radius: 14px; padding: 12px 14px; margin: 8px 0 12px; box-shadow: var(--shadow); }
+.next-up.done { border-left-color: var(--acc); }
+.next-up h3 { margin: 2px 0; font-size: 1.1em; }
+.next-up .muted { margin: 0; }
+.next-up .next-label { margin: 0; font-size: 0.75em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink); }
+.next-up .next-actions { display: grid; gap: 4px; justify-items: end; flex-shrink: 0; }

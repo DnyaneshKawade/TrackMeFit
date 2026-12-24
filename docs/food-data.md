@@ -44,5 +44,5 @@ When a user searches, results come in this order:
 - [ ] Email ICMR-NIN for permission to use IFCT 2017 in a free app
 - [ ] Email the INDB authors about the licence
 - [ ] Get a USDA API key from data.gov (DK)
-- [ ] Download the USDA Foundation + SR Legacy bulk files and write the importer
+- [x] Download the USDA Foundation + SR Legacy bulk files and write the importer (T-015, `scripts/usda/bulk-sql.ts`)
 - [ ] Build the first 300 curated Indian dishes with portions

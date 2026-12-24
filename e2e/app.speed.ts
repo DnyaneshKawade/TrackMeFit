@@ -80,7 +80,7 @@ test('2. taps answer fast, and screens and answers show in time on a slow phone'
   await page.getByRole('button', { name: 'Ask', exact: true }).click()
   await expect(page.getByRole('heading', { name: 'Ask a question' })).toBeVisible()
   await page.getByLabel('Your question').fill('vajan kaise kam kare')
-  const answer = await timeTo(() => page.getByRole('button', { name: 'Ask', exact: true }).last().click(), () => expect(page.getByRole('article', { name: 'How do I lose weight?' })).toBeVisible())
+  const answer = await timeTo(() => page.getByRole('button', { name: 'Ask', exact: true }).last().click(), () => expect(page.getByRole('article', { name: 'Vajan kaise kam kare?' })).toBeVisible())
   const s = await read(page)
   const worstTap = Math.max(0, ...s.taps)
   console.log(`tab switch: ${tab} ms, Ask answer: ${answer} ms, slowest tap: ${Math.round(worstTap)} ms`)
