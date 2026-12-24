@@ -558,7 +558,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'safety-injury-return',
     topic: 'safety',
     q: 'How do I come back after an injury?',
-    ask: ['return after injury', 'gym after sprain', 'chot ke baad exercise', 'ankle sprain recovery', 'back to training', 'injury comeback'],
+    ask: ['return after injury', 'gym after sprain', 'chot ke baad exercise', 'ankle sprain recovery', 'training after injury', 'injury comeback'],
     answer: [
       'Follow your doctor or physio plan first.',
       'Start with light weights and pain free movements.',
