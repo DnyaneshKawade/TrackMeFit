@@ -3,7 +3,7 @@
 import { cards } from '../b6/make'
 
 export const B7_WEST = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024'], 'good', [
-  ['dish-vada-pav', 'Is vada pav okay to eat?', ['vada pav once a week', 'vada pav diet', 'vada pav kitna bura', 'batata vada', 'vada pav weight loss', 'mumbai vada pav'],
+  ['dish-vada-pav', 'Is vada pav okay to eat?', ['vada pav once a week', 'vada pav kitni baar', 'vada pav kitna bura', 'batata vada', 'vada pav weight loss', 'mumbai vada pav'],
     ['One has about 300 calories, like a full meal.', 'It is deep fried and made with maida pav.', 'Keep it as a treat, not a daily snack.'], null,
     'Vada pav me kitni calories hai?', ['Ek me lagbhag 300 calories hain, poore khane jitni.', 'Ye tala hua hai aur maida pav se bana hai.', 'Ise treat rakho, roz ka snack nahi.'], null, ['dish-samosa-snacks', 'food-street']],
   ['dish-thalipeeth', 'Is thalipeeth a healthy breakfast?', ['thalipeeth', 'bhajani thalipeeth', 'multigrain roti maharashtra', 'thalipeeth calories', 'thalipeeth weight loss', 'jowar thalipeeth'],
