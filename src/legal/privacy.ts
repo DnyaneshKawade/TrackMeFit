@@ -3,7 +3,7 @@
 // signed out.
 
 /** Change this date whenever the words below change. */
-export const UPDATED = '22 December 2026'
+export const UPDATED = '24 December 2026'
 
 /** The email people can write to (T-089). Empty would point to "Ask for a
  * change" only. */
@@ -48,6 +48,10 @@ export const SECTIONS: Section[] = [
       'For example, to show your log and work out your targets.',
       'We also count which set changes help people get stronger. These counts never show who you are.',
       'We count food searches that find nothing, by their words only.',
+      'The Ask box keeps no history of your questions.',
+      'If it has no answer, we keep only the words.',
+      'No name is kept with them.',
+      'This helps us write new answers.',
       'You can speak to search foods and exercises. Your phone turns the sound into words.',
       'On many phones, Google or Apple hears the sound to do this.',
       'We never get or keep the sound. We only get the words.',

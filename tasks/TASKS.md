@@ -28,6 +28,9 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
+| T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first | Library and self-match tests in `src/engine/ask.test.ts`; words test |
+| T-244 | Ask cards move to the database past about 1,000 cards, with one gte-small meaning-match per card (pgvector) and phrasings as text search | DB search tests; parity with the app matcher |
+| T-245 | Admin list of Ask questions we had no answer for, grouped by words, with clear | Screen test; DB test |
 | T-193 | (Parked by DK, 2 Nov 2026, for later) Nutrition label reader: photo of a pack's table read on the phone (tesseract-wasm, about 2 MB, loaded only when used) fills a new food to check | Parser tests on sample label text |
 | T-018e | (Parked by DK, 30 Oct 2026, for later) A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
@@ -56,6 +59,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-242 | Ask box, part 1 ([spec](../specs/T-242-ask-box.md)), asked by DK: ask any fitness question in English or Hinglish, answered from our own library, no chat AI. One question, one answer, no history kept. A BM25 matcher with a Hinglish word map, doctor and off-topic checks; 26 first cards; Ask in the top bar; missed questions kept with no name. SQL `20270101000000_ask_misses.sql`. Covers coach plan C7 (T-233) | `src/engine/ask.test.ts` (11), `src/db/askMisses.test.ts` (1), `src/ask/askBox.test.tsx` (4) |
 | T-241 | Search order puts what people eat first ([spec](../specs/T-241-search-order.md)): among equal matches, foods with household amounts come first; a name match beats an alias match. "roti" shows plain roti, "egg" shows boiled egg, "chicken" no longer starts with skin. SQL `20261231500000_search_order.sql` | `src/food/searchOrder.test.ts` (3), `src/db/foodSearch.test.ts` (1 widened) |
 | T-240 | Mic in the search box ([spec](../specs/T-240-mic-search.md)), from DK: Speak didn't work, so a WhatsApp-style mic now sits inside food and exercise search. Words fill the box as you speak. Each failure has its own message. Where voice typing is blocked (like an iPhone home-screen app), it points to the keyboard mic | `src/ui/searchField.test.tsx` (2), `src/log/speak.test.tsx` (2, updated), `e2e/app.e2e.ts` (+1) |
 | T-230 | Weekly coach, part 1 ([spec](../specs/T-230-weekly-coach.md)), asked by DK: weekly check for everyone with a "feeling full" question; the coach picks one change a week with a reason, a small habit and a "Why?" card with the research; the Food tab holds calories when the coach says so | src/engine/coach.test.ts, src/coach/weeklyCoach.test.tsx, src/profile/profile.test.ts (6b), src/db/weeklyCoach.test.ts, src/coach/checkIns.test.ts |
