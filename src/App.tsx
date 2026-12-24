@@ -191,6 +191,15 @@ export function AppShell({
     setFeatures(ALL_ON)
     if (account && featuresFor) featuresFor(account).then(setFeatures, () => undefined)
   }, [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  // Ask's most used index files load once the app is idle after sign-in, so
+  // the first answer needs only its card file (T-244).
+  useEffect(() => {
+    if (!account) return
+    const t = setTimeout(() => {
+      import('./ask/askSource').then((m) => m.askSource().warm(), () => undefined)
+    }, 300)
+    return () => clearTimeout(t)
+  }, [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   // Switches and a banner from the team (T-042c5).
   const [notice, setNotice] = useState<Notice | null>(null)
   useEffect(() => {

@@ -1,0 +1,199 @@
+// The split Ask index (spec T-244). The library is cut into small files on
+// our own web host, so the app download stays the same size however many
+// cards there are, and no server has to run a search. A question loads only
+// the index parts for its own words and the cards it shows. Pure, no I/O:
+// the loader in src/ask/askSource.ts fetches the files.
+
+import type { AskCard } from '../ask/types'
+import { buildIndex, type AskView } from './ask'
+
+/** The small file every search reads first. */
+export interface PackMeta {
+  /** Changes whenever any card changes, so old files are never mixed in. */
+  v: string
+  askDocs: number
+  docCount: number
+  /** Length factors by doc length, for phrasings and for answers. A posting
+   * file stores a doc's length, which is shorter to write. */
+  normAsk: number[]
+  normAnswer: number[]
+  /** How many posting files there are. A word's file is shardOf(word). */
+  shards: number
+  /** Cards per card file. Card n is in file floor(n / cardsPer). */
+  cardsPer: number
+  /** Card ids by number, so related cards can be found. */
+  ids: string[]
+  /** Every library word and how many phrasings hold it: for word rarity and
+   * the typo fixer. */
+  vocab: Record<string, number>
+  /** Posting files to load ahead while the phone is idle, most used words
+   * first, within a small data budget. Then most questions need only their
+   * card file from the web host. */
+  hot: number[]
+  /** Card files to load ahead: the first cards written, which answer the
+   * most common questions. This is the offline starter pack. */
+  hotCards: number[]
+}
+
+/** A related card's question, in both languages, for the "also ask" list. */
+export interface RelatedTitle {
+  id: string
+  q: string
+  hq?: string
+}
+
+/** A card as the split index stores it. */
+export type PackCard = AskCard & { relatedTitles?: RelatedTitle[] }
+
+/** A weekly tip's fields, kept in their own small file (T-265). */
+export type TipCard = Pick<AskCard, 'id' | 'topic' | 'q' | 'answer' | 'doctor'>
+
+export interface Pack {
+  meta: PackMeta
+  /** File number -> word -> packed posting triples (see packList). */
+  postings: Record<string, number[]>[]
+  /** File number -> cards. */
+  cards: PackCard[][]
+  tips: TipCard[]
+}
+
+/** Posting triples per file, about. Small files load fast on a slow phone. */
+const TRIPLES_PER_FILE = 3000
+export const CARDS_PER_FILE = 10
+/** Raw text loaded ahead of time, about 120 KB once zipped. */
+const HOT_BUDGET = 600_000
+/** Raw card text loaded ahead of time, about 40 KB once zipped: some 60
+ * cards. */
+const HOT_CARD_BUDGET = 150_000
+/** At most this many weekly tips: ten years of weeks. */
+const MAX_TIPS = 520
+
+/** Packs a word's posting triples small: the gap since the last doc, the
+ * gap since the last card, and the doc's length (minus for an answer). Small
+ * numbers take fewer characters and zip better. */
+export function packList(list: readonly number[], docLen: Int32Array): number[] {
+  const out: number[] = []
+  let doc = 0
+  let card = 0
+  for (let i = 0; i < list.length; i += 3) {
+    const d = list[i]
+    const c = list[i + 1] < 0 ? -list[i + 1] - 1 : list[i + 1]
+    out.push(d - doc, c - card, docLen[d])
+    doc = d
+    card = c
+  }
+  return out
+}
+
+/** Unpacks packList's numbers back into the ranker's triples. */
+export function unpackList(packed: readonly number[], meta: Pick<PackMeta, 'normAsk' | 'normAnswer'>): number[] {
+  const out: number[] = []
+  let doc = 0
+  let card = 0
+  for (let i = 0; i < packed.length; i += 3) {
+    doc += packed[i]
+    card += packed[i + 1]
+    const len = packed[i + 2]
+    out.push(doc, len < 0 ? -card - 1 : card, len < 0 ? meta.normAnswer[-len] : meta.normAsk[len])
+  }
+  return out
+}
+
+/** Which posting file holds a word. FNV-1a, so the app and the build agree. */
+export function shardOf(word: string, shards: number): number {
+  let h = 2166136261
+  for (let i = 0; i < word.length; i++) h = Math.imul(h ^ word.charCodeAt(i), 16777619)
+  return (h >>> 0) % shards
+}
+
+/** A short fingerprint of the whole library. */
+function fingerprint(text: string): string {
+  let a = 2166136261
+  let b = 5381
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i)
+    a = Math.imul(a ^ c, 16777619)
+    b = (Math.imul(b, 33) ^ c) >>> 0
+  }
+  return (a >>> 0).toString(36) + b.toString(36)
+}
+
+/** Builds every file of the split index from the cards. */
+export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard[] = (c) => c): Pack {
+  const index = buildIndex(cards)
+  let triples = 0
+  for (const list of index.lists.values()) triples += list.length / 3
+  // A power of two, so files stay about the same size as the library grows.
+  let shards = 8
+  while (triples / shards > TRIPLES_PER_FILE) shards *= 2
+  const postings: Record<string, number[]>[] = Array.from({ length: shards }, () => ({}))
+  for (const [w, list] of index.lists) postings[shardOf(w, shards)][w] = packList(list, index.docLen)
+  let maxAsk = 0
+  let maxAnswer = 0
+  for (const l of index.docLen) {
+    if (l < 0) maxAnswer = Math.max(maxAnswer, -l)
+    else maxAsk = Math.max(maxAsk, l)
+  }
+  const normAsk = Array.from({ length: maxAsk + 1 }, (_, n) => index.normOf(n, false))
+  const normAnswer = Array.from({ length: maxAnswer + 1 }, (_, n) => index.normOf(n, true))
+  // Each card carries the questions of its related cards, so an answer needs
+  // one round of card files, not two. The other ways of asking are only for
+  // search, which the posting files cover, so card files leave them out.
+  const byId = new Map(cards.map((c) => [c.id, c]))
+  const withTitles = cards.map((c): PackCard => {
+    const rel = (c.related ?? []).map((id) => byId.get(id)).filter((r): r is AskCard => !!r)
+    const lean = { ...c, ask: [] }
+    return rel.length ? { ...lean, relatedTitles: rel.map((r) => ({ id: r.id, q: r.q, ...(r.hi ? { hq: r.hi.q } : {}) })) } : lean
+  })
+  const cardFiles: PackCard[][] = []
+  for (let i = 0; i < cards.length; i += CARDS_PER_FILE) cardFiles.push(withTitles.slice(i, i + CARDS_PER_FILE))
+  const pool = tipFilter(cards)
+  const step = Math.max(1, pool.length / MAX_TIPS)
+  const tips: TipCard[] = []
+  for (let i = 0; i < pool.length && tips.length < MAX_TIPS; i += step) {
+    const c = pool[Math.floor(i)]
+    tips.push({ id: c.id, topic: c.topic, q: c.q, answer: c.answer.slice(0, 1), ...(c.doctor ? { doctor: c.doctor } : {}) })
+  }
+  const vocab: Record<string, number> = {}
+  for (const [w, n] of index.askHolding) vocab[w] = n
+  // Files whose words people ask about most go first, while they fit.
+  const use = postings.map((p, i) => ({ i, size: JSON.stringify(p).length, ask: Object.keys(p).reduce((n, w) => n + (vocab[w] ?? 0), 0) }))
+  use.sort((a, b) => b.ask / b.size - a.ask / a.size || a.i - b.i)
+  const hot: number[] = []
+  let spent = 0
+  for (const f of use) {
+    if (spent + f.size > HOT_BUDGET) continue
+    hot.push(f.i)
+    spent += f.size
+  }
+  const meta: Omit<PackMeta, 'v'> = {
+    askDocs: index.askDocs,
+    docCount: index.docCount,
+    normAsk,
+    normAnswer,
+    shards,
+    cardsPer: CARDS_PER_FILE,
+    ids: cards.map((c) => c.id),
+    vocab,
+    hot,
+    hotCards: [] as number[],
+  }
+  let cardSpent = 0
+  for (let i = 0; i < cardFiles.length; i++) {
+    cardSpent += JSON.stringify(cardFiles[i]).length
+    if (cardSpent > HOT_CARD_BUDGET) break
+    meta.hotCards.push(i)
+  }
+  return { meta: { v: fingerprint(JSON.stringify(cards)), ...meta }, postings, cards: cardFiles, tips }
+}
+
+/** The ranker's view over the posting files loaded so far. A word whose
+ * file is not loaded counts as unused, so the loader must load first. */
+export function packView(meta: PackMeta, loaded: ReadonlyMap<number, Record<string, number[]>>): AskView {
+  return {
+    askDocs: meta.askDocs,
+    docCount: meta.docCount,
+    holding: (w) => (Object.prototype.hasOwnProperty.call(meta.vocab, w) ? meta.vocab[w] : undefined),
+    postings: (w) => (Object.prototype.hasOwnProperty.call(meta.vocab, w) ? loaded.get(shardOf(w, meta.shards))?.[w] : undefined),
+  }
+}
