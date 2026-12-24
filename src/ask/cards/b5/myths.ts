@@ -269,7 +269,7 @@ export const B5_MYTHS: AskCard[] = [
     id: 'myth-calories-same',
     topic: 'myths',
     q: 'Are all calories the same?',
-    ask: ['calorie is a calorie', 'quality of calories', 'junk calories vs healthy', 'calories kaise kaam karti', 'clean eating', '100 calories of chips vs apple'],
+    ask: ['are all calories equal', 'quality of calories', 'junk calories vs healthy', 'calories kaise kaam karti', 'clean eating', '100 calories of chips vs apple'],
     answer: [
       'For weight, total calories matter most.',
       'But foods differ in how full they keep you.',
