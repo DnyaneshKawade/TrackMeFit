@@ -11,10 +11,11 @@ import { FOOD_CARDS } from './food'
 import { GYM_CARDS } from './gym'
 import { HEALTH_CARDS } from './health'
 import { MIND_CARDS } from './mind'
+import { MORE_CARDS } from './more'
 import { MOVE_CARDS } from './moves'
 import { SUPPLEMENT_CARDS } from './supplements'
 
-const ALL: AskCard[] = [...FOOD_CARDS, ...BODY_CARDS, ...SUPPLEMENT_CARDS, ...HEALTH_CARDS, ...MOVE_CARDS, ...MIND_CARDS, ...DISH_CARDS, ...GYM_CARDS]
+const ALL: AskCard[] = [...FOOD_CARDS, ...BODY_CARDS, ...SUPPLEMENT_CARDS, ...HEALTH_CARDS, ...MOVE_CARDS, ...MIND_CARDS, ...DISH_CARDS, ...GYM_CARDS, ...MORE_CARDS]
 
 const HI = { ...HI_BASICS, ...HI_HEALTH, ...HI_MORE, ...HI_BATCH4 }
 
