@@ -7,6 +7,7 @@ import { checkPhotoFile, shrinkImage } from '../progress/photoStore'
 import { applyAgainOn, type Certificate, type CoachApprovalStore, type CoachDetails, type CoachStanding } from './approval'
 import { CoachSteps } from './CoachSteps'
 import '../log/log.css'
+import { Skeleton } from '../ui/Skeleton'
 
 const day = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
 
@@ -48,7 +49,7 @@ function DetailsForm({
     if (saved) onFilled?.(filledIn(saved, certs))
   }, [saved, certs, onFilled])
 
-  if (!d) return error ? <p className="error" role="alert">{error}</p> : <p className="muted">Loading…</p>
+  if (!d) return error ? <p className="error" role="alert">{error}</p> : <Skeleton cards={1} lines={1} />
   const set = (k: keyof CoachDetails) => (e: React.ChangeEvent<HTMLInputElement>) => setD({ ...d, [k]: e.target.value })
 
   const save = async (e: React.FormEvent) => {
@@ -176,7 +177,7 @@ export function CoachHome({
     if (s && !s.seen && s.status !== 'approved') void store.sawStatus().catch(() => undefined)
   }, [s, store])
 
-  if (!s) return <main className="log">{error ? <p className="error" role="alert">{error}</p> : <p className="muted">Loading…</p>}</main>
+  if (!s) return <main className="log">{error ? <p className="error" role="alert">{error}</p> : <Skeleton cards={1} lines={1} />}</main>
 
   const send = async (text: string) => {
     setError('')

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { WeighIn } from '../progress/types'
 import { checkAnswers, describeWeekWeight, MAX_NOTE, MAX_REPLY, QUESTIONS, scoreLine, weekLabel, weekWeight, type Answers, type CheckIn, type CheckInStore, type Score } from './checkIns'
+import { Skeleton } from '../ui/Skeleton'
 
 /** Six 1-to-5 scores and notes; used by the person (T-026e, T-230). The
  * question for the coach shows only for a person with a coach. */
@@ -102,7 +103,7 @@ export function ClientCheckIns({ store, weighIns, first }: { store: CheckInStore
       <h3>Weekly check-ins</h3>
       {error && <p className="error" role="alert">{error}</p>}
       {list === null ? (
-        <p className="muted">Loading…</p>
+        <Skeleton cards={1} lines={1} />
       ) : !list.length ? (
         <p className="muted">No check-ins yet. {first} sends one from the Progress tab each week.</p>
       ) : (

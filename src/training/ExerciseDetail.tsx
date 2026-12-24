@@ -23,6 +23,7 @@ import { goalLine, goalProgress, type Goal } from '../engine/goal'
 import { exerciseById, techniqueSearchUrl } from './exercises'
 import { GoToDay, HIT_R, PointLabel } from './GraphPoint'
 import type { Session, WorkoutStore } from './types'
+import { Skeleton } from '../ui/Skeleton'
 
 const CHART_W = 320
 const CHART_H = 120
@@ -342,7 +343,7 @@ export function ExerciseDetail({
         ))}
       </div>
       {error && <p className="error">Couldn’t load your records. Check your connection.</p>}
-      {!error && !sessions && <p className="muted">Loading…</p>}
+      {!error && !sessions && <Skeleton cards={1} lines={1} />}
       {progress && tab !== 'history' && (
         <p className={progress.reached ? 'record' : 'muted'} role="status">
           {progress.reached ? '🎯 ' : ''}

@@ -9,6 +9,7 @@ import { cardioById } from '../training/cardio'
 import { exerciseById } from '../training/exercises'
 import { FEED_PAGE, FRIEND_PAGE, friendError, type CheerNote, type FeedItem, type Friend, type FriendStore, type FriendWorkout } from './store'
 import { dayWord } from './dayWord'
+import { Skeleton } from '../ui/Skeleton'
 
 const info = (id: string): ShareExercise => {
   const c = cardioById.get(id)
@@ -56,7 +57,7 @@ function FriendWorkouts({ store, friend, onBack }: { store: FriendStore; friend:
       <h3>{friend.name}’s workouts</h3>
       {error && <p className="error" role="alert">{error}</p>}
       {list === null ? (
-        !error && <p className="muted">Loading…</p>
+        !error && <Skeleton cards={1} lines={1} />
       ) : list.length === 0 ? (
         <p className="muted">No workouts yet.</p>
       ) : (
@@ -132,7 +133,7 @@ function Feed({ store }: { store: FriendStore }) {
         <h3>Friends’ workouts</h3>
         {error && <p className="error" role="alert">{error}</p>}
         {items === null ? (
-          <p className="muted">Loading…</p>
+          <Skeleton cards={1} lines={1} />
         ) : items.length === 0 ? (
           <div className="empty">
             <EmptyArt kind="friends" />
@@ -269,7 +270,7 @@ export function Friends({ store, onClose }: { store: FriendStore; onClose: () =>
           <section aria-label="You follow">
             <h3>You follow</h3>
             {friends === null ? (
-              <p className="muted">Loading…</p>
+              <Skeleton cards={1} lines={1} />
             ) : following.length === 0 ? (
               <p className="muted">Ask a friend for their code to follow them.</p>
             ) : (

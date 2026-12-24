@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { checkMessage, MAX_MESSAGE, nudgeLink, PAGE, sentLabel, upsertMessage, type ChatStore, type Message } from './chat'
 import { useFeature } from '../features'
+import { Skeleton } from '../ui/Skeleton'
 
 /** Messages with the coach or a client (T-026f), oldest at the top. Opening it
  * marks the other side's messages as read. */
@@ -79,7 +80,7 @@ function ChatShown({
     <section aria-label="Messages" className="chat">
       <h3>Messages</h3>
       {messages === null ? (
-        <p className="muted">Loading…</p>
+        <Skeleton cards={1} lines={1} />
       ) : (
         <>
           {more && (

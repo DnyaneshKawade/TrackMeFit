@@ -213,3 +213,22 @@ input.switch, .account input.switch, .log input[type='checkbox'].switch { paddin
 .empty-art .soft { stroke: var(--line); }
 .empty-art .fill { fill: var(--tint); }
 .empty { text-align: center; }
+
+/* Press states (T-251): every button answers the thumb at once, before any
+   work is done. touch-action removes the old 300 ms tap wait. */
+button, [role='tab'], a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button:not(:disabled) { transition: transform 80ms ease-out, filter 80ms ease-out; }
+button:not(:disabled):active { transform: scale(0.97); filter: brightness(0.94); }
+button.link:not(:disabled):active { transform: none; opacity: 0.6; }
+:root[data-motion='off'] button:active { transform: none; }
+@media (prefers-reduced-motion: reduce) { button:not(:disabled):active { transform: none; } }
+
+/* Placeholder shapes while a screen loads (T-252), instead of "Loading…". */
+.skeleton { display: grid; gap: 12px; padding: 16px 0; }
+.skeleton .sk { border-radius: 10px; background: linear-gradient(90deg, var(--soft) 0%, var(--tint) 50%, var(--soft) 100%); background-size: 200% 100%; animation: sk-shine 1.2s linear infinite; }
+.skeleton .sk-title { height: 22px; width: 45%; }
+.skeleton .sk-card { height: 72px; }
+.skeleton .sk-line { height: 14px; width: 80%; }
+@keyframes sk-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+:root[data-motion='off'] .skeleton .sk { animation: none; }
+@media (prefers-reduced-motion: reduce) { .skeleton .sk { animation: none; } }

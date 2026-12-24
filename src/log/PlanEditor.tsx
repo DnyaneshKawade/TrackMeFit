@@ -33,6 +33,7 @@ export interface PlanSearch {
 import '../training/training.css'
 import '../profile/profile.css'
 import './log.css'
+import { Skeleton } from '../ui/Skeleton'
 
 const MealPlanStep = lazy(() => import('../profile/MealPlanStep'))
 
@@ -207,7 +208,7 @@ function PastPlans({ load, currentId, onUse }: { load: () => Promise<SavedMealPl
     <section aria-label="Past meal plans">
       <h3>Past meal plans</h3>
       {error && <p className="error">Couldn’t load your past plans. Check your connection.</p>}
-      {!list && !error && <p className="muted">Loading…</p>}
+      {!list && !error && <Skeleton cards={1} lines={1} />}
       {list && rows.length === 0 && <p className="muted">No past plans yet.</p>}
       <ul className="session-list">
         {rows.map(({ p, until }) => (
@@ -401,7 +402,7 @@ function NewPlan({
   }, [loadWeight])
 
   if (!targets) return <p className="info">{noTargets(name)}</p>
-  if (weight === undefined) return <p className="muted">Loading…</p>
+  if (weight === undefined) return <Skeleton cards={1} lines={1} />
   if (weight === null && !blocked) {
     const kg = Number(typed.replace(',', '.'))
     return (
@@ -423,7 +424,7 @@ function NewPlan({
     )
   }
   return (
-    <Suspense fallback={<p className="muted">Loading…</p>}>
+    <Suspense fallback={<Skeleton cards={1} lines={1} />}>
       <MealPlanStep
         targets={targets}
         weightKg={weight ?? 0}

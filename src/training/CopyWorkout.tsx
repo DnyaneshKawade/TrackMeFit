@@ -8,6 +8,7 @@ import { useWeightUnit } from '../settings/units'
 import { cardioById } from './cardio'
 import { exerciseById } from './exercises'
 import { describeSets, workingSets, type SessionSummary, type SetLog, type WorkoutStore } from './types'
+import { Skeleton } from '../ui/Skeleton'
 
 export const COPY_DAYS = 90
 export const COPY_LIST = 20
@@ -68,7 +69,7 @@ export function CopyWorkout({ store, today, onCopy, onClose }: { store: WorkoutS
         <button className="link" onClick={picked ? () => setPicked(null) : onClose}>{picked ? 'Back' : 'Close'}</button>
       </header>
       {error && <p className="error" role="alert">{error}</p>}
-      {!picked && !list && !error && <p className="muted">Loading…</p>}
+      {!picked && !list && !error && <Skeleton cards={1} lines={1} />}
       {!picked && list?.length === 0 && <p className="muted">No workouts in the last {COPY_DAYS} days.</p>}
       {!picked && (
         <ul className="session-list">

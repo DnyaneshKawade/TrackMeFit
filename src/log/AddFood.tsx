@@ -29,6 +29,7 @@ import {
   type RecentFood,
 } from './types'
 import { useFeature } from '../features'
+import { Skeleton } from '../ui/Skeleton'
 
 // The food and recipe forms load when first opened, to keep the first download small.
 /** How long a search must find nothing before it counts as a miss. */
@@ -310,7 +311,7 @@ export function AddFood({
         <h2>Add to {to}</h2>
         <button className="link" onClick={onClose}>Close</button>
       </header>
-      <Suspense fallback={<p className="muted">Loading…</p>}>{body}</Suspense>
+      <Suspense fallback={<Skeleton cards={1} lines={1} />}>{body}</Suspense>
     </section>
   )
 }

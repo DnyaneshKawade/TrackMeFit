@@ -10,6 +10,7 @@ import { useWeightUnit } from '../settings/units'
 import { BROWSE_ORDER, exerciseById, MUSCLE_NAMES } from './exercises'
 import { GoToDay, HIT_R, PointLabel } from './GraphPoint'
 import type { PastSession, Session, WorkoutStore } from './types'
+import { Skeleton } from '../ui/Skeleton'
 
 const CHART_W = 320
 const CHART_H = 120
@@ -125,7 +126,7 @@ export function TrainingVolume({ store, today, onOpen }: { store: WorkoutStore; 
         ))}
       </div>
       {error && <p className="error">Couldn’t load your workouts. Check your connection.</p>}
-      {!error && !sessions && <p className="muted">Loading…</p>}
+      {!error && !sessions && <Skeleton cards={1} lines={1} />}
       {sessions && chart}
       <p className="muted">
         {weekly

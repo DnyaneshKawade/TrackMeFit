@@ -10,6 +10,7 @@ import { CoachSteps } from './CoachSteps'
 import { inviteMessage, showCode, type ClientRow, type CoachStore, type Invite, type LinkEnd } from './store'
 import '../log/log.css'
 import '../progress/progress.css'
+import { Skeleton } from '../ui/Skeleton'
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 
@@ -207,7 +208,7 @@ export function Clients({
       <section aria-label="Your clients">
         <h3>Your clients{clients && limit ? ` (${clients.length} of ${limit})` : clients?.length ? ` (${clients.length})` : ''}</h3>
         {clients === null ? (
-          <p className="muted">Loading…</p>
+          <Skeleton cards={1} lines={1} />
         ) : !clients.length ? (
           <>
             <p className="muted">No clients yet. Send a code to someone you coach.</p>
@@ -285,7 +286,7 @@ export function Clients({
           <h3>Program templates</h3>
           <p className="muted">Make a plan once. Then add it to any client from their page.</p>
           {programs === null ? (
-            <p className="muted">Loading…</p>
+            <Skeleton cards={1} lines={1} />
           ) : programs.length ? (
             <ul className="session-list">
               {programs.map((p) => (

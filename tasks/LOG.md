@@ -2,11 +2,23 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Gym owner dashboard and weekly tip (T-263, T-265)
+- T-263: coaches can make a gym and share its 8-letter code. Members join on the "Coach and family" page. The owner's Clients tab shows how many members were active this week and who may leave, with a reason each. The owner sees only first name and days of use, never health data. Admin switch `feature:gyms`. Migration `20270103000000_gyms.sql`.
+- T-265: a "Did you know?" card on today's Food tab, once a week, from the Ask cards, picked for the person's goal. "Read more" opens the full answer.
+- Tests: gymDashboard (2), gym screens (3), gyms DB (4), weeklyTip engine (3) and screen (2).
+
 ## 2026-12-24: Stop tracking the speed-check build
 
 - The batch 3 PR added dist-e2e/ to git by mistake. It is build output and is in .gitignore.
 - Removed it from git. Local files stay.
 - Tests: none needed; no app code changed.
+
+## 2026-12-24: A faster feel (T-251, T-252)
+
+- Buttons shrink a little and darken the moment they are pressed; links fade. The old 300 ms tap wait is gone.
+- Main buttons and tabs give an 8 ms buzz, unless motion is off.
+- Grey placeholder shapes replace "Loading…" on people's screens (admin keeps text). Screen readers still hear "Loading…".
+- Tests: src/ui/feel.test.tsx (3).
 
 ## 2026-12-24: T-243 Ask library batch 3
 

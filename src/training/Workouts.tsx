@@ -29,6 +29,7 @@ import './training.css'
 // Only opened once, so it loads when asked for (T-045).
 import type { FriendStore } from '../friends/store'
 import { useFeature } from '../features'
+import { Skeleton } from '../ui/Skeleton'
 const Friends = lazy(() => import('../friends/Friends').then((m) => ({ default: m.Friends })))
 const ImportWorkouts = lazy(() => import('./ImportWorkouts').then((m) => ({ default: m.ImportWorkouts })))
 
@@ -325,7 +326,7 @@ export function Workouts({
   if (view.kind === 'import') {
     return (
       <main className="log">
-        <Suspense fallback={<p className="muted">Loading…</p>}>
+        <Suspense fallback={<Skeleton cards={1} lines={1} />}>
           <ImportWorkouts store={store} library={library} onClose={back} />
         </Suspense>
       </main>
@@ -334,7 +335,7 @@ export function Workouts({
 
   if (view.kind === 'friends' && friends && friendsOn) {
     return (
-      <Suspense fallback={<main className="log"><p className="muted">Loading…</p></main>}>
+      <Suspense fallback={<main className="log"><Skeleton cards={1} lines={1} /></main>}>
         <Friends store={friends} onClose={back} />
       </Suspense>
     )
@@ -451,7 +452,7 @@ export function Workouts({
       </div>
 
       <h2 className="plans-head">{name?.trim() ? `${owner(name)} plans` : 'My plans'}</h2>
-      {plans === null && <p className="muted">Loading…</p>}
+      {plans === null && <Skeleton cards={1} lines={1} />}
       {plans?.length === 0 && (
         <p className="muted">No plan yet. Let’s make one for you. It takes one minute. Not sure where to start? Get a suggested plan.</p>
       )}

@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { InstallCard } from '../install/InstallCard'
+import { WeeklyTip } from '../ask/WeeklyTip'
 import { takeShortcut } from '../shortcuts'
 import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
@@ -30,6 +31,7 @@ import { WaterCard } from './WaterCard'
 import type { WaterStore } from './water'
 import './log.css'
 import { useFeature } from '../features'
+import { Skeleton } from '../ui/Skeleton'
 
 // The food search loads when first opened, to keep the first load small.
 const AddFood = lazy(() => import('./AddFood').then((m) => ({ default: m.AddFood })))
@@ -827,7 +829,7 @@ export function FoodLog({
   if (editingTargets) {
     return (
       <main className="log">
-        <Suspense fallback={<p className="muted">Loading…</p>}>
+        <Suspense fallback={<Skeleton cards={1} lines={1} />}>
           <TargetsForm initial={target ?? null} fromPlan={saved?.plan.totals ?? null} onSave={saveTargets} onCancel={() => setEditingTargets(false)} />
         </Suspense>
       </main>
@@ -837,7 +839,7 @@ export function FoodLog({
   if (planning && mealPlans) {
     return (
       <main className="log">
-        <Suspense fallback={<p className="muted">Loading…</p>}>
+        <Suspense fallback={<Skeleton cards={1} lines={1} />}>
           <PlanEditor
             saved={saved}
             targets={target ? { kcal: target.kcal, proteinG: target.proteinG, carbG: target.carbG, fatG: target.fatG } : null}
@@ -871,7 +873,7 @@ export function FoodLog({
   if (adding) {
     return (
       <main className="log">
-        <Suspense fallback={<p className="muted">Loading…</p>}>
+        <Suspense fallback={<Skeleton cards={1} lines={1} />}>
           <AddFood
             meal={adding}
             date={date}
@@ -965,6 +967,7 @@ export function FoodLog({
         </section>
       )}
       {date === today && <InstallCard today={today} />}
+      {date === today && <WeeklyTip monday={weekStart(today)} goal={diet?.goal ?? null} seed={userId} />}
       {water && <WaterCard store={water} date={date} limitFluids={!!(diet?.medical?.kidney || diet?.medical?.heart)} />}
       {!bellOpen && messages[0]?.node}
       {offer?.checks && (
@@ -1053,7 +1056,7 @@ export function FoodLog({
         </div>
       )}
       <SyncNote sync={sync} noun={['entry', 'entries']} />
-      {entries === null && <p className="muted">Loading…</p>}
+      {entries === null && <Skeleton cards={1} lines={1} />}
 
       {entries &&
         (shownPlan ? (

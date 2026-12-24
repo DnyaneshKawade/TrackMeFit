@@ -15,6 +15,7 @@ import { ExerciseDetail } from './ExerciseDetail'
 import { ShareWorkout } from './ShareWorkout'
 import { TrainingVolume } from './TrainingVolume'
 import type { Session, SessionSummary, WorkoutStore } from './types'
+import { Skeleton } from '../ui/Skeleton'
 
 const shortDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 const longDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })
@@ -253,7 +254,7 @@ function ExerciseList({ store, today, onPick }: { store: WorkoutStore; today: st
     <section aria-label="Your exercises">
       <h3>Your exercises</h3>
       {error && <p className="error">Couldn’t load your exercises. Check your connection.</p>}
-      {!error && !list && <p className="muted">Loading…</p>}
+      {!error && !list && <Skeleton cards={1} lines={1} />}
       {list?.length === 0 && (
         <div className="empty">
           <EmptyArt kind="workout" />
