@@ -426,7 +426,7 @@ export const B5_MIND: AskCard[] = [
     id: 'habits-restart',
     topic: 'habits',
     q: 'How do I restart after a long break?',
-    ask: ['restart after break', 'start again after months', 'phir se shuru kaise kare', 'gave up fitness', 'back after long gap', 'fell off track'],
+    ask: ['how to restart after break', 'restart after break', 'start again after months', 'phir se shuru kaise kare', 'gave up fitness', 'back after long gap', 'fell off track'],
     answer: [
       'Start easier than you think. Half your old weights is fine.',
       'Plan just 2 or 3 short workouts the first week.',

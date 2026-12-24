@@ -39,7 +39,7 @@ export const B7_SPORT = cards('train', ['NSCA Essentials 2016', 'ACSM 2021'], 'g
   ['job-labour', 'Do people with physical jobs need exercise?', ['physical job exercise', 'labour work fitness', 'construction worker gym', 'mazdoori aur exercise', 'manual work enough', 'mehnat ka kaam'],
     ['Physical work keeps you active, which is good.', 'Light strength work helps balance the strain.', 'Rest, stretch and eat enough to recover.'], null,
     'Kya mehnat ka kaam karne walon ko exercise chahiye?', ['Mehnat ka kaam active rakhta hai, ye achha hai.', 'Halki strength zor ka balance karti hai.', 'Recovery ke liye aaram, stretch aur kaafi khana lo.'], null, ['safety-back-lift', 'women-housewife']],
-  ['job-shift-food', 'What should I eat on a night shift?', ['night shift food', 'night duty diet', 'raat ki shift khana', 'shift work eating', 'nurse night shift food', 'bpo night diet'],
+  ['job-shift-food', 'What should I eat on a night shift?', ['lose weight on night shift', 'night shift food', 'night duty diet', 'raat ki shift khana', 'shift work eating', 'nurse night shift food', 'bpo night diet'],
     ['Eat your main meal before the shift starts.', 'Have a light snack in the middle, like curd or fruit.', 'Stop caffeine 6 hours before you sleep.'], null,
     'Night shift me kya khana chahiye?', ['Shift shuru hone se pehle mukhya khana khao.', 'Beech me dahi ya fal jaisa halka snack.', 'Sone se 6 ghante pehle caffeine band karo.'], null, ['sleep-shift', 'sleep-caffeine']],
   ['job-desk-stretch', 'What stretches can I do at my desk?', ['desk stretches', 'office stretches', 'chair stretch', 'kursi par stretching', 'stretch at work', 'office exercise seat'],
