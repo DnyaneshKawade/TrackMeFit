@@ -35,19 +35,19 @@ describe('Hinglish answers (T-247)', () => {
     expect(wrong).toEqual([])
   })
 
-  it('4. a Hinglish question gets a Hinglish answer on screen', () => {
+  it('4. a Hinglish question gets a Hinglish answer on screen', async () => {
     render(<AskBox onClose={() => {}} me={{ firstName: 'Asha', weightKg: 60 }} />)
     askIt('mujhe kitna protein chahiye')
-    expect(screen.getByText('Asha, ye raha aapka jawab.')).toBeTruthy()
+    expect(await screen.findByText('Asha, ye raha aapka jawab.')).toBeTruthy()
     expect(screen.getByText('Aapke liye')).toBeTruthy()
     expect(screen.getByText('Aaj ye try karo:')).toBeTruthy()
     expect(screen.queryByText('Try this today:')).toBeNull()
   })
 
-  it('5. an English question still gets English', () => {
+  it('5. an English question still gets English', async () => {
     render(<AskBox onClose={() => {}} me={{ firstName: 'Asha' }} />)
     askIt('how much protein do I need')
-    expect(screen.getByText('Asha, here is what helps.')).toBeTruthy()
+    expect(await screen.findByText('Asha, here is what helps.')).toBeTruthy()
     expect(screen.queryByText('Aaj ye try karo:')).toBeNull()
   })
 

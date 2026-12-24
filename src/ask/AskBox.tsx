@@ -3,22 +3,37 @@
 // passed to onMiss, with no name, so we know which card to write next.
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ask, buildIndex, isHinglish, type AskIndex, type AskResult } from '../engine/ask'
+import { questionLanguage, type AskResult } from '../engine/ask'
 import { forYou, hello, type AskMe } from '../engine/askForYou'
 import { SearchField } from '../ui/SearchField'
 import type { Listen } from '../log/voice'
-import { ASK_CARDS } from './cards'
+import { askSource } from './askSource'
 import type { AskCard, Sure } from './types'
 import './ask.css'
 
-let built: AskIndex | null = null
-/** The index is built once. The box starts it while the phone is idle, so
- * pressing Ask only has to search (T-243). */
-const index = () => (built ??= buildIndex(ASK_CARDS))
+/** The box starts loading the index while the phone is idle, so pressing
+ * Ask only has to search (T-243, T-244). */
 const whenIdle = (fn: () => void) => {
   const w = window as Window & { requestIdleCallback?: (cb: () => void) => number }
   if (w.requestIdleCallback) w.requestIdleCallback(fn)
   else setTimeout(fn, 50)
+}
+
+/** Shown when the answer files can't load, such as on a first use offline. */
+export const OFFLINE = 'Ask needs the internet the first time. Please try again when you are online.'
+
+const LANG_KEY = 'tmf-ask-lang'
+
+/** The answer's language: the question's own, or for a short question like
+ * "protein?" the language the person used last (T-244). */
+function pickLanguage(q: string): 'hi' | 'en' {
+  const lang = questionLanguage(q)
+  try {
+    if (lang) localStorage.setItem(LANG_KEY, lang)
+    return lang ?? (localStorage.getItem(LANG_KEY) === 'hi' ? 'hi' : 'en')
+  } catch {
+    return lang ?? 'en'
+  }
 }
 
 /** Screen words in each language. The question's language picks one (T-247). */
@@ -65,9 +80,25 @@ export function AskBox({
 }) {
   const [text, setText] = useState(initial)
   const [asked, setAsked] = useState(initial)
-  const result: AskResult | null = useMemo(() => (asked.trim() ? ask(index(), asked) : null), [asked])
-  const hin = useMemo(() => isHinglish(asked), [asked])
-  useEffect(() => whenIdle(index), [])
+  // Each answer is kept with its question, so an old answer never shows
+  // for a new question while the new one loads.
+  const [found, setFound] = useState<{ q: string; r: AskResult } | null>(null)
+  useEffect(() => {
+    if (!asked.trim()) return
+    let live = true
+    askSource()
+      .ask(asked)
+      .then(
+        (r) => live && setFound({ q: asked, r }),
+        () => live && setFound({ q: asked, r: { card: null, also: [], reason: OFFLINE, score: 0, offTopic: true } }),
+      )
+    return () => {
+      live = false
+    }
+  }, [asked])
+  const result = asked.trim() && found?.q === asked ? found.r : null
+  const hin = useMemo(() => pickLanguage(asked) === 'hi', [asked])
+  useEffect(() => whenIdle(() => askSource().warm()), [])
   const w: Words = hin ? WORDS.hi : WORDS.en
 
   // Each missed question is saved once, however often the screen draws.

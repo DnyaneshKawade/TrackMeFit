@@ -18,35 +18,35 @@ const askIt = (q: string) => {
 }
 
 describe('Ask box (T-242)', () => {
-  it('13. a Hinglish question shows the answer, a step to try, how sure it is, and other questions', () => {
+  it('13. a Hinglish question shows the answer, a step to try, how sure it is, and other questions', async () => {
     render(<AskBox onClose={() => {}} listen={null} />)
     askIt('kitna protein chahiye roz')
     // Since T-247 a Hinglish question gets the Hinglish version of the card.
-    const answer = screen.getByRole('article', { name: 'Roz kitna protein chahiye?' })
+    const answer = await screen.findByRole('article', { name: 'Roz kitna protein chahiye?' })
     expect(answer.textContent).toContain('har kg vajan par 1.6 g protein')
     expect(answer.textContent).toContain('Aaj ye try karo:')
     expect(answer.textContent).toContain('Kayi achhi studies yahi kehti hain.')
     fireEvent.click(screen.getByRole('button', { name: 'Vegetarian log protein kaise poora kare?' }))
-    expect(screen.getByRole('article', { name: 'Vegetarian log protein kaise poora kare?' })).toBeTruthy()
+    expect(await screen.findByRole('article', { name: 'Vegetarian log protein kaise poora kare?' })).toBeTruthy()
   })
 
-  it('14. a question we cannot answer is saved once with no name; an off-topic one is not saved', () => {
+  it('14. a question we cannot answer is saved once with no name; an off-topic one is not saved', async () => {
     const onMiss = vi.fn()
     const { rerender } = render(<AskBox onClose={() => {}} onMiss={onMiss} listen={null} />)
     askIt('is spirulina good for muscle')
-    expect(screen.getByRole('status').textContent).toContain("We don't have an answer for this yet.")
+    expect((await screen.findByRole('status')).textContent).toContain("We don't have an answer for this yet.")
     rerender(<AskBox onClose={() => {}} onMiss={(q) => onMiss(q)} listen={null} />)
     expect(onMiss).toHaveBeenCalledTimes(1)
     expect(onMiss).toHaveBeenCalledWith('is spirulina good for muscle')
     askIt('who won the election')
-    expect(screen.getByRole('status').textContent).toContain('I only know about fitness, food and health.')
+    await screen.findByText('I only know about fitness, food and health.')
     expect(onMiss).toHaveBeenCalledTimes(1)
   })
 
-  it('15. chest pain gets the see-a-doctor answer with a clear note', () => {
+  it('15. chest pain gets the see-a-doctor answer with a clear note', async () => {
     render(<AskBox onClose={() => {}} listen={null} />)
     askIt('chest pain while running')
-    const answer = screen.getByRole('article', { name: 'When should I see a doctor?' })
+    const answer = await screen.findByRole('article', { name: 'When should I see a doctor?' })
     expect(answer.textContent).toContain('Call 112')
     expect(answer.textContent).toContain('This is not medical advice.')
   })

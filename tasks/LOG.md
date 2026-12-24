@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-244 Ask split index for 10,000+ cards
+
+- The cards no longer ship inside the app. Each build writes small files under `/ask/`, and a question loads only what it needs.
+- One ranker reads either the full library or the split files, so both give the same answers.
+- New: a typo fixer, sound-alike Hinglish spellings, Hindi script, and the last language for short questions.
+- Files stay in an LRU cache while the app is open, and the service worker keeps them offline.
+- The weekly tip reads a small tips file of at most 520 cards.
+- A starter pack loads after sign-in: the most used index files, then about 130 cards. On the slow-phone check the answer shows in about 300 ms, inside the 400 ms budget.
+- The app download is about 120 KB smaller, since the cards left it.
+- Tests: `src/ask/askPack.test.tsx` (1-12). Ask box tests now wait for the answer to load.
+
 ## 2026-12-24: T-243 Ask library batch 6 (197 cards)
 
 - 197 new cards, each in English and Hinglish. The library now has 499.

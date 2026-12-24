@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -6,6 +7,7 @@ import { buildId, stampServiceWorker } from './build/swStamp'
 import { deletePage, privacyPage, termsPage } from './build/privacyPage'
 import { appVersion, changesPage, parseLog } from './build/changelog'
 import { welcomePage } from './build/welcomePage'
+import { askPack } from './build/askPack'
 
 // The version and "What's new" page come from the work log (T-056).
 const log = parseLog(readFileSync('tasks/LOG.md', 'utf8'))
@@ -70,6 +72,8 @@ function leanSupabase(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [leanSupabase(), react(), stampSw(), privacy()],
+  plugins: [leanSupabase(), react(), stampSw(), privacy(), askPack()],
   define: { __APP_VERSION__: JSON.stringify(appVersion(log)) },
+  // Ask reads its cards from memory in tests (T-244).
+  test: { setupFiles: ['src/test/askSetup.ts'] },
 })
