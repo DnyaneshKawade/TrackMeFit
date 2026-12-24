@@ -192,7 +192,7 @@ export const GYM_CARDS: AskCard[] = [
     id: 'sleep-cant-sleep',
     topic: 'sleep',
     q: 'I cannot sleep well. What can I do?',
-    ask: ['cant sleep', 'insomnia', 'neend nahi aati', 'how to sleep better', 'how to sleep fast', 'wake up at night', 'phone before bed', 'poor sleep'],
+    ask: ['cant sleep', 'insomnia', 'neend nahi aati', 'how to sleep better', 'how to sleep fast', 'wake up at night', 'sleep routine tips', 'poor sleep'],
     answer: [
       'Sleep and wake at the same time every day, even weekends.',
       'Stop screens 30 to 60 minutes before bed. Keep the room dark and cool.',
