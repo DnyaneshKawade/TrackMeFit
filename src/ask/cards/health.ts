@@ -42,7 +42,7 @@ export const HEALTH_CARDS: AskCard[] = [
     id: 'women-pregnancy',
     topic: 'women',
     q: 'Can I exercise when pregnant?',
-    ask: ['exercise during pregnancy', 'pregnancy me exercise', 'gym when pregnant', 'safe workouts pregnancy', 'walking in pregnancy', 'yoga during pregnancy', 'diet in pregnancy', 'after delivery weight loss'],
+    ask: ['pregnant walk daily', 'exercise during pregnancy', 'pregnancy me exercise', 'gym when pregnant', 'safe workouts pregnancy', 'walking in pregnancy', 'yoga during pregnancy', 'diet in pregnancy', 'after delivery weight loss'],
     answer: [
       'For most healthy pregnancies, yes. Exercise is good for you and the baby.',
       'Aim for about 150 minutes a week of easy to medium work. Walking and pregnancy yoga are good.',
@@ -59,7 +59,7 @@ export const HEALTH_CARDS: AskCard[] = [
     id: 'cond-diabetes',
     topic: 'conditions',
     q: 'What should I eat if I have diabetes?',
-    ask: ['diabetes diet', 'sugar patient diet', 'sugar ki bimari me kya khaye', 'diabetes food list', 'can diabetics eat rice', 'type 2 diabetes exercise', 'blood sugar control', 'prediabetes diet'],
+    ask: ['diabetes diet', 'sugar patient diet', 'sugar ki bimari me kya khaye', 'diabetes food list', 'type 2 diabetes exercise', 'blood sugar control'],
     answer: [
       'You can still eat Indian food. How much and what you eat with it matter most.',
       'Fill half your plate with sabzi or salad. Add dal, paneer, eggs or chicken. Keep rice or roti to a quarter.',
@@ -77,7 +77,7 @@ export const HEALTH_CARDS: AskCard[] = [
     id: 'cond-bp',
     topic: 'conditions',
     q: 'How do I lower high blood pressure?',
-    ask: ['high BP diet', 'BP kaise kam kare', 'blood pressure exercise', 'salt and BP', 'hypertension food', 'can I lift weights with high BP', 'BP patient workout', 'BP high hai kya khaye'],
+    ask: ['gym with high bp', 'high BP diet', 'BP kaise kam kare', 'blood pressure exercise', 'salt and BP', 'hypertension food', 'can I lift weights with high BP', 'BP patient workout', 'BP high hai kya khaye'],
     answer: [
       'Food and exercise can lower BP a lot. They work best with your medicine.',
       'Eat less salt. Cut pickles, papad, namkeen, chips and packet foods first.',

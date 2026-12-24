@@ -24,7 +24,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-idli-dosa',
     topic: 'indian',
     q: 'Are idli and dosa good for weight loss?',
-    ask: ['idli for weight loss', 'is dosa healthy', 'masala dosa calories', 'south Indian food diet', 'idli sambar healthy', 'how many idli can I eat'],
+    ask: ['south indian breakfast healthy', 'idli for weight loss', 'is dosa healthy', 'south Indian food diet', 'idli sambar healthy', 'how many idli can I eat'],
     answer: [
       'Yes, they can fit well. Idli is steamed, so it has very little oil.',
       'Sambar adds dal and vegetables. That gives protein and fibre.',
@@ -41,7 +41,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-biryani',
     topic: 'indian',
     q: 'Can I eat biryani on a diet?',
-    ask: ['biryani on diet', 'biryani calories', 'biryani weight loss', 'kya diet me biryani kha sakte hai', 'biryani plate size', 'eating biryani at a party'],
+    ask: ['biryani on diet', 'biryani on diet', 'biryani weight loss', 'kya diet me biryani kha sakte hai', 'biryani plate size', 'eating biryani at a party'],
     answer: [
       'Yes, you can. No single food stops your progress.',
       'Biryani has a lot of rice and oil. One plate can be a full meal or more.',
@@ -58,7 +58,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-samosa-snacks',
     topic: 'indian',
     q: 'Are samosa and pakora okay sometimes?',
-    ask: ['samosa calories', 'pakode khane se mota', 'fried snacks on diet', 'evening snacks India', 'healthy chai snack', 'namkeen on diet', 'vada pav calories'],
+    ask: ['samosa pakora sometimes', 'samosa kitne', 'pakode khane se mota', 'fried snacks on diet', 'evening snacks India', 'healthy chai snack'],
     answer: [
       'Yes, sometimes is fine. Fried snacks are high in calories for their size.',
       'One samosa is about the calories of two rotis. It fills you much less.',
@@ -74,7 +74,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-chole-rajma',
     topic: 'indian',
     q: 'Are rajma and chole good for protein?',
-    ask: ['rajma protein', 'chole protein', 'chickpeas protein', 'is rajma chawal healthy', 'beans for muscle', 'legumes for weight loss'],
+    ask: ['kidney beans healthy', 'rajma chole for muscle', 'chole rajma weekly', 'is rajma chawal healthy', 'beans for muscle', 'legumes for weight loss'],
     answer: [
       'Yes, they are good. A katori of either gives 7 to 9 grams of protein.',
       'They are also high in fibre. That keeps you full for a long time.',
@@ -90,7 +90,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-curd',
     topic: 'indian',
     q: 'Is curd good for health and weight loss?',
-    ask: ['is dahi good', 'curd for weight loss', 'dahi at night', 'greek yogurt vs curd', 'buttermilk benefits', 'chaas good for health', 'hung curd protein'],
+    ask: ['is dahi good', 'curd for weight loss', 'greek yogurt vs curd', 'buttermilk benefits', 'chaas good for health', 'hung curd protein'],
     answer: [
       'Yes, curd is a great food. It has protein, calcium and good bacteria for the gut.',
       'A katori of curd has about 4 to 6 grams of protein. Hung curd has about double.',
@@ -106,7 +106,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-fruits',
     topic: 'indian',
     q: 'Is fruit bad because of sugar?',
-    ask: ['banana makes you fat', 'mango on diet', 'fruit sugar bad', 'can diabetics eat fruit', 'best fruit for weight loss', 'kela khane se mota', 'fruit juice healthy'],
+    ask: ['banana makes you fat', 'mango on diet', 'fruit sugar bad', 'can diabetics eat fruit', 'kela khane se mota', 'fruit juice healthy'],
     answer: [
       'No, whole fruit is good for you. Its sugar comes with fibre, water and vitamins.',
       'Banana and mango are fine. One a day fits most plans.',
@@ -156,7 +156,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-millets',
     topic: 'indian',
     q: 'Are millets like ragi and jowar better than wheat?',
-    ask: ['ragi benefits', 'jowar roti weight loss', 'bajra healthy', 'millets for diabetes', 'shree anna', 'multigrain atta better', 'millet vs rice'],
+    ask: ['millet good for everyone', 'ragi benefits', 'jowar roti weight loss', 'millets for diabetes', 'shree anna', 'multigrain atta better', 'millet vs rice'],
     answer: [
       'Millets are a good choice. Many have more fibre and minerals than white rice.',
       'Ragi is very high in calcium. Bajra has a lot of iron.',
@@ -173,7 +173,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-vrat',
     topic: 'indian',
     q: 'How do I eat well on fasting days?',
-    ask: ['vrat food', 'upvas diet', 'navratri fasting weight loss', 'sabudana calories', 'fasting day food India', 'ekadashi food', 'roza diet tips'],
+    ask: ['soft roti at home', 'vrat food', 'upvas diet', 'navratri fasting weight loss', 'sabudana calories', 'fasting day food India', 'ekadashi food', 'roza diet tips'],
     answer: [
       'Vrat food can be heavy. Sabudana, aloo and fried snacks have lots of calories.',
       'Add protein you are allowed. Curd, milk, paneer, peanuts and makhana are good.',

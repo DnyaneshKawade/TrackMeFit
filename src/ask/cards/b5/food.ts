@@ -7,7 +7,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-paratha',
     topic: 'indian',
     q: 'Can I eat paratha on a diet?',
-    ask: ['aloo paratha diet', 'paratha calories', 'paratha healthy or not', 'paratha kha sakte hai', 'stuffed paratha breakfast', 'paneer paratha weight loss'],
+    ask: ['paratha for breakfast', 'aloo paratha diet', 'paratha healthy or not', 'paratha kha sakte hai', 'stuffed paratha breakfast', 'paneer paratha weight loss'],
     answer: [
       'Yes, sometimes. One paratha has about as much as two rotis.',
       'Use less ghee or oil on the tawa.',
@@ -85,7 +85,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-soya',
     topic: 'protein',
     q: 'Is soya chunks safe to eat?',
-    ask: ['soya chunks protein', 'soya safe for men', 'soya bean hormone', 'nutrela', 'soya chunks daily', 'soya khana theek hai'],
+    ask: ['soya side effects', 'soya safe for men', 'soya bean hormone', 'nutrela', 'soya chunks daily', 'soya khana theek hai'],
     answer: [
       'Yes. Soya chunks are one of the best veg protein foods.',
       'A small bowl of dry chunks gives about 25 g protein.',
@@ -241,7 +241,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-oats',
     topic: 'indian',
     q: 'Are oats good for breakfast?',
-    ask: ['oats breakfast', 'oats weight loss', 'masala oats healthy', 'oats kaise khaye', 'overnight oats', 'oats vs poha'],
+    ask: ['oats daily breakfast', 'oats breakfast', 'oats weight loss', 'oats kaise khaye', 'overnight oats', 'oats vs poha'],
     answer: [
       'Yes. Oats have fibre that keeps you full.',
       'They help lower cholesterol.',
@@ -371,7 +371,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-oil',
     topic: 'indian',
     q: 'Which cooking oil is best?',
-    ask: ['best cooking oil', 'mustard oil', 'refined oil', 'olive oil indian cooking', 'kaunsa tel achha', 'how much oil per day'],
+    ask: ['healthiest cooking oil', 'best cooking oil', 'mustard oil', 'refined oil', 'olive oil indian cooking', 'kaunsa tel achha', 'how much oil per day'],
     answer: [
       'Mustard, groundnut and rice bran oils are good picks.',
       'Change oils now and then for a mix of fats.',
@@ -449,7 +449,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-makhana',
     topic: 'indian',
     q: 'Is makhana a healthy snack?',
-    ask: ['makhana snack', 'fox nuts', 'roasted makhana', 'makhana weight loss', 'makhana kitna khaye', 'lotus seeds'],
+    ask: ['makhana for diabetics', 'makhana snack', 'fox nuts', 'roasted makhana', 'makhana weight loss', 'makhana kitna khaye', 'lotus seeds'],
     answer: [
       'Yes. Makhana is light and crunchy with few calories.',
       'Roast it in a little ghee with salt and pepper.',
@@ -475,7 +475,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-street',
     topic: 'indian',
     q: 'Is street food okay on a diet?',
-    ask: ['pani puri diet', 'street food healthy', 'golgappe', 'chaat on diet', 'pav bhaji calories', 'vada pav'],
+    ask: ['chaat on diet', 'street food healthy', 'street food healthy', 'golgappe', 'chaat on diet', 'vada pav'],
     answer: [
       'Yes, sometimes. Enjoy it, then go back to normal meals.',
       'Pani puri is lighter than vada pav or pav bhaji.',

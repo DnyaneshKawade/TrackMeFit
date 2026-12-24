@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Ask batch 7 and a smaller index (T-248, T-249)
+- Batch 7 adds 1,000 cards, plus how-to cards for 89 gym exercises in the app.
+- "How many calories in dhokla" now finds dhokla, not samosa.
+- Every health answer shows the "not medical advice" note, old cards too.
+- Very common words are split across index files. The first file no longer lists card ids.
+- 2,485 dish calorie cards were built but held back: they made Ask too slow on a slow phone (T-249b).
+- Tests: `src/engine/ask.test.ts` (4, 10-13), `src/ask/askPack.test.tsx` (2, 10, 13), speed check.
+
 ## 2026-12-25: Bento look step 6 (T-283)
 
 The setup questions, welcome page, gym, family sign-in and admin pages now match the Bento look. Fields are soft round boxes, headings use Sora, and info boxes are blue tiles.

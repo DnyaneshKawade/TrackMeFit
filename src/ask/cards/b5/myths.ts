@@ -127,7 +127,7 @@ export const B5_MYTHS: AskCard[] = [
     id: 'myth-ghee-belly',
     topic: 'myths',
     q: 'Does desi ghee reduce belly fat?',
-    ask: ['ghee burns fat', 'ghee for belly fat', 'ghee morning empty stomach', 'ghee se vajan kam', 'ghee healthy fat loss', 'ghee in coffee'],
+    ask: ['ghee se pet', 'ghee burns fat', 'ghee for belly fat', 'ghee morning empty stomach', 'ghee se vajan kam', 'ghee healthy fat loss'],
     answer: [
       'No. Ghee is tasty but high in calories.',
       'It does not burn belly fat.',
@@ -343,7 +343,7 @@ export const B5_MYTHS: AskCard[] = [
     id: 'everyday-posture',
     topic: 'moves',
     q: 'How do I fix my posture?',
-    ask: ['fix posture', 'hunched back', 'round shoulders', 'jhuki kamar', 'good posture exercises', 'sitting posture'],
+    ask: ['rounded shoulders fix', 'fix posture', 'hunched back', 'round shoulders', 'jhuki kamar', 'good posture exercises', 'sitting posture'],
     answer: [
       'Strengthen your back with rows and band pull aparts.',
       'Stretch your chest in a doorway.',
@@ -369,7 +369,7 @@ export const B5_MYTHS: AskCard[] = [
     id: 'everyday-weight-gain-sudden',
     topic: 'safety',
     q: 'Why did I gain weight suddenly?',
-    ask: ['sudden weight gain', 'achanak vajan badh gaya', 'weight up 3 kg overnight', 'gained weight fast', 'swelling weight gain', 'weight gain medicine'],
+    ask: ['weight up after starting gym', 'sudden weight gain', 'achanak vajan badh gaya', 'weight up 3 kg overnight', 'gained weight fast', 'swelling weight gain', 'weight gain medicine'],
     answer: [
       'A fast 1 to 3 kg gain is often water.',
       'Some medicines can raise weight.',

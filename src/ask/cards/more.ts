@@ -25,7 +25,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'loss-count-calories',
     topic: 'loss',
     q: 'Do I need to count calories to lose weight?',
-    ask: ['should I count calories', 'calorie counting needed', 'lose weight without counting', 'is tracking food worth it', 'calories kaise gine', 'food logging helps'],
+    ask: ['calories i need daily', 'should I count calories', 'calorie counting needed', 'lose weight without counting', 'is tracking food worth it', 'calories kaise gine', 'food logging helps'],
     answer: [
       'No, but tracking helps most people. Those who log food lose more on average.',
       'Most of us guess low. Oil, snacks and drinks are easy to forget.',
@@ -138,7 +138,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'women-menopause',
     topic: 'women',
     q: 'How do I stay fit during menopause?',
-    ask: ['menopause weight gain', 'menopause exercise', 'after 45 women weight', 'hot flashes diet', 'menopause belly fat', 'periods stopped weight gain'],
+    ask: ['menopause me khana', 'menopause weight gain', 'menopause exercise', 'after 45 women weight', 'menopause belly fat', 'periods stopped weight gain'],
     answer: [
       'Body fat often moves to the belly at this time. It is common.',
       'Strength training is key. It protects bones and muscle.',
@@ -172,7 +172,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'cond-cholesterol',
     topic: 'conditions',
     q: 'What should I eat for high cholesterol?',
-    ask: ['high cholesterol diet', 'LDL kaise kam kare', 'cholesterol food', 'cholesterol kaise kam kare', 'cholesterol kam karna', 'heart healthy diet', 'triglycerides high'],
+    ask: ['exercise lower cholesterol', 'high cholesterol diet', 'LDL kaise kam kare', 'cholesterol food', 'cholesterol kaise kam kare', 'cholesterol kam karna', 'heart healthy diet', 'triglycerides high'],
     answer: [
       'Eat more fibre. Oats, dal, beans, fruit and vegetables help lower it.',
       'Cut down on fried food, vanaspati, butter and ghee.',
@@ -225,7 +225,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'cond-gut',
     topic: 'conditions',
     q: 'How can I fix gas, acidity or constipation?',
-    ask: ['acidity', 'gas problem', 'constipation', 'kabz', 'pet saaf nahi hota', 'bloating', 'acid reflux diet'],
+    ask: ['acidity', 'gas problem', 'constipation', 'kabz', 'pet saaf nahi hota', 'bloating'],
     answer: [
       'Eat more fibre. Fruit, vegetables, dal and whole grains help.',
       'Drink enough water through the day.',

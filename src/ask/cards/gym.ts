@@ -175,7 +175,7 @@ export const GYM_CARDS: AskCard[] = [
     id: 'gain-skinny-fat',
     topic: 'gain',
     q: 'I am thin but have a belly. What do I do?',
-    ask: ['skinny fat', 'thin but belly fat', 'patla hu par pet nikla hai', 'lose fat and build muscle', 'body recomposition', 'recomp'],
+    ask: ['skinny guy gain weight', 'skinny fat', 'thin but belly fat', 'patla hu par pet nikla hai', 'lose fat and build muscle', 'body recomposition', 'recomp'],
     answer: [
       'This is very common. You need more muscle, not much less weight.',
       'Lift weights 3 times a week. Focus on squats, push ups, rows and presses.',

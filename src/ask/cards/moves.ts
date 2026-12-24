@@ -8,7 +8,7 @@ export const MOVE_CARDS: AskCard[] = [
     id: 'move-squat',
     topic: 'moves',
     q: 'How do I do a squat the right way?',
-    ask: ['how to squat', 'squat form', 'squat kaise kare', 'squat at home', 'squat depth', 'bodyweight squat', 'how low should I squat'],
+    ask: ['body weight squat', 'how to do back squat', 'squat sahi kaise', 'how to squat', 'squat form', 'squat kaise kare', 'squat depth', 'bodyweight squat', 'how low should I squat'],
     answer: [
       'Stand with feet a bit wider than your hips. Turn your toes out a little.',
       'Sit back and down, like sitting on a chair. Keep your chest up.',
@@ -25,7 +25,7 @@ export const MOVE_CARDS: AskCard[] = [
     id: 'move-pushup',
     topic: 'moves',
     q: 'How do I do more push ups?',
-    ask: ['how to do push ups', 'push up kaise kare', 'can not do a push up', 'push ups for beginners', 'increase push ups', 'push up form', 'knee push ups', 'how many push ups a day'],
+    ask: ['how to do push ups', 'push up kaise kare', 'can not do a push up', 'push ups for beginners', 'increase push ups', 'push up form', 'how many push ups a day'],
     answer: [
       'Start with an easier push up. Put your hands on a wall, a table or a bed.',
       'Keep your body straight from head to heels. Lower your chest to your hands.',
@@ -89,7 +89,7 @@ export const MOVE_CARDS: AskCard[] = [
     id: 'yoga-enough',
     topic: 'yoga',
     q: 'Is yoga enough to lose weight?',
-    ask: ['yoga for weight loss', 'yoga enough', 'yoga vs gym', 'yoga se vajan kam', 'best yoga for belly', 'surya namaskar weight loss', 'yoga daily benefits', 'power yoga calories'],
+    ask: ['yoga for weight loss', 'yoga enough', 'yoga vs gym', 'yoga se vajan kam', 'best yoga for belly', 'surya namaskar weight loss', 'yoga daily benefits'],
     answer: [
       'Yoga is great for flexibility, balance, stress and sleep.',
       'Gentle yoga burns fewer calories than walking fast. Fast surya namaskar burns more.',

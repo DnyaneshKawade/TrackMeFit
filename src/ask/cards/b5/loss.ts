@@ -63,7 +63,7 @@ export const B5_LOSS: AskCard[] = [
     id: 'loss-face',
     topic: 'loss',
     q: 'How do I lose face fat?',
-    ask: ['lose face fat', 'chubby cheeks', 'double chin', 'chehre ki charbi', 'face slim kaise kare', 'face exercises for fat'],
+    ask: ['chin fat', 'double chin', 'lose face fat', 'chubby cheeks', 'double chin', 'chehre ki charbi', 'face slim kaise kare', 'face exercises for fat'],
     answer: [
       'You cannot pick where fat goes first. Face fat goes as body fat drops.',
       'Face exercises do not burn face fat.',
@@ -494,7 +494,7 @@ export const B5_LOSS: AskCard[] = [
     id: 'loss-desk-job',
     topic: 'loss',
     q: 'How do I lose weight with a desk job?',
-    ask: ['desk job weight loss', 'sitting all day', 'office job fat', 'IT job belly', 'baith ke kaam', 'work from home weight gain'],
+    ask: ['active at desk job', 'desk job weight loss', 'sitting all day', 'office job fat', 'IT job belly', 'baith ke kaam', 'work from home weight gain'],
     answer: [
       'Sitting all day burns little. Small moves add up.',
       'Stand up and walk for 2 to 3 minutes every hour.',

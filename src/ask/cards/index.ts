@@ -16,10 +16,21 @@ import { MOVE_CARDS } from './moves'
 import { SUPPLEMENT_CARDS } from './supplements'
 import { B5_CARDS } from './b5'
 import { B6_CARDS } from './b6'
+import { B7_CARDS } from './b7'
 
-const ALL: AskCard[] = [...FOOD_CARDS, ...BODY_CARDS, ...SUPPLEMENT_CARDS, ...HEALTH_CARDS, ...MOVE_CARDS, ...MIND_CARDS, ...DISH_CARDS, ...GYM_CARDS, ...MORE_CARDS, ...B5_CARDS, ...B6_CARDS]
+const ALL: AskCard[] = [...FOOD_CARDS, ...BODY_CARDS, ...SUPPLEMENT_CARDS, ...HEALTH_CARDS, ...MOVE_CARDS, ...MIND_CARDS, ...DISH_CARDS, ...GYM_CARDS, ...MORE_CARDS, ...B5_CARDS, ...B6_CARDS, ...B7_CARDS]
 
 const HI = { ...HI_BASICS, ...HI_HEALTH, ...HI_MORE, ...HI_BATCH4 }
 
-/** Every card, with its Hinglish version attached (T-247). */
-export const ASK_CARDS: AskCard[] = ALL.map((c) => (HI[c.id] ? { ...c, hi: HI[c.id] } : c))
+/** Answers that send people to a health worker. */
+const SEES_DOCTOR = /\b(doctor|physio|dietitian|dentist)\b/i
+/** Topics about health, where every answer carries the note (store health rules, T-248). */
+const HEALTH_TOPICS = new Set(['conditions', 'supplements', 'women', 'safety'])
+
+/** True when the card should show the "not medical advice" note. */
+function needsNote(c: AskCard): boolean {
+  return c.doctor === true || HEALTH_TOPICS.has(c.topic) || SEES_DOCTOR.test([...c.answer, c.step ?? ''].join(' '))
+}
+
+/** Every card, with its Hinglish version and the health note attached (T-247, T-248). */
+export const ASK_CARDS: AskCard[] = ALL.map((c) => ({ ...c, ...(HI[c.id] ? { hi: HI[c.id] } : {}), ...(needsNote(c) ? { doctor: true } : {}) }))

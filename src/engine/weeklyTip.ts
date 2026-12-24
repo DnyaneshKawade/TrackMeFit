@@ -7,7 +7,7 @@
 import type { AskCard } from '../ask/types'
 
 /** Topics too personal to show to everyone unasked. */
-const SKIP_TOPICS: ReadonlySet<string> = new Set(['conditions', 'women', 'ages', 'safety'])
+const SKIP_TOPICS: ReadonlySet<string> = new Set(['conditions', 'women', 'ages', 'safety', 'dishes'])
 
 /** Topics that fit each goal, shown first. */
 const GOAL_TOPICS: Record<string, string[]> = {

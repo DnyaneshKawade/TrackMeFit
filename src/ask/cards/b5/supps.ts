@@ -54,7 +54,7 @@ export const B5_SUPPS: AskCard[] = [
   {
     id: 'supp-creatine-loading',
     topic: 'supplements',
-    q: 'How should I take creatine?',
+    q: 'Should I do a creatine loading phase?',
     ask: ['creatine dose', 'creatine loading', 'creatine timing', 'creatine kaise le', 'creatine with water', 'creatine daily'],
     answer: [
       'Take 3 to 5 g every day, any time.',
@@ -246,7 +246,7 @@ export const B5_SUPPS: AskCard[] = [
     id: 'supp-ayurvedic',
     topic: 'supplements',
     q: 'Are herbal weight loss products safe?',
-    ask: ['ayurvedic weight loss', 'herbal fat burner', 'triphala weight loss', 'desi dawai vajan', 'garcinia', 'herbal slimming tea'],
+    ask: ['ayurvedic weight loss', 'ayurvedic weight loss', 'herbal fat burner', 'desi dawai vajan', 'garcinia', 'herbal slimming tea'],
     answer: [
       'Most herbal slimming products do not work well.',
       'Some contain hidden drugs or harm the liver.',
@@ -471,7 +471,7 @@ export const B5_SUPPS: AskCard[] = [
     id: 'vit-tired',
     topic: 'vitamins',
     q: 'Why am I always tired?',
-    ask: ['always tired', 'low energy', 'hamesha thakaan', 'tired after eating', 'no energy all day', 'fatigue reasons'],
+    ask: ['tired all day', 'always tired', 'low energy', 'hamesha thakaan', 'tired after eating', 'no energy all day', 'fatigue reasons'],
     answer: [
       'Common causes are short sleep, stress and too little food.',
       'Low iron, B12, vitamin D or thyroid can also cause it.',

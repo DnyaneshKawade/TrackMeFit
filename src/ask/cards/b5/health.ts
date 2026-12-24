@@ -36,7 +36,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'cond-diabetes-exercise',
     topic: 'conditions',
     q: 'How should I exercise with diabetes?',
-    ask: ['exercise for diabetes', 'diabetes workout', 'sugar me exercise', 'walking lowers sugar', 'gym with diabetes', 'low sugar during exercise'],
+    ask: ['lift weights with diabetes', 'exercise for diabetes', 'diabetes workout', 'sugar me exercise', 'walking lowers sugar', 'gym with diabetes', 'low sugar during exercise'],
     answer: [
       'Exercise helps your body use sugar better.',
       'Aim for walks most days and weights 2 times a week.',
@@ -251,7 +251,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'cond-hair-fall',
     topic: 'conditions',
     q: 'Can diet stop hair fall?',
-    ask: ['hair fall diet', 'hair loss protein', 'baal jhadna', 'hair fall after weight loss', 'biotin hair', 'hair fall women'],
+    ask: ['baal jhadna kyu', 'hair fall diet', 'hair loss protein', 'baal jhadna', 'hair fall after weight loss', 'hair fall women'],
     answer: [
       'Low protein, iron or crash diets can cause hair fall.',
       'Eat enough protein and iron foods.',
@@ -406,7 +406,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'women-breastfeeding',
     topic: 'women',
     q: 'Can I lose weight while breastfeeding?',
-    ask: ['weight loss breastfeeding', 'diet while breastfeeding', 'doodh pilate hue vajan', 'breast milk supply diet', 'post pregnancy belly', 'nursing mother diet'],
+    ask: ['feeding mother food', 'weight loss breastfeeding', 'diet while breastfeeding', 'doodh pilate hue vajan', 'post pregnancy belly', 'nursing mother diet'],
     answer: [
       'Yes, slowly. About half a kg a week is safe.',
       'Do not cut food hard. Milk supply can drop.',
@@ -533,7 +533,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'safety-sick',
     topic: 'safety',
     q: 'Should I work out when I am sick?',
-    ask: ['exercise when sick', 'workout with cold', 'fever gym', 'bukhar me exercise', 'gym after viral', 'cough and exercise'],
+    ask: ['workout with fever', 'exercise when sick', 'workout with cold', 'fever gym', 'bukhar me exercise', 'gym after viral', 'cough and exercise'],
     answer: [
       'Mild cold in the head only: an easy walk is fine.',
       'Fever, body pain or chest cough: rest fully.',

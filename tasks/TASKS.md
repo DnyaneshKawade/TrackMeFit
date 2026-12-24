@@ -25,6 +25,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-032 | Verify cooked weights | Someone cooks each dish and weighs the pot |
 
 ## To do
+| T-249b | Ask dish cards: 2,485 calorie cards made from the app's recipes (built and saved in trackmefit-notes/ask-backup). First split the word list out of the first file, so Ask stays under 400 ms on a slow phone ([spec](../specs/T-249-ask-dish-cards.md)) | Speed check, `src/ask/askPack.test.tsx` |
 
 | ID | Task | Tests planned |
 |---|---|---|
@@ -55,6 +56,8 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-249 | Ask index stays small ([spec](../specs/T-249-ask-dish-cards.md)): very common words split across files; no card id list in the first file | `src/ask/askPack.test.tsx` (2, 10, 13) |
+| T-248 | Ask batch 7 ([spec](../specs/T-248-ask-batch-7.md)): 1,000 new cards, 89 gym exercise how-to cards, calorie questions find the dish named, health note on every health card | `src/engine/ask.test.ts` (4, 10-13) |
 | T-283 | Bento look step 6: setup questions, welcome page, gym, family sign-in, admin, friends, challenges, install card, empty states and the error screen (soft round fields, Sora headings, blue info tiles) | `src/bentoStep6.test.ts` (3) plus setup, gym, family and admin tests |
 | T-282 | Save GitHub Actions minutes: one CI run per pull request push (no repeat on main), newer pushes cancel older runs, drafts and notes-only changes skip CI, Ask-card-only changes skip browser and speed checks, Vercel skips previews for `[wip]` commits. No check dropped for app code | Run locally: all checks, 23 browser tests, 2 speed tests |
 | T-279 | Bento look step 5: sign in (dark main button, Google's coloured G on Continue with Google), setup, coach, family, challenges and friends tiles | Existing page tests pass; `src/auth/SignIn.test.tsx` checks the Google button name; screens checked by eye, day and night |

@@ -1,0 +1,36 @@
+// Ask cards: batch 7, generated from a compact table (spec T-248).
+
+import { cards } from '../b6/make'
+
+export const B7_GEAR14 = cards('habits', ['ACSM 2021', 'WHO activity 2020'], 'good', [
+  ['gear-watch-calories', 'Are smartwatch calorie numbers right?', ['watch calorie galat', 'smartwatch calories accurate', 'watch calorie burn', 'calories burned watch wrong', 'watch overestimates calories', 'band accurate'],
+    ['Watches can be off by 20 to 40% on calories.', 'Use them to compare your own days, not as exact numbers.', 'Steps and heart rate are more reliable.'], null,
+    'Kya smartwatch ki calories sahi hoti hai?', ['Watch calories me 20 se 40% galat ho sakti hai.', 'Exact number nahi, apne dino ki tulna ke liye use karo.', 'Steps aur heart rate zyada bharosemand.'], null, ['gadget-smartwatch', 'cardio-machine-calories']],
+  ['gear-step-accuracy', 'Is my phone step count accurate?', ['phone step count', 'step counter accurate', 'steps wrong', 'pedometer accuracy', 'phone steps vs watch', 'step tracking'],
+    ['Phones are fairly close if you carry them.', 'They miss steps when the phone is on a desk.', 'A watch counts more of your day.'], null,
+    'Kya phone ka step count sahi hai?', ['Phone saath ho toh kaafi sahi.', 'Phone mez par ho toh steps chhoot jaate hain.', 'Watch din ka zyada hissa ginti hai.'], null, ['everyday-steps-count', 'gear-watch-calories']],
+  ['gear-waist-measure', 'How do I measure my waist the right way?', ['kamar ka naap', 'measure waist', 'how to measure belly', 'kamar naapna', 'tape measure waist', 'waist size check'],
+    ['Stand relaxed and breathe out.', 'Wrap the tape around at your belly button level.', 'Measure at the same time each week.'], null,
+    'Kamar sahi tareeke se kaise naapein?', ['Aaram se khade ho aur saans chhodo.', 'Naabhi ki oonchai par tape lapeto.', 'Har hafte same time par naapo.'], null, ['loss-waist', 'loss-inches']],
+  ['gear-food-scale', 'Is a kitchen food scale worth it?', ['food scale', 'kitchen scale', 'weigh food', 'digital scale food', 'khana tolna', 'food weighing'],
+    ['Yes, for a few weeks to learn portions.', 'Weigh oil, rice, nuts and paneer most.', 'After that, your eyes and katoris are enough.'], null,
+    'Kya kitchen food scale faydemand hai?', ['Haan, kuch hafte maatra seekhne ke liye.', 'Tel, chawal, nuts aur paneer sabse zyada tolo.', 'Uske baad aankh aur katori kaafi.'], null, ['loss-count-calories', 'loss-portion-hand']],
+  ['gear-calipers', 'How do I check my body fat at home?', ['body fat ghar par', 'body fat at home', 'body fat calipers', 'fat percentage home', 'skinfold', 'body fat test'],
+    ['Calipers or a tape method give a rough idea.', 'Home scales are often off.', 'Watch the change over weeks, not one number.'], null,
+    'Ghar par body fat kaise check karein?', ['Caliper ya tape tareeka mota andaza deta hai.', 'Ghar ke scale aksar galat.', 'Ek number nahi, hafton ka badlav dekho.'], null, ['loss-body-fat', 'gadget-body-scale']],
+  ['gear-sleep-tracker', 'Are sleep trackers useful?', ['sleep tracker', 'sleep tracking watch', 'sleep score', 'sleep app', 'track sleep', 'neend track'],
+    ['They are good at timing, not at sleep stages.', 'Use them to keep a steady bedtime.', 'Do not stress over the score.'], null,
+    'Kya sleep tracker kaam ke hai?', ['Time me achhe, neend ke stages me nahi.', 'Fix sone ka time rakhne ke liye use karo.', 'Score par tension mat lo.'], null, ['sleep-routine', 'gadget-smartwatch']],
+  ['gear-earphones-run', 'Is it safe to run with earphones?', ['run with earphones', 'music running safety', 'headphones outside run', 'earbuds jogging', 'gaane sun kar daudna', 'run music'],
+    ['Keep the volume low or one ear free.', 'Skip them on busy roads.', 'Bone conduction earphones let you hear traffic.'], null,
+    'Kya earphones ke saath daudna safe hai?', ['Awaaz kam rakho ya ek kaan khaali.', 'Bheed wali sadak par mat lagao.', 'Bone conduction earphones traffic sunne dete hain.'], null, ['safety-night-run', 'train-music-earphones']],
+  ['gear-running-shoes', 'How do I pick running shoes?', ['running shoe kab badle', 'running joote kaun se', 'best running shoes', 'how to choose shoes running', 'daudne ke joote', 'running shoe size'],
+    ['Pick shoes that feel comfy from the first try.', 'Leave a thumb width at the toe.', 'Replace them every 500 to 800 km.'], null,
+    'Running shoes kaise chunein?', ['Pehli baar me aaram lagne wale joote lo.', 'Ungli ke aage angoothe jitni jagah chhodo.', 'Har 500 se 800 km par badlo.'], null, ['gym-shoes', 'cardio-run-start']],
+  ['gear-cycle-buy', 'What kind of cycle is good for fitness?', ['cycle for fitness', 'which bicycle buy', 'gear cycle', 'hybrid cycle', 'cycle for weight loss', 'cycling bike buy'],
+    ['A hybrid cycle is good for city roads.', 'Gears help on slopes.', 'Get the right frame size and wear a helmet.'], null,
+    'Fitness ke liye kaun si cycle achhi hai?', ['Shahar ki sadak ke liye hybrid cycle achhi.', 'Dhalaan par gear madad karte hain.', 'Sahi frame size lo aur helmet pehno.'], null, ['sport-cycling-long', 'safety-cycle']],
+  ['gear-treadmill-home', 'Is a home treadmill worth buying?', ['home treadmill', 'buy treadmill', 'treadmill worth it', 'treadmill india', 'walking pad', 'treadmill vs walking outside'],
+    ['Yes, if you will use it most days.', 'A walking pad is cheaper and takes less space.', 'Outside walks are free and work just as well.'], null,
+    'Kya ghar ka treadmill kharidna faydemand hai?', ['Haan, agar zyada tar din use karoge.', 'Walking pad sasta aur kam jagah leta hai.', 'Bahar ki walk muft aur utni hi kaam ki.'], null, ['cardio-treadmill', 'day-money']],
+])
