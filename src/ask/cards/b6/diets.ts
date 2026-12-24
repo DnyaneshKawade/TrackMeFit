@@ -18,7 +18,7 @@ export const B6_DIETS = cards('indian', ['ICMR-NIN 2024', 'AND 2016'], 'good', [
   ['diet-satvik', 'Is a satvik diet healthy?', ['satvik diet', 'sattvic food', 'satvik khana', 'yogic diet', 'pure veg diet', 'satvik for gym'],
     ['Yes. Fresh grains, dal, milk, fruit and vegetables are healthy.', 'Watch that protein is enough.', 'Add curd, paneer and dal to each meal.'], null,
     'Kya satvik khana healthy hai?', ['Haan. Taaza anaaj, dal, doodh, fal aur sabzi healthy hain.', 'Dhyan rakho protein kaafi ho.', 'Har meal me dahi, paneer aur dal jodo.'], null, ['diet-jain', 'protein-veg']],
-  ['diet-kuttu', 'Are kuttu and rajgira good fasting flours?', ['kuttu atta', 'buckwheat', 'rajgira', 'amaranth flour', 'singhara atta', 'samak rice'],
+  ['diet-kuttu', 'Are kuttu and rajgira good fasting flours?', ['vrat atta options', 'kuttu atta', 'buckwheat', 'amaranth flour', 'singhara atta', 'samak rice'],
     ['Yes. Kuttu and rajgira have more protein than wheat.', 'Make roti or chilla instead of puri or pakoda.', 'Samak rice is a light fasting grain.'], null,
     'Kya kuttu aur rajgira vrat ke achhe aate hai?', ['Haan. Kuttu aur rajgira me gehun se zyada protein.', 'Puri ya pakode ki jagah roti ya chilla banao.', 'Samak chawal halka vrat ka anaaj hai.'], null, ['dish-vrat', 'dish-millets']],
   ['diet-fast-workout', 'Can I work out while fasting?', ['workout during fast', 'gym in navratri', 'exercise during roza', 'workout on vrat', 'fasting and gym', 'upvas me exercise'],

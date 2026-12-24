@@ -156,7 +156,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-millets',
     topic: 'indian',
     q: 'Are millets like ragi and jowar better than wheat?',
-    ask: ['ragi benefits', 'jowar roti weight loss', 'bajra healthy', 'millets for diabetes', 'shree anna', 'multigrain atta better', 'millet vs rice'],
+    ask: ['ragi benefits', 'jowar roti weight loss', 'millets for diabetes', 'shree anna', 'multigrain atta better', 'millet vs rice'],
     answer: [
       'Millets are a good choice. Many have more fibre and minerals than white rice.',
       'Ragi is very high in calcium. Bajra has a lot of iron.',

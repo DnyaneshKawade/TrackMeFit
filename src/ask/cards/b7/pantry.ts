@@ -78,7 +78,7 @@ export const B7_PANTRY = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024', 'FSSAI 2
   ['sauce-chutney', 'Are chutneys healthy?', ['chutney', 'green chutney', 'chutney with dosa', 'pudina chutney', 'tamarind chutney', 'chutney calories'],
     ['Mint and coriander chutney are very low in calories.', 'Nariyal based chutney has more fat.', 'Sweet imli chutney has a lot of sugar.'], null,
     'Kya chutney healthy hai?', ['Pudina aur dhaniya chutney me bahut kam calories hain.', 'Nariyal chutney me fat zyada hai.', 'Meethi imli chutney me bahut cheeni hai.'], null, ['sauce-ketchup', 'dish-idli-dosa']],
-  ['snack-namkeen', 'Is bhujia or namkeen okay as a snack?', ['bhujia', 'namkeen', 'haldiram', 'mixture snack', 'aloo bhujia calories', 'chivda'],
+  ['snack-namkeen', 'Is bhujia or namkeen okay as a snack?', ['namkeen packet', 'bhujia', 'namkeen', 'haldiram', 'mixture snack', 'aloo bhujia calories'],
     ['Namkeen is fried, salty and easy to overeat.', 'A small handful has about 150 calories.', 'Roasted chana or makhana are better swaps.'], null,
     'Kya bhujia ya namkeen snack ke liye theek hai?', ['Namkeen tala, namkeen aur zyada khaane me aasaan hai.', 'Chhoti mutthi me lagbhag 150 calories hain.', 'Bhuna chana ya makhana behtar hain.'], null, ['food-packaged', 'food-makhana']],
   ['snack-cake', 'How do I eat cake at a birthday without guilt?', ['birthday cake', 'cake slice calories', 'party cake diet', 'pastry', 'cake on diet', 'celebration food'],

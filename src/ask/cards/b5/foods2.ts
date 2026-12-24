@@ -54,7 +54,7 @@ export const B5_FOODS2: AskCard[] = ([
   ['food-dhokla', 'Are dhokla and other steamed snacks healthy?', ['dhokla healthy', 'khaman', 'steamed snacks', 'dhokla diet', 'idli dhokla', 'gujarati snacks'],
     ['Yes. Steamed snacks like dhokla use little oil.', 'Besan dhokla has some protein.', 'Go easy on the sweet tadka and chutney.'],
     'Kya dhokla healthy hai?', ['Haan. Dhokla jaise steam snacks me tel kam hai.', 'Besan ke dhokle me thoda protein hai.', 'Meetha tadka aur chutney kam rakho.'], ['dish-idli-dosa', 'food-makhana']],
-  ['food-ice-cream', 'Can I eat ice cream on a diet?', ['ice cream diet', 'ice cream calories', 'kulfi', 'frozen yogurt', 'ice cream at night', 'low sugar ice cream'],
+  ['food-ice-cream', 'Can I eat ice cream on a diet?', ['ice cream at night', 'ice cream diet', 'ice cream calories', 'frozen yogurt', 'ice cream at night', 'low sugar ice cream'],
     ['Yes, a small bowl now and then.', 'One scoop has about 150 to 200 calories.', 'Pick a small cup, not a big tub.'],
     'Kya diet me ice cream kha sakte hai?', ['Haan, kabhi kabhi chhoti katori.', 'Ek scoop me lagbhag 150 se 200 calories.', 'Bada dabba nahi, chhota cup lo.'], ['indian-sweets', 'mind-guilt-food']],
   ['food-mango', 'Can I eat mangoes in summer?', ['mango weight gain', 'aam khana', 'mango diabetes', 'how many mangoes', 'mango season diet', 'mango shake'],
