@@ -43,6 +43,7 @@ interface BodyRead {
   learnedBurn: number | null
 }
 
+const AskBox = lazy(() => import('./ask/AskBox').then((m) => ({ default: m.AskBox })))
 const JourneyBar = lazy(() => import('./JourneyBar').then((m) => ({ default: m.JourneyBar })))
 const foodLog = import('./log/FoodLog')
 const FoodLog = lazy(() => foodLog.then((m) => ({ default: m.FoodLog })))
@@ -80,6 +81,7 @@ import { memoryFamilyStore, supabaseFamilyStore, type FamilyStore } from './fami
 import { alertsAsked, memoryAlertStore, supabaseAlertStore, type AlertStore } from './settings/alerts'
 import { memoryWaterStore, supabaseWaterStore, type WaterStore } from './log/water'
 import { supabaseChallengeStore, type ChallengeStore } from './challenges/store'
+import { ASK_EVENT, openAsk } from './ask/openAsk'
 
 // The bundled food list, downloaded only when the database can't answer.
 const loadBundledFoods = (): Promise<FoodFinder> => import('./food/catalogueData').then((m) => localFinder(m.searchIndex))
@@ -121,8 +123,11 @@ export function AppShell({
   waterStoreFor = () => memoryWaterStore(),
   challengeStoreFor,
   pushKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
+  askMiss,
 }: {
   auth: AuthService | null
+  /** Saves a question the Ask box had no answer for, with no name (T-242). */
+  askMiss?: (question: string) => void
   logStoreFor?: (account: Account) => LogStore
   targetStoreFor?: (account: Account) => TargetStore
   workoutStoreFor?: (account: Account) => WorkoutStore
@@ -207,6 +212,18 @@ export function AppShell({
   useEffect(() => {
     if (account === null && view) void viewing?.exit().finally(() => setView(null))
   }, [account, view, viewing])
+  const [askQ, setAskQ] = useState<string | null>(null)
+  useEffect(() => {
+    const open = (e: Event) => {
+      // The Me page has its own layout, so the box opens over Today.
+      setTab((t) => (t === 'account' ? 'food' : t))
+      setDetails(null)
+      setEditing(null)
+      setAskQ((e as CustomEvent<string>).detail ?? '')
+    }
+    window.addEventListener(ASK_EVENT, open)
+    return () => window.removeEventListener(ASK_EVENT, open)
+  }, [])
   const [tab, setTab] = useState<'food' | 'training' | 'progress' | 'clients' | 'admin' | 'account'>(() => {
     const s = startShortcut()
     return s ? tabFor(s) : 'food'
@@ -602,6 +619,7 @@ export function AppShell({
   /** A tab closes Your details too. */
   const go = (t: typeof tab) => {
     setDetails(null)
+    setAskQ(null)
     setTab(t)
   }
   const tabs = (
@@ -636,6 +654,11 @@ export function AppShell({
           </span>
           <strong>{greeting(now, account.name)}</strong>
         </div>
+        {!view && (
+          <button className="ask-ask" onClick={() => openAsk()}>
+            Ask
+          </button>
+        )}
         {myData && !view && (
           <button
             className="avatar"
@@ -791,7 +814,12 @@ export function AppShell({
     <>
       {topbar}
       {tabs}
-      {tab === 'food' && (
+      {askQ !== null && (
+        <Suspense fallback={<main className="ask">Loading…</main>}>
+          <AskBox key={askQ} initial={askQ} onClose={() => setAskQ(null)} onMiss={askMiss} />
+        </Suspense>
+      )}
+      {askQ === null && tab === 'food' && (
         <Suspense fallback={<main className="log">Loading…</main>}>
           <FoodLog
             store={store!}
@@ -819,7 +847,7 @@ export function AppShell({
           />
         </Suspense>
       )}
-      <Suspense fallback={<main className="log">Loading…</main>}>
+      {askQ === null && <Suspense fallback={<main className="log">Loading…</main>}>
         {tab === 'training' && (
           <UnitContext.Provider value={profile?.weightUnit ?? 'kg'}>
             <Workouts store={workouts!} exercises={exerciseStore} answers={profile ?? undefined} userId={account.id} name={account.name} friends={friends} />
@@ -854,7 +882,7 @@ export function AppShell({
             }}
           />
         )}
-      </Suspense>
+      </Suspense>}
     </>
   )
 }
@@ -871,6 +899,7 @@ export default function App() {
   return (
     <AppShell
       auth={auth}
+      askMiss={sb ? (question) => void sb.from('ask_misses').insert({ question }).then(() => undefined) : undefined}
       logStoreFor={(a) => offlineLogStore(supabaseLogStore(sb!, a.id), { storage: browserStorage, accountId: a.id })}
       targetStoreFor={(a) => supabaseTargetStore(sb!, a.id)}
       workoutStoreFor={(a) => offlineWorkoutStore(supabaseWorkoutStore(sb!, a.id), { storage: browserStorage, accountId: a.id })}

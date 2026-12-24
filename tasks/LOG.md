@@ -2,6 +2,17 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-242 Ask box, part 1
+
+- DK wants people to ask any fitness question, in English or Hinglish.
+- He chose answers from our own library, free forever, with no chat AI.
+- One question, one answer. Nothing is saved to the person's account.
+- The matcher ranks each way of asking with BM25. Hinglish words map to English.
+- Chest pain or fainting always gets the see-a-doctor card.
+- Off-topic questions get a polite line. Missed questions are kept with no name.
+- 26 first cards. The plan for 10,000+ is in docs/ask-library.md.
+- Tests: see TASKS.md.
+
 ## 2026-12-23: search order SQL fix
 
 - The Database workflow failed on the T-241 search SQL file.
