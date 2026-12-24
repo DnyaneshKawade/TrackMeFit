@@ -106,7 +106,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-fruits',
     topic: 'indian',
     q: 'Is fruit bad because of sugar?',
-    ask: ['banana makes you fat', 'mango on diet', 'fruit sugar bad', 'can diabetics eat fruit', 'best fruit for weight loss', 'kela khane se mota', 'fruit juice healthy'],
+    ask: ['banana makes you fat', 'mango on diet', 'fruit sugar bad', 'can diabetics eat fruit', 'kela khane se mota', 'fruit juice healthy'],
     answer: [
       'No, whole fruit is good for you. Its sugar comes with fibre, water and vitamins.',
       'Banana and mango are fine. One a day fits most plans.',
