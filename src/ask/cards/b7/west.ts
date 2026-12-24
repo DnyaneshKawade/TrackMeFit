@@ -37,7 +37,7 @@ export const B7_WEST = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024'], 'good', [
     ['Yes. Khandvi is steamed besan, so it is light.', 'It gives some protein.', 'The tadka adds a little oil.'], null,
     'Kya khandvi achha snack hai?', ['Haan. Khandvi bhaap me bana besan hai, halki hai.', 'Isse thoda protein milta hai.', 'Tadke se thoda tel aata hai.'], null, ['food-dhokla', 'dish-chilla']],
   ['dish-undhiyu', 'Is undhiyu healthy?', ['undhiyu', 'undhiyu calories', 'gujarati winter dish', 'mixed veg undhiyu', 'muthiya', 'undhiyu oil'],
-    ['Undhiyu is full of winter vegetables.', 'But it is cooked in a lot of oil, and the muthiya are fried.', 'Have a katori with roti, not a big plate.'], null,
+    ['Undhiyu is full of winter vegetables.', 'But it uses a lot of oil, and the muthiya are fried.', 'Have a katori with roti, not a big plate.'], null,
     'Kya undhiyu healthy hai?', ['Undhiyu me sardi ki bahut sabziyan hain.', 'Par ye bahut tel me banta hai aur muthiya tale hote hain.', 'Bada plate nahi, roti ke saath ek katori lo.'], null, ['food-sabzi', 'food-oil']],
   ['dish-dal-dhokli', 'Is dal dhokli a full meal?', ['dal dhokli', 'dal dhokli calories', 'varan phal', 'chakolya', 'dal pasta gujarati', 'dhokli'],
     ['Yes. It has dal and wheat in one bowl.', 'It is filling and gives protein.', 'Add a side of salad for vegetables.'], null,

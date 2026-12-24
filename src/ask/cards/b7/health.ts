@@ -4,14 +4,14 @@ import { cards } from '../b6/make'
 
 export const B7_HEALTH = cards('conditions', ['ICMR-NIN 2024', 'ADA Standards 2024', 'WHO 2023'], 'fair', [
   ['cond-kidney-stone', 'What should I eat if I get kidney stones?', ['kidney stones diet', 'pathri', 'kidney stone food', 'stone in kidney water', 'kidney stone avoid foods', 'pathri me kya khaye'],
-    ['Drink enough water to pass 2 to 3 litres of urine a day.', 'Cut salt and very salty snacks.', 'Ask your doctor what type of stone you have.'], null,
+    ['Drink enough to pass 2 to 3 litres of urine daily.', 'Cut salt and very salty snacks.', 'Ask your doctor what type of stone you have.'], null,
     'Pathri ho toh kya khana chahiye?', ['Itna paani piyo ki din me 2 se 3 litre peshab ho.', 'Namak aur bahut namkeen snacks kam karo.', 'Doctor se pucho pathri kis type ki hai.'], null, ['water-how-much', 'food-salt']],
   ['cond-piles', 'What helps with piles?', ['piles', 'bawaseer', 'hemorrhoids', 'piles diet', 'piles food', 'fissure'],
     ['Eat more fibre from dal, fruit, sabzi and whole grains.', 'Drink lots of water so stools are soft.', 'Do not strain. See a doctor if there is blood.'], null,
     'Bawaseer me kya madad karta hai?', ['Dal, fal, sabzi aur saabut anaaj se zyada fibre khao.', 'Khoob paani piyo taaki mal naram rahe.', 'Zor mat lagao. Khoon aaye toh doctor ko dikhao.'], null, ['carb-fibre', 'cond-gut']],
   ['cond-ibs', 'What should I eat with IBS?', ['ibs', 'irritable bowel', 'ibs diet', 'ibs food list', 'bloating and loose motion', 'ibs india'],
     ['Eat at fixed times and in small amounts.', 'Note which foods upset you, like beans, onion or milk.', 'Stress makes IBS worse, so walks and sleep help.'], null,
-    'IBS me kya khana chahiye?', ['Fix time par thoda thoda khao.', 'Note karo kaunsa khana pet kharab karta hai, jaise rajma, pyaaz ya doodh.', 'Stress se IBS badhta hai, walk aur neend madad karte hain.'], null, ['cond-gut', 'pulse-gas']],
+    'IBS me kya khana chahiye?', ['Fix time par thoda thoda khao.', 'Note karo kaunsa khana pet bigadta hai, jaise rajma ya doodh.', 'Stress se IBS badhta hai, walk aur neend madad karte hain.'], null, ['cond-gut', 'pulse-gas']],
   ['cond-acid-reflux', 'How do I stop acid reflux at night?', ['acid reflux', 'heartburn', 'seene me jalan', 'gerd', 'acidity at night', 'reflux after dinner'],
     ['Eat dinner 2 to 3 hours before bed.', 'Cut down on fried, spicy food and late tea.', 'Raise the head of your bed a little.'], null,
     'Raat ko seene me jalan kaise rokein?', ['Sone se 2 se 3 ghante pehle khana khao.', 'Tala, teekha aur der raat chai kam karo.', 'Bistar ka sirhana thoda upar karo.'], null, ['cond-gut', 'food-dinner-time']],

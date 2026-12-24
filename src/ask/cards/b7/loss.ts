@@ -5,7 +5,7 @@ import { cards } from '../b6/make'
 export const B7_LOSS = cards('loss', ['Hall 2011', 'ICMR-NIN 2024', 'ACSM 2021'], 'good', [
   ['loss-first-week', 'Why did I lose so much weight in the first week?', ['first week weight loss', 'lost 3 kg first week', 'pehle hafte weight kam', 'fast loss start diet', 'water weight first week', 'quick loss start'],
     ['Most of it is water and less food in your gut.', 'After that, loss slows to 0.5 to 1 kg a week.', 'That slower loss is the fat.'], null,
-    'Pehle hafte itna weight kyun ghata?', ['Zyada tar paani aur pet me kam khana hai.', 'Uske baad hafte me 0.5 se 1 kg tak dheema ho jaata hai.', 'Wahi dheema loss fat hai.'], null, ['water-weight', 'loss-speed']],
+    'Pehle hafte itna weight kyun ghata?', ['Zyada tar paani aur pet me kam khana hai.', 'Phir hafte me 0.5 se 1 kg ghatta hai.', 'Wahi dheema loss fat hai.'], null, ['water-weight', 'loss-speed']],
   ['loss-whoosh', 'Why does my weight drop suddenly after weeks?', ['sudden weight drop', 'whoosh effect', 'weight stuck then drops', 'achanak weight kam', 'stall then loss', 'weight moves in jumps'],
     ['The body can hold water for a while as fat goes.', 'Then the water leaves, and weight drops at once.', 'Keep going during stalls. It often catches up.'], null,
     'Hafton baad achanak weight kyun girta hai?', ['Fat jaate time body kuch time paani rok sakti hai.', 'Phir paani nikalta hai aur weight ek saath girta hai.', 'Rukne ke time chalte raho. Aksar baad me pakad leta hai.'], null, ['loss-slow', 'water-weight']],
@@ -49,7 +49,7 @@ export const B7_LOSS = cards('loss', ['Hall 2011', 'ICMR-NIN 2024', 'ACSM 2021']
     ['Salad alone often leaves you hungry later.', 'Add protein like paneer, eggs, chana or chicken.', 'A balanced small dinner works better.'], null,
     'Kya dinner me sirf salad weight loss ke liye achha hai?', ['Sirf salad se aksar baad me bhookh lagti hai.', 'Paneer, ande, chana ya chicken jaisa protein jodo.', 'Balanced chhota dinner behtar kaam karta hai.'], null, ['prot-dinner', 'loss-hunger']],
   ['loss-chapati-rice-cut', 'Should I stop eating grains to slim down?', ['quit all grains', 'grain free diet india', 'roti chawal band', 'cut grains weight loss', 'zero carb indian', 'quit wheat to lose weight'],
-    ['No. You can lose weight eating roti and rice.', 'Just eat fewer, with more dal and sabzi.', 'Cutting them fully is hard to keep up.'], null,
+    ['No. You can lose weight eating roti and rice.', 'Just eat fewer, with more dal and sabzi.', 'Cutting them fully is hard to do for long.'], null,
     'Kya patla hone ke liye anaaj band karein?', ['Nahi. Roti aur chawal khaate hue weight ghata sakte ho.', 'Bas kam khao, dal aur sabzi zyada.', 'Poori tarah band karna lambe time tak mushkil hai.'], null, ['indian-roti', 'indian-rice']],
   ['loss-sugar-quit', 'Should I quit sugar fully?', ['quit sugar', 'no sugar diet', 'cheeni band', 'sugar free life', 'cut sugar completely', 'sugar detox'],
     ['You do not have to, but less is better.', 'Start by cutting sugar in chai and sweet drinks.', 'Keep sweets for special days.'], null,
