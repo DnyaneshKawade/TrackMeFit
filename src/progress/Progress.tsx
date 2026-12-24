@@ -40,10 +40,14 @@ import { goalDates, goalWeight } from '../engine/goalWeight'
 import '../log/log.css'
 import '../training/training.css'
 import './progress.css'
+import { MonthsPlan } from './MonthsPlan'
 import { Skeleton } from '../ui/Skeleton'
 
 const CHART_W = 320
 const CHART_H = 140
+
+/** The newest weight, for sizing the months plan (T-232). */
+const latestKg = (w: WeighIn[]) => (w.length ? w.reduce((a, b) => (b.date > a.date ? b : a)).kg : null)
 
 /** The goal and when it may be reached (T-154). */
 function GoalPace({ weighIns, goalKg, today }: { weighIns: WeighIn[]; goalKg: number; today: string }) {
@@ -437,6 +441,9 @@ export function Progress({
       )}
 
       {checkIns && <WeeklyCoach store={checkIns} linked={coachLinked} load={coachData} onMoreCalories={moreCalories} today={today} />}
+      {userId && goal && (
+        <MonthsPlan userId={userId} goal={goal} weightKg={latestKg(weighIns ?? [])} goalKg={profile?.targetWeightKg ?? null} today={today} />
+      )}
 
       {summary && (
         <section aria-label="Average weight" className="trend">

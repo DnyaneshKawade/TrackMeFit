@@ -34,7 +34,17 @@ describe('patterns (T-192)', () => {
     expect(patterns([], w, '2026-11-02')).toEqual([
       { id: 'skip-day', text: 'Most of your skipped workouts are on Monday.', basis: '3 of 4 skips.' },
       { id: 'train-day', text: 'Tuesday is your most regular workout day.', basis: '4 workouts on Tuesday.' },
+      { id: 'move-day', text: 'Try moving your Monday workout to Wednesday.', basis: 'Wednesday is free: no workouts or skips there.' },
     ])
     expect(patterns([], w.slice(0, 2), '2026-11-02')).toEqual([])
+  })
+
+  it('4. a skipped day is offered a move only to a free day (T-232)', () => {
+    // Skips on Monday; workouts on every other day but Sunday.
+    const skipped = ['2026-10-05', '2026-10-12', '2026-10-19'].map((d) => ({ performedOn: d, skipped: {} }))
+    const done = ['2026-10-06', '2026-10-07', '2026-10-08', '2026-10-09', '2026-10-10'].map((d) => ({ performedOn: d }))
+    expect(patterns([], [...skipped, ...done], '2026-11-02').find((p) => p.id === 'move-day')?.text).toBe('Try moving your Monday workout to Sunday.')
+    const week = ['2026-10-04', ...done.map((d) => d.performedOn)].map((d) => ({ performedOn: d }))
+    expect(patterns([], [...skipped, ...week], '2026-11-02').some((p) => p.id === 'move-day')).toBe(false)
   })
 })

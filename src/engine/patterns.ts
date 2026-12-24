@@ -17,7 +17,7 @@ export interface PatternWorkout {
 }
 
 export interface Pattern {
-  id: 'weekend' | 'protein-meal' | 'skip-day' | 'train-day'
+  id: 'weekend' | 'protein-meal' | 'skip-day' | 'train-day' | 'move-day'
   text: string
   /** What the pattern is based on, in plain words. */
   basis: string
@@ -102,6 +102,17 @@ function workoutPatterns(workouts: PatternWorkout[]): Pattern[] {
   if (best >= MIN_TRAIN_DAY) {
     const day = trained.indexOf(best)
     out.push({ id: 'train-day', text: `${DAY_NAMES[day]} is your most regular workout day.`, basis: `${best} workouts on ${DAY_NAMES[day]}.` })
+  }
+  // Offer a move for the skipped day (T-232): the next free day after it,
+  // with no workouts and no skips, so the plan's days stay apart.
+  if (out.some((p) => p.id === 'skip-day')) {
+    const to = [1, 2, 3, 4, 5, 6].map((n) => (skipDay + n) % 7).find((d) => skips[d] === 0 && trained[d] === 0)
+    if (to !== undefined)
+      out.push({
+        id: 'move-day',
+        text: `Try moving your ${DAY_NAMES[skipDay]} workout to ${DAY_NAMES[to]}.`,
+        basis: `${DAY_NAMES[to]} is free: no workouts or skips there.`,
+      })
   }
   return out
 }

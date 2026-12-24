@@ -13,7 +13,7 @@ export interface Evidence {
   studies: string[]
 }
 
-export type EvidenceId = 'loss-pace' | 'follow-plan' | 'diet-break' | 'sleep' | 'fewer-days' | 'steady' | 'habit'
+export type EvidenceId = 'loss-pace' | 'follow-plan' | 'diet-break' | 'sleep' | 'fewer-days' | 'steady' | 'habit' | 'hold' | 'build'
 
 export const EVIDENCE: Record<EvidenceId, Evidence> = {
   'loss-pace': {
@@ -45,6 +45,16 @@ export const EVIDENCE: Record<EvidenceId, Evidence> = {
     says: ['Small changes, kept for weeks, give the best results.', 'Change one thing at a time to see what works.'],
     sure: 'good',
     studies: ['Helms 2014', 'Wing 2005'],
+  },
+  hold: {
+    says: ['Holding your new weight a few weeks helps you keep it.', 'It also gives your body and mind a rest from dieting.'],
+    sure: 'early',
+    studies: ['Trexler 2014', 'Peos 2021'],
+  },
+  build: {
+    says: ['Gaining slowly adds more muscle and less fat.', 'Short rests from gaining let you check how you look and feel.'],
+    sure: 'early',
+    studies: ['Iraki 2019', 'Slater 2019'],
   },
   habit: {
     says: ['A small habit tied to a time and place sticks best.', 'Most habits take about 2 months to feel easy.'],

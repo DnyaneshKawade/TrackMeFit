@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Coach part 3 (T-232)
+- Progress shows "Your months plan": the goal in phases, like "Lose fat 12 weeks, then Diet break 2 weeks, then Hold your weight 4 weeks". It says the week you are in.
+- When a phase ends, it offers the next one with a reason and a "Why?" card. "Start it" moves on; "Not yet" waits a week. Nothing changes by itself.
+- Patterns now offer to move the most-skipped weekday's workout to the next free day.
+- Tests: phasePlan (3), monthsPlan screen (3), patterns (3, 4).
+
 ## 2026-12-24: Gym owner dashboard and weekly tip (T-263, T-265)
 - T-263: coaches can make a gym and share its 8-letter code. Members join on the "Coach and family" page. The owner's Clients tab shows how many members were active this week and who may leave, with a reason each. The owner sees only first name and days of use, never health data. Admin switch `feature:gyms`. Migration `20270103000000_gyms.sql`.
 - T-265: a "Did you know?" card on today's Food tab, once a week, from the Ask cards, picked for the person's goal. "Read more" opens the full answer.
