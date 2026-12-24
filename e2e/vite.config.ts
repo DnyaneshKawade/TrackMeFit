@@ -8,4 +8,7 @@ export default defineConfig({
   plugins: [react()],
   define: { __APP_VERSION__: JSON.stringify('test') },
   server: { port: 5199, strictPort: true, fs: { allow: [fileURLToPath(new URL('..', import.meta.url))] } },
+  // The speed check (T-260) times a real production build, not the dev server.
+  build: { outDir: fileURLToPath(new URL('../dist-e2e', import.meta.url)), emptyOutDir: true },
+  preview: { port: 5198, strictPort: true },
 })

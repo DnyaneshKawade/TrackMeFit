@@ -15,7 +15,8 @@
     "size": "node --experimental-strip-types --no-warnings build/size.ts",
     "export-foods": "vite-node scripts/export-foods.ts",
     "check": "tsc -b && eslint . && vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "speed": "playwright test -c e2e/speed.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
