@@ -90,7 +90,7 @@ export const MIND_CARDS: AskCard[] = [
     id: 'indian-ghee',
     topic: 'indian',
     q: 'Is ghee good or bad?',
-    ask: ['is ghee healthy', 'ghee for weight loss', 'ghee khana chahiye', 'ghee calories', 'desi ghee benefits', 'ghee vs oil', 'how much ghee per day', 'ghee and cholesterol'],
+    ask: ['is ghee healthy', 'ghee daily amount', 'ghee khana chahiye', 'ghee calories', 'desi ghee benefits', 'ghee vs oil', 'how much ghee per day', 'ghee and cholesterol'],
     answer: [
       'Ghee is not magic and not poison. It is fat, and fat has many calories.',
       'One spoon of ghee has about 45 calories. Three spoons on rotis and dal add up fast.',

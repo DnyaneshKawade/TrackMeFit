@@ -141,7 +141,7 @@ export const FOOD_CARDS: AskCard[] = [
     id: 'indian-rice',
     topic: 'indian',
     q: 'Can I eat rice when losing weight?',
-    ask: ['rice in weight loss', 'chawal khana chahiye ya nahi', 'rice or roti for weight loss', 'is rice fattening', 'rice at night', 'white rice bad', 'rice band karna padega', 'can I eat chawal on diet'],
+    ask: ['rice in weight loss', 'chawal khana chahiye ya nahi', 'rice or roti for weight loss', 'is rice fattening', 'rice daily ok', 'white rice bad', 'rice band karna padega', 'can I eat chawal on diet'],
     answer: [
       'Yes, you can. Rice does not make you fat by itself. Too many total calories do.',
       'One katori of cooked rice has about 130 calories. One roti has about 100.',
