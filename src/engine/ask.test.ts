@@ -43,7 +43,7 @@ describe('Ask matcher (T-242)', () => {
   })
 
   it('5. an unknown fitness question says so and offers close cards, never a wrong answer', () => {
-    const r = ask(index, 'is ashwagandha good for muscle')
+    const r = ask(index, 'is spirulina good for muscle')
     expect(r.card).toBeNull()
     expect(r.reason).toBe("We don't have an answer for this yet.")
     // A rare word we have no card for outweighs common ones.
@@ -51,7 +51,7 @@ describe('Ask matcher (T-242)', () => {
   })
 
   it('6. a question with nothing about fitness gets the polite off-topic line', () => {
-    const r = ask(index, 'who won the cricket match yesterday')
+    const r = ask(index, 'who won the election yesterday')
     expect(r.card).toBeNull()
     expect(r.offTopic).toBe(true)
     expect(r.reason).toBe(OFF_TOPIC)
