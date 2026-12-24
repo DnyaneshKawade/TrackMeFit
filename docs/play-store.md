@@ -94,7 +94,8 @@ YOUR DATA STAYS YOURS
 **Graphics**
 - App icon (512 × 512): `public/icon-512.png`.
 - Phone screenshots (1080 × 1920): `public/screenshots/today.png`, `workouts.png`, `progress.png`.
-- Feature graphic (1024 × 500): still to make (T-224).
+- Feature graphic (1024 × 500): `public/store/feature-graphic.png` (T-224b). To remake it, run `node scripts/store/feature-graphic.mjs`.
+- Welcome page: `/welcome.html`, a plain page for people without the app (T-224b). Use it as the store listing website.
 
 ## Forms in Play Console
 

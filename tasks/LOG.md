@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Welcome page and store picture (T-224b)
+- New /welcome.html: what the app does, six features, three phone pictures and a "Start free" button.
+- Play Store feature graphic, 1024 × 500, at public/store/feature-graphic.png.
+- Nothing is uploaded; going live is not planned yet.
+- Tests: build/welcomePage.test.ts (2), src/words.test.ts.
+
 ## 2026-12-24: Look, step 2 (T-273)
 - Progress: today's weight is a big number that counts up.
 - Me: round letter picture and a large name; shorter details card.
