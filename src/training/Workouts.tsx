@@ -454,7 +454,7 @@ export function Workouts({
       <h2 className="plans-head">{name?.trim() ? `${owner(name)} plans` : 'My plans'}</h2>
       {plans === null && <Skeleton cards={1} lines={1} />}
       {plans?.length === 0 && (
-        <p className="muted">No plan yet. Let’s make one for you. It takes one minute. Not sure where to start? Get a suggested plan.</p>
+        <p className="muted">No plan yet. Making one takes a minute.</p>
       )}
       <ul className="session-list">
         {plans?.map((p) => {
