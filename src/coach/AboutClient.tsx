@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react'
 import { ProfileSummary } from '../profile/ProfileSummary'
 import type { ProfileInfo, ProfileStore } from '../profile/types'
 import '../profile/profile.css'
+import { Skeleton } from '../ui/Skeleton'
 
 export function AboutClient({
   profile,
@@ -35,7 +36,7 @@ export function AboutClient({
     <details className="about-client">
       <summary>About {first}</summary>
       {info === undefined ? (
-        <p className="muted">Loading…</p>
+        <Skeleton cards={1} lines={1} />
       ) : info === null ? (
         <p className="error">Couldn’t load {first}’s answers. Check your connection.</p>
       ) : info.onboardedAt === null ? (

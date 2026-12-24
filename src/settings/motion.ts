@@ -45,3 +45,26 @@ export function buzzForWin(win: Window = window) {
     // No vibration on this phone.
   }
 }
+
+/** A tiny buzz on a main button press, so a tap feels felt (T-251). */
+export const TAP_BUZZ = 8
+
+/** Buttons that buzz: main actions and the tabs. */
+const TAP_TARGETS = 'button.primary, [role="tab"]'
+
+/** Buzzes once when a main button is pressed, if motion is on. One
+ * listener for the whole page; returns a function that removes it. */
+export function listenForTaps(doc: Document = document, win: Window = window): () => void {
+  const onDown = (e: Event) => {
+    const el = e.target as Element | null
+    const target = el?.closest?.(TAP_TARGETS) as HTMLButtonElement | null
+    if (!target || target.disabled || !motionOn(win)) return
+    try {
+      win.navigator.vibrate?.(TAP_BUZZ)
+    } catch {
+      // No vibration on this phone.
+    }
+  }
+  doc.addEventListener('pointerdown', onDown, { passive: true })
+  return () => doc.removeEventListener('pointerdown', onDown)
+}

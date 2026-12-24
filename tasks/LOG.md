@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: A faster feel (T-251, T-252)
+
+- Buttons shrink a little and darken the moment they are pressed; links fade. The old 300 ms tap wait is gone.
+- Main buttons and tabs give an 8 ms buzz, unless motion is off.
+- Grey placeholder shapes replace "Loading…" on people's screens (admin keeps text). Screen readers still hear "Loading…".
+- Tests: src/ui/feel.test.tsx (3).
+
 ## 2026-12-24: T-243 Ask library batch 3
 
 - Added 24 cards: Indian dishes, eating out, gym training, sleep and diet myths. The library now has 80 cards.

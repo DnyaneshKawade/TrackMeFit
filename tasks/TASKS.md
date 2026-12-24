@@ -62,6 +62,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-251, T-252 | A faster feel ([spec](../specs/T-251-faster-feel.md)): every button shrinks a little the moment it is pressed, main buttons and tabs give a tiny buzz, and grey placeholder shapes replace "Loading…" on people's screens | src/ui/feel.test.tsx |
 | T-264 | Coach client list sorted by who needs help now: already built in T-026b (missed food, weigh-ins and workouts; weight off pace), checked 24 Dec 2026. Pain is not one of the flags | src/engine/attention.test.ts, src/coach/Clients.test.tsx |
 | T-231 | Coach part 2 ([spec](../specs/T-231-coach-part-2.md)): no added sets in a week the coach says "Sleep and rest first"; "Only 30 minutes today" keeps the main exercises at 2 sets each. T-233 ("Ask the coach") is covered by the Ask box built in the market research thread | src/training/setsAfterWorkout.test.ts (7), src/engine/shortWorkout.test.ts, src/training/readiness.test.tsx (6) |
 | T-260 | Speed check in CI ([spec](../specs/T-260-speed-check.md)), from DK's 24 Dec ask for speed on par with the best apps: a production build timed on a slow phone (CPU 4x slower, Slow 4G). It fails CI if the first screen takes over 2.5 s, the layout jumps, a tab or Ask answer takes over 400 ms, or a tap takes over 200 ms. Today: 1.3 s, 0.002, 70 ms, 110 ms, 50 ms | `e2e/app.speed.ts` (2) |

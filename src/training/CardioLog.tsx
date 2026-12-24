@@ -6,6 +6,7 @@ import { cardioRecords, cardioText, checkCardio, durationText, parseDuration, sp
 import { useSync } from '../sync/useSync'
 import { CARDIO, cardioById, type CardioExercise } from './cardio'
 import type { NewSet, PastSession, Session, SetLog, WorkoutStore } from './types'
+import { Skeleton } from '../ui/Skeleton'
 
 const shortDate = (iso: string) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
 
@@ -161,7 +162,7 @@ export function CardioDetail({ store, exerciseId, backLabel = '← All exercises
       <button className="link" onClick={onBack}>{backLabel}</button>
       <h3>{cardio?.name ?? 'Cardio'}</h3>
       {error && <p className="error">Couldn’t load the history. Check your connection.</p>}
-      {!error && !history && <p className="muted">Loading…</p>}
+      {!error && !history && <Skeleton cards={1} lines={1} />}
       {history && !entries.length && <p className="muted">Nothing logged yet.</p>}
       <dl className="records">
         {records.farthest && (

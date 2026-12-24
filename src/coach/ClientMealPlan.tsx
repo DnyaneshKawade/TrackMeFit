@@ -10,6 +10,7 @@ import type { MealPlanStore, SavedMealPlan } from '../profile/mealPlanStore'
 import type { ProfileInfo, ProfileStore } from '../profile/types'
 import type { ProgressStore } from '../progress/types'
 import type { DietTarget } from '../targets/types'
+import { Skeleton } from '../ui/Skeleton'
 
 const PlanEditor = lazy(() => import('../log/PlanEditor'))
 
@@ -50,7 +51,7 @@ export function ClientMealPlan({
 
   if (editing) {
     return (
-      <Suspense fallback={<p className="muted">Loading…</p>}>
+      <Suspense fallback={<Skeleton cards={1} lines={1} />}>
         <PlanEditor
           saved={saved ?? null}
           name={first}
@@ -86,7 +87,7 @@ export function ClientMealPlan({
       <h3>Meal plan</h3>
       {error && <p className="error" role="alert">{error}</p>}
       {saved === undefined ? (
-        <p className="muted">Loading…</p>
+        <Skeleton cards={1} lines={1} />
       ) : saved ? (
         <>
           <p>

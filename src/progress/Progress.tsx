@@ -40,6 +40,7 @@ import { goalDates, goalWeight } from '../engine/goalWeight'
 import '../log/log.css'
 import '../training/training.css'
 import './progress.css'
+import { Skeleton } from '../ui/Skeleton'
 
 const CHART_W = 320
 const CHART_H = 140
@@ -356,7 +357,7 @@ export function Progress({
     await load()
   }
 
-  if (weighIns === null) return <main className="log">Loading…</main>
+  if (weighIns === null) return <main className="log"><Skeleton /></main>
 
   const summary = weightSummary(weighIns)
   const note = summary ? goalNote(goal, summary.weekRate) : null

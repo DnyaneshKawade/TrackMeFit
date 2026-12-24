@@ -83,6 +83,7 @@ import { alertsAsked, memoryAlertStore, supabaseAlertStore, type AlertStore } fr
 import { memoryWaterStore, supabaseWaterStore, type WaterStore } from './log/water'
 import { supabaseChallengeStore, type ChallengeStore } from './challenges/store'
 import { ASK_EVENT, openAsk } from './ask/openAsk'
+import { Skeleton } from './ui/Skeleton'
 
 // The bundled food list, downloaded only when the database can't answer.
 const loadBundledFoods = (): Promise<FoodFinder> => import('./food/catalogueData').then((m) => localFinder(m.searchIndex))
@@ -558,16 +559,16 @@ export function AppShell({
       </main>
     )
   }
-  if (account === undefined) return <main className="auth">Loading…</main>
+  if (account === undefined) return <main className="auth"><Skeleton /></main>
   if (!account)
     return (
-      <Suspense fallback={<main className="auth">Loading…</main>}>
+      <Suspense fallback={<main className="auth"><Skeleton /></main>}>
         <SignIn auth={auth} switches={notice} />
       </Suspense>
     )
   if (recovering) {
     return (
-      <Suspense fallback={<main className="auth">Loading…</main>}>
+      <Suspense fallback={<main className="auth"><Skeleton /></main>}>
         <NewPassword
           auth={auth}
           onDone={() => {
@@ -579,10 +580,10 @@ export function AppShell({
       </Suspense>
     )
   }
-  if (profile === undefined) return <main className="auth">Loading…</main>
+  if (profile === undefined) return <main className="auth"><Skeleton /></main>
   if (account.roleChosen === false) {
     return (
-      <Suspense fallback={<main className="auth">Loading…</main>}>
+      <Suspense fallback={<main className="auth"><Skeleton /></main>}>
         <RoleStep
           name={account.name}
           canCoach={!teen}
@@ -599,7 +600,7 @@ export function AppShell({
   // people who finished setup without one still see this step.
   if (profile && !profile.birthDate && !view && (account.role !== 'user' || isOnboarded(profile))) {
     return (
-      <Suspense fallback={<main className="auth">Loading…</main>}>
+      <Suspense fallback={<main className="auth"><Skeleton /></main>}>
         <AgeStep
           today={localDate()}
           onSave={async (birthDate) => {
@@ -613,9 +614,9 @@ export function AppShell({
     )
   }
   if (teen && parentOk !== true && !view) {
-    if (parentOk === undefined) return <main className="auth">Loading…</main>
+    if (parentOk === undefined) return <main className="auth"><Skeleton /></main>
     return (
-      <Suspense fallback={<main className="auth">Loading…</main>}>
+      <Suspense fallback={<main className="auth"><Skeleton /></main>}>
         <ParentStep store={family!} onDone={() => setParentOk(true)} onSignOut={() => void auth.signOut()} />
       </Suspense>
     )
@@ -710,7 +711,7 @@ export function AppShell({
       <>
         {topbar}
         {tabs}
-        <Suspense fallback={<main className="auth">Loading…</main>}>
+        <Suspense fallback={<main className="auth"><Skeleton /></main>}>
           <ProfilePage
             profile={profile}
             weightKg={details.weightKg}
@@ -728,7 +729,7 @@ export function AppShell({
       <>
         {topbar}
         {tabs}
-        <Suspense fallback={<main className="log">Loading…</main>}>
+        <Suspense fallback={<main className="log"><Skeleton /></main>}>
           <AccountPage
             load={myData}
             onDeleted={() => {
@@ -793,7 +794,7 @@ export function AppShell({
     return (
       <>
         {topbar}
-        <Suspense fallback={<main className="auth">Loading…</main>}>
+        <Suspense fallback={<main className="auth"><Skeleton /></main>}>
           <Onboarding
             key={editing ? 'edit' : 'setup'}
             initial={{ ...profile, fullName: profile.fullName || account.name }}
@@ -838,12 +839,12 @@ export function AppShell({
       {topbar}
       {tabs}
       {askQ !== null && (
-        <Suspense fallback={<main className="ask">Loading…</main>}>
+        <Suspense fallback={<main className="ask"><Skeleton /></main>}>
           <AskBox key={askQ} initial={askQ} onClose={() => setAskQ(null)} onMiss={askMiss} />
         </Suspense>
       )}
       {askQ === null && tab === 'food' && (
-        <Suspense fallback={<main className="log">Loading…</main>}>
+        <Suspense fallback={<main className="log"><Skeleton /></main>}>
           <FoodLog
             store={store!}
             loadFoods={loadFoods}
@@ -870,7 +871,7 @@ export function AppShell({
           />
         </Suspense>
       )}
-      {askQ === null && <Suspense fallback={<main className="log">Loading…</main>}>
+      {askQ === null && <Suspense fallback={<main className="log"><Skeleton /></main>}>
         {tab === 'training' && (
           <UnitContext.Provider value={profile?.weightUnit ?? 'kg'}>
             <RestWeekContext.Provider value={restWeek}>

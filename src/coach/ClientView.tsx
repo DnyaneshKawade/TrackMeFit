@@ -23,6 +23,7 @@ import { ClientCheckIns } from './CheckIn'
 import type { CheckInStore } from './checkIns'
 import type { ClientRow, Shares } from './store'
 import { coachOnlyExercises, copyTemplate, joinText, swapExercises } from './templates'
+import { Skeleton } from '../ui/Skeleton'
 
 /** A client's data as their coach sees it; row-level security allows the reads and target changes. */
 export interface ClientStores {
@@ -237,7 +238,7 @@ export function ClientView({
               <button className="link" onClick={() => setEditing(true)}>{target ? 'Change targets' : 'Set targets'}</button>
             </header>
             {target === undefined ? (
-              <p className="muted">Loading…</p>
+              <Skeleton cards={1} lines={1} />
             ) : target ? (
               <p>
                 {describeTarget(target)}
@@ -269,7 +270,7 @@ export function ClientView({
       <section aria-label="Weight">
         <h3>Weight</h3>
         {weighIns === null ? (
-          <p className="muted">Loading…</p>
+          <Skeleton cards={1} lines={1} />
         ) : summary ? (
           <>
             <p>{summary.message}</p>
@@ -285,7 +286,7 @@ export function ClientView({
       <section aria-label="Workouts">
         <h3>Workouts in the last 4 weeks</h3>
         {workouts === null ? (
-          <p className="muted">Loading…</p>
+          <Skeleton cards={1} lines={1} />
         ) : workouts.length ? (
           <ul className="weigh-list">
             {workouts.map((w) => (
@@ -306,7 +307,7 @@ export function ClientView({
       <section aria-label="Workout plans">
         <h3>Workout plans</h3>
         {plans === null ? (
-          <p className="muted">Loading…</p>
+          <Skeleton cards={1} lines={1} />
         ) : plans.length ? (
           <ul className="session-list">
             {plans.map((p) => (

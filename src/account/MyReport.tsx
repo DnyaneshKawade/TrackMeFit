@@ -7,6 +7,7 @@ import { REPORT_PERIODS, reportText, type ReportText } from '../engine/report'
 import { useFeature } from '../features'
 import { localDate, shiftDate } from '../log/types'
 import { dataError, type DataStore } from './data'
+import { Skeleton } from '../ui/Skeleton'
 
 function Report({ store }: { store: DataStore }) {
   const [days, setDays] = useState<number | null>(30)
@@ -52,7 +53,7 @@ function Report({ store }: { store: DataStore }) {
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       {!text ? (
-        !error && <p className="muted">Loading…</p>
+        !error && <Skeleton cards={1} lines={1} />
       ) : (
         <div className="report-body">
           <p className="muted">Track Me Fit report · {period} to {new Date(today + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>

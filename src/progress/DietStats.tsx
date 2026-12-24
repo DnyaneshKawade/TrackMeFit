@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { dietStats, type DietStats as Stats, type StatsDay } from '../engine/dietStats'
 import { shiftDate, type LogEntry, type LogStore } from '../log/types'
 import type { DietTarget, TargetStore } from '../targets/types'
+import { Skeleton } from '../ui/Skeleton'
 
 const RANGES = [7, 30] as const
 type Range = (typeof RANGES)[number]
@@ -159,7 +160,7 @@ export function DietStats({ log, targets, today, who }: { log: LogStore; targets
         </div>
       </header>
       {error && <p className="error">Couldn’t load {who ? `${who}’s` : 'your'} food stats.</p>}
-      {!error && !stats && <p className="muted">Loading…</p>}
+      {!error && !stats && <Skeleton cards={1} lines={1} />}
       {stats && <StatsView stats={stats} range={range} today={today} who={who} />}
     </section>
   )

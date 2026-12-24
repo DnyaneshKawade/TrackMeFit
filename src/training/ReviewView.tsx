@@ -8,6 +8,7 @@ import { exerciseById, MUSCLE_NAMES } from './exercises'
 import { reviewWeek, type Feedback, type WeekReview } from './progression'
 import { toRuleEvents } from './ruleEvents'
 import type { PastSession, Plan, WorkoutStore } from './types'
+import { Skeleton } from '../ui/Skeleton'
 
 /** How far back the person's own set numbers are learned from (T-046b). */
 const LEARN_DAYS = 182
@@ -96,7 +97,7 @@ export function ReviewView({
       {week < 1 && (
         <p>This is your light week (in gyms it is called a deload). The new block starts on {started}. Check your week again after a week of training.</p>
       )}
-      {week >= 1 && !review && !error && <p className="muted">Loading…</p>}
+      {week >= 1 && !review && !error && <Skeleton cards={1} lines={1} />}
       {week >= 1 && review && (
         <>
           <p>{review.why}</p>
@@ -204,7 +205,7 @@ export function NextTimeView({
         <button className="link" onClick={() => finish(false)}>Close</button>
       </header>
       {error && <p className="error" role="alert">{error}</p>}
-      {!review && !error && <p className="muted">Loading…</p>}
+      {!review && !error && <Skeleton cards={1} lines={1} />}
       {review && !nothing && (
         <>
           <ul className="review-list">

@@ -28,6 +28,7 @@ import '../training/training.css'
 import './profile.css'
 import { HowPlanWorks } from './HowPlanWorks'
 import { ACTIVITY, DIETS, EQUIPMENT, EXPERIENCE, GOALS, LOG_TIMES, SLIP_PLANS, STEPS, makingLines } from './labels'
+import { Skeleton } from '../ui/Skeleton'
 
 export interface OnboardingResult {
   profile: ProfileInfo
@@ -604,7 +605,7 @@ export function Onboarding({
           ) : null}
           {plan.suggested && <HowPlanWorks steps={plan.steps} />}
           {plan.suggested ? (
-            <Suspense fallback={<p className="muted">Loading…</p>}>
+            <Suspense fallback={<Skeleton cards={1} lines={1} />}>
               <MealPlanStep
                 targets={plan.suggested}
                 weightKg={weightKg}

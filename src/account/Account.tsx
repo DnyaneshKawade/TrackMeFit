@@ -19,6 +19,7 @@ import { readWeekCount, saveWeekCount, type WeekCountChoice } from '../settings/
 import { PhoneAlerts } from './PhoneAlerts'
 import type { AlertStore, PushResult } from '../settings/alerts'
 import './account.css'
+import { Skeleton } from '../ui/Skeleton'
 
 export interface UnitsProps {
   unit: WeightUnit
@@ -440,7 +441,7 @@ function CoachPart({ coach, onOpen }: { coach: CoachStore; onOpen?: () => void }
     <section aria-label="Your coach">
       <h3>Your coach</h3>
       {link === undefined ? (
-        <p className="muted">Loading…</p>
+        <Skeleton cards={1} lines={1} />
       ) : link ? (
         <p>
           You share your data with <strong>{link.name}</strong>
@@ -633,5 +634,5 @@ export function AccountTab({
   useEffect(() => {
     void load().then(setStore)
   }, [load])
-  return store ? <Account store={store} {...rest} /> : <main className="log account"><p className="muted">Loading…</p></main>
+  return store ? <Account store={store} {...rest} /> : <main className="log account"><Skeleton cards={1} lines={1} /></main>
 }
