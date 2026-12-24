@@ -57,6 +57,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-268 | Today look, step 1 ([spec](../specs/T-268-today-look.md)): numbers count up, ring and bars fill smoothly, cards rise in, and each meal has a line icon; all off when motion is off | src/ui/countUp.test.tsx (2) |
 | T-246 | Ask answers fit the person ([spec](../specs/T-246-ask-for-you.md)), from DK's 24 Dec ask: a "For you" box from weight, targets, goal, diet and health answers, a greeting by first name, and a new Ask button (blue pill, sparkle chat icon, glows until first use) | `src/engine/askForYou.test.ts` (1-3), `src/ask/askBox.test.tsx` (17, 18) |
 | T-247 | Ask answers in the language asked ([spec](../specs/T-247-ask-hinglish.md)), from DK's 24 Dec ask: Hinglish versions of all 103 cards, Hinglish labels, greeting and "For you" lines; no switch | `src/ask/hinglish.test.tsx` (1-6), `src/ask/askBox.test.tsx` (13) |
 | T-245 | Admin "Questions" page ([spec](../specs/T-245-ask-misses-admin.md)): Ask questions with no answer, grouped by match words, most asked first, with Clear. Content admins and owners | `src/ask/missGroups.test.ts` (1), `src/admin/questions.test.tsx` (2, 3), `src/db/askMisses.test.ts` (12) |

@@ -2,6 +2,8 @@
 // day and the day with a meal plan (T-063), which adds planned items.
 
 import { Children, useState, type ReactNode } from 'react'
+import { TabIcon } from '../TabIcon'
+import { CountUp } from '../ui/CountUp'
 import { amountLabel, MAX_GRAMS, MEAL_NAMES, MEALS, totals, type LogEntry, type Meal } from './types'
 
 /** The day before's food for a meal, to add again in one tap (T-160). */
@@ -31,9 +33,10 @@ export function MealSection({
       <header>
         <h3 className="tick">
           {tick}
+          <span className="meal-icon"><TabIcon name={meal} /></span>
           {MEAL_NAMES[meal]}
         </h3>
-        <span className="meal-kcal">{totals(entries).kcal} calories</span>
+        <span className="meal-kcal"><CountUp value={totals(entries).kcal} /> calories</span>
         <button className="meal-add" aria-label={`Add food to ${MEAL_NAMES[meal]}`} onClick={onAdd}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         </button>
