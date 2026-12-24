@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { CoachAdvice } from '../engine/coach'
-import { EVIDENCE, SURE_WORD } from '../engine/evidence'
+import { EVIDENCE, SURE_WORD, type EvidenceId } from '../engine/evidence'
 import { CheckInForm, CheckInView } from './CheckIn'
 import { weekLabel, weekStart, type Answers, type CheckIn, type CheckInStore } from './checkIns'
 import { adviceFrom, type CoachData } from './weekCoach'
 
 /** "Why?" under a coach decision: what the studies say and how sure (T-230). */
-export function WhyCard({ advice }: { advice: CoachAdvice }) {
-  const e = EVIDENCE[advice.evidence]
+export function WhyCard({ advice, evidence }: { advice?: CoachAdvice; evidence?: EvidenceId }) {
+  const e = EVIDENCE[evidence ?? advice!.evidence]
   return (
     <details className="coach-why">
       <summary>Why?</summary>

@@ -54,12 +54,12 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
 | T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
-| T-232 | Coach part 3: a months plan (lose, break, hold, build) the coach moves through, and skipped weekdays offered a move (plan C4, C5) | Engine tests |
 
 ## Done
 
 | ID | Task | Tests |
 |---|---|---|
+| T-232 | Coach part 3 ([spec](../specs/T-232-coach-part-3.md)): a months plan on Progress (lose, break, hold, build) the person moves through with a tap, and a move offered for the most-skipped weekday | src/engine/phasePlan.test.ts (3), src/progress/monthsPlan.test.tsx (3), src/engine/patterns.test.ts (3, 4) |
 | T-263 | Gym owner dashboard: a coach makes a gym with a code; members join; the owner sees who is active and who may leave, never health data | src/engine/gymDashboard.test.ts (2), src/gym/gym.test.tsx (3), src/db/gyms.test.ts (4) |
 | T-265 | Weekly "Did you know?" tip from the Ask cards on the Food tab, at most once a week, picked for the person's goal | src/engine/weeklyTip.test.ts (3), src/ask/weeklyTip.test.tsx (2) |
 | T-251, T-252 | A faster feel ([spec](../specs/T-251-faster-feel.md)): every button shrinks a little the moment it is pressed, main buttons and tabs give a tiny buzz, and grey placeholder shapes replace "Loading…" on people's screens | src/ui/feel.test.tsx |

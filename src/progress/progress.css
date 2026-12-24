@@ -103,3 +103,11 @@
 .check-in .coach-advice h4 { margin: 0 0 4px; }
 .coach-why summary { cursor: pointer; font-weight: 600; color: var(--p); }
 .coach-why ul { margin: 6px 0; padding-left: 20px; }
+
+/* Months plan (T-232). */
+.months-plan .phase-row { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.months-plan .phase-row li { padding: 4px 10px; border-radius: 999px; background: var(--soft); font-size: 0.9em; }
+.months-plan .phase-row li.now { background: var(--p); color: var(--on-p); }
+.months-plan .phase-row li.now .muted { color: inherit; }
+.months-plan .phase-row li.done { opacity: 0.6; }
+.months-plan .phase-move { background: var(--tint); border-radius: 10px; padding: 10px 12px; margin: 8px 0; }
