@@ -11,6 +11,8 @@ People who get a link should see what the app does before signing up.
 1. /welcome.html is a plain page with no scripts. Its "Start free" button opens the app.
 2. It shows six features and three phone pictures, each with alt text, and a share picture.
 3. public/store/feature-graphic.png is exactly 1024 × 500, made by a script anyone can run again.
+4. A signed-out person on their first visit goes to the welcome page once; later visits go straight to sign-in.
+5. "Start free" comes back to "/#start" and opens "Create account". Sign-in also has a "See what it does" link.
 
 ## Rules and reasons
 - Calm Clinic colours: Ocean blue and Pearl grey. Dark mode follows the phone.
@@ -27,3 +29,5 @@ People who get a link should see what the app does before signing up.
 |---|---|
 | 1-2 | build/welcomePage.test.ts |
 | 3 | Checked by hand: 1024 × 500 PNG |
+| 4 | src/welcome/firstVisit.test.ts |
+| 5 | src/auth/SignIn.test.tsx |

@@ -1,20 +1,33 @@
-/* The Calm Ocean look (spec T-101b). Every colour is a token, so light and
-   dark only change the tokens. data-theme on <html> wins over the phone setting. */
+/* The Bento look (spec T-275), picked by DK: Ocean blue Bento tiles, day and
+   night. Each main box has its own soft tint, like a lunch box. Every colour is
+   a token, so light and dark only change the tokens. data-theme on <html> wins
+   over the phone setting. */
 :root {
-  --font: 'DM Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --bg: #f5f6f8;
+  --font: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --head: 'Sora Variable', 'Inter Variable', system-ui, sans-serif;
+  --bg: #f6f6f4;
   --card: #ffffff;
-  --ink: #0f1a2a;
-  --muted: #4a5a6e;
-  --line: #e1e7ef;
-  --border: #e1e7ef;
-  --field-line: #c9d3e0;
-  --soft: #eff3f8;
-  --tint: #e4edf8;
+  --card-solid: #ffffff;
+  --ink: #161616;
+  --muted: #595959;
+  --line: rgb(0 0 0 / 0.06);
+  --border: rgb(0 0 0 / 0.06);
+  --field-line: #cfcfca;
+  --soft: #efefec;
+  --tint: #dde7f3;
   --p: #1f5fad;
   --pv: #1f5fad;
   --p-ink: #173f73;
   --on-p: #ffffff;
+  --btn: #161616;
+  --on-btn: #ffffff;
+  --tab-bg: #161616;
+  --tab-ink: #9a9a9a;
+  --tab-on: #ffffff;
+  --tile-blue: #dde7f3;
+  --tile-amber: #fdf0d5;
+  --tile-cyan: #d9f5f9;
+  --tile-sky: #e2ecfb;
   --chart-muted: #9db0c8;
   --danger: #b42318;
   --warn-bg: #fff6e0;
@@ -24,60 +37,80 @@
   --acc: #b45309;
   --acc-tint: #fdf3e7;
   --acc-ink: #7a3a06;
-  --shadow: 0 1px 2px rgb(15 26 42 / 0.05);
+  --shadow: none;
   color-scheme: light;
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 :root[data-theme='dark'] {
-  --bg: #0d131b;
-  --card: #151e2a;
-  --ink: #e6edf6;
-  --muted: #9daec4;
-  --line: #243142;
-  --border: #243142;
-  --field-line: #33445a;
-  --soft: #1b2636;
-  --tint: #15263d;
-  --pv: #7fb0f0;
-  --p-ink: #a9c9f3;
-  --chart-muted: #4a5d78;
-  --danger: #f97066;
-  --warn-bg: #3a2e12;
-  --warn-line: #8a6420;
+  --bg: #0c0c0c;
+  --card: #1a1a1a;
+  --card-solid: #1a1a1a;
+  --ink: #f3f3f3;
+  --muted: #a8a8a8;
+  --line: rgb(255 255 255 / 0.08);
+  --border: rgb(255 255 255 / 0.08);
+  --field-line: #3a3a3a;
+  --soft: #242424;
+  --tint: #1d2a3c;
+  --pv: #8ab8ff;
+  --p-ink: #b5d1ff;
+  --btn: #f3f3f3;
+  --on-btn: #0c0c0c;
+  --tab-bg: #1a1a1a;
+  --tab-ink: #8a8a8a;
+  --tab-on: #ffffff;
+  --tile-blue: #1a2a40;
+  --tile-amber: #34280f;
+  --tile-cyan: #10302f;
+  --tile-sky: #182436;
+  --chart-muted: #5b6f8e;
+  --danger: #ff8a80;
+  --warn-bg: #34280f;
+  --warn-line: #6b4f14;
   --warn-ink: #ffd88a;
   --flag: #fdba74;
   --acc: #f4b54a;
-  --acc-tint: #2e2412;
+  --acc-tint: #34280f;
   --acc-ink: #f7cb7a;
   --shadow: none;
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #0d131b;
-    --card: #151e2a;
-    --ink: #e6edf6;
-    --muted: #9daec4;
-    --line: #243142;
-    --border: #243142;
-    --field-line: #33445a;
-    --soft: #1b2636;
-    --tint: #15263d;
-    --pv: #7fb0f0;
-    --p-ink: #a9c9f3;
-    --chart-muted: #4a5d78;
-    --danger: #f97066;
-    --warn-bg: #3a2e12;
-    --warn-line: #8a6420;
+    --bg: #0c0c0c;
+    --card: #1a1a1a;
+    --card-solid: #1a1a1a;
+    --ink: #f3f3f3;
+    --muted: #a8a8a8;
+    --line: rgb(255 255 255 / 0.08);
+    --border: rgb(255 255 255 / 0.08);
+    --field-line: #3a3a3a;
+    --soft: #242424;
+    --tint: #1d2a3c;
+    --pv: #8ab8ff;
+    --p-ink: #b5d1ff;
+    --btn: #f3f3f3;
+    --on-btn: #0c0c0c;
+    --tab-bg: #1a1a1a;
+    --tab-ink: #8a8a8a;
+    --tab-on: #ffffff;
+    --tile-blue: #1a2a40;
+    --tile-amber: #34280f;
+    --tile-cyan: #10302f;
+    --tile-sky: #182436;
+    --chart-muted: #5b6f8e;
+    --danger: #ff8a80;
+    --warn-bg: #34280f;
+    --warn-line: #6b4f14;
     --warn-ink: #ffd88a;
     --flag: #fdba74;
     --acc: #f4b54a;
-    --acc-tint: #2e2412;
+    --acc-tint: #34280f;
     --acc-ink: #f7cb7a;
     --shadow: none;
     color-scheme: dark;
-  }
+}
 }
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.5; }
 input, select, textarea { background: var(--card); color: var(--ink); }
@@ -108,6 +141,16 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .journey-bar li.done { border-top-color: var(--p); }
 .journey-bar li.now { border-top-color: var(--p); color: var(--ink); font-weight: 600; }
 .journey-why { margin: 2px 0 0; font-size: 14px; }
+/* T-274: one label, under the step you are on; the rest stay for screen readers. */
+.journey-bar li { white-space: nowrap; }
+.journey-bar li:not(.now) { font-size: 0; }
+.journey-bar ol { overflow: visible; }
+/* T-274: a slim top bar away from Today. */
+.topbar.compact { padding-top: 10px; padding-bottom: 0; }
+.topbar.compact .topbar-hello span { display: none; }
+.topbar.compact .topbar-hello strong { font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar.compact .ask-ask { height: 38px; }
+.topbar.compact .avatar { width: 38px; height: 38px; font-size: 16px; }
 
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; margin: 12px auto 0; padding: 0 16px; gap: 6px; font-family: var(--font); }
 .tabs button { font: inherit; font-weight: 600; padding: 10px; border-radius: 12px; border: 0; background: var(--soft); color: var(--muted); cursor: pointer; min-height: 44px; }
@@ -245,3 +288,159 @@ button.link:not(:disabled):active { transform: none; opacity: 0.6; }
 @keyframes sk-shine { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 :root[data-motion='off'] .skeleton .sk { animation: none; }
 @media (prefers-reduced-motion: reduce) { .skeleton .sk { animation: none; } }
+
+/* The Bento look (spec T-275). */
+:root .topbar .ask-ask { background: var(--btn); color: var(--on-btn); }
+:root .topbar .ask-ask:active { box-shadow: none; }
+:root .topbar .avatar { background: var(--soft); color: var(--ink); }
+/* Floating dark tab bar, one thumb away. */
+:root .bottom-tabs { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 496px; margin: 0 auto; padding: 6px; border: 0; border-radius: 26px; background: var(--tab-bg); }
+:root .bottom-tabs button { border-radius: 20px; min-height: 52px; color: var(--tab-ink); }
+:root .bottom-tabs button[aria-selected='true'] { color: var(--tab-on); background: rgb(255 255 255 / 0.1); }
+body:has(.bottom-tabs) { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+:root .fab { bottom: calc(92px + env(safe-area-inset-bottom)); }
+/* Rounder tiles, no hard lines. */
+:root .card, :root .account > section, :root .progress > section, :root .progress > form, :root .progress > .weight-chart, :root .clients > section, :root .profile-part, :root .today-plan, :root .menu-card, :root .exercise, :root .trend, :root .goal-strip, :root .next-up { border-radius: 24px; border-color: transparent; }
+/* Each main tile on Today has its own soft tint. */
+:root .left { background: var(--tile-blue); }
+:root .next-up { background: var(--tile-amber); border-left-color: transparent; }
+/* One main button style: a solid dark pill (light pill at night). */
+:root .primary, :root .fab { background: var(--btn); color: var(--on-btn); }
+:root .primary { border-radius: 16px; }
+:root .fab { box-shadow: 0 8px 20px rgb(0 0 0 / 0.18); }
+/* Numbers first: a bigger day ring and bold numbers. */
+:root .left { border-radius: 26px; grid-template-columns: 136px 1fr; }
+:root .left .ring, :root .left .ring svg { width: 136px; height: 136px; }
+:root .left .ring-text strong { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+:root .left .ring-track, :root .left .bar { stroke: rgb(0 0 0 / 0.08); }
+:root .left .bar { background: rgb(127 127 127 / 0.18); }
+:root .left .ring-track { stroke: rgb(127 127 127 / 0.18); }
+:root .left .ring-fill { stroke: var(--pv); }
+/* Today's small tiles, two side by side (T-275). */
+:root .today-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 12px; padding: 0; border: 0; background: none; box-shadow: none; }
+.tile { display: grid; align-content: start; gap: 2px; min-height: 96px; box-sizing: border-box; padding: 14px 16px; border: 0; border-radius: 24px; background: var(--card); color: var(--ink); font: inherit; text-align: left; }
+button.tile { cursor: pointer; }
+.tile p { margin: 0; }
+.tile-cyan { background: var(--tile-cyan); }
+.tile-sky { background: var(--tile-sky); }
+.tile-k { font-size: 12px; font-weight: 600; color: var(--muted); }
+.tile-big { display: block; font-family: var(--head); font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -0.3px; font-variant-numeric: tabular-nums; }
+:root .today-list .week-dots { margin-top: 6px; }
+/* Headings and big numbers use Sora, like the template. */
+h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .weigh-big, .me-name, .next-up strong { font-family: var(--head); }
+.left .bar-name { display: block; font-size: 12px; color: var(--muted); }
+.left .bars strong { display: block; font-size: 15px; font-weight: 700; }
+:root .today-list .tile.week { display: grid; align-items: start; gap: 2px; padding: 14px 16px; margin: 0; border-top: 0; border-radius: 24px; background: var(--tile-cyan); color: var(--ink); font-size: inherit; }
+:root .today-list .tile.week p { margin: 0; }
+:root .left { border-color: transparent; }
+:root .topbar .ask-ask.ask-new { animation-name: ask-glow-plain; }
+@keyframes ask-glow-plain {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(127 127 127 / 0.45); }
+  50% { box-shadow: 0 0 0 8px rgb(127 127 127 / 0); }
+}
+
+/* Bento step 2 (T-276): Add food and Ask. */
+:root .search { min-height: 48px; margin: 12px 0; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); }
+:root .search-box .search { padding-right: 52px; }
+:root .search:focus { outline: 2px solid var(--pv); outline-offset: 1px; }
+:root .chip { min-height: 36px; padding: 6px 14px; border: 0; border-radius: 18px; background: var(--card); color: var(--ink); }
+:root .chip[aria-pressed='true'], :root .chip.on { background: var(--btn); color: var(--on-btn); border-color: transparent; }
+:root .search-box .mic.listening { background: var(--btn); color: var(--on-btn); }
+/* Food lists sit in one white tile with soft dividers and round add buttons. */
+:root .recent { margin: 12px 0; padding: 4px 14px; border-radius: 24px; background: var(--card); }
+:root .recent h3 { margin: 10px 0 2px; font-family: var(--font); font-size: 12px; letter-spacing: 0.02em; }
+:root .recent li:last-child { border-bottom: 0; }
+:root .recent.usual { background: var(--tile-amber); }
+:root .recent.usual li { border-bottom-color: rgb(0 0 0 / 0.06); }
+:root .again { width: 34px; height: 34px; font-size: 20px; background: var(--btn); color: var(--on-btn); }
+:root .results { margin: 12px 0; padding: 0 14px; border-radius: 24px; background: var(--card); }
+:root .results li:last-child button { border-bottom: 0; }
+:root .amount-row input, :root .amount-row select { min-height: 48px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); }
+:root .amount .info { border-radius: 16px; }
+/* Ask: one question, one answer tile. */
+:root .ask .ask-answer { background: var(--tile-blue); border: 0; border-radius: 24px; }
+:root .ask .ask-step, :root .ask .ask-doctor { border-radius: 14px; background: var(--card); }
+:root .ask .ask-mine { border-left: 0; border-radius: 14px; background: var(--card); }
+:root .ask .chip { border: 0; background: var(--card); color: var(--ink); }
+:root .ask-head h1 { font-size: 26px; }
+
+/* Bento step 3 (T-277): Workouts and the running workout. */
+:root .day-button { border: 0; border-radius: 24px; background: var(--card); padding: 14px 16px; }
+:root .session-list .day-button, :root .start-plan .day-button { margin-bottom: 0; }
+:root .plan-day, :root .suggest-day, :root .feedback-muscle, :root .exercise-settings { border: 0; border-radius: 20px; background: var(--card); }
+:root .plan-day:nth-of-type(odd), :root .suggest-day:nth-of-type(odd) { background: var(--card); }
+:root .exercise { border: 0; border-radius: 24px; }
+:root .exercise h3 { font-size: 18px; }
+:root .step { border: 0; border-radius: 12px; background: var(--soft); color: var(--ink); }
+:root .set-row .stepper input, :root .plan-ex input, :root .plan-ex select { border: 0; border-radius: 12px; background: var(--soft); color: var(--ink); font-weight: 700; min-height: 44px; }
+:root .rest-timer { border-radius: 18px; padding: 10px 14px; font-weight: 600; }
+:root .workout-clock { display: block; padding: 14px 16px; border-radius: 24px; background: var(--tile-blue); color: var(--ink); text-align: center; font-family: var(--head); font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; }
+:root .superset { border-left: 0; padding: 10px 12px; border-radius: 20px; background: var(--tile-amber); }
+:root .choice button[aria-pressed='true'], :root .set-extras .chip[aria-pressed='true'], :root .plate-row .chip[aria-pressed='true'], :root .exercise-records .chip[aria-pressed='true'] { background: var(--btn); border-color: transparent; color: var(--on-btn); }
+:root .month .day.trained { background: var(--btn); color: var(--on-btn); }
+:root .ready-plans .badge { background: var(--btn); color: var(--on-btn); }
+:root .workout-note textarea { border: 0; border-radius: 16px; background: var(--card); }
+:root .editing-note { border-radius: 14px; }
+:root .ready-plans .plan-card { margin: 12px 0; padding: 16px; border-radius: 24px; background: var(--card); }
+:root .ready-plans .plan-card:first-of-type { background: var(--tile-blue); }
+:root .ready-plans .plan-card .secondary { border: 0; background: var(--btn); color: var(--on-btn); }
+
+/* Bento step 4 (T-278): Progress, Me and Settings. */
+:root .progress > form:first-of-type { background: var(--tile-blue); }
+:root .progress .weigh-done { border: 0; border-radius: 24px; background: var(--tile-blue); }
+:root .weigh-big { font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+:root .story { border-radius: 20px; background: var(--tile-amber); color: var(--ink); }
+:root .diet-stats .chip.on, :root .photos .chip.on, :root .account .chip[aria-pressed='true'] { background: var(--btn); color: var(--on-btn); border-color: transparent; }
+:root .months-plan .phase-row li.now { background: var(--btn); color: var(--on-btn); }
+:root .client-list .open-client { background: var(--btn); color: var(--on-btn); }
+:root .progress-bar span { background: var(--pv); }
+:root .me-head { padding: 16px; border-radius: 24px; background: var(--tile-blue); }
+:root .me-avatar { background: var(--p); box-shadow: none; }
+:root .menu-card { border: 0; border-radius: 24px; }
+:root .menu-row-icon { border-radius: 12px; background: var(--soft); color: var(--ink); }
+:root .menu-row:focus-visible { outline-color: var(--pv); }
+:root .account > section { border: 0; }
+:root .switch:checked, :root .log input[type='checkbox'].switch:checked, :root input.switch:checked { background: var(--pv); }
+:root .tabs button[aria-selected='true'] { background: var(--btn); color: var(--on-btn); }
+
+/* Bento step 5 (T-279): sign in, setup and the other pages. */
+:root .auth-primary { background: var(--btn); color: var(--on-btn); border-radius: 16px; min-height: 52px; }
+:root .auth-google { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); }
+.google-g { width: 20px; height: 20px; flex: none; }
+:root .auth-tabs { border-radius: 16px; }
+:root .auth-tabs button { border-radius: 12px; }
+:root details.coach-own, :root details.about-client { border: 0; border-radius: 24px; }
+:root .challenges .challenge, :root .friends .feed-item { border: 0; border-radius: 20px; }
+:root .badges .badge.got { border-color: var(--pv); }
+/* Chips inside a white tile get a soft fill, so their shape shows. */
+:root :is(.card, .progress > section, .progress > form, .account > section, .profile-part, .exercise, .plan-card, .clients > section) .chip:not([aria-pressed='true']):not(.on) { background: var(--soft); }
+
+/* Bento look step 6 (spec T-283): setup questions, gym, family and admin. */
+:root .onboarding h1 { font-family: var(--head); font-size: 28px; letter-spacing: -0.02em; margin: 6px 0 10px; }
+:root .onboarding .progress-bar { height: 8px; border-radius: 4px; }
+:root .onboarding .field input, :root .onboarding .field select, :root .onboarding textarea,
+:root .gym .field input, :root .admin .field input {
+  min-height: 48px; border-radius: 14px; border: 1.5px solid transparent; background: var(--soft); padding: 0 14px;
+}
+:root .onboarding textarea { padding: 12px 14px; }
+:root .onboarding .field input:focus-visible, :root .onboarding .field select:focus-visible, :root .gym .field input:focus-visible, :root .admin .field input:focus-visible {
+  border-color: var(--pv); background: var(--card); outline: none;
+}
+:root .onboarding .choice button { min-height: 44px; border-radius: 14px; padding: 0 16px; background: var(--soft); border-color: transparent; }
+:root .onboarding .info { background: var(--tile-blue); border-radius: 20px; padding: 14px 16px; }
+:root .onboarding .plan-targets { background: var(--tile-blue); border-radius: 24px; padding: 18px; }
+:root .onboarding .plan-targets strong { font-family: var(--head); }
+:root .step-buttons .primary { min-height: 52px; border-radius: 16px; }
+:root .gym { background: var(--card); border-radius: 24px; padding: 18px; }
+:root .gym .gym-count { background: var(--tile-blue); border-radius: 20px; padding: 14px 16px; font-family: var(--head); }
+:root .gym .gym-list li { background: var(--soft); border-radius: 16px; padding: 12px 14px; }
+:root .admin > section, :root .admin .requests > li { background: var(--card); border-radius: 24px; padding: 16px; border: 0; }
+:root .admin h2 { font-family: var(--head); }
+:root .auth .auth-brand { font-family: var(--head); letter-spacing: -0.02em; }
+:root .auth { background: var(--bg); }
+:root .friends .results > li, :root .friends .friend-workouts > li, :root .challenge-list > li { background: var(--card); border-radius: 20px; border: 0; }
+:root .friends h1, :root .challenges h1, :root .error-screen h1 { font-family: var(--head); letter-spacing: -0.02em; }
+:root .install-card { background: var(--tile-blue); border-radius: 24px; padding: 16px; }
+:root .empty { background: var(--card); border-radius: 24px; padding: 20px 16px; }
+:root .empty-art { stroke: var(--pv); }
+:root .error-screen .primary { min-height: 52px; border-radius: 16px; }

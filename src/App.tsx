@@ -81,7 +81,6 @@ import { memoryPhotoStore, supabasePhotoStore, type PhotoStore } from './progres
 import type { DataStore } from './account/data'
 import { memoryFamilyStore, supabaseFamilyStore, type FamilyStore } from './family/family'
 import { alertsAsked, memoryAlertStore, supabaseAlertStore, type AlertStore } from './settings/alerts'
-import { memoryWaterStore, supabaseWaterStore, type WaterStore } from './log/water'
 import { supabaseChallengeStore, type ChallengeStore } from './challenges/store'
 import { supabaseGymStore, type GymStore } from './gym/store'
 import { ASK_EVENT, openAsk } from './ask/openAsk'
@@ -128,7 +127,6 @@ export function AppShell({
   familyFor = () => memoryFamilyStore({ parent: 'Meena' }),
   featuresFor,
   alertStoreFor = () => memoryAlertStore(),
-  waterStoreFor = () => memoryWaterStore(),
   challengeStoreFor,
   gymStoreFor,
   pushKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
@@ -173,7 +171,6 @@ export function AppShell({
   /** Opt-in phone alerts (T-163). */
   alertStoreFor?: (account: Account) => AlertStore
   /** Glasses of water a day (T-144). */
-  waterStoreFor?: (account: Account) => WaterStore
   /** Joined challenges (T-216). */
   challengeStoreFor?: (account: Account) => ChallengeStore
   /** Gyms: owners see members' use, members join with a code (T-263). */
@@ -414,7 +411,6 @@ export function AppShell({
     [store, workouts, profile],
   )
   // Phone alerts (T-163): the switches, and asking once after a few days of use.
-  const waterStore = useMemo(() => (account ? waterStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const gymStore = useMemo(() => (account && gymStoreFor ? gymStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const challengeStore = useMemo(() => (account && challengeStoreFor ? challengeStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const alertStore = useMemo(() => (account?.role === 'user' ? alertStoreFor(account) : null), [account?.id, account?.role]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -698,6 +694,11 @@ export function AppShell({
       )}
     </div>
   )
+  // The big greeting and journey bar show on Today only; other tabs get a
+  // slim bar so their own content starts higher (T-274).
+  const onToday = tab === 'food' && !details && !editing
+  // First-run setup has no Ask button; Me stays for signing out (T-274).
+  const inSetup = !!profile && account.role === 'user' && !isOnboarded(profile)
   const topbar = (
     <>
       {viewBar}
@@ -706,7 +707,7 @@ export function AppShell({
           {viewNote}
         </p>
       )}
-      <header className="topbar">
+      <header className={onToday ? 'topbar' : 'topbar compact'}>
         <div className="topbar-hello">
           <span>
             {dayLine(now)}
@@ -714,7 +715,7 @@ export function AppShell({
           </span>
           <strong>{greeting(now, account.name)}</strong>
         </div>
-        {!view && (
+        {!view && !inSetup && (
           <button
             className={askNew ? 'ask-ask ask-new' : 'ask-ask'}
             onClick={() => {
@@ -748,7 +749,7 @@ export function AppShell({
         )}
       </header>
       {notice?.banner && <p className="app-banner" role="note">{notice.banner}</p>}
-      {journey && !view && (
+      {journey && !view && tab === 'progress' && !details && !editing && (
         <Suspense fallback={null}>
           <JourneyBar journey={journey} />
         </Suspense>
@@ -920,7 +921,6 @@ export function AppShell({
             alertAsk={alertAsk}
             turnOnAlerts={turnOnAlerts}
             name={account.name}
-            water={waterStore ?? undefined}
           />
         </Suspense>
       )}
@@ -991,7 +991,6 @@ export default function App() {
         return featuresFrom(data ?? [])
       }}
       alertStoreFor={(a) => supabaseAlertStore(sb!, a.id)}
-      waterStoreFor={(a) => supabaseWaterStore(sb!, a.id)}
       challengeStoreFor={(a) => supabaseChallengeStore(sb!, a.id)}
       gymStoreFor={() => supabaseGymStore(sb!)}
       profileStoreFor={(a) => supabaseProfileStore(sb!, a.id)}

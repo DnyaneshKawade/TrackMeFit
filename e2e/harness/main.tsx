@@ -3,7 +3,8 @@
 
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/dm-sans/wght.css'
+import '@fontsource-variable/inter/wght.css'
+import '@fontsource-variable/sora/wght.css'
 import '../../src/index.css'
 import { AppShell } from '../../src/App'
 import { memoryAuth } from './memoryAuth'

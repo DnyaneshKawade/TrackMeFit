@@ -15,7 +15,7 @@ describe('credits (T-167)', () => {
     expect(part.getByText(/© Open Food Facts contributors/)).toBeTruthy()
     expect(href('Read the Open Database License')).toBe('https://opendatacommons.org/licenses/odbl/1-0/')
     expect(href('USDA FoodData Central')).toBe('https://fdc.nal.usda.gov')
-    expect(href('DM Sans')).toBeTruthy()
+    expect(href('Inter and Sora')).toBeTruthy()
     expect(href('Read the SIL Open Font License')).toBe('https://openfontlicense.org')
     expect(part.getByText(/MIT License/)).toBeTruthy()
     for (const a of part.getAllByRole('link')) expect(a.getAttribute('rel')).toBe('noreferrer')

@@ -33,8 +33,9 @@ describe('daily targets on the food log', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Save targets' }))
 
     const left = await screen.findByRole('region', { name: 'Eaten today' })
-    expect(within(left).getByText('1,500 left of 2,000')).toBeTruthy()
-    expect(within(left).getByText('105 g left of 120 g')).toBeTruthy()
+    expect(within(left).getByText('1,500')).toBeTruthy()
+    expect(within(left).getByText('500 of 2,000 eaten')).toBeTruthy()
+    expect(within(left).getByText('15 of 120 g')).toBeTruthy()
     expect((await targets.forDate(TODAY))?.kcal).toBe(2000)
   })
 
@@ -60,7 +61,7 @@ describe('daily targets on the food log', () => {
     type('Fat', '70')
     expect(screen.getByRole('note').textContent).toMatch(/2230 calories\. That is 730 more/)
     fireEvent.click(screen.getByRole('button', { name: 'Save targets' }))
-    expect(await screen.findByText('1,000 left of 1,500')).toBeTruthy()
+    expect(await screen.findByText(/ of 1,500 eaten$/)).toBeTruthy()
   })
 
   it('shows when the coach set the targets and when the day is over', async () => {
@@ -69,13 +70,13 @@ describe('daily targets on the food log', () => {
     ])
     setup(targets, 'me')
     expect(await screen.findByText(/set by your coach/)).toBeTruthy()
-    expect(screen.getByText('85 g left of 100 g')).toBeTruthy()
+    expect(screen.getByText('15 of 100 g')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Edit targets' }))
     await screen.findByLabelText('Calories')
     expect((screen.getByLabelText('Calories') as HTMLInputElement).value).toBe('1200')
     type('Calories', '400')
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
-    expect(screen.getByText('700 left of 1,200')).toBeTruthy()
+    expect(screen.getByText('500 of 1,200 eaten')).toBeTruthy()
   })
 })
 
@@ -96,7 +97,7 @@ describe('next calorie step on the food log (T-067a)', () => {
     expect(nextStep).toHaveBeenCalledWith(week1)
     expect((await targets.forDate(TODAY))?.kcal).toBe(1820)
     fireEvent.click(within(card).getByRole('button', { name: 'Use it' }))
-    expect(await screen.findByText(/left of 1,570$/)).toBeTruthy()
+    expect(await screen.findByText(/ of 1,570 eaten$/)).toBeTruthy()
     expect(screen.queryByRole('status', { name: 'Next step' })).toBeNull()
     expect(await targets.forDate(TODAY)).toMatchObject({ kcal: 1570, startsOn: TODAY, source: 'suggested' })
   })

@@ -219,3 +219,19 @@ describe('privacy policy link (T-077)', () => {
     expect(screen.getByRole('link', { name: 'Terms of use' }).getAttribute('href')).toBe('/terms.html')
   })
 })
+
+describe('welcome link (T-224b)', () => {
+  it('3. the sign-in screen links to the welcome page', () => {
+    render(<SignIn auth={fakeAuth()} />)
+    expect(screen.getByRole('link', { name: 'See what it does' }).getAttribute('href')).toBe('/welcome.html')
+  })
+})
+
+describe('back from the welcome page (T-224b)', () => {
+  it('6. "Start free" opens Create account', () => {
+    location.hash = '#start'
+    render(<SignIn auth={fakeAuth()} />)
+    expect(screen.getByRole('tab', { name: 'Create account' }).getAttribute('aria-selected')).toBe('true')
+    location.hash = ''
+  })
+})

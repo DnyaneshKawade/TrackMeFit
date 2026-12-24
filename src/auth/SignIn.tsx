@@ -1,4 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
+import googleG from './google-g.svg' // Google's coloured G, as its sign-in button rules ask (T-279)
+import { START_HASH, showWelcomeFirst } from '../welcome/firstVisit'
 import { friendlyAuthError, type AuthService, type Notice, type Role } from './types'
 import { checkEmail, checkName, checkPassword } from './validate'
 import './auth.css'
@@ -6,7 +8,11 @@ import './auth.css'
 type Mode = 'signIn' | 'signUp' | 'reset'
 
 export function SignIn({ auth, switches = null }: { auth: AuthService; switches?: Notice | null }) {
-  const [mode, setMode] = useState<Mode>('signIn')
+  // Back from the welcome page's "Start free": open Create account (T-224b).
+  const [mode, setMode] = useState<Mode>(() => (location.hash === START_HASH ? 'signUp' : 'signIn'))
+  useEffect(() => {
+    if (showWelcomeFirst(localStorage, location.hash, import.meta.env.PROD)) location.replace('/welcome.html')
+  }, [])
   const [role, setRole] = useState<Role>('user')
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -67,7 +73,7 @@ export function SignIn({ auth, switches = null }: { auth: AuthService; switches?
   return (
     <main className="auth">
       <h1 className="auth-brand">Track Me Fit</h1>
-      <p className="auth-tagline">Your diet and training, made simple.</p>
+      <p className="auth-tagline">Your diet and training, made simple. <a href="/welcome.html">See what it does</a></p>
       {switches?.banner && <p className="app-banner" role="note">{switches.banner}</p>}
 
       {mode !== 'reset' && (
@@ -122,7 +128,12 @@ export function SignIn({ auth, switches = null }: { auth: AuthService; switches?
         </button>
       </form>
 
-      {mode !== 'reset' && <button className="auth-google" onClick={google}>Continue with Google</button>}
+      {mode !== 'reset' && (
+        <button className="auth-google" onClick={google}>
+          <img className="google-g" src={googleG} alt="" width="20" height="20" />
+          Continue with Google
+        </button>
+      )}
       {mode === 'signUp' && <p className="auth-hint">With Google, you pick coach or not on the next screen.</p>}
       <p className="auth-hint">
         {mode === 'signUp' && 'See what we keep and why: '}
@@ -146,3 +157,4 @@ function Field({ label, error, children }: { label: string; error?: string; chil
     </label>
   )
 }
+

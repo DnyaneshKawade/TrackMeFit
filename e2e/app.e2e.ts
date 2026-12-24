@@ -90,14 +90,12 @@ test('logs a bench press set and saves the workout', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-test('a new account starts at the right place, then weighs in and drinks water', async ({ page }) => {
+test('a new account starts at the right place, then weighs in', async ({ page }) => {
   const errors = watchErrors(page)
   await createAccount(page)
   // Setup was skipped, so it is not ticked as done.
   await expect(page.getByRole('heading', { name: 'First steps: 0 of 5 done' })).toBeVisible()
   await expect(page.getByText('Weigh in once')).toBeVisible()
-  await page.getByRole('button', { name: 'Add a glass' }).click()
-  await expect(page.getByText('1 of 8 glasses.')).toBeVisible()
   await page.getByRole('tab', { name: 'Progress' }).click()
   await page.getByLabel('Today’s weight').fill('62.5')
   await page.getByRole('button', { name: 'Save', exact: true }).click()
@@ -110,7 +108,6 @@ test('a new account starts at the right place, then weighs in and drinks water',
   await expectNoSideScroll(page)
   await page.getByRole('tab', { name: 'Today' }).click()
   await expect(page.getByRole('heading', { name: 'First steps: 1 of 5 done' })).toBeVisible()
-  await expect(page.getByText('1 of 8 glasses.')).toBeVisible()
   expect(errors).toEqual([])
 })
 
@@ -124,7 +121,7 @@ test('sets daily targets, takes a suggested meal plan and ticks off food', async
   await page.getByRole('button', { name: 'Fill carbs from the calories left' }).click()
   await expect(page.getByLabel('Carbs')).toHaveValue('215')
   await page.getByRole('button', { name: 'Save targets' }).click()
-  await expect(page.getByText('1,800 left of 1,800')).toBeVisible()
+  await expect(page.getByText('0 of 1,800 eaten')).toBeVisible()
   // Targets count as a plan, even with setup skipped.
   await expect(page.getByRole('heading', { name: 'First steps: 1 of 5 done' })).toBeVisible()
 
@@ -235,7 +232,7 @@ test('finishes setup and starts the plan it makes', async ({ page }) => {
   await page.getByRole('button', { name: 'Start my plan' }).click()
 
   // Today uses the plan, and setup counts as done.
-  await expect(page.getByText(`left of ${kcal}`)).toBeVisible()
+  await expect(page.getByText(` of ${kcal} eaten`)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'First steps: 2 of 5 done' })).toBeVisible()
   await expect(page.getByText('Weigh in again on another day')).toBeVisible()
   expect(errors).toEqual([])
