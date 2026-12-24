@@ -27,7 +27,7 @@ export const B7_SPORT = cards('train', ['NSCA Essentials 2016', 'ACSM 2021'], 'g
   ['sport-cycling-long', 'How do I train for a long cycle ride?', ['long cycle ride', 'cycling 100 km', 'cycling endurance', 'cycle ride training', 'cyclothon', 'cycling stamina'],
     ['Add 10 to 20 km to your longest ride each week.', 'Eat a snack every 45 minutes on long rides.', 'Get a bike fit so knees and back stay happy.'], null,
     'Lambi cycle ride ki training kaise karein?', ['Har hafte sabse lambi ride me 10 se 20 km jodo.', 'Lambi ride me har 45 minute snack khao.', 'Bike fit karao taaki ghutne aur kamar theek rahein.'], null, ['cardio-skipping-cycling', 'safety-cycle']],
-  ['sport-swim-learn', 'How do I get fitter at swimming?', ['swim laps stamina better', 'swim laps', 'swim stamina', 'freestyle breathing', 'swimming workout', 'swim sets with rest'],
+  ['sport-swim-learn', 'How do I get fitter at swimming?', ['start swimming as adult', 'swim laps stamina better', 'swim laps', 'swim stamina', 'freestyle breathing', 'swimming workout', 'swim sets with rest'],
     ['Swim short laps with rest, then slowly cut the rest.', 'Learn to breathe out under water.', 'Mix strokes to work the whole body.'], null,
     'Swimming me fitness kaise badhayein?', ['Aaram ke saath chhote laps, phir dheere aaram kam karo.', 'Paani ke andar saans chhodna seekho.', 'Poori body ke liye alag strokes milao.'], null, ['cardio-swim', 'safety-swim']],
   ['sport-marathon-food', 'What should I eat before a race?', ['race day food', 'pre race meal', 'marathon breakfast', 'carb loading', 'race morning food', 'race ke din khana'],

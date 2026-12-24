@@ -471,7 +471,7 @@ export const B5_SUPPS: AskCard[] = [
     id: 'vit-tired',
     topic: 'vitamins',
     q: 'Why am I always tired?',
-    ask: ['always tired', 'low energy', 'hamesha thakaan', 'tired after eating', 'no energy all day', 'fatigue reasons'],
+    ask: ['tired all day', 'always tired', 'low energy', 'hamesha thakaan', 'tired after eating', 'no energy all day', 'fatigue reasons'],
     answer: [
       'Common causes are short sleep, stress and too little food.',
       'Low iron, B12, vitamin D or thyroid can also cause it.',

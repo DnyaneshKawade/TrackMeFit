@@ -371,7 +371,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-oil',
     topic: 'indian',
     q: 'Which cooking oil is best?',
-    ask: ['best cooking oil', 'mustard oil', 'refined oil', 'olive oil indian cooking', 'kaunsa tel achha', 'how much oil per day'],
+    ask: ['healthiest cooking oil', 'best cooking oil', 'mustard oil', 'refined oil', 'olive oil indian cooking', 'kaunsa tel achha', 'how much oil per day'],
     answer: [
       'Mustard, groundnut and rice bran oils are good picks.',
       'Change oils now and then for a mix of fats.',

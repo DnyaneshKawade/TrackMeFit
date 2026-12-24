@@ -2,7 +2,7 @@
 
 import { cards } from '../b6/make'
 
-export const B7_HEALTH = cards('conditions', ['ICMR-NIN 2024', 'ADA Standards 2024', 'WHO 2023'], 'fair', [
+export const B7_HEALTH = cards('conditions', ['ICMR-NIN 2024', 'ADA Standards 2024', 'WHO 2023'], 'early', [
   ['cond-kidney-stone', 'What should I eat if I get kidney stones?', ['kidney stones diet', 'pathri', 'kidney stone food', 'stone in kidney water', 'kidney stone avoid foods', 'pathri me kya khaye'],
     ['Drink enough to pass 2 to 3 litres of urine daily.', 'Cut salt and very salty snacks.', 'Ask your doctor what type of stone you have.'], null,
     'Pathri ho toh kya khana chahiye?', ['Itna paani piyo ki din me 2 se 3 litre peshab ho.', 'Namak aur bahut namkeen snacks kam karo.', 'Doctor se pucho pathri kis type ki hai.'], null, ['water-how-much', 'food-salt']],

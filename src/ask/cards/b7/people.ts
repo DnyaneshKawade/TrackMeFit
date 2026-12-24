@@ -69,7 +69,7 @@ export const B7_AGES = cards('ages', ['WHO activity 2020', 'IAP guidelines 2019'
   ['age-exam', 'What should students eat during exams?', ['exam diet', 'food for exams', 'study food', 'exam time snacks', 'brain food', 'padhai ke time khana'],
     ['Eat regular meals. Skipping makes focus worse.', 'Nuts, fruit, curd and eggs make good study snacks.', 'Sleep 7 to 8 hours. It helps memory most.'], null,
     'Exam ke time students ko kya khana chahiye?', ['Niyamit khana khao. Chhodne se dhyan ghatta hai.', 'Nuts, fal, dahi aur ande achhe study snack hain.', '7 se 8 ghante so jao. Yaad ke liye sabse zaroori.'], null, ['sleep-how-much', 'prot-snacks']],
-  ['age-college', 'How do college students stay fit?', ['college fitness', 'student workout', 'college mess eating', 'fit in college', 'campus gym', 'student budget gym'],
+  ['age-college', 'How do college students stay fit?', ['eat healthy as a student', 'college fitness', 'student workout', 'college mess eating', 'fit in college', 'campus gym', 'student budget gym'],
     ['Walk or cycle to class and use the campus gym.', 'Eat protein at the mess, like dal, eggs and curd.', 'Sleep on time, even near exams.'], null,
     'College students fit kaise rahein?', ['Class tak walk ya cycle karo aur campus gym use karo.', 'Mess me dal, ande aur dahi jaisa protein lo.', 'Exam ke paas bhi time par so jao.'], null, ['diet-hostel', 'prot-cheap']],
   ['age-30s', 'How should I train in my 30s?', ['fitness in 30s', 'workout at 30', '30 ke baad fitness', 'busy 30s exercise', 'after 30 muscle', 'thirties fitness'],

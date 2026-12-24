@@ -3,7 +3,7 @@
 import { cards } from '../b6/make'
 
 export const B7_PAIR17 = cards('indian', ['ICMR-NIN 2024', 'IFCT 2017'], 'good', [
-  ['pair-curd-night', 'Is it okay to eat curd at night?', ['curd at night', 'dahi raat ko', 'yogurt at night', 'curd dinner', 'raat me dahi', 'curd night cold'],
+  ['pair-curd-night', 'Is it okay to eat curd at night?', ['curd rice at night', 'curd at night', 'dahi raat ko', 'yogurt at night', 'curd dinner', 'raat me dahi', 'curd night cold'],
     ['Yes, for most people it is fine.', 'If it gives you a cold or acidity, have it at lunch.', 'Buttermilk is a lighter choice at night.'], null,
     'Kya raat ko dahi khana theek hai?', ['Haan, zyada tar logon ke liye theek.', 'Sardi ya acidity ho toh lunch me lo.', 'Raat ko chhaach halka chunav.'], null, ['dish-curd', 'food-buttermilk']],
   ['pair-banana-milk', 'Is banana with milk a bad combo?', ['banana and milk', 'banana milk together', 'kela doodh', 'banana shake bad', 'milk banana digestion', 'banana milk combination'],

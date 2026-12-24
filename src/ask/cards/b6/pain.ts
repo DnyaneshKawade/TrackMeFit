@@ -48,7 +48,7 @@ export const B6_PAIN = cards('safety', SRC, 'good', [
   ['pain-foam-roll', 'Does foam rolling help?', ['foam roller', 'foam rolling', 'massage gun', 'muscle massage', 'roller kaise use kare', 'tight muscles relief'],
     ['It can ease tight, sore muscles for a short time.', 'Roll slowly for 30 to 60 seconds per spot.', 'Avoid rolling right on joints or bones.'], null,
     'Kya foam roller se faayda hai?', ['Thodi der ke liye akdi, dukhti muscles ko aaram.', 'Har jagah 30 se 60 second dheere ghumao.', 'Jodon ya haddi par seedha mat ghumao.'], null, ['train-sore', 'yoga-flexibility']],
-  ['pain-flat-feet', 'Can I work out with flat feet?', ['flat feet', 'flat foot exercise', 'arch pain', 'flat foot shoes', 'chapte pair', 'foot arch support'],
+  ['pain-flat-feet', 'Can I work out with flat feet?', ['fix flat feet', 'flat feet', 'flat foot exercise', 'arch pain', 'flat foot shoes', 'chapte pair', 'foot arch support'],
     ['Yes. Most people with flat feet train fine.', 'Shoes with support help if your feet ache.', 'Toe and calf exercises build foot strength.'], null,
     'Kya flat feet ke saath workout kar sakte hai?', ['Haan. Zyada tar flat feet wale achhe se train karte hain.', 'Pair dukhe toh support wale joote madad karte hain.', 'Ungli aur pindli ki exercise talva mazboot karti hai.'], null, ['gym-shoes', 'pain-heel']],
   ['pain-carpal', 'Why do my hands tingle?', ['hand tingling', 'numb fingers', 'carpal tunnel', 'haath sunn hona', 'fingers numb typing', 'pins and needles hands'],

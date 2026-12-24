@@ -69,7 +69,7 @@ export const B7_YOGA = cards('yoga', ['NCCIH yoga 2023', 'Ministry of AYUSH CYP'
   ['yoga-knee', 'Which yoga is good for knee pain?', ['yoga for knee pain', 'knee yoga', 'ghutne ke liye yoga', 'yoga arthritis', 'chair yoga knee', 'gentle yoga knees'],
     ['Gentle leg lifts, bridges and chair poses help.', 'Avoid deep kneeling if it hurts.', 'Use a cushion under your knees.'], null,
     'Ghutne ke dard me kaunsa yoga achha hai?', ['Halke leg lift, bridge aur kursi wale aasan madad karte hain.', 'Dard ho toh gehra ghutne tekna mat karo.', 'Ghutno ke neeche gaddi rakho.'], null, ['cond-knee-arthritis', 'age-chair']],
-  ['yoga-time', 'How long should I do yoga each day?', ['yoga daily time', 'how long yoga', 'kitni der yoga', 'yoga 20 minutes', 'yoga routine length', 'daily yoga practice'],
+  ['yoga-time', 'How long should I do yoga each day?', ['yoga after eating', 'yoga daily time', 'how long yoga', 'kitni der yoga', 'yoga 20 minutes', 'yoga routine length', 'daily yoga practice'],
     ['Even 15 to 20 minutes a day helps.', 'Morning or evening both work.', 'Doing it daily matters more than doing it long.'], null,
     'Roz kitni der yoga karna chahiye?', ['Roz 15 se 20 minute bhi madad karta hai.', 'Subah ya shaam dono theek hai.', 'Lamba karne se zyada roz karna zaroori hai.'], null, ['yoga-surya', 'habits-start']],
   ['yoga-beginner', 'Which yoga poses should a beginner start with?', ['yoga for beginners', 'easy yoga poses', 'shuruaat yoga', 'basic asanas', 'beginner yoga routine', 'first yoga class'],

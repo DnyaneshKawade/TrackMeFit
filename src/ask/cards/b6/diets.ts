@@ -33,7 +33,7 @@ export const B6_DIETS = cards('indian', ['ICMR-NIN 2024', 'AND 2016'], 'good', [
   ['diet-hostel', 'How do I eat healthy in a hostel or PG?', ['hostel food', 'pg food', 'mess food diet', 'college diet', 'bachelor diet', 'eating healthy in hostel'],
     ['Take more dal and sabzi, less rice and fried items.', 'Keep roasted chana, peanuts, fruit and curd for protein.', 'A kettle lets you make oats or eggs.'], null,
     'Hostel ya PG me healthy kaise khaye?', ['Dal aur sabzi zyada, chawal aur tala kam lo.', 'Protein ke liye bhuna chana, moongfali, fal aur dahi rakho.', 'Kettle ho toh oats ya ande bana sakte ho.'], null, ['pulse-chana', 'food-tiffin']],
-  ['diet-budget', 'How do I eat healthy on a small budget?', ['cheap diet', 'budget protein', 'low cost diet plan', 'sasta protein', 'poor diet healthy', 'student budget food'],
+  ['diet-budget', 'How do I eat healthy on a small budget?', ['healthy food 100 rupees a day', 'cheap diet', 'budget protein', 'low cost diet plan', 'sasta protein', 'poor diet healthy', 'student budget food'],
     ['Dal, chana, eggs, soya, milk and peanuts are cheap protein.', 'Buy seasonal vegetables and fruit.', 'Cook at home and skip packaged snacks.'], null,
     'Kam budget me healthy kaise khaye?', ['Dal, chana, ande, soya, doodh aur moongfali sasta protein.', 'Mausam ki sabzi aur fal khareedo.', 'Ghar par pakao, packet wale snack chhodo.'], null, ['food-soya', 'protein-veg']],
   ['diet-office', 'What should I eat at work?', ['office food', 'office lunch', 'office snacks', 'canteen food healthy', 'work from office diet', 'desk snacks'],

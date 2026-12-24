@@ -172,7 +172,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'cond-cholesterol',
     topic: 'conditions',
     q: 'What should I eat for high cholesterol?',
-    ask: ['high cholesterol diet', 'LDL kaise kam kare', 'cholesterol food', 'cholesterol kaise kam kare', 'cholesterol kam karna', 'heart healthy diet', 'triglycerides high'],
+    ask: ['exercise lower cholesterol', 'high cholesterol diet', 'LDL kaise kam kare', 'cholesterol food', 'cholesterol kaise kam kare', 'cholesterol kam karna', 'heart healthy diet', 'triglycerides high'],
     answer: [
       'Eat more fibre. Oats, dal, beans, fruit and vegetables help lower it.',
       'Cut down on fried food, vanaspati, butter and ghee.',

@@ -36,7 +36,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'cond-diabetes-exercise',
     topic: 'conditions',
     q: 'How should I exercise with diabetes?',
-    ask: ['exercise for diabetes', 'diabetes workout', 'sugar me exercise', 'walking lowers sugar', 'gym with diabetes', 'low sugar during exercise'],
+    ask: ['lift weights with diabetes', 'exercise for diabetes', 'diabetes workout', 'sugar me exercise', 'walking lowers sugar', 'gym with diabetes', 'low sugar during exercise'],
     answer: [
       'Exercise helps your body use sugar better.',
       'Aim for walks most days and weights 2 times a week.',

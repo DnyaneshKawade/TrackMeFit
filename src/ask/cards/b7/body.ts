@@ -2,7 +2,7 @@
 
 import { cards } from '../b6/make'
 
-export const B7_SUPPS = cards('supplements', ['ISSN 2018', 'FSSAI 2022'], 'fair', [
+export const B7_SUPPS = cards('supplements', ['ISSN 2018', 'FSSAI 2022'], 'early', [
   ['supp-caffeine-pills', 'Do caffeine pills help workouts?', ['caffeine pills', 'caffeine tablet', 'caffeine tablet gym', 'caffeine dose', 'caffeine performance', 'caffeine strength'],
     ['Caffeine can help you train a bit harder.', 'A cup or two of coffee works as well as pills.', 'Keep under 400 mg a day and none late in the day.'], null,
     'Kya caffeine ki goli workout me madad karti hai?', ['Caffeine thoda zyada zor se train karne me madad karti hai.', 'Ek do cup coffee goli jitna kaam karti hai.', 'Din me 400 mg se kam aur shaam ko nahi.'], null, ['drink-coffee', 'supp-preworkout']],
