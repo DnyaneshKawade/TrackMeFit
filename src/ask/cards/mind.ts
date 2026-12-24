@@ -59,7 +59,7 @@ export const MIND_CARDS: AskCard[] = [
     id: 'indian-dal',
     topic: 'indian',
     q: 'Is dal a good source of protein?',
-    ask: ['dal protein', 'is dal enough protein', 'dal kitna protein', 'moong dal protein', 'dal at night', 'which dal is best', 'dal chawal healthy'],
+    ask: ['dal protein', 'is dal enough protein', 'dal kitna protein', 'moong dal protein', 'which dal is best', 'dal chawal healthy'],
     answer: [
       'Dal has some protein, but less than many think. One katori of cooked dal has about 6 to 9 g.',
       'It also has carbs and lots of fibre. These help you stay full.',

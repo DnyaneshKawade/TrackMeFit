@@ -90,7 +90,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-curd',
     topic: 'indian',
     q: 'Is curd good for health and weight loss?',
-    ask: ['is dahi good', 'curd for weight loss', 'dahi at night', 'greek yogurt vs curd', 'buttermilk benefits', 'chaas good for health', 'hung curd protein'],
+    ask: ['is dahi good', 'curd for weight loss', 'greek yogurt vs curd', 'buttermilk benefits', 'chaas good for health', 'hung curd protein'],
     answer: [
       'Yes, curd is a great food. It has protein, calcium and good bacteria for the gut.',
       'A katori of curd has about 4 to 6 grams of protein. Hung curd has about double.',

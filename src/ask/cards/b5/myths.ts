@@ -127,7 +127,7 @@ export const B5_MYTHS: AskCard[] = [
     id: 'myth-ghee-belly',
     topic: 'myths',
     q: 'Does desi ghee reduce belly fat?',
-    ask: ['ghee burns fat', 'ghee for belly fat', 'ghee morning empty stomach', 'ghee se vajan kam', 'ghee healthy fat loss', 'ghee in coffee'],
+    ask: ['ghee se pet', 'ghee burns fat', 'ghee for belly fat', 'ghee morning empty stomach', 'ghee se vajan kam', 'ghee healthy fat loss'],
     answer: [
       'No. Ghee is tasty but high in calories.',
       'It does not burn belly fat.',
