@@ -338,7 +338,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'protein-timing',
     topic: 'protein',
     q: 'When should I eat protein, before or after a workout?',
-    ask: ['protein after workout', 'protein timing', 'anabolic window', 'pre workout meal', 'post workout meal', 'workout ke baad kya khaye'],
+    ask: ['protein after workout', 'protein timing', 'anabolic window', 'protein after workout timing', 'post workout meal', 'workout ke baad kya khaye'],
     answer: [
       'Your daily total matters most. Timing matters only a little.',
       'Spread protein over 3 to 4 meals. Aim for 20 to 40 grams each.',
