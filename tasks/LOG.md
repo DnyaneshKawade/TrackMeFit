@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Coach part 2 (T-231)
+
+- A week the coach says "Sleep and rest first", the after-workout review adds no sets (cuts and swaps still happen).
+- "Only 30 minutes today" on a workout: main exercises first, 2 hard sets each, about 12 sets; the rest wait.
+- T-233 dropped: the Ask box from the market research thread covers it.
+- Tests: src/training/setsAfterWorkout.test.ts (7), src/engine/shortWorkout.test.ts, src/training/readiness.test.tsx (6).
+
 ## 2026-12-24: T-242 Ask box, part 1
 
 - DK wants people to ask any fitness question, in English or Hinglish.

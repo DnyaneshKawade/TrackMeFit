@@ -6,6 +6,8 @@ const KEY = 'tmf:hidden-exercises'
 const ORDER_KEY = 'tmf:exercise-order'
 /** How the person felt before each workout (T-082m). */
 const FEEL_KEY = 'tmf:readiness'
+/** Workouts made short with "Only 30 minutes today" (T-231). */
+const SHORT_KEY = 'tmf:short-workout'
 /** Workouts whose removed exercises are kept; older ones are dropped. */
 export const KEEP_WORKOUTS = 10
 
@@ -48,6 +50,13 @@ export function readFeel(sessionId: string): string | undefined {
 /** Keeps this workout's answer on this device; empty clears it. */
 export function saveFeel(sessionId: string, feel: string | null): void {
   saveFor(FEEL_KEY, sessionId, feel ? [feel] : [])
+}
+
+/** Whether this workout was made short (T-231). */
+export const readShort = (sessionId: string): boolean => readAll(SHORT_KEY).some(([id]) => id === sessionId)
+
+export function saveShort(sessionId: string, short: boolean): void {
+  saveFor(SHORT_KEY, sessionId, short ? ['1'] : [])
 }
 
 function saveFor(key: string, sessionId: string, ids: string[]): void {

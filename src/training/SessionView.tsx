@@ -22,7 +22,8 @@ import { CardioDetail, CardioLog, CardioPicker } from './CardioLog'
 import { ExerciseSettings } from './ExerciseSettings'
 import { WorkoutClock } from './WorkoutClock'
 import { isFinished, markEnd, readEnd } from './workoutClock'
-import { readFeel, readHidden, readOrder, saveFeel, saveHidden, saveOrder } from './hiddenExercises'
+import { readFeel, readHidden, readOrder, readShort, saveFeel, saveHidden, saveOrder, saveShort } from './hiddenExercises'
+import { shortDay } from '../engine/shortWorkout'
 import { inOrder, moveItem } from '../engine/reorder'
 import { DragHandle } from '../ui/DragHandle'
 import { readLightLoad, saveLightLoad } from './lightLoad'
@@ -208,6 +209,12 @@ export function SessionView({
     setFeel(f)
     saveFeel(session.id, f)
   }
+  // "Only 30 minutes today", kept on the phone (T-231).
+  const [short, setShort] = useState(() => readShort(initial.id))
+  const answerShort = (on: boolean) => {
+    setShort(on)
+    saveShort(session.id, on)
+  }
   const [lightLoad, setLightLoad] = useState(readLightLoad)
   const pickLight = (l: LightLoad) => {
     setLightLoad(l)
@@ -300,7 +307,11 @@ export function SessionView({
 
   const logged = new Set(session.sets.map((s) => s.exerciseId))
   // A removed exercise comes back if it has sets, so no logged set is ever hidden.
-  const all = [...new Set([...planned.map((p) => p.exerciseId), ...logged, ...extra])].filter((id) => !hidden.has(id) || logged.has(id))
+  // Short: the main exercises at 2 sets each; the rest wait (T-231). Not in a light week.
+  const lightWeekNow = !!block && isDeloadWeek(block.week, block.hardWeeks)
+  const shortPlan = short && !lightWeekNow && planned.length > 0 ? shortDay(planned) : null
+  const dropped = new Set(shortPlan?.dropped ?? [])
+  const all = [...new Set([...planned.map((p) => p.exerciseId), ...logged, ...extra])].filter((id) => (!hidden.has(id) && !dropped.has(id)) || logged.has(id))
   // Cardio has its own cards after the strength exercises and is never in a superset.
   const strength = all.filter((id) => !cardioById.has(id))
   const ids = inOrder(strength, order)
@@ -311,10 +322,11 @@ export function SessionView({
     if (m && !firstOf.has(m)) firstOf.set(m, id)
   }
   // Tired: one set less on each exercise today, not in the light week (T-082m).
-  const lightWeekNow = !!block && isDeloadWeek(block.week, block.hardWeeks)
   const planFor = (id: string) => {
     const p = planned.find((x) => x.exerciseId === id)
-    return p && feel && !lightWeekNow ? { ...p, sets: setsToday(p.sets, feel) } : p
+    if (!p) return p
+    const sets = shortPlan?.kept.get(id) ?? p.sets
+    return feel && !lightWeekNow ? { ...p, sets: setsToday(sets, feel) } : { ...p, sets }
   }
   // A muscle is done when all its planned exercises today have their sets.
   // Its last one asks how hard it was, while it is fresh (T-175).
@@ -438,6 +450,15 @@ export function SessionView({
               </button>
             ))}
           </div>
+        ))}
+        {!past && !lightWeekNow && planned.length > 1 && (shortPlan ? (
+          <p className="muted feel-note" role="status">
+            ✓ {shortPlan.note} <button className="link" onClick={() => answerShort(false)}>Full workout</button>
+          </p>
+        ) : (
+          <button className="chip short-chip" onClick={() => answerShort(true)}>
+            Only 30 minutes today
+          </button>
         ))}
         {!past && restEnds !== null && <RestTimer key={restEnds} endsAt={restEnds} onChange={setRestEnds} />}
         <SyncNote sync={store.sync} noun={['workout entry', 'workout entries']} />

@@ -267,6 +267,9 @@ export interface WeekReview {
   proposed: Plan
 }
 
+/** Why sets stay the same when sleep was poor (T-231). */
+export const HOLD_WHY = 'Your sleep was poor, so sets stay the same this week.'
+
 /** The review for a plan. `histories` holds each exercise's recent sessions,
  * newest first; `feedback` the latest answers per muscle this week. */
 export function reviewWeek(input: {
@@ -286,6 +289,8 @@ export function reviewWeek(input: {
   /** Sets change after each workout instead (T-177): the week review keeps the
    * light week, Keep and swaps, but no longer adds or cuts sets from answers. */
   setsAfterWorkout?: boolean
+  /** Sleep was poor for 2 weeks (weekly coach, T-231): no sets are added. */
+  holdSets?: boolean
 }): WeekReview {
   const volume = weeklySets(input.plan)
   const mainMuscles = [...new Set(input.plan.days.flatMap((d) => d.exercises.map((e) => exerciseById.get(e.exerciseId)?.primary)))].filter(
@@ -320,12 +325,18 @@ export function reviewWeek(input: {
       input.landmarks?.[muscle] ?? LANDMARKS[muscle],
       priority,
     )
-    const whole = Math.round(decision.change)
+    let whole = Math.round(decision.change)
+    let why = decision.why
+    // Poor sleep: cuts still happen, but no sets are added this week (T-231).
+    if (input.holdSets && whole > 0) {
+      whole = 0
+      why = HOLD_WHY
+    }
     if (whole) proposed = applySetChange(proposed, muscle, whole)
     const hurt = fb?.hurt ?? []
     const swaps = [...painSwaps(input.plan, hurt), ...notFeltSwaps(input.plan, fb?.notFelt ?? [], muscle, new Set([...hurt, ...pendingSwaps.flatMap((s) => (s.to ? [s.from, s.to] : [s.from]))]))]
     pendingSwaps.push(...swaps)
-    return { muscle, sets, nextSets: sets + whole, decision, performance: perf.performance, why: decision.why, swaps }
+    return { muscle, sets, nextSets: sets + whole, decision: why === HOLD_WHY ? { ...decision, change: 0, why } : decision, performance: perf.performance, why, swaps }
   })
 
   if (input.after) return { week: input.week, deload: false, why: 'Changes for your next workout.', muscles, proposed: applySwaps(proposed, pendingSwaps) }
