@@ -5,6 +5,7 @@ import { resolve } from 'node:path'
 import { buildId, stampServiceWorker } from './build/swStamp'
 import { deletePage, privacyPage, termsPage } from './build/privacyPage'
 import { appVersion, changesPage, parseLog } from './build/changelog'
+import { welcomePage } from './build/welcomePage'
 
 // The version and "What's new" page come from the work log (T-056).
 const log = parseLog(readFileSync('tasks/LOG.md', 'utf8'))
@@ -46,6 +47,7 @@ function privacy(): Plugin {
       writeFileSync(resolve(outDir, 'delete-account.html'), deletePage())
       writeFileSync(resolve(outDir, 'terms.html'), termsPage())
       writeFileSync(resolve(outDir, 'changes.html'), changesPage(log))
+      writeFileSync(resolve(outDir, 'welcome.html'), welcomePage())
     },
   }
 }

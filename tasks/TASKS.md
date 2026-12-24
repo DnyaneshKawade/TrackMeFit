@@ -45,7 +45,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c1b | Daily summary email to owners with the Today numbers; needs an email service and its key (like T-042a3b) | Function test: one email a day, key never in the app |
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-220 | Phone alerts fix after DK's setup check | Function and screen tests |
-| T-224b | Welcome page, and a 1024 × 500 feature graphic for the store | Words test; build test |
 | T-227 | (Before launch, not now: DK 22 Dec 2026) Move hosting from Vercel to Cloudflare Pages (free, commercial use allowed), with the same headers and redirects; then connect DK's domain | Header and redirect tests; build check |
 | T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
@@ -55,6 +54,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-224b | Welcome page and store picture ([spec](../specs/T-224b-welcome-page.md)): /welcome.html, a fast page with no scripts (six features, three phone pictures, "Start free"), and a 1024 × 500 Play Store feature graphic made by `scripts/store/feature-graphic.mjs`. Nothing uploaded. | build/welcomePage.test.ts (2), src/words.test.ts |
 | T-273 | Look, step 2 ([spec](../specs/T-273-look-step-2.md)): big counting weight on Progress, round letter picture and large name on Me, fewer words on Me and Workouts. | src/training/Workouts.test.tsx, src/account/Account.test.tsx |
 | T-272 | Your week as a story ([spec](../specs/T-272-week-story.md)): the "Your week" and "Your month" cards show one win per slide, then the weight, then the next step, with swipe, dots and Done. | src/log/weekCard.test.tsx (2) |
 | T-271 | A sudden jump on the scale ([spec](../specs/T-271-weight-jump.md)): Progress explains a 1 kg+ jump as water, and for women up to 52 that a period can add 1 to 2 kg. | src/engine/weightJump.test.ts (3), src/progress/Progress.test.tsx (1) |
