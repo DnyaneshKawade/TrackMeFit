@@ -41,7 +41,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-biryani',
     topic: 'indian',
     q: 'Can I eat biryani on a diet?',
-    ask: ['biryani on diet', 'biryani calories', 'biryani weight loss', 'kya diet me biryani kha sakte hai', 'pulao on diet', 'eating biryani at a party'],
+    ask: ['biryani on diet', 'biryani calories', 'biryani weight loss', 'kya diet me biryani kha sakte hai', 'biryani plate size', 'eating biryani at a party'],
     answer: [
       'Yes, you can. No single food stops your progress.',
       'Biryani has a lot of rice and oil. One plate can be a full meal or more.',
