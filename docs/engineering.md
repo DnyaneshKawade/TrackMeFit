@@ -96,6 +96,11 @@ Never skip or disable a test to get CI green.
 ## 8. Performance and accessibility
 
 - Built for a low-end Android phone on a slow network. Size budgets in `build/checkSize.ts` fail CI when a file grows past its limit.
+- Speed budgets (T-260), checked in CI by `npm run speed` on a production build with the CPU 4 times slower and Slow 4G:
+  - first screen paints (LCP) in under 2.5 s, and the layout shift (CLS) stays under 0.1;
+  - a tab switch and an Ask answer show in under 400 ms;
+  - every tap reaches the next frame in under 200 ms (like INP).
+- If a change misses a budget, make it faster. Don't raise the budget.
 - Every control has a label, text has enough contrast, and everything works with a keyboard. Automated accessibility checks are still to do (T-055).
 
 ## 9. Releases and operations

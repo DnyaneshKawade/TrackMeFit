@@ -2,6 +2,15 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-260 speed check, and playbook gap tasks
+
+- DK asked for speed and feel on par with the best apps.
+- CI now times a production build on a slow phone: 4x slower CPU and Slow 4G.
+- Budgets: first screen under 2.5 s, tabs and Ask answers under 400 ms, taps under 200 ms.
+- Today: first screen 1.3 s, tab 70 ms, Ask answer 110 ms, slowest tap 50 ms.
+- Added the other 6 playbook gaps as tasks T-261 to T-266.
+- Tests: e2e/app.speed.ts (2).
+
 ## 2026-12-24: T-242 Ask box, part 1
 
 - DK wants people to ask any fitness question, in English or Hinglish.
