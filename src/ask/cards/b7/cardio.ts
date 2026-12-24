@@ -33,7 +33,7 @@ export const B7_CARDIO = cards('cardio', ['ACSM 2021', 'WHO activity 2020'], 'go
   ['cardio-stamina', 'How do I build my stamina?', ['increase stamina', 'stamina kaise badhaye', 'get fitter faster', 'endurance', 'improve endurance', 'stamina for football'],
     ['Do easy cardio 3 or 4 times a week.', 'Add one harder session with fast intervals.', 'Build up by about 10 percent each week.'], null,
     'Stamina kaise badhayein?', ['Hafte me 3 ya 4 baar aasaan cardio karo.', 'Ek mushkil session tez intervals ke saath jodo.', 'Har hafte lagbhag 10 percent badhao.'], null, ['cardio-zone2', 'cardio-hiit']],
-  ['cardio-breathless-stairs', 'Why do I get out of breath on stairs?', ['breathless stairs', 'saans phoolna', 'out of breath easily', 'short of breath walking', 'cant climb stairs', 'gasping stairs'],
+  ['cardio-breathless-stairs', 'Why do I get out of breath on stairs?', ['breathless stairs', 'saans phoolna', 'out of breath easily', 'short of breath walking', 'gasping on two floors', 'gasping stairs'],
     ['Often it just means low fitness. Walking daily helps.', 'It gets better in a few weeks.', 'See a doctor if you also have chest pain or swelling.'], null,
     'Seedhi chadhte saans kyun phoolti hai?', ['Aksar iska matlab kam fitness hai. Roz walk se madad milti hai.', 'Kuch hafton me behtar hota hai.', 'Seene me dard ya sujan bhi ho toh doctor ko dikhao.'], null, ['cardio-stairs', 'safety-see-doctor']],
   ['cardio-badminton', 'Is badminton good exercise?', ['badminton', 'badminton calories', 'badminton fitness', 'table tennis', 'pickleball', 'tennis exercise'],

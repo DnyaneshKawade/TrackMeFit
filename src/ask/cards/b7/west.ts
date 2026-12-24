@@ -3,7 +3,7 @@
 import { cards } from '../b6/make'
 
 export const B7_WEST = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024'], 'good', [
-  ['dish-vada-pav', 'Is vada pav okay to eat?', ['vada pav once a week', 'vada pav diet', 'vada pav healthy', 'batata vada', 'vada pav weight loss', 'mumbai vada pav'],
+  ['dish-vada-pav', 'Is vada pav okay to eat?', ['vada pav once a week', 'vada pav diet', 'vada pav kitna bura', 'batata vada', 'vada pav weight loss', 'mumbai vada pav'],
     ['One has about 300 calories, like a full meal.', 'It is deep fried and made with maida pav.', 'Keep it as a treat, not a daily snack.'], null,
     'Vada pav me kitni calories hai?', ['Ek me lagbhag 300 calories hain, poore khane jitni.', 'Ye tala hua hai aur maida pav se bana hai.', 'Ise treat rakho, roz ka snack nahi.'], null, ['dish-samosa-snacks', 'food-street']],
   ['dish-thalipeeth', 'Is thalipeeth a healthy breakfast?', ['thalipeeth', 'bhajani thalipeeth', 'multigrain roti maharashtra', 'thalipeeth calories', 'thalipeeth weight loss', 'jowar thalipeeth'],
@@ -81,9 +81,6 @@ export const B7_WEST = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024'], 'good', [
   ['dish-sattu-paratha', 'Is sattu paratha healthy?', ['sattu paratha', 'sattu roti', 'bihari paratha', 'sattu stuffed', 'sattu breakfast', 'sattu kachori'],
     ['Yes. Sattu adds a lot of protein and fibre.', 'It is more filling than aloo paratha.', 'Cook with little ghee and eat with curd.'], null,
     'Kya sattu paratha healthy hai?', ['Haan. Sattu se bahut protein aur fibre milta hai.', 'Ye aloo parathe se zyada pet bharta hai.', 'Kam ghee me banao aur dahi ke saath khao.'], null, ['food-sattu', 'food-paratha']],
-  ['dish-rajma-chawal', 'Is rajma rice a balanced meal?', ['rajma chawal', 'rajma rice', 'rajma rice calories', 'rajma chawal protein', 'punjabi rajma rice', 'rajma chawal weight loss'],
-    ['Yes. Rajma gives protein and fibre, rice gives energy.', 'Keep rice to one plate, not a heap.', 'Add salad or curd on the side.'], null,
-    'Kya rajma chawal balanced khana hai?', ['Haan. Rajma se protein aur fibre, chawal se energy milti hai.', 'Chawal ek plate tak rakho, dher nahi.', 'Saath me salad ya dahi lo.'], null, ['dish-chole-rajma', 'indian-rice']],
   ['dish-shahi-paneer', 'Which paneer curry is lightest?', ['paneer lababdar', 'paneer butter masala', 'kadai paneer', 'paneer curry calories', 'matar paneer', 'paneer bhurji'],
     ['Paneer bhurji, matar paneer and kadai paneer are lighter.', 'Shahi and butter masala have cream and cashew.', 'Ask for less butter and cream when ordering.'], null,
     'Kaunsi paneer sabzi sabse halki hai?', ['Paneer bhurji, matar paneer aur kadai paneer halke hain.', 'Shahi aur butter masala me cream aur kaju hai.', 'Order karte time makhan aur cream kam maango.'], null, ['indian-paneer', 'dish-palak-paneer']],
