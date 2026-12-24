@@ -108,6 +108,16 @@ h1, h2, h3 { letter-spacing: -0.01em; }
 .journey-bar li.done { border-top-color: var(--p); }
 .journey-bar li.now { border-top-color: var(--p); color: var(--ink); font-weight: 600; }
 .journey-why { margin: 2px 0 0; font-size: 14px; }
+/* T-274: one label, under the step you are on; the rest stay for screen readers. */
+.journey-bar li { white-space: nowrap; }
+.journey-bar li:not(.now) { font-size: 0; }
+.journey-bar ol { overflow: visible; }
+/* T-274: a slim top bar away from Today. */
+.topbar.compact { padding-top: 10px; padding-bottom: 0; }
+.topbar.compact .topbar-hello span { display: none; }
+.topbar.compact .topbar-hello strong { font-size: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar.compact .ask-ask { height: 38px; }
+.topbar.compact .avatar { width: 38px; height: 38px; font-size: 16px; }
 
 .tabs { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; margin: 12px auto 0; padding: 0 16px; gap: 6px; font-family: var(--font); }
 .tabs button { font: inherit; font-weight: 600; padding: 10px; border-radius: 12px; border: 0; background: var(--soft); color: var(--muted); cursor: pointer; min-height: 44px; }

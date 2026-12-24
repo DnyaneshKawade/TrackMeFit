@@ -7,7 +7,7 @@ describe('welcome page (T-224b)', () => {
   const html = welcomePage()
   it('1. a plain page with no scripts that opens the app', () => {
     expect(html).not.toMatch(/<script/i)
-    expect(html).toContain('<a class="btn" href="/">Start free</a>')
+    expect(html).toContain('<a class="btn" href="/#start">Start free</a>')
     expect(html).toContain('Eat well. Train smart. Free for India.')
   })
   it('2. shows six features and the three phone pictures, with alt text', () => {

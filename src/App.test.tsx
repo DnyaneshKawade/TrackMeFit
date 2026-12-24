@@ -90,6 +90,15 @@ describe('first run', () => {
     expect((await screen.findAllByText('64.5 kg')).length).toBeGreaterThan(0)
   })
 
+  it('T-274: first-run setup shows no Ask button; it comes back after setup', async () => {
+    render(<AppShell auth={auth(user)} profileStoreFor={() => memoryProfileStore()} />)
+    await screen.findByRole('button', { name: 'Skip setup and start logging' })
+    expect(screen.queryByRole('button', { name: 'Ask' })).toBeNull()
+    fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1995-06-15' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Skip setup and start logging' }))
+    expect(await screen.findByRole('button', { name: 'Ask' })).toBeTruthy()
+  })
+
   it('remembers a skip so onboarding doesn’t come back', async () => {
     const profiles = memoryProfileStore()
     const { unmount } = render(<AppShell auth={auth(user)} profileStoreFor={() => profiles} />)

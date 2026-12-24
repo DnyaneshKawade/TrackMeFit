@@ -56,7 +56,7 @@ footer a { color: var(--muted); }
 <h1>${escape(w.title)}</h1>
 <p class="tag">${escape(w.tagline)}</p>
 <p>${escape(w.intro)}</p>
-<a class="btn" href="/">${escape(w.open)}</a>
+<a class="btn" href="/#start">${escape(w.open)}</a>
 </header>
 <main>
 <ul class="features">
@@ -65,7 +65,7 @@ ${features}
 <div class="shots">
 ${shots}
 </div>
-<p class="end"><a class="btn" href="/">${escape(w.open)}</a></p>
+<p class="end"><a class="btn" href="/#start">${escape(w.open)}</a></p>
 </main>
 <footer>${escape(w.footer)} · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></footer>
 </body>

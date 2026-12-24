@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: UI pass 1 and welcome page on first visit (T-274, T-224b)
+- Off Today, the top bar is one slim line, so each tab's content starts higher.
+- The journey bar shows only the current step name; Add food shortcuts stay on one line.
+- First-run setup no longer shows the Ask button.
+- New visitors see the welcome page once; "Start free" opens Create account. Sign-in links to it too.
+- Tests: src/App.test.tsx, src/welcome/firstVisit.test.ts (2), src/auth/SignIn.test.tsx (2).
 ## 2026-12-24: T-244 Ask split index for 10,000+ cards
 
 - The cards no longer ship inside the app. Each build writes small files under `/ask/`, and a question loads only what it needs.

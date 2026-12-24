@@ -53,6 +53,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-274 | UI pass 1 ([spec](../specs/T-274-ui-pass-1.md)): slim top bar off Today, one-label journey bar, one-line Add food shortcuts, no Ask button during first-run setup. Also: new visitors see the welcome page once, and sign-in links to it (T-224b). | src/App.test.tsx, src/welcome/firstVisit.test.ts (2), src/auth/SignIn.test.tsx (2) |
 | T-244 | Ask at 10,000+ cards ([spec](../specs/T-244-ask-split-index.md)): split index on our web host, one ranker for memory and files, top-K, SymSpell typo fixer, sound-alike Hinglish, Hindi script, last-language pick, LRU caches, small tips file. | src/ask/askPack.test.tsx (1-12) |
 | T-224b | Welcome page and store picture ([spec](../specs/T-224b-welcome-page.md)): /welcome.html, a fast page with no scripts (six features, three phone pictures, "Start free"), and a 1024 × 500 Play Store feature graphic made by `scripts/store/feature-graphic.mjs`. Nothing uploaded. | build/welcomePage.test.ts (2), src/words.test.ts |
 | T-273 | Look, step 2 ([spec](../specs/T-273-look-step-2.md)): big counting weight on Progress, round letter picture and large name on Me, fewer words on Me and Workouts. | src/training/Workouts.test.tsx, src/account/Account.test.tsx |
