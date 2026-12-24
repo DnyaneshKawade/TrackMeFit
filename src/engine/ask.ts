@@ -48,7 +48,7 @@ const STOP = new Set(
     'which|who|whom|with|from|by|about|hai|hain|ho|hu|hoon|tha|thi|the|ka|ki|ke|ko|se|me|mein|mai',
     'main|par|pe|aur|ya|bhi|to|toh|mera|meri|mere|mujhe|hum|tum|aap|kya|koi|karna|karu|karun|kare|karein|karo|kar|raha',
     'rahi|rahe|hota|hoti|hote|hona|chahiye|sakta|sakti|sakte|jaye|jata|jati|please|pls|plz|tell|bataiye',
-    'batao|bata|sir|mam|ji|just|really|very|more',
+    'batao|bata|sir|mam|ji|just|really|very|more|per|than',
   ].join('|').split('|'),
 )
 
@@ -78,7 +78,7 @@ export function words(text: string): string[] {
 
 /** How much the answer text adds, next to the best way of asking. The
  * phrasings decide the match; the answer only breaks close calls. */
-const ANSWER_WEIGHT = 0.3
+const ANSWER_WEIGHT = 0.15
 
 const K1 = 1.2
 const B = 0.75
@@ -147,10 +147,10 @@ export const OFF_TOPIC = 'I only know about fitness, food and health.'
 export const MIN_SCORE = 1.5
 
 /** Share of the question's words a card must have to count as an answer. */
-export const MIN_COVER = 0.5
+export const MIN_COVER = 0.6
 
 /** Words in a question that point to a health problem, not a fitness one. */
-const DOCTOR = /chest pain|seene me dard|faint|behosh|blood in|khoon|can'?t breathe|saans nahi|suicid|starv|vomit after|throw up after|ulti karna/i
+const DOCTOR = /chest pain|seene me dard|faint|behosh|blood in|khoon aa|khoon nikal|can'?t breathe|saans nahi|suicid|starv|vomit after|throw up after|ulti karna/i
 
 /** Finds the best card for a question. */
 export function ask(index: AskIndex, question: string): AskResult {
@@ -163,11 +163,19 @@ export function ask(index: AskIndex, question: string): AskResult {
   // BM25 for every doc that shares a word with the question.
   const docScore = new Map<number, number>()
   const docHits = new Map<number, string[]>()
+  // How rare each word is. A word the library never uses counts as the
+  // rarest, so "sodium" in "how much sodium" can't be ignored.
+  const weight = new Map<string, number>()
+  const rarest = Math.log(1 + (index.askDocs + 0.5) / 0.5)
   for (const w of qWords) {
     const list = index.postings.get(w)
-    if (!list) continue
+    if (!list) {
+      weight.set(w, rarest)
+      continue
+    }
     const askHolding = list.reduce((n, d) => n + (index.docs[d].answer ? 0 : 1), 0)
     const idf = Math.log(1 + (index.askDocs - askHolding + 0.5) / (askHolding + 0.5))
+    weight.set(w, idf)
     for (const d of list) {
       const doc = index.docs[d]
       const avg = doc.answer ? index.avgAnswer : index.avgAsk
@@ -185,19 +193,21 @@ export function ask(index: AskIndex, question: string): AskResult {
   const hits = new Map<number, Set<string>>()
   for (const [d, sc] of docScore) {
     const doc = index.docs[d]
+    // Words matched anywhere in the card count toward coverage.
+    const h = hits.get(doc.card) ?? new Set<string>()
+    for (const w of docHits.get(d)!) h.add(w)
+    hits.set(doc.card, h)
     if (doc.answer) bonus.set(doc.card, sc)
-    else if (sc > (best.get(doc.card) ?? -1)) {
-      best.set(doc.card, sc)
-      hits.set(doc.card, new Set(docHits.get(d)))
-    }
+    else if (sc > (best.get(doc.card) ?? -1)) best.set(doc.card, sc)
   }
   for (const [c, sc] of best) scores.set(c, sc + (bonus.get(c) ?? 0))
   const ranked = [...scores.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0])
   const top = ranked[0]
   if (!top) return { card: null, also: [], reason: OFF_TOPIC, score: 0, offTopic: true }
-  // Half the question's words must be in the card. "Is creatine safe?"
-  // should not get the whey card just because both say "safe".
-  const covered = hits.get(top[0])!.size / qWords.length
+  // Half the question's meaning, by word rarity, must be in the card. "Is
+  // ashwagandha safe?" should not get the creatine card just for "safe".
+  const sum = (ws: Iterable<string>) => [...ws].reduce((n, w) => n + weight.get(w)!, 0)
+  const covered = sum(hits.get(top[0])!) / sum(qWords)
   if (top[1] < MIN_SCORE || covered < MIN_COVER) {
     return { card: null, also: ranked.slice(0, 3).map(([i]) => index.cards[i]), reason: "We don't have an answer for this yet.", score: top[1] }
   }

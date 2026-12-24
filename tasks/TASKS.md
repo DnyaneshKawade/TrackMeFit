@@ -33,6 +33,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-265 | Weekly "Did you know?" tip from the Ask cards, at most once a week | Engine test; screen test |
 | T-266 | Play Store listing in Hindi and English, with real screenshots | Checklist in docs/play-store.md |
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first | Library and self-match tests in `src/engine/ask.test.ts`; words test |
+| T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-244 | Ask cards move to the database past about 1,000 cards, with one gte-small meaning-match per card (pgvector) and phrasings as text search | DB search tests; parity with the app matcher |
 | T-245 | Admin list of Ask questions we had no answer for, grouped by words, with clear | Screen test; DB test |
 | T-193 | (Parked by DK, 2 Nov 2026, for later) Nutrition label reader: photo of a pack's table read on the phone (tesseract-wasm, about 2 MB, loaded only when used) fills a new food to check | Parser tests on sample label text |

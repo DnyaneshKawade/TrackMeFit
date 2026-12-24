@@ -11,6 +11,16 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - Added playbook gaps T-263 to T-266. Press states and placeholder shapes are T-251 and T-252.
 - Tests: e2e/app.speed.ts (2).
 
+## 2026-12-24: T-243 Ask library, batch 2
+
+- 30 new cards, 56 in all, across 21 topics.
+- New topics: supplements, vitamins, drinks, women's health, health conditions and ages.
+- Also exercises, home workouts, yoga, running, mind and more Indian food.
+- The matcher now weighs rare words. "How much sodium" no longer gets a ghee answer.
+- Coverage counts words matched anywhere in a card.
+- "Khoon ki kami" now finds the iron card, not the doctor card.
+- Tests: src/engine/ask.test.ts (2 and 5 widened), words test.
+
 ## 2026-12-24: T-242 Ask box, part 1
 
 - DK wants people to ask any fitness question, in English or Hinglish.
