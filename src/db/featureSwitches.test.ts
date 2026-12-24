@@ -24,7 +24,7 @@ describe('feature switches (T-187)', () => {
     const rows = await t.as(asha, (db) => db.query<{ key: string; value: boolean }>(`select key, value from app_settings where key like 'feature:%' order by key`))
     expect(rows.rows.map((r) => r.key)).toEqual([
       'feature:barcode scan', 'feature:bring in weights', 'feature:challenges', 'feature:coach messages', 'feature:download my report',
-      'feature:friends', 'feature:phone alerts', 'feature:progress photos', 'feature:share a workout',
+      'feature:friends', 'feature:gyms', 'feature:phone alerts', 'feature:progress photos', 'feature:share a workout',
     ])
     expect(rows.rows.every((r) => r.value === true)).toBe(true)
     await expect(t.as(asha, (db) => db.query(`select admin_set_switch('feature:friends', false, 'test')`))).rejects.toThrow()

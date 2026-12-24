@@ -1,5 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { InstallCard } from '../install/InstallCard'
+import { WeeklyTip } from '../ask/WeeklyTip'
 import { takeShortcut } from '../shortcuts'
 import { withMine, type FoodFinder } from '../food/finder'
 import { memoryCustomFoodStore, type CustomFood, type CustomFoodStore, type NewCustomFood } from '../food/custom'
@@ -966,6 +967,7 @@ export function FoodLog({
         </section>
       )}
       {date === today && <InstallCard today={today} />}
+      {date === today && <WeeklyTip monday={weekStart(today)} goal={diet?.goal ?? null} seed={userId} />}
       {water && <WaterCard store={water} date={date} limitFluids={!!(diet?.medical?.kidney || diet?.medical?.heart)} />}
       {!bellOpen && messages[0]?.node}
       {offer?.checks && (

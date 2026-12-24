@@ -20,6 +20,8 @@ import { PhoneAlerts } from './PhoneAlerts'
 import type { AlertStore, PushResult } from '../settings/alerts'
 import './account.css'
 import { Skeleton } from '../ui/Skeleton'
+import { JoinGym } from '../gym/Gym'
+import type { GymStore } from '../gym/store'
 
 export interface UnitsProps {
   unit: WeightUnit
@@ -484,6 +486,7 @@ export function Account({
   canCoach,
   units,
   alerts,
+  gym,
 }: {
   store: DataStore
   /** Absent on the Me tab, which needs no Back (T-101d). */
@@ -508,6 +511,8 @@ export function Account({
   family?: { store: FamilyStore; teen: boolean }
   /** Adults who aren't coaches can ask to become one (T-103). */
   canCoach?: boolean
+  /** Join or leave a gym with its code (T-263). */
+  gym?: GymStore
   /** kg or lb for gym weights (T-101). */
   units?: UnitsProps
   /** Opt-in phone alerts (T-163). */
@@ -550,6 +555,7 @@ export function Account({
             {coach && <CoachPart coach={coach} onOpen={onCoach} />}
             {canCoach && <CoachAsk store={store} />}
             {family && <FamilyPart store={family.store} teen={family.teen} />}
+            {gym && <JoinGym store={gym} />}
           </>
         )}
         {page === 'help' && (
@@ -627,6 +633,7 @@ export function AccountTab({
   onCoach?: () => void
   family?: { store: FamilyStore; teen: boolean }
   canCoach?: boolean
+  gym?: GymStore
   units?: UnitsProps
   alerts?: { store: AlertStore; enable: () => Promise<PushResult> }
 }) {

@@ -29,8 +29,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | ID | Task | Tests planned |
 |---|---|---|
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics. Batch 3 done (24 Dec): 80 cards, adding Indian dishes, gym training, sleep and diet myths | Library and self-match tests in `src/engine/ask.test.ts`; words test |
-| T-263 | Gym owner dashboard: members active this week and members at risk of leaving, with no health data | DB tests (RLS); screen test |
-| T-265 | Weekly "Did you know?" tip from the Ask cards, at most once a week | Engine test; screen test |
 | T-266 | Play Store listing in Hindi and English, with real screenshots | Checklist in docs/play-store.md |
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics | Library and self-match tests in `src/engine/ask.test.ts`; words test |
@@ -62,6 +60,8 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-263 | Gym owner dashboard: a coach makes a gym with a code; members join; the owner sees who is active and who may leave, never health data | src/engine/gymDashboard.test.ts (2), src/gym/gym.test.tsx (3), src/db/gyms.test.ts (4) |
+| T-265 | Weekly "Did you know?" tip from the Ask cards on the Food tab, at most once a week, picked for the person's goal | src/engine/weeklyTip.test.ts (3), src/ask/weeklyTip.test.tsx (2) |
 | T-251, T-252 | A faster feel ([spec](../specs/T-251-faster-feel.md)): every button shrinks a little the moment it is pressed, main buttons and tabs give a tiny buzz, and grey placeholder shapes replace "Loading…" on people's screens | src/ui/feel.test.tsx |
 | T-264 | Coach client list sorted by who needs help now: already built in T-026b (missed food, weigh-ins and workouts; weight off pace), checked 24 Dec 2026. Pain is not one of the flags | src/engine/attention.test.ts, src/coach/Clients.test.tsx |
 | T-231 | Coach part 2 ([spec](../specs/T-231-coach-part-2.md)): no added sets in a week the coach says "Sleep and rest first"; "Only 30 minutes today" keeps the main exercises at 2 sets each. T-233 ("Ask the coach") is covered by the Ask box built in the market research thread | src/training/setsAfterWorkout.test.ts (7), src/engine/shortWorkout.test.ts, src/training/readiness.test.tsx (6) |

@@ -51,6 +51,7 @@ const FoodLog = lazy(() => foodLog.then((m) => ({ default: m.FoodLog })))
 const Workouts = lazy(() => import('./training/Workouts').then((m) => ({ default: m.Workouts })))
 const Progress = lazy(() => import('./progress/Progress').then((m) => ({ default: m.Progress })))
 const Clients = lazy(() => import('./coach/Clients').then((m) => ({ default: m.Clients })))
+const GymOwner = lazy(() => import('./gym/Gym').then((m) => ({ default: m.GymOwner })))
 const CoachHome = lazy(() => import('./coach/CoachStatus').then((m) => ({ default: m.CoachHome })))
 const Onboarding = lazy(() => import('./profile/Onboarding').then((m) => ({ default: m.Onboarding })))
 // Only a new Google account sees this, once (T-066).
@@ -82,6 +83,7 @@ import { memoryFamilyStore, supabaseFamilyStore, type FamilyStore } from './fami
 import { alertsAsked, memoryAlertStore, supabaseAlertStore, type AlertStore } from './settings/alerts'
 import { memoryWaterStore, supabaseWaterStore, type WaterStore } from './log/water'
 import { supabaseChallengeStore, type ChallengeStore } from './challenges/store'
+import { supabaseGymStore, type GymStore } from './gym/store'
 import { ASK_EVENT, openAsk } from './ask/openAsk'
 import { Skeleton } from './ui/Skeleton'
 
@@ -124,6 +126,7 @@ export function AppShell({
   alertStoreFor = () => memoryAlertStore(),
   waterStoreFor = () => memoryWaterStore(),
   challengeStoreFor,
+  gymStoreFor,
   pushKey = import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
   askMiss,
 }: {
@@ -169,6 +172,8 @@ export function AppShell({
   waterStoreFor?: (account: Account) => WaterStore
   /** Joined challenges (T-216). */
   challengeStoreFor?: (account: Account) => ChallengeStore
+  /** Gyms: owners see members' use, members join with a code (T-263). */
+  gymStoreFor?: (account: Account) => GymStore
   /** The server's public key for phone alerts; alerts stay off without it. */
   pushKey?: string
   /** A teen's parent, or an adult's children (T-086). */
@@ -380,6 +385,7 @@ export function AppShell({
   )
   // Phone alerts (T-163): the switches, and asking once after a few days of use.
   const waterStore = useMemo(() => (account ? waterStoreFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  const gymStore = useMemo(() => (account && gymStoreFor ? gymStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const challengeStore = useMemo(() => (account && challengeStoreFor ? challengeStoreFor(account) : undefined), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const alertStore = useMemo(() => (account?.role === 'user' ? alertStoreFor(account) : null), [account?.id, account?.role]) // eslint-disable-line react-hooks/exhaustive-deps
   const alerts = useMemo(
@@ -756,6 +762,7 @@ export function AppShell({
             coach={account.role === 'user' ? coaching : undefined}
             family={family && { store: family, teen }}
             canCoach={account.role === 'user' && !teen}
+            gym={account.role === 'user' ? gymStore : undefined}
             units={
               profile && profiles
                 ? {
@@ -882,6 +889,7 @@ export function AppShell({
         {tab === 'admin' && admin && adminLevel && <AdminTab access={admin} me={account.id} level={adminLevel} />}
         {tab === 'clients' && coaching && approval && (
           <CoachHome store={approval}>
+            {gymStore && <GymOwner store={gymStore} today={localDate()} />}
             <Clients store={coaching} storesFor={clientStoresFor} coachId={account.id} chat={chat} templates={templates} loadFoods={loadFoods} />
           </CoachHome>
         )}
@@ -939,6 +947,7 @@ export default function App() {
       alertStoreFor={(a) => supabaseAlertStore(sb!, a.id)}
       waterStoreFor={(a) => supabaseWaterStore(sb!, a.id)}
       challengeStoreFor={(a) => supabaseChallengeStore(sb!, a.id)}
+      gymStoreFor={() => supabaseGymStore(sb!)}
       profileStoreFor={(a) => supabaseProfileStore(sb!, a.id)}
       progressStoreFor={(a) => supabaseProgressStore(sb!, a.id)}
       photoStoreFor={(a) => supabasePhotoStore(sb!, a.id)}
