@@ -84,7 +84,7 @@ export const B7_TRAIN = cards('train', ['NSCA Essentials 2016', 'ACSM 2021', 'Sc
   ['train-sweat-less', 'Is it bad if I do not sweat much?', ['no sweat workout', 'dont sweat gym', 'sweat less', 'pasina nahi aata', 'not sweating exercise', 'sweat fitness'],
     ['No. Sweat shows how your body cools, not how hard you train.', 'Some people just sweat less.', 'Drink water anyway.'], null,
     'Kya kam pasina aana bura hai?', ['Nahi. Pasina body thandi karne ka tareeka hai, mehnat ka naap nahi.', 'Kuch log bas kam pasina karte hain.', 'Phir bhi paani piyo.'], null, ['myth-sweat', 'water-gym']],
-  ['train-music-earphones', 'Should I wear a gym towel and proper clothes?', ['gym clothes', 'what to wear gym', 'gym kapde', 'gym bag items', 'gym towel', 'gym outfit'],
+  ['train-music-earphones', 'Should I wear a gym towel and proper clothes?', ['earphones in gym', 'gym clothes', 'what to wear gym', 'gym kapde', 'gym bag items', 'gym outfit'],
     ['Wear clothes you can move and squat in.', 'Carry a towel, a water bottle and a lock.', 'Flat shoes are best for lifting.'], null,
     'Gym me kaise kapde pehnein?', ['Aise kapde pehno jinme hil aur squat kar sako.', 'Towel, paani ki bottle aur taala saath rakho.', 'Weight ke liye flat joote best hain.'], null, ['gym-shoes', 'train-start']],
 ])
