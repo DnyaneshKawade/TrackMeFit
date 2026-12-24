@@ -90,7 +90,7 @@ export const SUPPLEMENT_CARDS: AskCard[] = [
     id: 'drink-tea',
     topic: 'drinks',
     q: 'Is chai bad for weight loss?',
-    ask: ['is chai bad', 'tea in weight loss', 'chai peena chahiye ya nahi', 'how many cups of tea', 'milk tea calories', 'chai without sugar', 'green tea for weight loss', 'tea on empty stomach'],
+    ask: ['is chai bad', 'tea in weight loss', 'chai peena chahiye ya nahi', 'how many cups of tea', 'milk tea calories', 'chai without sugar', 'how many cups of tea', 'tea on empty stomach'],
     answer: [
       'Chai is fine. The sugar and milk add up, not the tea.',
       'Milk chai with two spoons of sugar has about 90 calories.',

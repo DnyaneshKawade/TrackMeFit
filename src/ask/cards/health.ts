@@ -25,7 +25,7 @@ export const HEALTH_CARDS: AskCard[] = [
     id: 'women-pcos',
     topic: 'women',
     q: 'How do I lose weight with PCOS?',
-    ask: ['PCOS weight loss', 'PCOD diet', 'PCOS exercise', 'PCOD me vajan kaise kam kare', 'PCOS food to avoid', 'PCOS and insulin', 'PCOS periods irregular', 'PCOS belly fat'],
+    ask: ['PCOS weight loss', 'PCOD diet', 'pcos treatment', 'PCOD me vajan kaise kam kare', 'PCOS food to avoid', 'PCOS and insulin', 'PCOS periods irregular', 'PCOS belly fat'],
     answer: [
       'PCOS can make weight loss slower, but it still works. The same basics apply.',
       'Losing just 5% of your weight can help your periods and hormones.',

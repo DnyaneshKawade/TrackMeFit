@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-243 Ask library batch 5 (199 cards)
+
+- 199 new cards, each written in English and Hinglish. The library now has 302.
+- Topics: fat loss, Indian foods, gym, health, women, ages, sleep, mind, habits, cardio, yoga, supplements, drinks and myths.
+- New cards live in `src/ask/cards/b5/`, with Hinglish inside each card.
+- A few old phrasings moved to the new, more exact cards.
+- Tests: `src/engine/ask.test.ts` (4, 10), `src/ask/hinglish.test.tsx` (1-3), words test.
+
 ## 2026-12-24: Weight jump note and week story (T-271, T-272)
 - Progress calmly explains a 1 kg+ jump on the scale; women also read about periods.
 - "Your week" and "Your month" are now stories: one win per slide, then the next step.

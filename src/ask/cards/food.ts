@@ -141,7 +141,7 @@ export const FOOD_CARDS: AskCard[] = [
     id: 'indian-rice',
     topic: 'indian',
     q: 'Can I eat rice when losing weight?',
-    ask: ['rice in weight loss', 'chawal khana chahiye ya nahi', 'rice or roti for weight loss', 'is rice fattening', 'rice at night', 'white rice bad', 'rice band karna padega', 'can I eat chawal on diet'],
+    ask: ['rice in weight loss', 'chawal khana chahiye ya nahi', 'rice or roti for weight loss', 'is rice fattening', 'rice daily ok', 'white rice bad', 'rice band karna padega', 'can I eat chawal on diet'],
     answer: [
       'Yes, you can. Rice does not make you fat by itself. Too many total calories do.',
       'One katori of cooked rice has about 130 calories. One roti has about 100.',
@@ -188,7 +188,7 @@ export const FOOD_CARDS: AskCard[] = [
     id: 'indian-sweets',
     topic: 'indian',
     q: 'Can I eat sweets on a diet?',
-    ask: ['can I eat sweets', 'mithai kha sakte hai', 'sugar in diet', 'cheeni band karni padegi', 'sweet craving', 'meetha khane ka man', 'festival sweets diet', 'dessert on diet'],
+    ask: ['can I eat sweets', 'mithai kha sakte hai', 'sweets in diet', 'cheeni band karni padegi', 'sweet craving', 'meetha khane ka man', 'festival sweets diet', 'dessert on diet'],
     answer: [
       'Yes, a small sweet fits in most plans. Banning a food often makes you want it more.',
       'Plan it. One gulab jamun has about 150 calories. Count it like any other food.',

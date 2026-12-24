@@ -14,8 +14,9 @@ import { MIND_CARDS } from './mind'
 import { MORE_CARDS } from './more'
 import { MOVE_CARDS } from './moves'
 import { SUPPLEMENT_CARDS } from './supplements'
+import { B5_CARDS } from './b5'
 
-const ALL: AskCard[] = [...FOOD_CARDS, ...BODY_CARDS, ...SUPPLEMENT_CARDS, ...HEALTH_CARDS, ...MOVE_CARDS, ...MIND_CARDS, ...DISH_CARDS, ...GYM_CARDS, ...MORE_CARDS]
+const ALL: AskCard[] = [...FOOD_CARDS, ...BODY_CARDS, ...SUPPLEMENT_CARDS, ...HEALTH_CARDS, ...MOVE_CARDS, ...MIND_CARDS, ...DISH_CARDS, ...GYM_CARDS, ...MORE_CARDS, ...B5_CARDS]
 
 const HI = { ...HI_BASICS, ...HI_HEALTH, ...HI_MORE, ...HI_BATCH4 }
 

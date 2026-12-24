@@ -140,7 +140,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-jaggery-honey',
     topic: 'indian',
     q: 'Is jaggery or honey better than sugar?',
-    ask: ['gud vs sugar', 'jaggery healthy', 'honey for weight loss', 'honey lemon water', 'brown sugar better', 'shahad pani subah'],
+    ask: ['gud vs sugar', 'jaggery healthy', 'honey for weight loss', 'gud vs cheeni', 'brown sugar better', 'shahad pani subah'],
     answer: [
       'Only a little. Jaggery and honey are still mostly sugar.',
       'They have tiny bits of minerals. You would need to eat a lot to get much.',
