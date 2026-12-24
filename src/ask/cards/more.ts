@@ -90,7 +90,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'home-bands',
     topic: 'home',
     q: 'Can I build muscle with bands or no weights?',
-    ask: ['resistance bands', 'build muscle without gym', 'bodyweight muscle', 'calisthenics', 'workout with bands', 'dumbbells at home'],
+    ask: ['resistance bands', 'build muscle without gym', 'bodyweight muscle', 'band exercises', 'workout with bands', 'dumbbells at home'],
     answer: [
       'Yes. Muscles grow from hard work, not from where the weight comes from.',
       'Bands and body weight work well when sets get close to hard.',
@@ -242,7 +242,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'supp-multivitamin',
     topic: 'supplements',
     q: 'Should I take a multivitamin?',
-    ask: ['multivitamin', 'daily vitamin tablet', 'vitamin B12', 'B12 for vegetarians', 'omega 3', 'fish oil'],
+    ask: ['multivitamin', 'daily vitamin tablet', 'vitamin B12', 'vitamin tablets daily', 'omega 3', 'fish oil'],
     answer: [
       'Most people with a mixed diet do not need one.',
       'Vegetarians and vegans often need vitamin B12. A blood test can check.',
@@ -274,7 +274,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'drink-coconut-soda',
     topic: 'drinks',
     q: 'Are coconut water, soda or diet soda okay?',
-    ask: ['coconut water benefits', 'nariyal pani', 'cold drink', 'diet coke', 'is diet soda ok', 'soda weight gain', 'energy drink', 'sugar free drinks'],
+    ask: ['coconut water benefits', 'nariyal pani', 'cold drink', 'diet coke', 'is diet soda ok', 'soda weight gain', 'sugar free drinks'],
     answer: [
       'Coconut water is fine. It has some sugar and good salts.',
       'Regular soda is high in sugar. It adds calories without filling you.',
@@ -338,7 +338,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'protein-timing',
     topic: 'protein',
     q: 'When should I eat protein, before or after a workout?',
-    ask: ['protein after workout', 'protein timing', 'anabolic window', 'pre workout meal', 'post workout meal', 'workout ke baad kya khaye'],
+    ask: ['protein after workout', 'protein timing', 'anabolic window', 'protein after workout timing', 'post workout meal', 'workout ke baad kya khaye'],
     answer: [
       'Your daily total matters most. Timing matters only a little.',
       'Spread protein over 3 to 4 meals. Aim for 20 to 40 grams each.',
