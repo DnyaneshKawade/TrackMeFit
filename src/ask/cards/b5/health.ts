@@ -251,7 +251,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'cond-hair-fall',
     topic: 'conditions',
     q: 'Can diet stop hair fall?',
-    ask: ['hair fall diet', 'hair loss protein', 'baal jhadna', 'hair fall after weight loss', 'biotin hair', 'hair fall women'],
+    ask: ['baal jhadna kyu', 'hair fall diet', 'hair loss protein', 'baal jhadna', 'hair fall after weight loss', 'hair fall women'],
     answer: [
       'Low protein, iron or crash diets can cause hair fall.',
       'Eat enough protein and iron foods.',

@@ -246,7 +246,7 @@ export const B5_SUPPS: AskCard[] = [
     id: 'supp-ayurvedic',
     topic: 'supplements',
     q: 'Are herbal weight loss products safe?',
-    ask: ['ayurvedic weight loss', 'herbal fat burner', 'triphala weight loss', 'desi dawai vajan', 'garcinia', 'herbal slimming tea'],
+    ask: ['ayurvedic weight loss', 'ayurvedic weight loss', 'herbal fat burner', 'desi dawai vajan', 'garcinia', 'herbal slimming tea'],
     answer: [
       'Most herbal slimming products do not work well.',
       'Some contain hidden drugs or harm the liver.',
