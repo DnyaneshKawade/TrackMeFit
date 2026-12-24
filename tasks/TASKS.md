@@ -28,7 +28,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
-| T-277 | Bento look step 3: Workouts list and the running workout (timer tile, set rows, Next tile) | Training tests still pass; screens checked by eye |
 | T-278 | Bento look step 4: Progress (weight ring tile, trend, stat tiles), Me and Settings | Progress and Account tests still pass; screens checked by eye |
 | T-279 | Bento look step 5: sign in (with the coloured Google G on "Continue with Google", per Google's button rules), setup, coach, family, gym and admin pages | Auth, onboarding and coach tests still pass; screens checked by eye |
 | T-281 | (Before the iPhone app) Add Sign in with Apple next to Google. App Store rule 4.8 asks for a private login option (name and email only, email can be hidden, no ad tracking) when Google sign-in is offered; Sign in with Apple meets it | Auth tests |
@@ -58,6 +57,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-277 | Bento look step 3: Workouts (plan days and ready-made plans as tiles, dark Use buttons) and the running workout (blue timer tile, soft set boxes, amber superset tile, dark chosen chips) | Training tests unchanged and passing; screens checked by eye, day and night |
 | T-276 | Bento look step 2: Add food (rounded search, pill chips, food lists in one tile, amber usual-meal tile, round dark add buttons) and Ask (blue answer tile, white chips) | Add food and Ask tests unchanged and passing; screens checked by eye, day and night |
 | T-275 | Bento tiles look step 1 (DK's pick, Ocean blue, day and night): new colours, Inter and Sora fonts, floating dark tab bar, dark main buttons, calories-left ring, This week and Weight tiles on Today, journey bar moved to Progress, water tracking removed. Spec: [T-275](../specs/T-275-bento-look.md) | `src/log/bentoTiles.test.tsx` (2), `src/log/eatenToday.test.tsx`, `src/targets/TargetsFood.test.tsx`, `src/log/kindWeek.test.tsx`, `src/shortcuts.test.ts`, `src/madeForYou.test.tsx` |
 | T-274 | UI pass 1 ([spec](../specs/T-274-ui-pass-1.md)): slim top bar off Today, one-label journey bar, one-line Add food shortcuts, no Ask button during first-run setup. Also: new visitors see the welcome page once, and sign-in links to it (T-224b). | src/App.test.tsx, src/welcome/firstVisit.test.ts (2), src/auth/SignIn.test.tsx (2) |

@@ -2,6 +2,10 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Bento tiles look, step 3 (T-277)
+- Workouts and the running workout now use tiles: plan cards, a blue timer tile, soft set boxes and dark chosen chips.
+- CSS only; training tests pass.
+
 ## 2026-12-24: Bento tiles look, step 2 (T-276)
 - Add food and Ask now match the page mock-ups: rounded search, pill chips, list tiles, amber usual-meal tile, blue answer tile.
 - CSS only; existing Add food and Ask tests pass.
