@@ -4,7 +4,7 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 ## 2026-12-25: Bento look step 6 (T-283)
 
-The setup questions, gym, family sign-in and admin pages now match the Bento look. Fields are soft round boxes, headings use Sora, and info boxes are blue tiles.
+The setup questions, welcome page, gym, family sign-in and admin pages now match the Bento look. Fields are soft round boxes, headings use Sora, and info boxes are blue tiles.
 
 ## 2026-12-25: Saving GitHub Actions minutes (T-282)
 

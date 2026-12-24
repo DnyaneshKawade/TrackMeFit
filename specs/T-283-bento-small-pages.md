@@ -4,7 +4,7 @@ Status: built
 Task: T-283
 
 ## What
-The setup questions, the gym page, the family sign-in and the admin pages use the Bento look. Fields are soft filled boxes with round corners. Headings use Sora. Info boxes and the plan summary are blue tiles.
+The setup questions, the welcome page, the gym page, the family sign-in and the admin pages use the Bento look. Fields are soft filled boxes with round corners. Headings use Sora. Info boxes and the plan summary are blue tiles.
 
 ## Acceptance criteria
 1. Setup fields are 48 px tall with 14 px corners (CSS rule check).
