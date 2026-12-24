@@ -25,7 +25,7 @@ export const MOVE_CARDS: AskCard[] = [
     id: 'move-pushup',
     topic: 'moves',
     q: 'How do I do more push ups?',
-    ask: ['how to do push ups', 'push up kaise kare', 'can not do a push up', 'push ups for beginners', 'increase push ups', 'push up form', 'knee push ups', 'how many push ups a day'],
+    ask: ['how to do push ups', 'push up kaise kare', 'can not do a push up', 'push ups for beginners', 'increase push ups', 'push up form', 'how many push ups a day'],
     answer: [
       'Start with an easier push up. Put your hands on a wall, a table or a bed.',
       'Keep your body straight from head to heels. Lower your chest to your hands.',
