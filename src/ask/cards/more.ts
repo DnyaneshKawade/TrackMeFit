@@ -90,7 +90,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'home-bands',
     topic: 'home',
     q: 'Can I build muscle with bands or no weights?',
-    ask: ['resistance bands', 'build muscle without gym', 'bodyweight muscle', 'calisthenics', 'workout with bands', 'dumbbells at home'],
+    ask: ['resistance bands', 'build muscle without gym', 'bodyweight muscle', 'band exercises', 'workout with bands', 'dumbbells at home'],
     answer: [
       'Yes. Muscles grow from hard work, not from where the weight comes from.',
       'Bands and body weight work well when sets get close to hard.',
