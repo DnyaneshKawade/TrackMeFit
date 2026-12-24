@@ -15,7 +15,7 @@ export const B7_HEALTH = cards('conditions', ['ICMR-NIN 2024', 'ADA Standards 20
   ['cond-acid-reflux', 'How do I stop acid reflux at night?', ['acid reflux', 'heartburn', 'seene me jalan', 'gerd', 'acidity at night', 'reflux after dinner'],
     ['Eat dinner 2 to 3 hours before bed.', 'Cut down on fried, spicy food and late tea.', 'Raise the head of your bed a little.'], null,
     'Raat ko seene me jalan kaise rokein?', ['Sone se 2 se 3 ghante pehle khana khao.', 'Tala, teekha aur der raat chai kam karo.', 'Bistar ka sirhana thoda upar karo.'], null, ['cond-gut', 'food-dinner-time']],
-  ['cond-gluten', 'Do I need to stop eating gluten?', ['gluten free', 'gluten intolerance', 'celiac', 'wheat allergy', 'gluten free diet weight loss', 'gehun band karna'],
+  ['cond-gluten', 'Do I need to stop eating gluten?', ['celiac food list', 'gluten free', 'gluten intolerance', 'celiac', 'wheat allergy', 'gehun band karna'],
     ['Only if a doctor finds celiac disease or wheat allergy.', 'Gluten free does not mean healthier for others.', 'Tests should be done before you stop wheat.'], null,
     'Kya gluten khana band karna chahiye?', ['Sirf tab jab doctor celiac ya gehun ki allergy bataye.', 'Baaki logon ke liye gluten free zyada healthy nahi.', 'Gehun band karne se pehle test karao.'], null, ['grain-atta', 'dish-millets']],
   ['cond-low-bp', 'What should I do for low blood pressure?', ['low bp', 'low blood pressure', 'bp kam', 'dizzy when standing', 'hypotension', 'low bp food'],

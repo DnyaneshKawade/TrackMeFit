@@ -406,7 +406,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'women-breastfeeding',
     topic: 'women',
     q: 'Can I lose weight while breastfeeding?',
-    ask: ['weight loss breastfeeding', 'diet while breastfeeding', 'doodh pilate hue vajan', 'breast milk supply diet', 'post pregnancy belly', 'nursing mother diet'],
+    ask: ['feeding mother food', 'weight loss breastfeeding', 'diet while breastfeeding', 'doodh pilate hue vajan', 'post pregnancy belly', 'nursing mother diet'],
     answer: [
       'Yes, slowly. About half a kg a week is safe.',
       'Do not cut food hard. Milk supply can drop.',

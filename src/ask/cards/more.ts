@@ -138,7 +138,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'women-menopause',
     topic: 'women',
     q: 'How do I stay fit during menopause?',
-    ask: ['menopause weight gain', 'menopause exercise', 'after 45 women weight', 'hot flashes diet', 'menopause belly fat', 'periods stopped weight gain'],
+    ask: ['menopause me khana', 'menopause weight gain', 'menopause exercise', 'after 45 women weight', 'menopause belly fat', 'periods stopped weight gain'],
     answer: [
       'Body fat often moves to the belly at this time. It is common.',
       'Strength training is key. It protects bones and muscle.',

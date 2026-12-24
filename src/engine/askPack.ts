@@ -21,8 +21,9 @@ export interface PackMeta {
   shards: number
   /** Cards per card file. Card n is in file floor(n / cardsPer). */
   cardsPer: number
-  /** Card ids by number, so related cards can be found. */
-  ids: string[]
+  /** The see-a-doctor card's number, for health warnings. Card ids are not
+   * listed here: they made this first file grow with every card (T-249). */
+  doctor?: number
   /** Every library word and how many phrasings hold it: for word rarity and
    * the typo fixer. */
   vocab: Record<string, number>
@@ -197,7 +198,7 @@ export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard
     normAnswer,
     shards,
     cardsPer: CARDS_PER_FILE,
-    ids: cards.map((c) => c.id),
+    ...(byId.has('safety-see-doctor') ? { doctor: cards.findIndex((c) => c.id === 'safety-see-doctor') } : {}),
     vocab,
     hot,
     hotCards: [] as number[],

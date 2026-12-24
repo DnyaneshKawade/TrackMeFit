@@ -118,6 +118,12 @@ describe('Split Ask index (T-244)', () => {
     expect(view.postings('calory')!.length / 3).toBe(buildIndex(big).lists.get('calory')!.length / 3)
   })
 
+  it('13. the first file has no card id list, and still finds the see-a-doctor card', () => {
+    const meta = buildPack(ASK_CARDS).meta
+    expect('ids' in meta).toBe(false)
+    expect(ASK_CARDS[meta.doctor!].id).toBe('safety-see-doctor')
+  })
+
   afterEach(() => {
     cleanup()
     setAskSource(memorySource(ASK_CARDS, tipCards))

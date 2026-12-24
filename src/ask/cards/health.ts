@@ -59,7 +59,7 @@ export const HEALTH_CARDS: AskCard[] = [
     id: 'cond-diabetes',
     topic: 'conditions',
     q: 'What should I eat if I have diabetes?',
-    ask: ['diabetes diet', 'sugar patient diet', 'sugar ki bimari me kya khaye', 'diabetes food list', 'can diabetics eat rice', 'type 2 diabetes exercise', 'blood sugar control', 'prediabetes diet'],
+    ask: ['diabetes diet', 'sugar patient diet', 'sugar ki bimari me kya khaye', 'diabetes food list', 'type 2 diabetes exercise', 'blood sugar control'],
     answer: [
       'You can still eat Indian food. How much and what you eat with it matter most.',
       'Fill half your plate with sabzi or salad. Add dal, paneer, eggs or chicken. Keep rice or roti to a quarter.',

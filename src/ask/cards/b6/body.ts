@@ -54,7 +54,7 @@ export const B6_BODY = cards('body', ['ICMR-NIN 2024', 'WHO 2023'], 'good', [
   ['body-blood-test', 'Which blood tests should I get?', ['blood test for fitness', 'health checkup tests', 'yearly blood test', 'kaunse test karaye', 'full body checkup', 'lipid profile'],
     ['Common ones: sugar (HbA1c), lipids, thyroid, Hb, vitamin D and B12.', 'Once a year is fine for most adults.', 'Your doctor can add more if needed.'], null,
     'Kaunse blood test karaane chahiye?', ['Aam test: sugar (HbA1c), lipid, thyroid, Hb, vitamin D aur B12.', 'Zyada tar logon ke liye saal me ek baar.', 'Doctor zaroorat ho toh aur jod sakte hain.'], null, ['cond-diabetes', 'cond-b12']],
-  ['body-cold-hands', 'Why do I feel cold on a diet?', ['feel cold all the time', 'feel cold dieting', 'cold hands', 'always cold', 'diet par thand lagti hai', 'low energy diet', 'tired on diet'],
+  ['body-cold-hands', 'Why do I feel cold on a diet?', ['feel cold all the time', 'feel cold dieting', 'cold hands', 'always cold', 'diet par thand lagti hai', 'tired on diet'],
     ['Eating much less can make you feel cold and tired.', 'Your cut may be too big.', 'Add 100 to 200 calories and check iron levels.'], null,
     'Diet par thand kyun lagti hai?', ['Bahut kam khane se thand aur thakaan lagti hai.', 'Shayad calories bahut zyada kam ki hain.', '100 se 200 calories badhao aur iron check karao.'], null, ['cal-deficit', 'cond-anemia']],
 ])

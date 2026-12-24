@@ -71,10 +71,6 @@ export function packSource(base = '/ask/', get: Fetch = (u) => fetch(u)): AskSou
     const byFile = new Map(loaded)
     return (n: number) => byFile.get(Math.floor(n / m.cardsPer))![n % m.cardsPer]
   }
-  const numberOf = (m: PackMeta) => {
-    let map: Map<string, number> | null = null
-    return (id: string) => (map ??= new Map(m.ids.map((x, i) => [x, i]))).get(id)
-  }
 
   return {
     warm() {
@@ -102,19 +98,23 @@ export function packSource(base = '/ask/', get: Fetch = (u) => fetch(u)): AskSou
     },
     async ask(question) {
       const m = await loadMeta()
-      fix ??= buildFixer(Object.entries(m.vocab))
+      // The typo fixer is built only when a word is not in the library, so a
+      // plain question does not pay for it on a slow phone (T-249).
+      if (!fix) {
+        let full: ((w: string) => string | undefined) | null = null
+        fix = (w) => (Object.prototype.hasOwnProperty.call(m.vocab, w) ? undefined : (full ??= buildFixer(Object.entries(m.vocab)))(w))
+      }
       const qWords = queryWords(question, fix)
       const files = [...new Set(qWords.filter((w) => Object.prototype.hasOwnProperty.call(m.vocab, w)).flatMap((w) => wordFiles(m, w)))]
       const loaded = new Map(await Promise.all(files.map((f) => postingFile(m, f).then((p) => [f, p] as const))))
       const r = rank(packView(m, loaded), question, qWords)
-      const num = numberOf(m)
-      const doctor = num('safety-see-doctor')
+      const doctor = m.doctor
       const first = r.kind === 'hit' || r.kind === 'miss' ? r.top : r.kind === 'doctor' && doctor !== undefined ? [doctor] : []
       const at = await cardsFor(m, first)
       // Related cards come as their questions inside the top card, which is
       // all the "also ask" list shows. A loaded card is used whole.
       const titles = new Map(r.kind === 'hit' ? (at(r.top[0]).relatedTitles ?? []).map((t) => [t.id, t]) : [])
-      const shown = new Map(first.map((n) => [m.ids[n], at(n)]))
+      const shown = new Map(first.map((n) => [at(n).id, at(n)]))
       const byId = (id: string): AskCard | undefined => {
         const card = shown.get(id)
         if (card) return card

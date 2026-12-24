@@ -475,7 +475,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-street',
     topic: 'indian',
     q: 'Is street food okay on a diet?',
-    ask: ['street food healthy', 'pani puri diet', 'street food healthy', 'golgappe', 'chaat on diet', 'vada pav'],
+    ask: ['chaat on diet', 'street food healthy', 'street food healthy', 'golgappe', 'chaat on diet', 'vada pav'],
     answer: [
       'Yes, sometimes. Enjoy it, then go back to normal meals.',
       'Pani puri is lighter than vada pav or pav bhaji.',
