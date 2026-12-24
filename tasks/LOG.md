@@ -2,6 +2,10 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Bento tiles look, step 2 (T-276)
+- Add food and Ask now match the page mock-ups: rounded search, pill chips, list tiles, amber usual-meal tile, blue answer tile.
+- CSS only; existing Add food and Ask tests pass.
+
 ## 2026-12-24: Bento tiles look, step 1 (T-275)
 - DK picked "Bento tiles" in Ocean blue, day and night, from ten mock-ups, and asked for the template's sizes, fonts and layout.
 - New colour tokens for day and night, Inter text and Sora headings and numbers, floating dark tab bar, dark main buttons.

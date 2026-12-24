@@ -338,3 +338,28 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
   0%, 100% { box-shadow: 0 0 0 0 rgb(127 127 127 / 0.45); }
   50% { box-shadow: 0 0 0 8px rgb(127 127 127 / 0); }
 }
+
+/* Bento step 2 (T-276): Add food and Ask. */
+:root .search { min-height: 48px; margin: 12px 0; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); }
+:root .search-box .search { padding-right: 52px; }
+:root .search:focus { outline: 2px solid var(--pv); outline-offset: 1px; }
+:root .chip { min-height: 36px; padding: 6px 14px; border: 0; border-radius: 18px; background: var(--card); color: var(--ink); }
+:root .chip[aria-pressed='true'], :root .chip.on { background: var(--btn); color: var(--on-btn); border-color: transparent; }
+:root .search-box .mic.listening { background: var(--btn); color: var(--on-btn); }
+/* Food lists sit in one white tile with soft dividers and round add buttons. */
+:root .recent { margin: 12px 0; padding: 4px 14px; border-radius: 24px; background: var(--card); }
+:root .recent h3 { margin: 10px 0 2px; font-family: var(--font); font-size: 12px; letter-spacing: 0.02em; }
+:root .recent li:last-child { border-bottom: 0; }
+:root .recent.usual { background: var(--tile-amber); }
+:root .recent.usual li { border-bottom-color: rgb(0 0 0 / 0.06); }
+:root .again { width: 34px; height: 34px; font-size: 20px; background: var(--btn); color: var(--on-btn); }
+:root .results { margin: 12px 0; padding: 0 14px; border-radius: 24px; background: var(--card); }
+:root .results li:last-child button { border-bottom: 0; }
+:root .amount-row input, :root .amount-row select { min-height: 48px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); }
+:root .amount .info { border-radius: 16px; }
+/* Ask: one question, one answer tile. */
+:root .ask .ask-answer { background: var(--tile-blue); border: 0; border-radius: 24px; }
+:root .ask .ask-step, :root .ask .ask-doctor { border-radius: 14px; background: var(--card); }
+:root .ask .ask-mine { border-left: 0; border-radius: 14px; background: var(--card); }
+:root .ask .chip { border: 0; background: var(--card); color: var(--ink); }
+:root .ask-head h1 { font-size: 26px; }
