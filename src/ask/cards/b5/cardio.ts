@@ -447,7 +447,7 @@ export const B5_CARDIO: AskCard[] = [
     id: 'home-dumbbells',
     topic: 'home',
     q: 'Which dumbbells should I buy for home?',
-    ask: ['buy dumbbells', 'home gym setup', 'dumbbell weight for beginners', 'kitne kg dumbbell le', 'adjustable dumbbells', 'home gym budget'],
+    ask: ['muscle with only dumbbells', 'buy dumbbells', 'home gym setup', 'dumbbell weight for beginners', 'kitne kg dumbbell le', 'adjustable dumbbells', 'home gym budget'],
     answer: [
       'A pair of adjustable dumbbells covers most needs.',
       'Women can start with 2 to 5 kg. Men, 5 to 10 kg.',

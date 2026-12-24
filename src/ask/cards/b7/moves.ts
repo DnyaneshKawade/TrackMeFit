@@ -60,7 +60,7 @@ export const B7_MOVES = cards('moves', ['NSCA Essentials 2016', 'ACSM 2021'], 'g
   ['move-dead-hang', 'What does a dead hang do?', ['dead hang', 'bar hang', 'hanging from bar', 'grip strength hang', 'hang for spine', 'lataknaa bar'],
     ['Hanging builds grip and stretches the shoulders.', 'Start with 20 to 30 seconds, a few times.', 'It will not make you taller.'], null,
     'Dead hang se kya hota hai?', ['Latakne se pakad mazboot aur kandhe stretch hote hain.', '20 se 30 second se shuru karo, kuch baar.', 'Isse lambai nahi badhti.'], null, ['gym-pullup', 'myth-height']],
-  ['move-grip', 'How do I make my grip stronger?', ['stronger grip', 'forearm workout', 'wrist curl', 'forearms bigger', 'grip trainer', 'hand gripper'],
+  ['move-grip', 'How do I make my grip stronger?', ['stronger forearms', 'stronger grip', 'forearm workout', 'wrist curl', 'forearms bigger', 'grip trainer', 'hand gripper'],
     ['Do farmer carries, dead hangs and heavy holds.', 'Wrist curls help build forearm size.', 'Lift without straps when you can.'], null,
     'Pakad mazboot kaise karein?', ['Farmer carry, dead hang aur bhaari weight pakadna karo.', 'Wrist curl se forearm bade hote hain.', 'Jab ho sake bina strap ke uthao.'], null, ['move-farmer-carry', 'move-dead-hang']],
   ['move-diamond-pushup', 'What are diamond and wide push ups for?', ['diamond push up', 'wide push ups', 'close push ups', 'archer push up', 'decline push up', 'push up variations'],

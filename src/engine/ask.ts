@@ -423,7 +423,15 @@ export type Ranked =
 export function queryWords(question: string, fix?: (w: string) => string | undefined): string[] {
   const ws = words(toLatin(question))
   if (!fix) return [...new Set(ws)]
-  return [...new Set(ws.map((w) => fix(w) ?? w).filter((w) => !STOP.has(w)))]
+  return dropCalorieFrame([...new Set(ws.map((w) => fix(w) ?? w).filter((w) => !STOP.has(w)))])
+}
+
+/** "How many calories in dhokla" asks about dhokla. With a food named, the
+ * frame words would pull in another food's calorie card, so they go. */
+function dropCalorieFrame(qs: string[]): string[] {
+  if (!qs.includes('calory') || !qs.includes('many')) return qs
+  const rest = qs.filter((w) => w !== 'how' && w !== 'many')
+  return rest.length >= 2 ? rest : qs
 }
 
 /** Ranks cards for a question. Pure: it reads only the view. */

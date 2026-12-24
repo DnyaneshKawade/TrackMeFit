@@ -343,7 +343,7 @@ export const B5_MYTHS: AskCard[] = [
     id: 'everyday-posture',
     topic: 'moves',
     q: 'How do I fix my posture?',
-    ask: ['fix posture', 'hunched back', 'round shoulders', 'jhuki kamar', 'good posture exercises', 'sitting posture'],
+    ask: ['rounded shoulders fix', 'fix posture', 'hunched back', 'round shoulders', 'jhuki kamar', 'good posture exercises', 'sitting posture'],
     answer: [
       'Strengthen your back with rows and band pull aparts.',
       'Stretch your chest in a doorway.',

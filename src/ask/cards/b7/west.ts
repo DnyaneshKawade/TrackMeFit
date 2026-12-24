@@ -102,7 +102,7 @@ export const B7_WEST = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024'], 'good', [
   ['dish-haleem', 'Is haleem healthy?', ['haleem', 'haleem calories', 'hyderabadi haleem', 'haleem ramzan', 'haleem protein', 'harees'],
     ['Haleem has meat, wheat and dal, so it is rich in protein.', 'It is cooked with a lot of ghee.', 'A small bowl is a filling meal.'], null,
     'Kya haleem healthy hai?', ['Haleem me meat, gehun aur dal hai, protein bahut hai.', 'Ye bahut ghee me pakta hai.', 'Chhota katora pet bharne wala khana hai.'], null, ['dish-mutton', 'diet-ramzan']],
-  ['diet-ramzan', 'How do I stay healthy during Ramzan fasts?', ['ramzan fasting', 'roza diet', 'sehri food', 'iftar healthy', 'ramadan fitness', 'roza workout'],
+  ['diet-ramzan', 'How do I stay healthy during Ramzan fasts?', ['workout in ramadan', 'ramzan fasting', 'roza diet', 'sehri food', 'iftar healthy', 'ramadan fitness', 'roza workout'],
     ['At sehri, eat oats, eggs, curd and fruit to stay full.', 'At iftar, start with dates and water, then a normal meal.', 'Keep fried snacks small and drink lots of water at night.'], null,
     'Ramzan ke roze me healthy kaise rahein?', ['Sehri me oats, ande, dahi aur fal khao taaki pet bhara rahe.', 'Iftar me khajoor aur paani se shuru karo, phir normal khana.', 'Tali cheezein kam aur raat ko khoob paani piyo.'], null, ['diet-fast-workout', 'food-dates']],
 ])

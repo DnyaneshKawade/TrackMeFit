@@ -533,7 +533,7 @@ export const B5_HEALTH: AskCard[] = [
     id: 'safety-sick',
     topic: 'safety',
     q: 'Should I work out when I am sick?',
-    ask: ['exercise when sick', 'workout with cold', 'fever gym', 'bukhar me exercise', 'gym after viral', 'cough and exercise'],
+    ask: ['workout with fever', 'exercise when sick', 'workout with cold', 'fever gym', 'bukhar me exercise', 'gym after viral', 'cough and exercise'],
     answer: [
       'Mild cold in the head only: an easy walk is fine.',
       'Fever, body pain or chest cough: rest fully.',

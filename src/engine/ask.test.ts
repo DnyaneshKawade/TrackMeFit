@@ -47,7 +47,7 @@ describe('Ask matcher (T-242)', () => {
     expect(r.card).toBeNull()
     expect(r.reason).toBe("We don't have an answer for this yet.")
     // A rare word we have no card for outweighs common ones.
-    expect(ask(index, 'how much sodium per day').card).toBeNull()
+    expect(ask(index, 'how much molybdenum per day').card).toBeNull()
   })
 
   it('6. a question with nothing about fitness gets the polite off-topic line', () => {
@@ -93,7 +93,8 @@ describe('Ask library (T-242)', () => {
   })
 
   it('11. a large library is still fast to search', () => {
-    const big = Array.from({ length: 20 }, (_, n) => ASK_CARDS.map((c) => ({ ...c, id: `${c.id}-${n}` }))).flat()
+    // About 20,000 cards, twice the 10,000 goal.
+    const big = Array.from({ length: Math.ceil(20000 / ASK_CARDS.length) }, (_, n) => ASK_CARDS.map((c) => ({ ...c, id: `${c.id}-${n}` }))).flat()
     const t0 = performance.now()
     const bigIndex = buildIndex(big)
     const built = performance.now() - t0
@@ -101,5 +102,22 @@ describe('Ask library (T-242)', () => {
     for (let i = 0; i < 100; i++) ask(bigIndex, 'how much protein for muscle gain')
     expect(built).toBeLessThan(1000)
     expect((performance.now() - t1) / 100).toBeLessThan(20)
+  })
+})
+
+describe('Ask batch 7 (T-248)', () => {
+  it('12. "how many calories in" a dish finds that dish, not another food', () => {
+    expect(ask(index, 'How many calories in dhokla?').card?.id).toBe('food-dhokla')
+    expect(ask(index, 'How many calories in momos?').card?.id).toBe('food-momos')
+    expect(ask(index, 'How many calories in one roti?').card?.id).toBe('kcal-roti')
+    expect(ask(index, 'How many calories do I need?').card?.id).toBe('loss-count-calories')
+  })
+
+  it('13. health answers carry the "not medical advice" note', () => {
+    for (const c of ASK_CARDS) {
+      const text = [...c.answer, c.step ?? ''].join(' ')
+      if (/\b(doctor|physio|dietitian|dentist)\b/i.test(text)) expect(c.doctor, c.id).toBe(true)
+      if (['conditions', 'supplements', 'women', 'safety'].includes(c.topic)) expect(c.doctor, c.id).toBe(true)
+    }
   })
 })

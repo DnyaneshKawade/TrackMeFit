@@ -27,7 +27,7 @@ export const B7_WHEN = cards('habits', ['ICMR-NIN 2024', 'ACSM 2021'], 'good', [
   ['when-study-snacks', 'What are good snacks while studying late?', ['study snacks', 'late night study food', 'exam snacks', 'padhai ke time snack', 'night study hunger', 'healthy snacks students'],
     ['Roasted chana, makhana or fruit are good.', 'Skip big sugary snacks. They make you sleepy.', 'Drink water to stay alert.'], null,
     'Der raat padhai me achhe snack kya hai?', ['Bhuna chana, makhana ya fal achhe hain.', 'Bade meethe snack chhodo. Neend laate hain.', 'Jaagte rehne ko paani piyo.'], null, ['age-exam', 'food-makhana']],
-  ['when-bad-meal-after', 'I ate a lot of junk today. What do I do now?', ['ate junk today', 'aaj zyada kha liya', 'binge yesterday', 'kal bahut kha liya', 'after cheat day', 'ruined diet today'],
+  ['when-bad-meal-after', 'I ate a lot of junk today. What do I do now?', ['ate junk today', 'aaj zyada kha liya', 'binged last night', 'kal bahut kha liya', 'after cheat day', 'ruined diet today'],
     ['Nothing special. Go back to normal at your next meal.', 'Do not skip meals or starve tomorrow.', 'Drink water and take a walk.'], null,
     'Aaj bahut junk kha liya. Ab kya karun?', ['Kuch khaas nahi. Agle khane se normal ho jao.', 'Kal khana mat chhodo ya bhookhe mat raho.', 'Paani piyo aur walk karo.'], null, ['mind-guilt-food', 'habits-slip-weight']],
   ['when-after-diwali', 'How do I get back on track after Diwali?', ['after diwali diet', 'post diwali weight', 'diwali ke baad', 'diwali ke baad vajan', 'back on track after festival', 'sweets after diwali'],

@@ -3,7 +3,7 @@
 import { cards } from '../b6/make'
 
 export const B7_TRAIN = cards('train', ['NSCA Essentials 2016', 'ACSM 2021', 'Schoenfeld 2017'], 'good', [
-  ['train-pick-weight', 'How heavy should my weights be?', ['how heavy to lift', 'choose right weight', 'kitna weight uthaye', 'weight selection', 'too light weights', 'which dumbbell weight'],
+  ['train-pick-weight', 'How heavy should my weights be?', ['how heavy to lift', 'choose right weight', 'kitna weight uthaye', 'right weight for me', 'too light weights', 'which dumbbell weight'],
     ['Pick a weight you can lift for your reps with good form.', 'The last 2 reps should feel hard.', 'If you can do 3 more, go heavier next time.'], null,
     'Kitna bhaari weight uthana chahiye?', ['Aisa weight lo jo sahi form me apne reps tak uthe.', 'Aakhri 2 reps mushkil lagne chahiye.', '3 aur ho sakein toh agli baar bhaari lo.'], null, ['gym-reps-sets', 'gym-progress']],
   ['train-days-week', 'How many gym days a week do I need?', ['lift how many days weekly', 'how often to train', 'kitne din gym', 'three gym days enough', 'train 4 days', 'weekly gym frequency'],
