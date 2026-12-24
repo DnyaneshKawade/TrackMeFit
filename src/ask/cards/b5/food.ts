@@ -241,7 +241,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-oats',
     topic: 'indian',
     q: 'Are oats good for breakfast?',
-    ask: ['oats breakfast', 'oats weight loss', 'masala oats healthy', 'oats kaise khaye', 'overnight oats', 'oats vs poha'],
+    ask: ['oats daily breakfast', 'oats breakfast', 'oats weight loss', 'oats kaise khaye', 'overnight oats', 'oats vs poha'],
     answer: [
       'Yes. Oats have fibre that keeps you full.',
       'They help lower cholesterol.',
