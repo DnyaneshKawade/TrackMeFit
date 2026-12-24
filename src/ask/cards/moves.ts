@@ -89,7 +89,7 @@ export const MOVE_CARDS: AskCard[] = [
     id: 'yoga-enough',
     topic: 'yoga',
     q: 'Is yoga enough to lose weight?',
-    ask: ['yoga for weight loss', 'yoga enough', 'yoga vs gym', 'yoga se vajan kam', 'best yoga for belly', 'surya namaskar weight loss', 'yoga daily benefits', 'power yoga calories'],
+    ask: ['yoga for weight loss', 'yoga enough', 'yoga vs gym', 'yoga se vajan kam', 'best yoga for belly', 'surya namaskar weight loss', 'yoga daily benefits'],
     answer: [
       'Yoga is great for flexibility, balance, stress and sleep.',
       'Gentle yoga burns fewer calories than walking fast. Fast surya namaskar burns more.',

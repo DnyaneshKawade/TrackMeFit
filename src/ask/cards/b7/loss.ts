@@ -21,7 +21,7 @@ export const B7_LOSS = cards('loss', ['Hall 2011', 'ICMR-NIN 2024', 'ACSM 2021']
   ['loss-portion-hand', 'How do I measure food without a scale?', ['measure food hands', 'hand portion', 'katori measure', 'eyeball food', 'no food scale', 'haath se khana naapna'],
     ['A palm of protein, a fist of carbs, two fists of veg.', 'A thumb of oil or ghee.', 'Use the same katori and plate each day.'], null,
     'Bina tarazu khana kaise naapein?', ['Hatheli bhar protein, mutthi bhar carbs, do mutthi sabzi.', 'Angoothe jitna tel ya ghee.', 'Roz wahi katori aur plate use karo.'], null, ['loss-plate', 'everyday-app-log']],
-  ['loss-hidden-calories', 'Where do hidden calories come from?', ['hidden calories', 'chhupi calories', 'cooking oil calories', 'calories in tea sugar', 'liquid calories', 'tasting while cooking'],
+  ['loss-hidden-calories', 'Where do hidden calories come from?', ['hidden calories food', 'hidden calories', 'chhupi calories', 'cooking oil calories', 'liquid calories', 'tasting while cooking'],
     ['Oil, ghee, sugar in chai, and drinks add up fast.', 'Nibbling while cooking counts too.', 'Log these for a week to see the real total.'], null,
     'Chhupi calories kahan se aati hai?', ['Tel, ghee, chai ki cheeni aur drinks jaldi jud jaate hain.', 'Pakate time chakhna bhi ginti me hai.', 'Asli total dekhne ko ek hafte inhe log karo.'], null, ['food-oil', 'drink-tea']],
   ['loss-oil-cut', 'How do I cook with less oil?', ['less oil cooking', 'kam tel me khana', 'oil free cooking', 'tel bachao tips', 'non stick pan', 'measure oil spoon'],

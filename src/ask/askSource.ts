@@ -4,7 +4,7 @@
 // offline use. Tests use the full library in memory instead.
 
 import { ask, buildFixer, buildIndex, queryWords, rank, toResult, type AskIndex, type AskResult } from '../engine/ask'
-import { packView, shardOf, unpackList, type PackCard, type PackMeta, type TipCard } from '../engine/askPack'
+import { packView, unpackList, wordFiles, type PackCard, type PackMeta, type TipCard } from '../engine/askPack'
 import type { AskCard } from './types'
 import { Lru } from './lru'
 
@@ -104,7 +104,7 @@ export function packSource(base = '/ask/', get: Fetch = (u) => fetch(u)): AskSou
       const m = await loadMeta()
       fix ??= buildFixer(Object.entries(m.vocab))
       const qWords = queryWords(question, fix)
-      const files = [...new Set(qWords.filter((w) => Object.prototype.hasOwnProperty.call(m.vocab, w)).map((w) => shardOf(w, m.shards)))]
+      const files = [...new Set(qWords.filter((w) => Object.prototype.hasOwnProperty.call(m.vocab, w)).flatMap((w) => wordFiles(m, w)))]
       const loaded = new Map(await Promise.all(files.map((f) => postingFile(m, f).then((p) => [f, p] as const))))
       const r = rank(packView(m, loaded), question, qWords)
       const num = numberOf(m)

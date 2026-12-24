@@ -33,6 +33,9 @@ export interface PackMeta {
   /** Card files to load ahead: the first cards written, which answer the
    * most common questions. This is the offline starter pack. */
   hotCards: number[]
+  /** Words whose list is cut into parts, and how many (T-249). Part k of a
+   * word sits in shardOf(partKey(word, k)). Other words have one part. */
+  parts?: Record<string, number>
 }
 
 /** A related card's question, in both languages, for the "also ask" list. */
@@ -99,6 +102,19 @@ export function unpackList(packed: readonly number[], meta: Pick<PackMeta, 'norm
   return out
 }
 
+/** Triples in one part of a word's list. A very common word, like
+ * "calories", is cut into parts so no file grows too big (T-249). */
+const TRIPLES_PER_PART = 2000
+
+/** The posting key of part k of a word. Part 0 is the word itself. */
+export const partKey = (word: string, k: number): string => (k ? `${word}#${k}` : word)
+
+/** Every posting file a word's parts are in. */
+export function wordFiles(meta: Pick<PackMeta, 'shards' | 'parts'>, word: string): number[] {
+  const n = meta.parts?.[word] ?? 1
+  return Array.from({ length: n }, (_, k) => shardOf(partKey(word, k), meta.shards))
+}
+
 /** Which posting file holds a word. FNV-1a, so the app and the build agree. */
 export function shardOf(word: string, shards: number): number {
   let h = 2166136261
@@ -127,7 +143,15 @@ export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard
   let shards = 8
   while (triples / shards > TRIPLES_PER_FILE) shards *= 2
   const postings: Record<string, number[]>[] = Array.from({ length: shards }, () => ({}))
-  for (const [w, list] of index.lists) postings[shardOf(w, shards)][w] = packList(list, index.docLen)
+  const parts: Record<string, number> = {}
+  for (const [w, list] of index.lists) {
+    const n = Math.ceil(list.length / 3 / TRIPLES_PER_PART)
+    if (n > 1) parts[w] = n
+    for (let k = 0; k < n; k++) {
+      const key = partKey(w, k)
+      postings[shardOf(key, shards)][key] = packList(list.slice(k * 3 * TRIPLES_PER_PART, (k + 1) * 3 * TRIPLES_PER_PART), index.docLen)
+    }
+  }
   let maxAsk = 0
   let maxAnswer = 0
   for (const l of index.docLen) {
@@ -177,6 +201,7 @@ export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard
     vocab,
     hot,
     hotCards: [] as number[],
+    ...(Object.keys(parts).length ? { parts } : {}),
   }
   let cardSpent = 0
   for (let i = 0; i < cardFiles.length; i++) {
@@ -194,6 +219,18 @@ export function packView(meta: PackMeta, loaded: ReadonlyMap<number, Record<stri
     askDocs: meta.askDocs,
     docCount: meta.docCount,
     holding: (w) => (Object.prototype.hasOwnProperty.call(meta.vocab, w) ? meta.vocab[w] : undefined),
-    postings: (w) => (Object.prototype.hasOwnProperty.call(meta.vocab, w) ? loaded.get(shardOf(w, meta.shards))?.[w] : undefined),
+    postings: (w) => {
+      if (!Object.prototype.hasOwnProperty.call(meta.vocab, w)) return undefined
+      const n = meta.parts?.[w] ?? 1
+      if (n === 1) return loaded.get(shardOf(w, meta.shards))?.[w]
+      const all: number[] = []
+      for (let k = 0; k < n; k++) {
+        const key = partKey(w, k)
+        const part = loaded.get(shardOf(key, meta.shards))?.[key]
+        if (!part) return undefined
+        for (const x of part) all.push(x)
+      }
+      return all
+    },
   }
 }

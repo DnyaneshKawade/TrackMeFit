@@ -3,7 +3,7 @@
 import { cards } from '../b6/make'
 
 export const B7_CARDIO = cards('cardio', ['ACSM 2021', 'WHO activity 2020'], 'good', [
-  ['cardio-machine-calories', 'Are calorie counts on machines and watches right?', ['treadmill calories accurate', 'smartwatch calories', 'fitness band calories', 'watch calorie burn wrong', 'calories burned accuracy', 'machine calorie counter'],
+  ['cardio-machine-calories', 'Are calorie counts on machines and watches right?', ['treadmill calories true', 'treadmill calories accurate', 'smartwatch calories', 'watch calorie burn wrong', 'calories burned accuracy', 'machine calorie counter'],
     ['They often show 20 to 40 percent too much.', 'Use them to compare days, not to plan food.', 'Do not eat back all the calories they show.'], null,
     'Kya machine aur watch ki calorie ginti sahi hai?', ['Ye aksar 20 se 40 percent zyada dikhati hain.', 'Inhe din compare karne ko use karo, khana plan karne ko nahi.', 'Dikhayi gayi saari calories wapas mat khao.'], null, ['cal-burn', 'body-steps-burn']],
   ['cardio-sprints', 'Are sprints good for fat loss?', ['sprints', 'sprint workout', 'sprint intervals', 'hill sprints', 'sprinting benefits', 'short sprints fat'],

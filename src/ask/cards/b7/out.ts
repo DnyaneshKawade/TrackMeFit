@@ -5,7 +5,7 @@ import { cards } from '../b6/make'
 export const B7_OUT = cards('indian', ['ICMR-NIN 2024', 'FSSAI 2022'], 'good', [
   ['out-swiggy', 'How do I order healthy food online?', ['healthy food delivery', 'swiggy healthy', 'zomato diet', 'order food online diet', 'online order weight loss', 'delivery app food'],
     ['Pick grilled, tandoori or dal based dishes.', 'Skip combos with fries and soft drinks.', 'Ask for less oil and gravy on the side.'], null,
-    'Online healthy khana kaise order karein?', ['Grill, tandoori ya dal wale dishes chuno.', 'Fries aur soft drink wale combo chhodo.', 'Kam tel aur gravy alag maango.'], null, ['dish-eating-out', 'dish-tandoori']],
+    'Swiggy ya Zomato se healthy khana kaise mangayein?', ['Grill, tandoori ya dal wale dishes chuno.', 'Fries aur soft drink wale combo chhodo.', 'Kam tel aur gravy alag maango.'], null, ['dish-eating-out', 'dish-tandoori']],
   ['out-subway', 'What is a healthy sandwich chain order?', ['subway order', 'sub sandwich diet', 'subway healthy', 'wrap order', 'sandwich shop', 'subway calories'],
     ['Choose whole wheat bread and paneer, egg or chicken.', 'Load up on vegetables.', 'Skip mayo and cheese sauces, or ask for a little.'], null,
     'Sandwich shop par healthy order kya hai?', ['Whole wheat bread aur paneer, anda ya chicken chuno.', 'Khoob sabzi daalo.', 'Mayo aur cheese sauce chhodo ya thoda maango.'], null, ['dish-sandwich', 'sauce-ketchup']],
@@ -69,7 +69,7 @@ export const B7_OUT = cards('indian', ['ICMR-NIN 2024', 'FSSAI 2022'], 'good', [
   ['cook-dal-thick', 'How do I get more protein from dal?', ['dal ko gaadha karna', 'thick dal', 'dal protein increase', 'dal paani jaisi', 'dal ka protein badhaye', 'dal serving size'],
     ['Make dal thicker and eat a bigger katori.', 'Mix dals like moong, masoor and chana.', 'Add paneer cubes or a boiled egg on the side.'], null,
     'Dal se zyada protein kaise lein?', ['Dal gaadhi banao aur badi katori khao.', 'Moong, masoor aur chana jaisi dalein milao.', 'Saath me paneer ke tukde ya ubla anda lo.'], null, ['pulse-masoor', 'indian-dal']],
-  ['cook-sweet-swap', 'What are healthier dessert swaps?', ['healthy dessert', 'dessert swaps', 'low sugar sweets', 'meetha kam calories', 'fruit dessert', 'sweet craving healthy'],
+  ['cook-sweet-swap', 'What are healthier dessert swaps?', ['meethe ka healthy option', 'healthy dessert', 'dessert swaps', 'low sugar sweets', 'meetha kam calories', 'fruit dessert'],
     ['Try fruit with curd, or a date and nut ball.', 'Make kheer with less sugar and more milk.', 'Have a small piece of dark chocolate.'], null,
     'Healthy meethe ke options kya hai?', ['Dahi ke saath fal, ya khajoor aur nuts ka laddoo try karo.', 'Kam cheeni aur zyada doodh ki kheer banao.', 'Dark chocolate ka chhota tukda lo.'], null, ['habits-sugar-cravings', 'food-dark-chocolate']],
   ['cook-spices-store', 'How do I make healthy snacks at home?', ['homemade snacks', 'ghar ke snacks', 'roasted snacks', 'healthy evening snacks recipe', 'baked snacks', 'snack prep'],

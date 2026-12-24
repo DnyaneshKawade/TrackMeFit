@@ -8,7 +8,7 @@ import { tipCards } from '../engine/weeklyTip'
 import { readFileSync } from 'node:fs'
 import { ASK_CARDS } from './cards'
 import { ask, buildIndex, queryWords, questionLanguage, toLatin, fold } from '../engine/ask'
-import { buildPack } from '../engine/askPack'
+import { buildPack, packView, unpackList, wordFiles } from '../engine/askPack'
 import { packSource } from './askSource'
 import { Lru } from './lru'
 import { askFiles } from '../../build/askPack'
@@ -42,7 +42,9 @@ describe('Split Ask index (T-244)', () => {
   it('2. a question loads only the index files for its words and the card files it shows', async () => {
     const { source, got } = host()
     await source.ask('how much protein do I need')
-    const words = queryWords('how much protein do I need').length
+    // A very common word may sit in a few parts (T-249); only those load.
+    const meta = buildPack(ASK_CARDS).meta
+    const words = new Set(queryWords('how much protein do I need').flatMap((w) => (meta.vocab[w] ? wordFiles(meta, w) : []))).size
     const postingFiles = got.filter((u) => /\/p\d+\.json$/.test(u)).length
     const cardFiles = got.filter((u) => /\/c\d+\.json$/.test(u)).length
     expect(got[0]).toBe('/ask/meta.json')
@@ -104,12 +106,16 @@ describe('Split Ask index (T-244)', () => {
     expect([lru.get(1), lru.get(2), lru.get(3), lru.size]).toEqual(['a', undefined, 'c', 2])
   })
 
-  it('10. a library 20 times bigger still splits into small files', () => {
-    const big = Array.from({ length: 20 }, (_, n) => ASK_CARDS.map((c) => ({ ...c, id: `${c.id}-${n}` }))).flat()
+  it('10. a library of 20,000 cards, twice the goal, still splits into small files', () => {
+    const big = Array.from({ length: Math.ceil(20000 / ASK_CARDS.length) }, (_, n) => ASK_CARDS.map((c) => ({ ...c, id: `${c.id}-${n}` }))).flat()
     const pack = buildPack(big)
     expect(pack.meta.shards).toBeGreaterThan(8)
     const sizes = pack.postings.map((p) => JSON.stringify(p).length)
     expect(Math.max(...sizes)).toBeLessThan(250_000)
+    // A very common word is cut into parts in other files (T-249).
+    expect(pack.meta.parts?.calory).toBeGreaterThan(1)
+    const view = packView(pack.meta, new Map(pack.postings.map((p, i) => [i, Object.fromEntries(Object.entries(p).map(([w, l]) => [w, unpackList(l, pack.meta)]))])))
+    expect(view.postings('calory')!.length / 3).toBe(buildIndex(big).lists.get('calory')!.length / 3)
   })
 
   afterEach(() => {

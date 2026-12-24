@@ -25,7 +25,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'loss-count-calories',
     topic: 'loss',
     q: 'Do I need to count calories to lose weight?',
-    ask: ['should I count calories', 'calorie counting needed', 'lose weight without counting', 'is tracking food worth it', 'calories kaise gine', 'food logging helps'],
+    ask: ['calories i need daily', 'should I count calories', 'calorie counting needed', 'lose weight without counting', 'is tracking food worth it', 'calories kaise gine', 'food logging helps'],
     answer: [
       'No, but tracking helps most people. Those who log food lose more on average.',
       'Most of us guess low. Oil, snacks and drinks are easy to forget.',
@@ -225,7 +225,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'cond-gut',
     topic: 'conditions',
     q: 'How can I fix gas, acidity or constipation?',
-    ask: ['acidity', 'gas problem', 'constipation', 'kabz', 'pet saaf nahi hota', 'bloating', 'acid reflux diet'],
+    ask: ['acidity', 'gas problem', 'constipation', 'kabz', 'pet saaf nahi hota', 'bloating'],
     answer: [
       'Eat more fibre. Fruit, vegetables, dal and whole grains help.',
       'Drink enough water through the day.',

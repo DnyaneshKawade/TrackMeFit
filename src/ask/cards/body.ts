@@ -162,8 +162,8 @@ export const BODY_CARDS: AskCard[] = [
   {
     id: 'habits-start',
     topic: 'habits',
-    q: 'How do I make exercise a habit?',
-    ask: ['how to make a habit', 'how to stay motivated', 'motivation nahi hai', 'I feel lazy to workout', 'aalas aata hai', 'how to be regular', 'can not stay consistent', 'roz exercise kaise kare'],
+    q: 'How do I start exercising when I never have?',
+    ask: ['how to make a habit', 'how to stay motivated', 'motivation nahi hai', 'I feel lazy to workout', 'aalas aata hai', 'how to be regular', 'can not stay consistent'],
     answer: [
       'Habits grow from small, easy steps done often. You do not need to feel motivated first.',
       'Link it to something you already do. For example, "After morning chai, I walk for 10 minutes."',

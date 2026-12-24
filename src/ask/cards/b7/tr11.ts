@@ -18,7 +18,7 @@ export const B7_TR11 = cards('train', ['NSCA Essentials 2016', 'Schoenfeld 2017'
   ['tr-abs-daily', 'Can I train abs every day?', ['abs every day', 'daily abs', 'abs workout daily', 'roz abs', 'core every day', 'abs recovery'],
     ['Abs recover fast, but daily is not needed.', '3 times a week is plenty.', 'Squats and deadlifts work the core too.'], null,
     'Kya roz abs train kar sakte hai?', ['Abs jaldi theek hote hain, par roz zaroori nahi.', 'Hafte me 3 baar kaafi.', 'Squat aur deadlift bhi core chalate hain.'], null, ['gym-abs', 'move-plank']],
-  ['tr-six-pack', 'How long does it take to get a six pack?', ['six pack kab dikhega', 'six pack how long', 'get abs', 'six pack time', 'abs dikhna', 'six pack diet'],
+  ['tr-six-pack', 'How long does it take to get a six pack?', ['six pack ke liye khana', 'six pack kab dikhega', 'six pack how long', 'get abs', 'six pack time', 'abs dikhna'],
     ['For men, abs show near 10 to 12% body fat.', 'For many, that takes months of fat loss.', 'Train abs, but food decides if they show.'], null,
     'Six pack banne me kitna time lagta hai?', ['Abs kam charbi par dikhte hain, aksar mardon me 10 se 12%.', 'Kai logon ke liye mahino ka fat loss.', 'Abs train karo, par khana tay karta hai ki dikhenge.'], null, ['gym-abs', 'loss-body-fat']],
 ])
