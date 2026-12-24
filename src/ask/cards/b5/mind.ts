@@ -580,7 +580,7 @@ export const B5_MIND: AskCard[] = [
     id: 'water-electrolytes',
     topic: 'water',
     q: 'Do I need electrolyte drinks?',
-    ask: ['electrolytes', 'ors after workout', 'sports drink', 'glucose powder gym', 'nimbu namak paani', 'electral'],
+    ask: ['salt sugar water gym', 'electrolytes', 'sports drink', 'glucose powder gym', 'nimbu namak paani', 'electral'],
     answer: [
       'For normal workouts under an hour, water is enough.',
       'On long, sweaty days, ORS or lemon salt water helps.',

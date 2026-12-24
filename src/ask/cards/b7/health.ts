@@ -48,7 +48,7 @@ export const B7_HEALTH = cards('conditions', ['ICMR-NIN 2024', 'ADA Standards 20
   ['cond-dengue', 'How do I recover after dengue?', ['dengue recovery', 'after dengue diet', 'dengue ke baad', 'platelets food', 'papaya leaf dengue', 'dengue weakness'],
     ['Rest, drink lots of fluids and eat soft food.', 'Papaya leaf is not proven to raise platelets.', 'Start with walks once your doctor says you are clear.'], null,
     'Dengue ke baad kaise theek hon?', ['Aaram karo, khoob paani piyo aur naram khana khao.', 'Papite ke patte se platelets badhna saabit nahi.', 'Doctor theek bataye tab walk se shuru karo.'], null, ['gain-after-illness', 'safety-sick']],
-  ['cond-loose-motion', 'What should I eat with loose motions?', ['loose motion', 'diarrhoea food', 'dast', 'pet kharab khana', 'ors', 'stomach upset food'],
+  ['cond-loose-motion', 'What should I eat with loose motions?', ['dast me kya khaye', 'loose motion', 'diarrhoea food', 'dast', 'pet kharab khana', 'stomach upset food'],
     ['Drink ORS or salted water to replace what you lose.', 'Eat khichdi, curd rice, banana and toast.', 'See a doctor if it lasts over 2 days or has blood.'], null,
     'Loose motion me kya khana chahiye?', ['Nikle paani ki kami ke liye ORS ya namak wala paani piyo.', 'Khichdi, dahi chawal, kela aur toast khao.', '2 din se zyada ya khoon ho toh doctor ko dikhao.'], null, ['food-khichdi', 'dish-curd-rice']],
   ['cond-food-poisoning', 'When can I eat normally after food poisoning?', ['food poisoning', 'after vomiting food', 'stomach infection diet', 'ulti ke baad khana', 'pet infection', 'food poisoning recovery'],

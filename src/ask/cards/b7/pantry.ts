@@ -90,7 +90,7 @@ export const B7_PANTRY = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024', 'FSSAI 2
   ['drink-tetra', 'Are packed fruit drinks like Frooti healthy?', ['frooti', 'maaza', 'tetra pack juice', 'carton fruit drink', 'real juice', 'fruit drink'],
     ['Most are sugar water with a little fruit.', 'One pack can have 5 or more spoons of sugar.', 'Eat the fruit or drink water instead.'], null,
     'Kya Frooti jaise pack wale fruit drink healthy hai?', ['Zyada tar thode fal wala cheeni paani hain.', 'Ek pack me 5 ya zyada chammach cheeni ho sakti hai.', 'Iski jagah fal khao ya paani piyo.'], null, ['drink-juice', 'carb-sugar-limit']],
-  ['drink-rooh-afza', 'Is rooh afza or sharbat okay in summer?', ['rooh afza', 'sharbat', 'rose sharbat', 'sharbat sugar', 'thandai', 'summer syrup drink'],
+  ['drink-rooh-afza', 'Is rooh afza or sharbat okay in summer?', ['sharbat healthy', 'rooh afza', 'sharbat', 'rose sharbat', 'sharbat sugar', 'summer syrup drink'],
     ['They cool you but are mostly sugar.', 'One glass can have 4 spoons of sugar.', 'Use less syrup or try chaas.'], null,
     'Kya garmi me rooh afza ya sharbat theek hai?', ['Thandak dete hain par zyada tar cheeni hain.', 'Ek glass me 4 chammach cheeni ho sakti hai.', 'Syrup kam lo ya chaas try karo.'], null, ['water-summer-drinks', 'drink-tetra']],
 ])
