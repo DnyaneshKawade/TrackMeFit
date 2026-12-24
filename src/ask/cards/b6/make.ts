@@ -8,6 +8,8 @@ export type Row = [string, string, string[], string[], string | null, string, st
 
 /** True when a card sends people to a doctor or physio, so the app shows its not-medical-advice note. */
 const SEES_DOCTOR = /\b(doctor|physio|dietitian|dentist)\b/i
+/** Topics that are about health, so every answer in them carries the note (store health rules). */
+const HEALTH_TOPICS = new Set(['conditions', 'supplements', 'women', 'safety'])
 
 /** Turns rows into cards that share a topic, sources and how sure we are. */
 export function cards(topic: string, sources: string[], sure: Sure, rows: Row[]): AskCard[] {
@@ -18,7 +20,7 @@ export function cards(topic: string, sources: string[], sure: Sure, rows: Row[])
     ask,
     answer,
     ...(step ? { step } : {}),
-    ...(SEES_DOCTOR.test([...answer, step ?? ''].join(' ')) ? { doctor: true } : {}),
+    ...(HEALTH_TOPICS.has(topic) || SEES_DOCTOR.test([...answer, step ?? ''].join(' ')) ? { doctor: true } : {}),
     sure,
     sources,
     related,
