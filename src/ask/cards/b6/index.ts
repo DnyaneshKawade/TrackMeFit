@@ -5,5 +5,6 @@ import { B6_DISHES } from './dishes'
 import { B6_MOVES } from './moves'
 import { B6_BODY } from './body'
 import { B6_PAIN } from './pain'
+import { B6_FOODS } from './foods'
 
-export const B6_CARDS: AskCard[] = [...B6_DISHES, ...B6_MOVES, ...B6_BODY, ...B6_PAIN]
+export const B6_CARDS: AskCard[] = [...B6_DISHES, ...B6_MOVES, ...B6_BODY, ...B6_PAIN, ...B6_FOODS]
