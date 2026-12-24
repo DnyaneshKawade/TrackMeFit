@@ -29,7 +29,7 @@ const WORD_MAP: Record<string, string> = {
   kitna: 'much', kitni: 'much', kitne: 'much', kab: 'when', kyu: 'why', kyun: 'why', kyon: 'why', kaise: 'how', kese: 'how',
   fayda: 'good', faida: 'good', accha: 'good', acha: 'good', achha: 'good', healthy: 'good', benefit: 'good',
   nuksan: 'bad', nuksaan: 'bad', bura: 'bad', harmful: 'bad', unhealthy: 'bad',
-  metabolism: 'burn', metabolic: 'burn', calorie: 'calories', kcal: 'calories', cal: 'calories',
+  metabolism: 'burn slow', metabolic: 'burn slow', calorie: 'calories', kcal: 'calories', cal: 'calories',
   deficit: 'less', surplus: 'extra', maintenance: 'burn', tdee: 'burn',
   protien: 'protein', proteen: 'protein', protin: 'protein',
   aalas: 'lazy', aalsi: 'lazy', motivation: 'lazy', motivated: 'lazy', unmotivated: 'lazy',

@@ -8,7 +8,7 @@ export const MOVE_CARDS: AskCard[] = [
     id: 'move-squat',
     topic: 'moves',
     q: 'How do I do a squat the right way?',
-    ask: ['how to squat', 'squat form', 'squat kaise kare', 'squat knee pain', 'are squats bad for knees', 'squat depth', 'bodyweight squat', 'how low should I squat'],
+    ask: ['how to squat', 'squat form', 'squat kaise kare', 'squat at home', 'squat depth', 'bodyweight squat', 'how low should I squat'],
     answer: [
       'Stand with feet a bit wider than your hips. Turn your toes out a little.',
       'Sit back and down, like sitting on a chair. Keep your chest up.',

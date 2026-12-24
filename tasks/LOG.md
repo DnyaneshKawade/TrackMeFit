@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-243 Ask library batch 3
+
+- Added 24 cards: Indian dishes, eating out, gym training, sleep and diet myths. The library now has 80 cards.
+- Every one of the 80 cards' ways of asking finds its own card.
+- "metabolism" in a question now finds the card about a slow body.
+- Tests: src/engine/ask.test.ts (2, 10); words test.
+
 ## 2026-12-24: T-260 speed check, and playbook gap tasks
 
 - DK asked for speed and feel on par with the best apps.
