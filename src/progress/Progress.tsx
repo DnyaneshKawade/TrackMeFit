@@ -22,6 +22,7 @@ import type { PhotoStore } from './photoStore'
 import { steadySwitch, type PaceSwitch } from '../profile/steady'
 import { ageOn, type GoalChoice, type ProfileInfo } from '../profile/types'
 import { weightJump } from '../engine/weightJump'
+import { CountUp } from '../ui/CountUp'
 import type { DietTarget, TargetStore, TargetValues } from '../targets/types'
 import {
   MEASURE_FIELDS,
@@ -407,7 +408,7 @@ export function Progress({
       {todayKg !== null && day === today && !picking && !editing ? (
         <section className="weigh-done" aria-label="Today’s weight">
           <p>
-            <span className="weigh-done-mark" aria-hidden="true">✓</span> Today: <strong>{todayKg} kg</strong>
+            <span className="weigh-done-mark" aria-hidden="true">✓</span> Today: <strong className="weigh-big"><CountUp value={todayKg} format={(n) => n.toFixed(1)} /> kg</strong>
           </p>
           <button type="button" className="link" onClick={() => setEditing(true)}>
             Change

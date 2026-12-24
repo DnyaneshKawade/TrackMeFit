@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Look, step 2 (T-273)
+- Progress: today's weight is a big number that counts up.
+- Me: round letter picture and a large name; shorter details card.
+- Workouts: shorter empty-plan line.
+- Tests: src/training/Workouts.test.tsx (wording), src/account/Account.test.tsx.
+
 ## 2026-12-24: Weight jump note and week story (T-271, T-272)
 - Progress calmly explains a 1 kg+ jump on the scale; women also read about periods.
 - "Your week" and "Your month" are now stories: one win per slide, then the next step.
