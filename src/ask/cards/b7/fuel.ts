@@ -78,7 +78,7 @@ export const B7_WATER = cards('water', ['EFSA water 2010', 'ICMR-NIN 2024'], 'go
   ['water-night', 'Should I drink water before bed?', ['water at night', 'raat ko paani', 'water before sleeping', 'wake up to pee', 'night urination', 'water bedtime'],
     ['A few sips is fine.', 'Drink most of your water before evening.', 'This stops waking up at night to pee.'], null,
     'Kya sone se pehle paani peena chahiye?', ['Kuch ghoont theek hai.', 'Zyada tar paani shaam se pehle pi lo.', 'Isse raat ko peshab ke liye uthna nahi padega.'], null, ['sleep-cant-sleep', 'water-how-much']],
-  ['water-ro', 'Is RO water bad for health?', ['ro water minerals', 'ro water side effects', 'ro ka paani', 'filtered water minerals', 'tds water', 'is ro water safe'],
+  ['water-ro', 'Is RO water bad for health?', ['tap water safe', 'ro water minerals', 'ro water side effects', 'ro ka paani', 'filtered water minerals', 'tds water', 'is ro water safe'],
     ['RO water is safe to drink.', 'It removes some minerals, but you get those from food.', 'Clean water matters more than minerals in water.'], null,
     'Kya RO ka paani sehat ke liye bura hai?', ['RO ka paani peene ke liye safe hai.', 'Kuch minerals nikal jaate hain, par wo khane se milte hain.', 'Saaf paani minerals se zyada zaroori hai.'], null, ['water-how-much', 'water-electrolytes']],
 ])

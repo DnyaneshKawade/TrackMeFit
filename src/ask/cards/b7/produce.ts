@@ -69,7 +69,7 @@ export const B7_PRODUCE = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024'], 'good'
   ['nut-walnut', 'Are walnuts good for the brain?', ['walnuts', 'akhrot', 'akhrot roz kitne', 'walnut omega 3', 'walnut brain', 'how many walnuts'],
     ['Walnuts have plant omega 3 fats, good for the heart.', 'Two to four halves a day is plenty.', 'They are high in calories, so measure them.'], null,
     'Kya akhrot dimaag ke liye achha hai?', ['Akhrot me plant omega 3 fat hai, dil ke liye achha.', 'Din me 2 se 4 tukde kaafi hain.', 'Calories zyada hain, naap kar khao.'], null, ['dish-nuts', 'supp-omega3']],
-  ['nut-cashew', 'Do cashews raise cholesterol?', ['cashew', 'kaju', 'cashew cholesterol', 'kaju weight gain', 'cashew calories', 'kaju roasted'],
+  ['nut-cashew', 'Do cashews raise cholesterol?', ['cashews fattening', 'cashew', 'kaju', 'cashew cholesterol', 'kaju weight gain', 'cashew calories', 'kaju roasted'],
     ['No. Cashews do not raise bad cholesterol.', 'They are high in calories, so a small handful is enough.', 'Pick plain over salted or fried.'], null,
     'Kya kaju cholesterol badhata hai?', ['Nahi. Kaju bura cholesterol nahi badhata.', 'Calories zyada hain, chhoti mutthi kaafi hai.', 'Namkeen ya tale ke bajaye saade lo.'], null, ['dish-nuts', 'cond-cholesterol']],
   ['nut-pista', 'Are pistachios a good snack?', ['pistachio', 'pista', 'pista benefits', 'pistachio protein', 'salted pista', 'pista calories'],

@@ -449,7 +449,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-makhana',
     topic: 'indian',
     q: 'Is makhana a healthy snack?',
-    ask: ['makhana snack', 'fox nuts', 'roasted makhana', 'makhana weight loss', 'makhana kitna khaye', 'lotus seeds'],
+    ask: ['makhana for diabetics', 'makhana snack', 'fox nuts', 'roasted makhana', 'makhana weight loss', 'makhana kitna khaye', 'lotus seeds'],
     answer: [
       'Yes. Makhana is light and crunchy with few calories.',
       'Roast it in a little ghee with salt and pepper.',

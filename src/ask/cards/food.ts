@@ -173,7 +173,7 @@ export const FOOD_CARDS: AskCard[] = [
     id: 'indian-paneer',
     topic: 'indian',
     q: 'Is paneer good for weight loss?',
-    ask: ['paneer roz kitna', 'paneer daily ok', 'paneer for weight loss', 'paneer good or bad', 'kitna paneer khaye', 'paneer daily'],
+    ask: ['paneer fattening', 'paneer roz kitna', 'paneer daily ok', 'paneer for weight loss', 'paneer good or bad', 'kitna paneer khaye', 'paneer daily'],
     answer: [
       'Paneer is high in protein, which helps you stay full. So it can help.',
       'It is also high in fat. 100 g of full fat paneer has about 260 calories. It has 18 g protein.',

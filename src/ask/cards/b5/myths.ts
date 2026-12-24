@@ -369,7 +369,7 @@ export const B5_MYTHS: AskCard[] = [
     id: 'everyday-weight-gain-sudden',
     topic: 'safety',
     q: 'Why did I gain weight suddenly?',
-    ask: ['sudden weight gain', 'achanak vajan badh gaya', 'weight up 3 kg overnight', 'gained weight fast', 'swelling weight gain', 'weight gain medicine'],
+    ask: ['weight up after starting gym', 'sudden weight gain', 'achanak vajan badh gaya', 'weight up 3 kg overnight', 'gained weight fast', 'swelling weight gain', 'weight gain medicine'],
     answer: [
       'A fast 1 to 3 kg gain is often water.',
       'Some medicines can raise weight.',

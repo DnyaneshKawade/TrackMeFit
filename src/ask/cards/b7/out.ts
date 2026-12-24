@@ -54,7 +54,7 @@ export const B7_OUT = cards('indian', ['ICMR-NIN 2024', 'FSSAI 2022'], 'good', [
   ['cook-microwave', 'Does a microwave kill the goodness in food?', ['microwave safe', 'microwave nutrients', 'microwave food health', 'plastic in microwave', 'oven food health', 'reheat food'],
     ['No. Microwaving is quick, so food keeps its goodness.', 'Do not heat food in plastic boxes.', 'Use glass or ceramic bowls.'], null,
     'Kya microwave poshak tatva khatam karta hai?', ['Nahi. Microwave jaldi pakata hai, poshak tatva bache rehte hain.', 'Plastic ke dabbe me khana garam mat karo.', 'Kaanch ya ceramic ke bartan use karo.'], null, ['vit-cooking-loss', 'cook-pressure']],
-  ['cook-leftover', 'Is it safe to eat leftover food?', ['leftover food', 'baasi khana', 'stale food', 'reheating rice', 'leftovers fridge', 'food kept overnight'],
+  ['cook-leftover', 'Is it safe to eat leftover food?', ['cooked dal fridge days', 'leftover food', 'baasi khana', 'stale food', 'reheating rice', 'leftovers fridge', 'food kept overnight'],
     ['Yes, if cooled fast and kept in the fridge.', 'Eat leftovers within 1 to 2 days.', 'Reheat until steaming hot, mainly rice.'], null,
     'Kya bacha hua khana khana safe hai?', ['Haan, agar jaldi thanda karke fridge me rakha ho.', '1 se 2 din me bacha khana khao.', 'Bhaap nikalne tak garam karo, khaas kar chawal.'], null, ['cook-meal-prep-sunday', 'cond-food-poisoning']],
   ['cook-low-oil-tadka', 'Can I make tasty food with less ghee?', ['tasty low fat cooking', 'less ghee tadka', 'kam ghee me swaad', 'flavour without oil', 'spices for taste', 'healthy tadka'],

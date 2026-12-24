@@ -39,7 +39,7 @@ export const B7_PROTEIN = cards('protein', ['ISSN protein position 2017', 'ICMR-
   ['prot-rest-day', 'Do I need protein on rest days?', ['whey on rest days', 'protein rest day', 'protein when not training', 'off day protein', 'chutti wale din protein', 'skip protein rest day', 'protein on non gym day'],
     ['Yes. Muscles grow while you rest.', 'Eat the same protein as on gym days.', 'You can eat a bit fewer carbs if you like.'], null,
     'Kya rest day par bhi protein chahiye?', ['Haan. Muscle aaram ke time badhte hain.', 'Gym wale din jitna hi protein lo.', 'Chaho toh carbs thode kam kar sakte ho.'], null, ['protein-timing', 'train-sore']],
-  ['prot-bloat', 'Why does protein powder give me gas?', ['protein powder gas', 'whey bloating', 'whey stomach upset', 'protein shake pet kharab', 'whey makes me fart', 'whey loose motion'],
+  ['prot-bloat', 'Why does protein powder give me gas?', ['gas on high protein', 'protein powder gas', 'whey bloating', 'whey stomach upset', 'protein shake pet kharab', 'whey makes me fart', 'whey loose motion'],
     ['Many people cannot digest the milk sugar in whey.', 'Try whey isolate, which has almost none.', 'Start with half a scoop and drink it slowly.'], null,
     'Protein powder se gas kyun hoti hai?', ['Bahut log whey ki doodh wali sugar pacha nahi paate.', 'Whey isolate try karo, isme ye lagbhag nahi hoti.', 'Aadhe scoop se shuru karo aur dheere piyo.'], null, ['food-lactose', 'supp-whey-types']],
   ['prot-plant-powder', 'Is plant protein powder as good as whey?', ['plant protein powder', 'pea protein', 'vegan protein powder', 'soy protein powder', 'whey vs plant protein', 'plant protein for muscle'],

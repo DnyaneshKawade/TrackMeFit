@@ -63,7 +63,7 @@ export const B7_PANTRY = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024', 'FSSAI 2
   ['spice-cinnamon', 'Does dalchini lower blood sugar?', ['cinnamon', 'dalchini', 'cinnamon diabetes', 'cinnamon water', 'cinnamon weight loss', 'dalchini ke fayde'],
     ['It may lower sugar a little in some studies.', 'The effect is small and not a medicine.', 'A pinch in tea or oats is fine.'], null,
     'Kya dalchini blood sugar kam karti hai?', ['Kuch study me sugar thodi kam ho sakti hai.', 'Asar chhota hai, dawai nahi.', 'Chai ya oats me chutki bhar theek hai.'], null, ['cond-diabetes', 'veg-karela']],
-  ['spice-ginger', 'Is ginger good for health?', ['ginger', 'adrak', 'ginger tea', 'adrak for upset stomach', 'ginger for cold', 'saunth'],
+  ['spice-ginger', 'Is ginger good for health?', ['ginger tea digestion', 'ginger', 'adrak', 'ginger tea', 'adrak for upset stomach', 'ginger for cold', 'saunth'],
     ['Ginger can ease nausea and an upset stomach.', 'Adrak chai is fine, just watch the sugar.', 'It does not melt fat.'], null,
     'Kya adrak sehat ke liye achha hai?', ['Adrak ulti jaisa lagna aur pet kharab kam kar sakta hai.', 'Adrak chai theek hai, bas cheeni dekho.', 'Ye fat nahi pighlata.'], null, ['drink-kadha', 'women-morning-sickness']],
   ['spice-hing', 'Does hing help with gas?', ['hing', 'asafoetida', 'hing for gas', 'hing water', 'hing in dal', 'heeng'],
