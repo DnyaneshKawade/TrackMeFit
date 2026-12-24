@@ -58,7 +58,7 @@ export const DISH_CARDS: AskCard[] = [
     id: 'dish-samosa-snacks',
     topic: 'indian',
     q: 'Are samosa and pakora okay sometimes?',
-    ask: ['samosa kitne', 'pakode khane se mota', 'fried snacks on diet', 'evening snacks India', 'healthy chai snack', 'vada pav calories'],
+    ask: ['samosa pakora sometimes', 'samosa kitne', 'pakode khane se mota', 'fried snacks on diet', 'evening snacks India', 'healthy chai snack'],
     answer: [
       'Yes, sometimes is fine. Fried snacks are high in calories for their size.',
       'One samosa is about the calories of two rotis. It fills you much less.',
