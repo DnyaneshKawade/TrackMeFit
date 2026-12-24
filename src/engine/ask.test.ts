@@ -18,6 +18,8 @@ describe('Ask matcher (T-242)', () => {
     expect(ask(index, 'pet ki charbi kaise ghataye').card?.id).toBe('loss-belly')
     expect(ask(index, 'roz kitna paani pina chahiye').card?.id).toBe('water-how-much')
     expect(ask(index, 'mera vajan kam nahi ho raha').card?.id).toBe('loss-slow')
+    expect(ask(index, 'khoon ki kami').card?.id).toBe('vit-iron')
+    expect(ask(index, 'ghutne me dard').card?.id).toBe('safety-pain')
     expect(words('Vajan KAM karna hai!!')).toEqual(['weight', 'lose'])
   })
 
@@ -34,9 +36,11 @@ describe('Ask matcher (T-242)', () => {
   })
 
   it('5. an unknown fitness question says so and offers close cards, never a wrong answer', () => {
-    const r = ask(index, 'is creatine safe for teens')
+    const r = ask(index, 'is ashwagandha good for muscle')
     expect(r.card).toBeNull()
     expect(r.reason).toBe("We don't have an answer for this yet.")
+    // A rare word we have no card for outweighs common ones.
+    expect(ask(index, 'how much sodium per day').card).toBeNull()
   })
 
   it('6. a question with nothing about fitness gets the polite off-topic line', () => {

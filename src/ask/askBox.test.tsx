@@ -31,11 +31,11 @@ describe('Ask box (T-242)', () => {
   it('14. a question we cannot answer is saved once with no name; an off-topic one is not saved', () => {
     const onMiss = vi.fn()
     const { rerender } = render(<AskBox onClose={() => {}} onMiss={onMiss} listen={null} />)
-    askIt('is creatine safe for teens')
+    askIt('is ashwagandha good for muscle')
     expect(screen.getByRole('status').textContent).toContain("We don't have an answer for this yet.")
     rerender(<AskBox onClose={() => {}} onMiss={(q) => onMiss(q)} listen={null} />)
     expect(onMiss).toHaveBeenCalledTimes(1)
-    expect(onMiss).toHaveBeenCalledWith('is creatine safe for teens')
+    expect(onMiss).toHaveBeenCalledWith('is ashwagandha good for muscle')
     askIt('who won the cricket match')
     expect(screen.getByRole('status').textContent).toContain('I only know about fitness, food and health.')
     expect(onMiss).toHaveBeenCalledTimes(1)
