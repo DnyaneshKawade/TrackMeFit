@@ -16,7 +16,7 @@ export const B7_GEAR14 = cards('habits', ['ACSM 2021', 'WHO activity 2020'], 'go
     ['Yes, for a few weeks to learn portions.', 'Weigh oil, rice, nuts and paneer most.', 'After that, your eyes and katoris are enough.'], null,
     'Kya kitchen food scale faydemand hai?', ['Haan, kuch hafte maatra seekhne ke liye.', 'Tel, chawal, nuts aur paneer sabse zyada tolo.', 'Uske baad aankh aur katori kaafi.'], null, ['loss-count-calories', 'loss-portion-hand']],
   ['gear-calipers', 'How do I check my body fat at home?', ['body fat ghar par', 'body fat at home', 'body fat calipers', 'fat percentage home', 'skinfold', 'body fat test'],
-    ['Calipers or a tape method give a rough idea.', 'Home scales are often off.', 'Track the trend over weeks, not one number.'], null,
+    ['Calipers or a tape method give a rough idea.', 'Home scales are often off.', 'Watch the change over weeks, not one number.'], null,
     'Ghar par body fat kaise check karein?', ['Caliper ya tape tareeka mota andaza deta hai.', 'Ghar ke scale aksar galat.', 'Ek number nahi, hafton ka badlav dekho.'], null, ['loss-body-fat', 'gadget-body-scale']],
   ['gear-sleep-tracker', 'Are sleep trackers useful?', ['sleep tracker', 'sleep tracking watch', 'sleep score', 'sleep app', 'track sleep', 'neend track'],
     ['They are good at timing, not at sleep stages.', 'Use them to keep a steady bedtime.', 'Do not stress over the score.'], null,
