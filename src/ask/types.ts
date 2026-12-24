@@ -25,6 +25,14 @@ export interface AskCard {
   related?: string[]
   /** True when the answer tells people to see a doctor. */
   doctor?: boolean
+  /** The same card in Hinglish, shown when the question is asked in Hinglish (T-247). */
+  hi?: AskHinglish
+}
+
+export interface AskHinglish {
+  q: string
+  answer: string[]
+  step?: string
 }
 
 export interface Topic {
