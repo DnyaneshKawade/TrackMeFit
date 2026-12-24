@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-243 Ask library batch 4
+
+- Added 23 cards. The library now has 103.
+- New: HIIT, skipping and cycling, bands, surya namaskar, flexibility, menopause, after a baby.
+- Also: cholesterol, fatty liver, back pain, gut problems, multivitamins, BCAA, drinks, toning, protein safety and timing, losing speed, loose skin, naps and habits.
+- Every way of asking finds its own card.
+- Tests: src/engine/ask.test.ts (2, 10); words test.
 ## 2026-12-24: USDA bulk foods in search (T-015)
 - Search now finds about 5,000 more plain foods from USDA SR Legacy and the new Foundation list (2026-10-29), like kale or walleye.
 - Fast food, restaurant meals, baby foods and US brand products are left out. Foods we already list keep our Indian names.
