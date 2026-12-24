@@ -33,7 +33,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics | Library and self-match tests in `src/engine/ask.test.ts`; words test |
 | T-244 | Ask cards move to the database past about 1,000 cards, with one gte-small meaning-match per card (pgvector) and phrasings as text search | DB search tests; parity with the app matcher |
-| T-245 | Admin list of Ask questions we had no answer for, grouped by words, with clear | Screen test; DB test |
 | T-193 | (Parked by DK, 2 Nov 2026, for later) Nutrition label reader: photo of a pack's table read on the phone (tesseract-wasm, about 2 MB, loaded only when used) fills a new food to check | Parser tests on sample label text |
 | T-018e | (Parked by DK, 30 Oct 2026, for later) A scanning library for iPhone (Safari has no barcode reader); load it only when Scan opens, to keep the main download small | Scan test |
 | T-153 | (Parked by DK, 25 Oct 2026, for later) Festival and wedding mode: one tap pauses calorie steps for the week, kind message, back to plan after; festival greetings | Engine tests; screen test |
@@ -59,6 +58,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-245 | Admin "Questions" page ([spec](../specs/T-245-ask-misses-admin.md)): Ask questions with no answer, grouped by match words, most asked first, with Clear. Content admins and owners | `src/ask/missGroups.test.ts` (1), `src/admin/questions.test.tsx` (2, 3), `src/db/askMisses.test.ts` (12) |
 | T-232 | Coach part 3 ([spec](../specs/T-232-coach-part-3.md)): a months plan on Progress (lose, break, hold, build) the person moves through with a tap, and a move offered for the most-skipped weekday | src/engine/phasePlan.test.ts (3), src/progress/monthsPlan.test.tsx (3), src/engine/patterns.test.ts (3, 4) |
 | T-263 | Gym owner dashboard: a coach makes a gym with a code; members join; the owner sees who is active and who may leave, never health data | src/engine/gymDashboard.test.ts (2), src/gym/gym.test.tsx (3), src/db/gyms.test.ts (4) |
 | T-265 | Weekly "Did you know?" tip from the Ask cards on the Food tab, at most once a week, picked for the person's goal | src/engine/weeklyTip.test.ts (3), src/ask/weeklyTip.test.tsx (2) |

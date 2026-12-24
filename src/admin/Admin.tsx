@@ -8,6 +8,7 @@ import { People } from './People'
 import { Coaches } from './Coaches'
 import { Requests } from './Requests'
 import { Feedback } from './Feedback'
+import { Questions } from './Questions'
 import { Foods } from './Foods'
 import { Today } from './Today'
 import './admin.css'
@@ -207,7 +208,7 @@ function Team({ service, me }: { service: AdminService; me: string }) {
 
 export function Admin({ service, me, level }: { service: AdminService; me: string; level: AdminLevel }) {
   const [step, setStep] = useState<SecondStep | null>(null)
-  const [page, setPage] = useState<'today' | 'people' | 'coaches' | 'requests' | 'feedback' | 'foods' | 'team'>('today')
+  const [page, setPage] = useState<'today' | 'people' | 'coaches' | 'requests' | 'feedback' | 'foods' | 'questions' | 'team'>('today')
   useEffect(() => {
     void service.secondStep().then(setStep)
   }, [service])
@@ -227,6 +228,7 @@ export function Admin({ service, me, level }: { service: AdminService; me: strin
             <button role="tab" aria-selected={page === 'requests'} onClick={() => setPage('requests')}>Requests</button>
             <button role="tab" aria-selected={page === 'feedback'} onClick={() => setPage('feedback')}>Feedback</button>
             <button role="tab" aria-selected={page === 'foods'} onClick={() => setPage('foods')}>Foods</button>
+            <button role="tab" aria-selected={page === 'questions'} onClick={() => setPage('questions')}>Questions</button>
             <button role="tab" aria-selected={page === 'team'} onClick={() => setPage('team')}>Admin team</button>
           </div>
           {page === 'today' ? (
@@ -241,12 +243,20 @@ export function Admin({ service, me, level }: { service: AdminService; me: strin
             <Feedback service={service} />
           ) : page === 'foods' ? (
             <Foods food={service.food} />
+          ) : page === 'questions' ? (
+            <Questions service={service} />
           ) : (
             <Team service={service} me={me} />
           )}
         </>
       ) : (
-        <Foods food={service.food} />
+        <>
+          <div className="tabs" role="tablist" aria-label="Admin pages">
+            <button role="tab" aria-selected={page !== 'questions'} onClick={() => setPage('foods')}>Foods</button>
+            <button role="tab" aria-selected={page === 'questions'} onClick={() => setPage('questions')}>Questions</button>
+          </div>
+          {page === 'questions' ? <Questions service={service} /> : <Foods food={service.food} />}
+        </>
       )}
     </main>
   )

@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-245 admin list of unanswered Ask questions
+
+- New "Questions" tab on Admin, for content admins and owners.
+- Shows questions with no card, grouped by match words, most asked first.
+- "Clear" removes a group once a card answers it.
+- Tests: src/ask/missGroups.test.ts (1), src/admin/questions.test.tsx (2, 3).
+
 ## 2026-12-24: Coach part 3 (T-232)
 - Progress shows "Your months plan": the goal in phases, like "Lose fat 12 weeks, then Diet break 2 weeks, then Hold your weight 4 weeks". It says the week you are in.
 - When a phase ends, it offers the next one with a reason and a "Why?" card. "Start it" moves on; "Not yet" waits a week. Nothing changes by itself.
