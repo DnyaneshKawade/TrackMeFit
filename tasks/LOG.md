@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: Stop tracking the speed-check build
+
+- The batch 3 PR added dist-e2e/ to git by mistake. It is build output and is in .gitignore.
+- Removed it from git. Local files stay.
+- Tests: none needed; no app code changed.
+
 ## 2026-12-24: A faster feel (T-251, T-252)
 
 - Buttons shrink a little and darken the moment they are pressed; links fade. The old 300 ms tap wait is gone.
