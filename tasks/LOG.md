@@ -8,6 +8,27 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - First-run setup no longer shows the Ask button.
 - New visitors see the welcome page once; "Start free" opens Create account. Sign-in links to it too.
 - Tests: src/App.test.tsx, src/welcome/firstVisit.test.ts (2), src/auth/SignIn.test.tsx (2).
+## 2026-12-24: T-244 Ask split index for 10,000+ cards
+
+- The cards no longer ship inside the app. Each build writes small files under `/ask/`, and a question loads only what it needs.
+- One ranker reads either the full library or the split files, so both give the same answers.
+- New: a typo fixer, sound-alike Hinglish spellings, Hindi script, and the last language for short questions.
+- Files stay in an LRU cache while the app is open, and the service worker keeps them offline.
+- The weekly tip reads a small tips file of at most 520 cards.
+- A starter pack loads after sign-in: the most used index files, then about 130 cards. On the slow-phone check the answer shows in about 300 ms, inside the 400 ms budget.
+- The app download is about 120 KB smaller, since the cards left it.
+- Tests: `src/ask/askPack.test.tsx` (1-12). Ask box tests now wait for the answer to load.
+
+## 2026-12-24: T-243 Ask library batch 6 (197 cards)
+
+- 197 new cards, each in English and Hinglish. The library now has 499.
+- Topics: Indian dishes one by one, exercises move by move, carbs, fats and calories, how the body works, pain and injuries, single foods, veg, vegan, Jain and fasting diets, habits, training methods, women and older adults.
+- New cards live in `src/ask/cards/b6/`, written as short rows through `make.ts`.
+- New topic: "How the body works".
+- Faster search: word counts and length factors are worked out once, and scoring uses flat arrays. A 10,000-card search went from about 21 ms to about 6 ms.
+- The Ask box builds its index while the phone is idle, so pressing Ask only searches. On the slow-phone speed check, the answer now shows in about 120 ms, down from about 300 ms.
+- Some old phrasings moved to the new, more exact cards.
+- Tests: `src/engine/ask.test.ts` (4, 10), `src/ask/hinglish.test.tsx` (1-3), words test.
 
 ## 2026-12-24: Welcome page and store picture (T-224b)
 - New /welcome.html: what the app does, six features, three phone pictures and a "Start free" button.

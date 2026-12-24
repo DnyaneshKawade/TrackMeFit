@@ -501,7 +501,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-chinese',
     topic: 'indian',
     q: 'Is Indian Chinese food okay on a diet?',
-    ask: ['chinese food diet', 'noodles weight loss', 'manchurian calories', 'momos healthy', 'fried rice diet', 'chowmein kha sakte'],
+    ask: ['chinese food diet', 'noodles weight loss', 'manchurian calories', 'hakka noodles', 'fried rice diet', 'chowmein kha sakte'],
     answer: [
       'Most Indian Chinese is fried and full of sauce and salt.',
       'Steamed momos are a better pick than fried.',
@@ -579,7 +579,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-pre-workout',
     topic: 'indian',
     q: 'What should I eat before a workout?',
-    ask: ['pre workout meal', 'before gym food', 'what to eat before exercise', 'workout se pehle kya khaye', 'empty stomach workout', 'banana before gym'],
+    ask: ['pre workout meal', 'before gym food', 'what to eat before exercise', 'workout se pehle kya khaye', 'empty stomach workout', 'eat before morning gym'],
     answer: [
       'A light meal 1 to 3 hours before is ideal.',
       'Pick carbs with a little protein, like a banana with curd.',

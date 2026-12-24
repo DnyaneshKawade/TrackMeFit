@@ -1,9 +1,10 @@
 // The "Did you know?" card on Today (spec T-265): one fact a week from the
-// Ask cards. The cards load only when Today shows, in their own file.
+// Ask cards. A small file of tip cards loads only when Today shows (T-244).
 
 import { useEffect, useState } from 'react'
 import { weeklyTip, type Tip } from '../engine/weeklyTip'
 import { openAsk } from './openAsk'
+import { askSource } from './askSource'
 
 const SEEN_KEY = 'tmf-tips-seen'
 const DONE_KEY = 'tmf-tip-done'
@@ -30,7 +31,7 @@ export function WeeklyTip({ monday, goal, seed }: { monday: string; goal: string
   useEffect(() => {
     if (closed) return
     let live = true
-    import('./cards').then(({ ASK_CARDS }) => {
+    askSource().tips().then((ASK_CARDS) => {
       if (!live) return
       // Kept as "monday:card id", so this week's tip stays the same all week.
       const log = read(SEEN_KEY)

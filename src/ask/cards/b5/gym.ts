@@ -271,7 +271,7 @@ export const B5_GYM: AskCard[] = [
     id: 'gym-cardio-before',
     topic: 'train',
     q: 'Should I do cardio before or after weights?',
-    ask: ['cardio before weights', 'cardio after weights', 'treadmill before gym', 'pehle cardio ya weights', 'order of workout', 'same day cardio and weights'],
+    ask: ['cardio before weights', 'cardio after weights', 'treadmill before gym', 'pehle cardio ya weights', 'order of workout', 'cardio first then weights'],
     answer: [
       'If muscle is your goal, lift first.',
       'If running is your goal, run first.',
