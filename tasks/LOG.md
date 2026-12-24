@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: USDA bulk foods in search (T-015)
+- Search now finds about 5,000 more plain foods from USDA SR Legacy and the new Foundation list (2026-10-29), like kale or walleye.
+- Fast food, restaurant meals, baby foods and US brand products are left out. Foods we already list keep our Indian names.
+- They rank after our own foods, so Indian dishes still come first. The app's offline list and download size are unchanged.
+- About 6.5 MB in the database, against the 500 MB free limit.
+- Tests: src/food/usdaBulk.test.ts (2), src/db/usdaBulk.test.ts (2).
+
 ## 2026-12-24: Coach part 3 (T-232)
 - Progress shows "Your months plan": the goal in phases, like "Lose fat 12 weeks, then Diet break 2 weeks, then Hold your weight 4 weeks". It says the week you are in.
 - When a phase ends, it offers the next one with a reason and a "Why?" card. "Start it" moves on; "Not yet" waits a week. Nothing changes by itself.

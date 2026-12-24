@@ -1,0 +1,375 @@
+fdc_id,ndb_number,category,description,kcal,protein_g,carb_g,fat_g
+321358,16158,Legumes and Legume Products,"Hummus, commercial",229,7.35,14.9,17.1
+321360,100147,Vegetables and Vegetable Products,"Tomatoes, grape, raw",27,0.83,5.51,0.63
+321611,11056,Vegetables and Vegetable Products,"Beans, snap, green, canned, regular pack, drained solids",21,1.04,4.11,0.39
+323121,7022,Sausages and Luncheon Meats,"Frankfurter, beef, unheated",314,11.7,2.89,28.0
+323294,12563,Nut and Seed Products,"Nuts, almonds, dry roasted, with salt added",620,20.4,16.2,57.8
+323505,11233,Vegetables and Vegetable Products,"Kale, raw",35,2.92,4.42,1.49
+323604,1171,Dairy and Egg Products,"Egg, whole, raw, frozen, pasteurized",150,12.3,0.91,10.3
+323697,1172,Dairy and Egg Products,"Egg, white, raw, frozen, pasteurized",48,10.1,0.74,0.16
+323793,1173,Dairy and Egg Products,"Egg, white, dried",376,79.9,6.02,0.65
+324317,11296,Vegetables and Vegetable Products,"Onion rings, breaded, par fried, frozen, prepared, heated in oven",288,4.52,36.3,14.4
+324653,11937,Vegetables and Vegetable Products,"Pickles, cucumber, dill or kosher dill",12,0.48,1.99,0.43
+325036,1032,Dairy and Egg Products,"Cheese, parmesan, grated",421,29.6,12.4,28.0
+325198,1042,Dairy and Egg Products,"Cheese, pasteurized process, American, vitamin D fortified",366,18.0,5.27,30.6
+325287,9123,Fruits and Fruit Juices,"Grapefruit juice, white, canned or bottled, unsweetened",37,0.55,7.59,0.7
+325430,9236,Fruits and Fruit Juices,"Peaches, yellow, raw",42,0.91,10.1,0.27
+325524,12537,Nut and Seed Products,"Seeds, sunflower seed kernels, dry roasted, with salt added",612,21.0,17.1,56.1
+326196,11236,Vegetables and Vegetable Products,"Kale, frozen, cooked, boiled, drained, without salt",36,2.94,5.3,1.21
+326698,2046,Spices and Herbs,"Mustard, prepared, yellow",61,4.25,5.3,3.38
+327046,9148,Fruits and Fruit Juices,"Kiwifruit, green, raw",58,1.06,14.0,0.44
+327357,9191,Fruits and Fruit Juices,"Nectarines, raw",39,1.06,9.18,0.28
+328637,1009,Dairy and Egg Products,"Cheese, cheddar",408,23.3,2.44,34.0
+328841,1015,Dairy and Egg Products,"Cheese, cottage, lowfat, 2% milkfat",84,11.0,4.31,2.3
+329370,1029,Dairy and Egg Products,"Cheese, mozzarella, low moisture, part-skim",298,23.7,4.44,20.4
+329490,1133,Dairy and Egg Products,"Egg, whole, dried",575,48.1,1.87,39.8
+329596,1126,Dairy and Egg Products,"Egg, yolk, raw, frozen, pasteurized",296,15.6,0.59,25.1
+329716,1137,Dairy and Egg Products,"Egg, yolk, dried",654,34.2,1.07,55.5
+330137,1256,Dairy and Egg Products,"Yogurt, Greek, plain, nonfat",61,10.3,3.64,0.37
+330415,1285,Dairy and Egg Products,"Yogurt, Greek, strawberry, nonfat",83,8.06,12.2,0.15
+330458,4047,Fats and Oils,"Oil, coconut",833,0.0,0.84,99.1
+331897,5671,Poultry Products,"Chicken, broilers or fryers, drumstick, meat only, cooked, braised",156,23.9,0.0,5.95
+331960,5746,Poultry Products,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",166,32.1,0.0,3.24
+332282,6931,"Soups, Sauces, and Gravies","Sauce, pasta, spaghetti/marinara, ready-to-serve",45,1.41,8.05,1.48
+332397,7028,Sausages and Luncheon Meats,"Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",106,16.7,0.27,3.73
+332791,9533,Fruits and Fruit Juices,"Olives, green, Manzanilla, stuffed with pimiento",130,1.15,4.96,12.9
+333008,100192,Baked Products,"Cookies, oatmeal, soft, with raisins",430,5.79,69.6,14.3
+333281,100193,Vegetables and Vegetable Products,"Tomatoes, canned, red, ripe, diced",18,0.84,3.32,0.5
+333374,15033,Finfish and Shellfish Products,"Fish, haddock, raw",74,16.3,0.0,0.45
+333476,15066,Finfish and Shellfish Products,"Fish, pollock, raw",56,12.3,0.0,0.41
+334194,15121,Finfish and Shellfish Products,"Fish, tuna, light, canned in water, drained solids",90,19.0,0.08,0.94
+334536,36602,Restaurant Foods,"Restaurant, Chinese, fried rice, without meat",174,3.84,32.5,3.19
+334628,36412,Restaurant Foods,"Restaurant, Latino, tamale, pork",174,7.38,15.8,9.04
+334720,36408,Restaurant Foods,"Restaurant, Latino, pupusas con frijoles (pupusas, bean)",229,5.59,31.5,9.01
+746758,23377,Beef Products,"Beef, loin, tenderloin roast, separable lean only, boneless, trimmed to 0"" fat, select, cooked, roasted",176,27.7,0.0,6.36
+746759,23385,Beef Products,"Beef, loin, top loin steak, boneless, lip-on, separable lean only, trimmed to 1/8"" fat, choice, raw",155,22.8,0.0,6.39
+746760,23362,Beef Products,"Beef, round, eye of round roast, boneless, separable lean only, trimmed to 0"" fat, select, raw",122,23.4,0.0,2.48
+746761,23359,Beef Products,"Beef, round, top round roast, boneless, separable lean only, trimmed to 0"" fat, select, raw",123,23.7,0.0,2.41
+746762,13468,Beef Products,"Beef, short loin, porterhouse steak, separable lean only, trimmed to 1/8"" fat, select, raw",145,22.7,0.0,5.32
+746763,13236,Beef Products,"Beef, short loin, t-bone steak, bone-in, separable lean only, trimmed to 1/8"" fat, choice, cooked, grilled",219,27.3,0.0,11.4
+746764,11130,Vegetables and Vegetable Products,"Carrots, frozen, unprepared",37,0.81,7.92,0.47
+746765,1227,Dairy and Egg Products,"Cheese, dry white, queso seco",326,24.5,2.07,24.3
+746766,1036,Dairy and Egg Products,"Cheese, ricotta, whole milk",157,7.81,6.86,11.0
+746767,1040,Dairy and Egg Products,"Cheese, swiss",393,27.0,1.44,31.0
+746768,9094,Fruits and Fruit Juices,"Figs, dried, uncooked",249,3.3,63.9,0.92
+746769,11251,Vegetables and Vegetable Products,"Lettuce, cos or romaine, raw",17,1.24,3.24,0.26
+746770,9181,Fruits and Fruit Juices,"Melons, cantaloupe, raw",34,0.82,8.16,0.18
+746771,9202,Fruits and Fruit Juices,"Oranges, raw, navels",47,0.91,11.8,0.15
+746772,1082,Dairy and Egg Products,"Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",43,3.38,5.18,0.95
+746773,9412,Fruits and Fruit Juices,"Pears, raw, bartlett",57,0.38,15.1,0.16
+746774,36622,Restaurant Foods,"Restaurant, Chinese, sweet and sour pork",260,8.88,25.5,13.6
+746776,1085,Dairy and Egg Products,"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",34,3.43,4.92,0.08
+746777,6164,"Soups, Sauces, and Gravies","Sauce, salsa, ready-to-serve",29,1.44,6.74,0.19
+746778,1079,Dairy and Egg Products,"Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",50,3.36,4.9,1.9
+746779,7954,Sausages and Luncheon Meats,"Sausage, breakfast sausage, beef, pre-cooked, unprepared",328,13.3,3.37,28.7
+746780,7089,Sausages and Luncheon Meats,"Sausage, Italian, pork, mild, cooked, pan-fried",322,18.2,2.15,26.2
+746781,100173,Sausages and Luncheon Meats,"Sausage, pork, chorizo, link or ground, cooked, pan-fried",346,19.3,2.63,28.1
+746782,1077,Dairy and Egg Products,"Milk, whole, 3.25% milkfat, with added vitamin D",60,3.27,4.63,3.2
+746783,7919,Sausages and Luncheon Meats,"Sausage, turkey, breakfast links, mild, raw",169,16.7,0.93,10.4
+746784,19335,Sweets,"Sugars, granulated",385,0.0,99.6,0.32
+746785,5666,Poultry Products,"Turkey, ground, 93% lean, 7% fat, pan-broiled crumbles",220,27.1,0.0,11.6
+746952,7129,Pork Products,"Ham, sliced, restaurant",121,19.6,2.36,3.68
+747429,1062,Dairy and Egg Products,"Cheese, American, restaurant",375,17.5,6.35,31.1
+747447,11090,Vegetables and Vegetable Products,"Broccoli, raw",31,2.57,6.27,0.34
+747693,11966,Vegetables and Vegetable Products,"Ketchup, restaurant",117,1.11,26.8,0.55
+747997,1124,Dairy and Egg Products,"Eggs, Grade A, Large, egg white",55,10.7,2.36,0.0
+748236,1125,Dairy and Egg Products,"Eggs, Grade A, Large, egg yolk",334,16.2,1.02,28.8
+748967,1123,Dairy and Egg Products,"Eggs, Grade A, Large, egg whole",148,12.4,0.96,9.96
+749420,10896,Pork Products,"Pork, cured, bacon, cooked, restaurant",500,40.9,2.1,36.5
+789890,20081,Cereal Grains and Pasta,"Flour, wheat, all-purpose, enriched, bleached",366,10.9,77.3,1.48
+789951,20581,Cereal Grains and Pasta,"Flour, wheat, all-purpose, enriched, unbleached",358,13.1,73.2,1.48
+790018,20481,Cereal Grains and Pasta,"Flour, wheat, all-purpose, unenriched, unbleached",362,12.0,74.6,1.7
+790085,20080,Cereal Grains and Pasta,"Flour, whole wheat, unenriched",370,15.1,71.2,2.73
+790146,20083,Cereal Grains and Pasta,"Flour, bread, white, enriched, unbleached",363,14.3,72.8,1.65
+790214,20061,Cereal Grains and Pasta,"Flour, rice, white, unenriched",359,6.94,79.8,1.3
+790276,100251,Cereal Grains and Pasta,"Flour, corn, yellow, fine meal, enriched",364,6.2,80.8,1.74
+790577,100252,Vegetables and Vegetable Products,"Onions, red, raw",44,0.94,9.93,0.1
+790646,100253,Vegetables and Vegetable Products,"Onions, yellow, raw",38,0.83,8.61,0.05
+1104647,11215,Vegetables and Vegetable Products,"Garlic, raw",143,6.62,28.2,0.38
+1104705,16117,Legumes and Legume Products,"Flour, soy, defatted",366,51.1,32.9,3.33
+1104766,16115,Legumes and Legume Products,"Flour, soy, full-fat",452,38.6,27.9,20.7
+1104812,20090,Cereal Grains and Pasta,"Flour, rice, brown",365,7.19,75.5,3.85
+1104867,100257,Cereal Grains and Pasta,"Flour, rice, glutinous",358,6.69,80.1,1.16
+1104913,100256,Cereal Grains and Pasta,"Flour, pastry, unenriched, unbleached",358,8.75,77.2,1.64
+1104962,100255,Vegetables and Vegetable Products,"Onions, white, raw",35,0.89,7.68,0.13
+1105073,100254,Fruits and Fruit Juices,"Bananas, overripe, raw",85,0.73,20.1,0.22
+1105314,9040,Fruits and Fruit Juices,"Bananas, ripe and slightly ripe, raw",97,0.74,23.0,0.29
+1750339,9500,Fruits and Fruit Juices,"Apples, red delicious, with skin, raw",56,0.1875,14.7817,0.2125
+1750340,9504,Fruits and Fruit Juices,"Apples, fuji, with skin, raw",58,0.1484375,15.6511625,0.1625
+1750341,9503,Fruits and Fruit Juices,"Apples, gala, with skin, raw",55,0.1328125,14.7680875,0.15
+1750342,9502,Fruits and Fruit Juices,"Apples, granny smith, with skin, raw",53,0.265625,14.142975,0.1375
+1750343,9501,Fruits and Fruit Juices,"Apples, honeycrisp, with skin, raw",54,0.1015625,14.6819375,0.1
+1999626,100259,Vegetables and Vegetable Products,"Mushroom, lion's mane",35,2.5,7.5897,0.2563
+1999627,11987,Vegetables and Vegetable Products,"Mushroom, oyster",33,2.89875,6.94125,0.1875
+1999628,11238,Vegetables and Vegetable Products,"Mushrooms, shiitake",36,2.414375,8.170625,0.195
+1999629,11260,Vegetables and Vegetable Products,"Mushrooms, white button",25,2.890625,4.079375,0.3708
+1999630,16222,Legumes and Legume Products,"Soy milk, unsweetened, plain, shelf stable",38,3.546875,1.293125,2.125
+1999631,14091,Beverages,"Almond milk, unsweetened, plain, shelf stable",15,0.5546875,0.3371125,1.221
+1999632,100260,Vegetables and Vegetable Products,"Spinach, baby",21,2.851875,2.406325,0.6188
+1999633,11457,Vegetables and Vegetable Products,"Spinach, mature",22,2.90625,2.64135,0.6044
+1999634,100261,Vegetables and Vegetable Products,"Tomato, roma",19,0.695625,3.837475,0.425
+2003586,100268,Cereal Grains and Pasta,"Flour, 00",366,11.4,74.4462,1.52
+2003587,20140,Cereal Grains and Pasta,"Flour, spelt, whole grain",341,14.475,70.723,2.543
+2003588,100269,Cereal Grains and Pasta,"Flour, semolina, coarse and semi-coarse",365,11.73125,73.82345,1.597
+2003589,100270,Cereal Grains and Pasta,"Flour, semolina, fine",366,13.33125,71.98575,1.838
+2003590,9400,Fruits and Fruit Juices,"Apple juice, with added vitamin C, from concentrate, shelf stable",47,0.0859375,11.3639625,0.2863
+2003591,9209,Fruits and Fruit Juices,"Orange juice, no pulp, not fortified, from concentrate, refrigerated",46,0.734375,10.340625,0.325
+2003592,9130,Fruits and Fruit Juices,"Grape juice, purple, with added vitamin C, from concentrate, shelf stable",65,0.2578125,15.6227875,0.2875
+2003593,100266,Fruits and Fruit Juices,"Grape juice, white, with added vitamin C, from concentrate, shelf stable",65,0.09375,15.84375,0.265
+2003594,43382,Fruits and Fruit Juices,"Cranberry juice, not fortified, from concentrate, shelf stable",31,0.0,7.26375,0.3375
+2003595,100267,Fruits and Fruit Juices,"Grapefruit juice, red, not fortified, not from concentrate, refrigerated",40,0.5703125,9.1021875,0.2669
+2003596,11540,Vegetables and Vegetable Products,"Tomato juice, with added ingredients, from concentrate, shelf stable",20,0.859375,4.320625,0.2875
+2003597,9206,Fruits and Fruit Juices,"Orange juice, no pulp, not fortified, not from concentrate, refrigerated",45,0.8125,10.0124,0.3563
+2003598,11243,Vegetables and Vegetable Products,"Mushroom, portabella",26,2.75,4.6583,0.3117
+2003599,100263,Vegetables and Vegetable Products,"Mushroom, king oyster",38,2.40625,8.50065,0.3075
+2003600,11950,Vegetables and Vegetable Products,"Mushroom, enoki",37,2.416875,8.141425,0.245
+2003601,11266,Vegetables and Vegetable Products,"Mushroom, crimini",24,3.09375,4.01455,0.1967
+2003602,11993,Vegetables and Vegetable Products,"Mushroom, maitake",31,2.203125,6.604375,0.265
+2003603,100264,Vegetables and Vegetable Products,"Mushroom, beech",33,2.18,6.7593,0.4494
+2003604,100265,Vegetables and Vegetable Products,"Mushroom, pioppini",31,3.5,5.7637,0.24
+2257044,100275,Legumes and Legume Products,"Soy milk, sweetened, plain, refrigerated",41,2.776875,2.996125,1.957
+2257045,100276,Beverages,"Almond milk, unsweetened, plain, refrigerated",19,0.65625,0.67075,1.558
+2257046,100277,Beverages,"Oat milk, unsweetened, plain, refrigerated",48,0.796875,5.100325,2.749
+2258586,11124,Vegetables and Vegetable Products,"Carrots, mature, raw",45,0.94125,10.26755,0.3506
+2258587,11960,Vegetables and Vegetable Products,"Carrots, baby, raw",38,0.805,9.0787,0.1375
+2258588,11333,Vegetables and Vegetable Products,"Peppers, bell, green, raw",20,0.715,4.7781,0.1063
+2258589,11951,Vegetables and Vegetable Products,"Peppers, bell, yellow, raw",27,0.819375,6.601725,0.1211
+2258590,11821,Vegetables and Vegetable Products,"Peppers, bell, red, raw",27,0.895625,6.653175,0.1256
+2258591,100278,Vegetables and Vegetable Products,"Peppers, bell, orange, raw",27,0.881875,6.703125,0.1556
+2259792,1088,Dairy and Egg Products,"Buttermilk, low fat",43,3.464978,4.811522,1.081
+2259793,1116,Dairy and Egg Products,"Yogurt, plain, whole milk",77,3.824172,5.574928,4.484
+2259794,1293,Dairy and Egg Products,"Yogurt, Greek, plain, whole milk",95,8.77888,4.75402,4.394
+2259795,100272,Dairy and Egg Products,"Cheese, parmesan, grated, refrigerated",405,30.13912,4.33188,29.5
+2259796,1019,Dairy and Egg Products,"Cheese, feta, whole milk, crumbled",273,19.70782,5.58318,19.08
+2261420,100273,Nut and Seed Products,"Flour, almond",578,26.24375,16.24925,50.23
+2261421,100274,Cereal Grains and Pasta,"Flour, oat, whole grain",386,13.16875,69.91725,6.309
+2261422,11413,Vegetables and Vegetable Products,"Flour, potato",353,8.1125,79.9422,0.9513
+2262072,16098,Legumes and Legume Products,"Peanut butter, creamy",589,23.99124,22.70376,49.43
+2262073,100271,Nut and Seed Products,"Sesame butter, creamy",648,19.7054,14.179,62.4
+2262074,12195,Nut and Seed Products,"Almond butter, creamy",603,20.78734,21.23666,53.04
+2262075,12220,Nut and Seed Products,"Flaxseed, ground",514,18.0359,34.3551,37.28
+2346384,1012,Dairy and Egg Products,"Cottage cheese, full fat, large or small curd",105,11.62436,4.59964,4.225
+2346385,1017,Dairy and Egg Products,"Cream cheese, full fat, block",337,5.78985,4.55615,33.49
+2346386,1053,Dairy and Egg Products,"Cream, heavy",336,2.017994,3.799506,35.56
+2346387,1056,Dairy and Egg Products,"Cream, sour, full fat",193,3.070694,5.555506,17.99
+2346388,11252,Vegetables and Vegetable Products,"Lettuce, iceberg, raw",14,0.7425,3.36875,0.07375
+2346389,100281,Vegetables and Vegetable Products,"Lettuce, romaine, green, raw",17,0.976875,4.055575,0.07125
+2346390,11257,Vegetables and Vegetable Products,"Lettuce, leaf, red, raw",15,0.883125,3.260575,0.1063
+2346391,11253,Vegetables and Vegetable Products,"Lettuce, leaf, green, raw",18,1.09375,4.06615,0.1563
+2346392,12147,Nut and Seed Products,"Nuts, pine nuts, raw",643,15.7039,18.5921,61.27
+2346393,12061,Nut and Seed Products,"Nuts, almonds, whole, raw",584,21.45038,20.03462,51.09
+2346394,12155,Nut and Seed Products,"Nuts, walnuts, English, halves, raw",679,14.5644,10.9096,69.74
+2346395,12142,Nut and Seed Products,"Nuts, pecans, halves, raw",700,9.9587,12.6993,73.28
+2346396,20038,Cereal Grains and Pasta,"Oats, whole grain, rolled, old fashioned",379,13.49645,68.65755,5.89
+2346397,100282,Cereal Grains and Pasta,"Oats, whole grain, steel cut",379,12.51118,69.75082,5.8
+2346398,9266,Fruits and Fruit Juices,"Pineapple, raw",54,0.4609375,14.0914625,0.2113
+2346399,9070,Fruits and Fruit Juices,"Cherries, sweet, dark red, raw",63,1.039375,16.163125,0.1925
+2346400,11052,Vegetables and Vegetable Products,"Beans, snap, green, raw",34,1.96875,7.41245,0.275
+2346401,100283,Vegetables and Vegetable Products,"Potatoes, russet, without skin, raw",81,2.27375,17.77125,0.36
+2346402,100284,Vegetables and Vegetable Products,"Potatoes, red, without skin, raw",73,2.0625,16.27,0.2475
+2346403,100285,Vegetables and Vegetable Products,"Potatoes, gold, without skin, raw",72,1.8125,15.9624,0.2638
+2346404,100286,Vegetables and Vegetable Products,"Sweet potatoes, orange flesh, without skin, raw",77,1.578125,17.327875,0.375
+2346405,11143,Vegetables and Vegetable Products,"Celery, raw",15,0.4921875,3.3165125,0.1625
+2346406,11205,Vegetables and Vegetable Products,"Cucumber, with peel, raw",14,0.625,2.9525,0.1775
+2346407,11109,Vegetables and Vegetable Products,"Cabbage, green, raw",28,0.96125,6.38375,0.2275
+2346408,11112,Vegetables and Vegetable Products,"Cabbage, red, raw",30,1.2425,6.7899,0.2138
+2346409,9316,Fruits and Fruit Juices,"Strawberries, raw",33,0.640625,7.964375,0.22
+2346410,9302,Fruits and Fruit Juices,"Raspberries, raw",51,1.008125,12.904375,0.1875
+2346411,9050,Fruits and Fruit Juices,"Blueberries, raw",57,0.703125,14.571775,0.3063
+2346412,100279,Fruits and Fruit Juices,"Grapes, red, seedless, raw",77,0.914375,20.196825,0.1638
+2346413,100280,Fruits and Fruit Juices,"Grapes, green, seedless, raw",72,0.89875,18.60375,0.2325
+2346414,9401,Fruits and Fruit Juices,"Applesauce, unsweetened, with added vitamin C",46,0.2734375,12.2615625,0.1625
+2512371,100287,Cereal Grains and Pasta,"Flour, amaranth",378,13.2093,68.7787,6.236
+2512372,100288,Cereal Grains and Pasta,"Flour, quinoa",378,11.92235,69.52465,6.601
+2512373,100289,Cereal Grains and Pasta,"Flour, sorghum",364,8.27277,77.39123,3.586
+2512374,20011,Cereal Grains and Pasta,"Flour, buckwheat",334,8.88492,75.01808,2.484
+2512375,100290,Cereal Grains and Pasta,"Flour, rye",351,8.3952,77.1618,1.908
+2512376,20130,Cereal Grains and Pasta,"Flour, barley",357,8.72168,77.39832,2.45
+2512377,100291,Vegetables and Vegetable Products,"Flour, cassava",359,0.918225,87.312975,0.4938
+2512378,20008,Cereal Grains and Pasta,"Buckwheat, whole grain",332,11.06534,71.13066,3.039
+2512379,20031,Cereal Grains and Pasta,"Millet, whole grain",381,10.02177,74.44623,4.194
+2512380,20036,Cereal Grains and Pasta,"Rice, brown, long grain, unenriched, raw",368,7.25305,76.68795,3.306
+2512381,20444,Cereal Grains and Pasta,"Rice, white, long grain, unenriched, raw",370,7.03885,80.31315,1.033
+2514743,23562,Beef Products,"Beef, ground, 90% lean meat / 10% fat, raw",190,18.15625,0.0,12.85
+2514744,23572,Beef Products,"Beef, ground, 80% lean meat / 20% fat, raw",248,17.53125,0.0,19.44
+2514745,10219,Pork Products,"Pork, ground, raw",233,17.80625,0.0,17.49
+2514746,5332,Poultry Products,"Chicken, ground, with additives, raw",138,17.9125,0.0,7.161
+2514747,5665,Poultry Products,"Turkey, ground, 93% lean/ 7% fat, raw",158,17.34375,0.0,9.591
+2515373,100294,Nut and Seed Products,"Nuts, brazilnuts, raw",621,15.03684,21.64216,57.43
+2515374,12087,Nut and Seed Products,"Nuts, cashew nuts, raw",533,17.4423,36.2887,38.86
+2515375,12120,Nut and Seed Products,"Nuts, hazelnuts or filberts, raw",602,13.4938,26.5012,53.49
+2515376,16087,Legumes and Legume Products,"Peanuts, raw",551,23.205,26.498,43.28
+2515377,100292,Nut and Seed Products,"Flour, chestnut",385,5.28675,80.45025,4.636
+2515378,12131,Nut and Seed Products,"Nuts, macadamia nuts, raw",669,7.7857,24.0943,64.93
+2515379,12151,Nut and Seed Products,"Nuts, pistachio nuts, raw",561,20.5057,27.6943,45.02
+2515380,12014,Nut and Seed Products,"Seeds, pumpkin seeds (pepitas), raw",515,29.9079,18.6751,40.03
+2515381,12036,Nut and Seed Products,"Seeds, sunflower seed, kernel, raw",571,18.8733,24.5007,48.44
+2515382,100293,Nut and Seed Products,"Flour, coconut",424,16.1385,58.9025,15.28
+2644281,100310,Legumes and Legume Products,"Beans, cannellini, dry",337,21.5625,59.7955,2.199
+2644282,100311,Legumes and Legume Products,"Chickpeas, (garbanzo beans, bengal gram), dry",372,21.275,60.358,6.274
+2644283,100312,Legumes and Legume Products,"Lentils, dry",351,23.56875,62.17125,1.925
+2644284,100313,Legumes and Legume Products,"Blackeye pea, dry",346,21.225,61.836,2.419
+2644285,100314,Legumes and Legume Products,"Beans, black, canned, sodium added, drained and rinsed",115,6.9125,19.8135,1.273
+2644286,100315,Legumes and Legume Products,"Beans, navy, canned, sodium added, drained and rinsed",116,6.56875,19.98325,1.398
+2644287,100316,Legumes and Legume Products,"Beans, cannellini, canned, sodium added, drained and rinsed",112,7.4125,18.8185,1.169
+2644288,100317,Legumes and Legume Products,"Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",133,7.01875,20.32025,3.096
+2644289,100318,Legumes and Legume Products,"Beans, kidney, dark red, canned, sodium added, sugar added, drained and rinsed",123,7.8,21.03,1.256
+2644290,100319,Legumes and Legume Products,"Beans, kidney, light red, canned, sodium added, sugar added, drained and rinsed",124,7.30625,21.44675,1.299
+2644291,100320,Vegetables and Vegetable Products,"Peas, green, sweet, canned, sodium added, sugar added, drained and rinsed",78,4.734375,12.707625,1.153
+2644292,100321,Legumes and Legume Products,"Beans, pinto, canned, sodium added, drained and rinsed",114,6.69375,19.60025,1.266
+2644293,100322,Legumes and Legume Products,"Blackeye pea, canned, sodium added, drained and rinsed",113,6.925,19.1659,1.296
+2644294,100323,Legumes and Legume Products,"Beans, great northern, canned, sodium added, drained and rinsed",114,7.03125,19.32875,1.266
+2646168,100302,Pork Products,"Pork, loin, boneless, raw",174,21.11875,0.0,9.469
+2646169,100303,Pork Products,"Pork, loin, tenderloin, boneless, raw",125,21.58125,0.0,3.899
+2646170,100304,Poultry Products,"Chicken, breast, boneless, skinless, raw",112,22.525,0.0,1.934
+2646171,100305,Poultry Products,"Chicken, thigh, boneless, skinless, raw",149,18.6125,0.0,7.916
+2646172,100306,Beef Products,"Beef, ribeye, steak, boneless, choice, raw",260,18.74375,0.0,20.04
+2646173,100307,Beef Products,"Beef, round, top round, boneless, choice, raw",146,21.475,0.852,5.703
+2646174,100308,Beef Products,"Beef, chuck, roast, boneless, choice, raw",237,18.4,0.0,17.8
+2646175,100309,Beef Products,"Beef, flank, steak, boneless, choice, raw",170,20.13125,0.0,9.399
+2647437,100295,Dairy and Egg Products,"Yogurt, plain, nonfat",50,4.22675,8.07675,0.0875
+2647438,100296,Dairy and Egg Products,"Cheese, monterey jack, solid",391,22.6171,1.8979,32.63
+2647439,100297,Dairy and Egg Products,"Cheese, pasteurized process cheese food or product, American, singles",308,15.5672,8.1898,23.86
+2647440,100298,Dairy and Egg Products,"Cheese, provolone, sliced",357,23.45288,2.45312,28.13
+2647441,100299,Dairy and Egg Products,"Cheese, oaxaca, solid",298,22.14498,2.40202,22.1
+2647442,100300,Dairy and Egg Products,"Cheese, queso fresco, solid",297,18.8848,2.9572,23.36
+2647443,100301,Dairy and Egg Products,"Cheese, cotija, solid",352,23.83568,2.72432,27.24
+2684440,100324,Finfish and Shellfish Products,"Fish, salmon, sockeye, wild caught, raw",136,22.3,0.0,4.936
+2684441,15236,Finfish and Shellfish Products,"Fish, salmon, Atlantic, farm raised, raw",203,20.31875,0.0,13.11
+2684442,100326,Finfish and Shellfish Products,"Fish, tilapia, farm raised, raw",100,19.0,0.0,2.479
+2684443,100327,Finfish and Shellfish Products,"Crustaceans, shrimp, farm raised, raw",76,15.56875,0.48495,0.8013
+2684444,100328,Finfish and Shellfish Products,"Fish, cod, Atlantic, wild caught, raw",70,16.06875,0.0,0.6675
+2684445,15234,Finfish and Shellfish Products,"Fish, catfish, farm raised, raw",134,16.46875,0.0,7.308
+2684446,100330,Finfish and Shellfish Products,"Crustaceans, crab, blue swimming, lump, pasteurized, refrigerated",86,18.65,0.0,0.8075
+2685568,100331,Vegetables and Vegetable Products,"Squash, summer, green, zucchini, includes skin, raw",16,0.984375,3.27,0.205
+2685569,100332,Vegetables and Vegetable Products,"Squash, summer, yellow, includes skin, raw",19,0.890625,4.39,0.135
+2685570,11485,Vegetables and Vegetable Products,"Squash, winter, butternut, raw",42,1.14875,10.50745,0.1675
+2685571,11482,Vegetables and Vegetable Products,"Squash, winter, acorn, raw",42,1.25,10.48,0.1825
+2685572,11116,Vegetables and Vegetable Products,"Cabbage, bok choy, raw",17,1.02375,3.51495,0.2338
+2685573,11135,Vegetables and Vegetable Products,"Cauliflower, raw",23,1.640625,4.723075,0.2375
+2685574,11161,Vegetables and Vegetable Products,"Collards, raw",39,2.96875,7.02225,0.77
+2685575,11098,Vegetables and Vegetable Products,"Brussels sprouts, raw",49,3.984375,9.615625,0.565
+2685576,11080,Vegetables and Vegetable Products,"Beets, raw",41,1.6875,8.787,0.3025
+2685577,11209,Vegetables and Vegetable Products,"Eggplant, raw",22,0.851875,5.399325,0.12
+2685578,100341,Vegetables and Vegetable Products,"Tomatoes, whole, canned, solids and liquids, with salt added",19,0.8675,4.2874,0.2063
+2685579,100342,Vegetables and Vegetable Products,"Tomato, sauce, canned, with salt added",29,1.351875,6.331625,0.3825
+2685580,11546,Vegetables and Vegetable Products,"Tomato, paste, canned, without salt added",89,4.234375,20.188125,0.7325
+2685581,11693,Vegetables and Vegetable Products,"Tomatoes, crushed, canned",32,1.4375,7.137,0.3975
+2685582,100345,Vegetables and Vegetable Products,"Tomato, puree, canned",35,1.578125,8.036875,0.265
+2710815,9021,Fruits and Fruit Juices,"Apricot, with skin, raw",43,0.96125,10.23875,0.405
+2710816,9184,Fruits and Fruit Juices,"Melons, honeydew, raw",33,0.53125,8.14995,0.2163
+2710817,9277,Fruits and Fruit Juices,"Plantains, ripe, raw",123,1.15625,30.95215,0.8933
+2710818,9542,Fruits and Fruit Juices,"Plantains, underripe, raw",145,1.229375,33.587325,0.685
+2710819,12006,Cereal Grains and Pasta,"Chia seeds, dry, raw",490,17.013,38.273,32.89
+2710820,20012,Cereal Grains and Pasta,"Bulgur, dry, raw",349,11.75625,75.88175,2.421
+2710821,20088,Cereal Grains and Pasta,"Wild rice, dry, raw",359,12.7875,75.6695,1.704
+2710822,100346,Vegetables and Vegetable Products,"Arugula, baby, raw",26,1.64875,5.36825,0.325
+2710823,100347,Vegetables and Vegetable Products,"Asparagus, green, raw",24,1.4375,5.1012,0.2163
+2710824,100348,Fruits and Fruit Juices,"Avocado, Hass, peeled, raw",206,1.8125,8.3235,20.31
+2710825,100349,Cereal Grains and Pasta,"Rice, black, unenriched, raw",361,7.56875,77.18825,3.438
+2710826,100350,Vegetables and Vegetable Products,"Corn, sweet, yellow and white kernels,  fresh, raw",73,2.789375,14.689625,1.626
+2710827,100351,Cereal Grains and Pasta,"Einkorn, grain, dry, raw",346,15.11719,68.65381,3.811
+2710828,100352,Cereal Grains and Pasta,"Farro, pearled, dry, raw",344,12.63944,72.13156,3.103
+2710829,100353,Cereal Grains and Pasta,"Fonio, grain, dry, raw",377,7.16875,81.30525,1.693
+2710830,100356,Cereal Grains and Pasta,"Khorasan, grain, dry, raw",348,14.75573,71.79427,2.8
+2710831,100357,Fruits and Fruit Juices,"Kiwifruit (kiwi), green, peeled, raw",58,1.008125,13.818075,0.64
+2710832,100358,Fruits and Fruit Juices,"Mandarin, seedless, peeled, raw",56,1.039375,13.421825,0.4575
+2710833,100359,Fruits and Fruit Juices,"Mango, Tommy Atkins, peeled, raw",62,0.5625,15.265,0.5725
+2710834,100360,Fruits and Fruit Juices,"Mango, Ataulfo, peeled, raw",71,0.6875,17.3962,0.6813
+2710835,100361,Cereal Grains and Pasta,"Corn flour, masa harina, white or yellow, dry, raw",366,7.5625,76.6895,4.34
+2710836,9415,Fruits and Fruit Juices,"Pear, Anjou, green, with skin, raw",57,0.3125,14.7674,0.3713
+2710837,100363,Fruits and Fruit Juices,"Plum, black, with skin, raw",53,0.578125,13.455575,0.2825
+2710838,100364,Cereal Grains and Pasta,"Rice, red, unenriched, dry, raw",360,8.5625,76.1545,3.44
+2710839,100365,Cereal Grains and Pasta,"Sorghum bran, white, unenriched, dry, raw",365,11.16875,68.69525,9.259
+2710840,100366,Cereal Grains and Pasta,"Sorghum flour, white, pearled, unenriched, dry, raw",350,10.2125,73.5065,3.238
+2710841,100367,Cereal Grains and Pasta,"Sorghum grain, white, pearled, unenriched, dry, raw",338,10.25,74.872,3.265
+2710842,100368,Cereal Grains and Pasta,"Sorghum, whole grain, white, dry, raw",341,10.08125,73.57375,4.219
+2710843,100371,Fruits and Fruit Juices,"Plantains, overripe, raw",117,1.166875,29.191425,0.99
+2727566,100372,Poultry Products,"Chicken, drumstick, meat and skin, raw",130,18.35625,-0.47505,5.94
+2727567,100373,Poultry Products,"Chicken, thigh, meat and skin, raw",193,17.10625,-0.17255,13.35
+2727568,100374,Poultry Products,"Chicken, wing, meat and skin, raw",173,18.40625,-0.45875,10.64
+2727569,100375,Poultry Products,"Chicken, breast, meat and skin, raw",133,21.40625,-0.42825,4.777
+2727570,17224,"Lamb, Veal, and Game Products","Lamb, ground, raw",242,17.4625,-0.2508,18.64
+2727571,100376,"Lamb, Veal, and Game Products","Bison, ground, raw",164,19.88125,-0.14955,8.88
+2727572,100377,Beef Products,"Beef, short loin (NY strip steak), raw",196,21.325,0.2212,11.54
+2727573,100378,Beef Products,"Beef, tenderloin steak, raw",149,21.09375,0.18025,6.456
+2727574,100379,Beef Products,"Beef, top sirloin steak, raw",146,21.975,0.218,5.708
+2727575,100380,Pork Products,"Pork, chop, center cut, raw",145,22.8125,-0.5625,5.475
+2727576,100381,Pork Products,"Pork, belly, with skin, raw",385,15.2,-0.705,35.83
+2727578,100385,Vegetables and Vegetable Products,"Squash, pie pumpkin, peeled, seeded, raw",30,0.854375,7.385425,0.21
+2747652,100412,Finfish and Shellfish Products,"Anchovies, canned in olive oil, with salt, drained",206,26.9375,2.4095,9.853
+2747653,11086,Vegetables and Vegetable Products,"Beet greens, raw",26,1.609375,4.658825,0.1438
+2747654,100406,Finfish and Shellfish Products,"Cod, Pacific or Alaskan, frozen, wild caught",61,14.2,0.524,0.216
+2747655,11957,Vegetables and Vegetable Products,"Fennel, bulb, raw",27,0.921875,5.486225,0.14
+2747656,100407,Finfish and Shellfish Products,"Halibut, frozen, wild caught",81,19.0625,-0.0602,0.5917
+2747657,100411,Finfish and Shellfish Products,"Lobster, tail only, frozen, wild caught",59,12.99375,0.88555,0.3667
+2747658,100401,Finfish and Shellfish Products,"Mahi mahi, frozen, wild caught",84,19.79375,0.28655,0.3767
+2747659,11298,Vegetables and Vegetable Products,"Parsnips, raw",87,1.265625,19.292275,0.5381
+2747660,100396,Vegetables and Vegetable Products,"Peppers, banana or Hungarian wax, seeded, raw",24,0.723125,4.966175,0.1314
+2747661,100397,Vegetables and Vegetable Products,"Peppers, jalapeno, seeded, raw",24,0.621125,5.075675,0.1488
+2747662,100398,Vegetables and Vegetable Products,"Peppers, poblano, seeded, raw",28,1.425625,5.143175,0.1906
+2747663,100399,Vegetables and Vegetable Products,"Peppers, serrano, seeded, raw",29,0.855625,6.136275,0.1406
+2747664,11952,Vegetables and Vegetable Products,"Radicchio, raw",26,1.30875,4.96125,0.1431
+2747665,100400,Vegetables and Vegetable Products,"Radishes, red, raw",20,0.65625,4.05682,0.08313
+2747666,100409,Finfish and Shellfish Products,"Scallops, bay, Patagonian, frozen, wild caught",78,16.3875,2.2833,0.4192
+2747667,100408,Finfish and Shellfish Products,"Scallops, sea, frozen, wild caught",66,13.5125,1.9662,0.4933
+2747668,100405,Finfish and Shellfish Products,"Sea bass, Chilean, frozen, wild caught",209,14.925,0.1392,16.57
+2747669,100404,Finfish and Shellfish Products,"Snapper, frozen, wild caught",90,20.6625,0.4413,0.5692
+2747670,100410,Finfish and Shellfish Products,"Snow crab, legs only, frozen  ",69,15.5375,1.1063,0.2942
+2747671,100403,Finfish and Shellfish Products,"Squid (calamari), frozen, tubes only",44,8.80625,0.93215,0.5508
+2747672,100402,Finfish and Shellfish Products,"Swordfish, frozen, wild caught",152,19.2375,0.4495,8.123
+2747673,100413,Finfish and Shellfish Products,"Tuna, ahi or yellowfin, frozen, wild caught",102,24.7,-0.1045,0.3875
+2747674,11564,Vegetables and Vegetable Products,"Turnips, raw",34,0.953125,7.274975,0.1188
+2747676,100384,Fruits and Fruit Juices,"Watermelon, seedless, rind only, raw",19,0.53125,4.166,0.07
+2758982,16009,Legumes and Legume Products,"Baked beans, Original, canned, with pork",122,4.625,23.827,0.95
+2758983,16006,Legumes and Legume Products,"Beans, baked, canned, vegetarian",119,4.8125,23.2575,0.7
+2758984,100416,Legumes and Legume Products,"Refried beans, canned (pinto)",87,4.125,13.436,1.88
+2758985,16171,Legumes and Legume Products,"Refried beans, canned, vegetarian",90,4.5,15.049,1.34
+2758988,4639,Fats and Oils,"Dressing, Ranch",438,1.3125,7.5585,44.73
+2758989,16167,Legumes and Legume Products,"Peanut butter, Creamy",639,25.625,19.632,50.85
+2758990,1095,Dairy and Egg Products,Sweetened condensed milk,336,7.375,57.948,8.33
+2758991,7007,Sausages and Luncheon Meats,"Bologna, beef",267,12.125,3.292,22.87
+2758992,100418,Sausages and Luncheon Meats,"Bologna, classic",258,11.125,4.694,21.62
+2758993,18069,Baked Products,"Bread, white, commercial",263,9.5,49.972,2.84
+2758994,18075,Baked Products,"Bread, 100% whole wheat, commercial",261,12.9375,44.4595,3.5
+2758995,28397,Baked Products,"Bread, mulitgrain, commercial",271,12.9375,43.8835,4.84
+2758996,18970,Baked Products,"Tortilla, wheat flour, shelf stable",299,7.875,50.274,7.39
+2758997,18363,Baked Products,"Tortilla, corn, shelf stable",215,4.3125,44.1945,2.31
+2758998,100419,Cereal Grains and Pasta,"Pasta, dry, enriched, spaghetti",371,15.125,73.4843,1.85
+2759000,100420,Cereal Grains and Pasta,"Pasta, dry, whole grain, spaghetti ",376,15.4375,72.6435,2.66
+2759001,100421,Sausages and Luncheon Meats,"Lunchmeat, turkey, oven roasted, sliced",110,15.375,2.674,4.18
+2759002,100422,Sausages and Luncheon Meats,"Lunchmeat, ham, black forest, sliced",114,17.125,1.807,4.21
+2759003,7043,Sausages and Luncheon Meats,"Lunchmeat, roast beef, sliced, prepackaged",116,18.5,0.567,4.47
+2759004,100423,Sausages and Luncheon Meats,"Lunchmeat, chicken breast, sliced",100,16.4375,3.1015,2.46
+2759005,100424,Sausages and Luncheon Meats,"Salami, hard, sliced",417,19.875,3.879,35.77
+2759006,7057,Sausages and Luncheon Meats,"Pepperoni, beef and pork, sliced",470,19.9375,2.1555,42.42
+2768188,15266,Finfish and Shellfish Products,"Alaska Pollock, raw",78,17.33,0.0565,0.9925
+2779240,100449,Cereal Grains and Pasta,"Sorghum, puffed, organic",381,9.25,79.227,3.01
+2779241,100444,Cereal Grains and Pasta,"Quinoa, puffed, organic",379,8.25,78.39,3.59
+2779242,100440,Cereal Grains and Pasta,"Mushroom corn, puffed, organic",384,9.625,75.59,4.835
+2779243,100439,Cereal Grains and Pasta,"Millet, puffed, organic",385,12.3125,73.9375,4.44
+2779244,100436,Cereal Grains and Pasta,"Khorasan, puffed, organic",378,18.5,70.99,2.18
+2779245,100434,Cereal Grains and Pasta,"Kamut, puffed, organic",372,17.8125,70.3025,2.185
+2779246,100452,Cereal Grains and Pasta,"Winter wheat, hard red, puffed, organic",375,11.0,77.89,2.21
+2779247,100430,Cereal Grains and Pasta,"Buckwheat, puffed, organic",372,8.8125,79.9125,1.93
+2779248,100429,Cereal Grains and Pasta,"Brown rice, puffed, organic",385,7.5,82.33,2.8
+2779249,100426,Cereal Grains and Pasta,"Amaranth, puffed, organic",385,12.125,74.065,4.43
+2779250,100445,Cereal Grains and Pasta,"Rice, white, puffed",371,6.9375,83.5875,0.97
+2779251,100448,Cereal Grains and Pasta,"Sorghum, puffed",377,9.375,78.405,2.9
+2779252,100443,Cereal Grains and Pasta,"Quinoa, puffed",398,13.5,70.785,6.79
+2779253,100441,Cereal Grains and Pasta,"Oats, puffed",402,14.5625,70.5525,6.85
+2779254,100450,Cereal Grains and Pasta,"Wheat, durum, puffed",375,16.625,70.885,2.72
+2779255,100432,Cereal Grains and Pasta,"Chickpeas, puffed",402,23.375,61.625,6.92
+2779256,100428,Cereal Grains and Pasta,"Brown rice, puffed",377,7.8125,80.2625,2.76
+2779257,43483,Cereal Grains and Pasta,"Millet, puffed",387,10.625,76.41,4.35
+2779258,100447,Cereal Grains and Pasta,"Sorghum, flour, pre-gelatinized, organic",374,9.0625,77.6375,3.04
+2779259,100442,Cereal Grains and Pasta,"Quinoa flour, pre-gelatinized, organic",380,9.0,76.78,4.06
+2779260,100438,Cereal Grains and Pasta,"Millet, flour, pre-gelatinized, organic",383,11.0625,74.7695,4.43
+2779261,100427,Cereal Grains and Pasta,"Brown rice, flour, coarse ground, pre-gelatinized, organic",383,7.375,81.615,3.02
+2779262,100425,Cereal Grains and Pasta,"Amaranth, flour, pre-gelatinized, organic",378,11.75,73.375,4.17
+2779263,100451,Cereal Grains and Pasta,"White rice, flour, pre-gelatinized",379,8.75,83.775,1.01
+2779264,100446,Cereal Grains and Pasta,"Sorghum, flour, pre-gelatinized",374,9.6875,76.6125,3.2
+2779265,100437,Cereal Grains and Pasta,"Millet, flour, pre-gelatinized",393,12.9375,75.1625,4.5
+2779266,100433,Cereal Grains and Pasta,"Corn, flour, pre-gelatinized",372,6.625,83.865,1.13
+2779267,100431,Cereal Grains and Pasta,"Chickpea flour, pre-gelatinized",391,22.0625,59.8245,7.05
+2779268,100435,Cereal Grains and Pasta,"Kernza flour, pre-gelatinized",387,19.625,68.44,3.84
