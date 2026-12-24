@@ -2,6 +2,10 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Bento look step 6 (T-283)
+
+The setup questions, gym, family sign-in and admin pages now match the Bento look. Fields are soft round boxes, headings use Sora, and info boxes are blue tiles.
+
 ## 2026-12-25: Saving GitHub Actions minutes (T-282)
 
 DK's free minutes were nearly used up (1,803 of 2,000). One run took about 10 to 12 minutes, with unit tests 7 minutes and browser tests 2. Each PR ran twice: once on the PR and again on main after the merge. Now it runs once. A newer push stops the older run. Drafts, notes-only changes and `[wip]` previews run nothing. Ask-card-only changes skip the browser and speed checks. About 22 minutes per PR becomes about 11.

@@ -414,3 +414,27 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 :root .badges .badge.got { border-color: var(--pv); }
 /* Chips inside a white tile get a soft fill, so their shape shows. */
 :root :is(.card, .progress > section, .progress > form, .account > section, .profile-part, .exercise, .plan-card, .clients > section) .chip:not([aria-pressed='true']):not(.on) { background: var(--soft); }
+
+/* Bento look step 6 (spec T-283): setup questions, gym, family and admin. */
+:root .onboarding h1 { font-family: var(--head); font-size: 28px; letter-spacing: -0.02em; margin: 6px 0 10px; }
+:root .onboarding .progress-bar { height: 8px; border-radius: 4px; }
+:root .onboarding .field input, :root .onboarding .field select, :root .onboarding textarea,
+:root .gym .field input, :root .admin .field input {
+  min-height: 48px; border-radius: 14px; border: 1.5px solid transparent; background: var(--soft); padding: 0 14px;
+}
+:root .onboarding textarea { padding: 12px 14px; }
+:root .onboarding .field input:focus-visible, :root .onboarding .field select:focus-visible, :root .gym .field input:focus-visible, :root .admin .field input:focus-visible {
+  border-color: var(--pv); background: var(--card); outline: none;
+}
+:root .onboarding .choice button { min-height: 44px; border-radius: 14px; padding: 0 16px; background: var(--soft); border-color: transparent; }
+:root .onboarding .info { background: var(--tile-blue); border-radius: 20px; padding: 14px 16px; }
+:root .onboarding .plan-targets { background: var(--tile-blue); border-radius: 24px; padding: 18px; }
+:root .onboarding .plan-targets strong { font-family: var(--head); }
+:root .step-buttons .primary { min-height: 52px; border-radius: 16px; }
+:root .gym { background: var(--card); border-radius: 24px; padding: 18px; }
+:root .gym .gym-count { background: var(--tile-blue); border-radius: 20px; padding: 14px 16px; font-family: var(--head); }
+:root .gym .gym-list li { background: var(--soft); border-radius: 16px; padding: 12px 14px; }
+:root .admin > section, :root .admin .requests > li { background: var(--card); border-radius: 24px; padding: 16px; border: 0; }
+:root .admin h2 { font-family: var(--head); }
+:root .auth .auth-brand { font-family: var(--head); letter-spacing: -0.02em; }
+:root .auth { background: var(--bg); }

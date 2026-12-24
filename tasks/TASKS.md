@@ -55,6 +55,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-283 | Bento look step 6: setup questions, gym, family sign-in and admin pages (soft round fields, Sora headings, blue info tiles) | `src/bentoStep6.test.ts` (3) plus setup, gym, family and admin tests |
 | T-282 | Save GitHub Actions minutes: one CI run per pull request push (no repeat on main), newer pushes cancel older runs, drafts and notes-only changes skip CI, Ask-card-only changes skip browser and speed checks, Vercel skips previews for `[wip]` commits. No check dropped for app code | Run locally: all checks, 23 browser tests, 2 speed tests |
 | T-279 | Bento look step 5: sign in (dark main button, Google's coloured G on Continue with Google), setup, coach, family, challenges and friends tiles | Existing page tests pass; `src/auth/SignIn.test.tsx` checks the Google button name; screens checked by eye, day and night |
 | T-278 | Bento look step 4: Progress (blue weigh-in tile, amber week story, dark chosen chips), Me (blue name tile, soft menu icons) and Settings | Existing page tests pass; `src/auth/SignIn.test.tsx` checks the Google button name; screens checked by eye, day and night |
