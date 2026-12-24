@@ -274,7 +274,7 @@ export const MORE_CARDS: AskCard[] = [
     id: 'drink-coconut-soda',
     topic: 'drinks',
     q: 'Are coconut water, soda or diet soda okay?',
-    ask: ['coconut water benefits', 'nariyal pani', 'cold drink', 'diet coke', 'is diet soda ok', 'soda weight gain', 'energy drink', 'sugar free drinks'],
+    ask: ['coconut water benefits', 'nariyal pani', 'cold drink', 'diet coke', 'is diet soda ok', 'soda weight gain', 'sugar free drinks'],
     answer: [
       'Coconut water is fine. It has some sugar and good salts.',
       'Regular soda is high in sugar. It adds calories without filling you.',
