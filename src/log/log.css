@@ -250,3 +250,40 @@ button.goal-strip { cursor: pointer; }
 .next-up .muted { margin: 0; }
 .next-up .next-label { margin: 0; font-size: 0.75em; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink); }
 .next-up .next-actions { display: grid; gap: 4px; justify-items: end; flex-shrink: 0; }
+
+/* Today look (T-268): meal icons, bigger numbers, smooth fills, cards that rise in. */
+.meal .meal-icon { display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; background: var(--tint); color: var(--p); flex-shrink: 0; vertical-align: middle; }
+.meal .meal-icon svg { width: 18px; height: 18px; }
+.meal header h3.tick { display: flex; align-items: center; }
+.macros dd { font-size: 22px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.left .ring-text strong, .meal-kcal { font-variant-numeric: tabular-nums; }
+.left .ring-fill { transition: stroke-dasharray 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.left .bar span, .goal-strip .bar span { transition: width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes tmf-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='off']) main.log > section,
+  :root:not([data-motion='off']) main.log > dl { animation: tmf-rise 0.24s ease-out both; }
+  :root:not([data-motion='off']) main.log > :nth-child(3) { animation-delay: 30ms; }
+  :root:not([data-motion='off']) main.log > :nth-child(4) { animation-delay: 60ms; }
+  :root:not([data-motion='off']) main.log > :nth-child(5) { animation-delay: 90ms; }
+  :root:not([data-motion='off']) main.log > :nth-child(n + 6) { animation-delay: 120ms; }
+}
+:root[data-motion='off'] .left .bar span, :root[data-motion='off'] .goal-strip .bar span { transition: none; }
+
+/* Balance a big day (T-269). */
+.balance-card { background: var(--acc-tint); border-radius: 14px; padding: 12px 14px; margin: 8px 0 12px; }
+.balance-card h3 { margin: 0 0 4px; font-size: 1.05em; color: var(--acc-ink); }
+.balance-card p { margin: 0 0 6px; }
+.balance-card .balance-actions { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+
+/* "Your week" as a story (T-272). */
+.story .story-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -4px; }
+.story .story-track::-webkit-scrollbar { display: none; }
+.story .story-slide { flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; padding: 18px 8px; min-height: 120px; display: flex; flex-direction: column; justify-content: center; }
+.story .story-slide p { font-size: 1.2em; font-weight: 600; margin: 0; line-height: 1.35; }
+.story .story-big { font-size: 1.8em; font-variant-numeric: tabular-nums; margin-bottom: 6px; color: var(--acc-ink, inherit); }
+.story .story-kicker { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
+.story .story-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.story .story-dots { display: flex; gap: 6px; }
+.story .story-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: width 0.2s, background 0.2s; }
+.story .story-dots i.on { width: 18px; border-radius: 4px; background: var(--acc, #1f5fae); }

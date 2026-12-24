@@ -84,3 +84,17 @@ describe('weekly check and coach (T-230)', () => {
     expect((await screen.findByRole('alert')).textContent).toBe('Pick a number for feeling full.')
   })
 })
+
+describe('sleep and hunger on the weekly check (T-270)', () => {
+  it('5. the weekly check shows the sleep link from earlier weeks', async () => {
+    const weeks = [
+      sent({ id: 'w0', weekStart: '2026-12-21', sleep: 2, hunger: 2 }),
+      sent({ id: 'w1', weekStart: '2026-12-14', sleep: 4, hunger: 4 }),
+      sent({ id: 'w2', weekStart: '2026-12-07', sleep: 1, hunger: 2 }),
+      sent({ id: 'w3', weekStart: '2026-11-30', sleep: 5, hunger: 5 }),
+    ]
+    render(<WeeklyCoach store={memoryCheckInStore(weeks, TODAY)} load={data()} today={TODAY} />)
+    const box = await screen.findByRole('article', { name: 'Something we noticed' })
+    expect(box.textContent).toContain('In weeks you sleep badly, you feel hungrier.')
+  })
+})

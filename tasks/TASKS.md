@@ -55,6 +55,11 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-272 | Your week as a story ([spec](../specs/T-272-week-story.md)): the "Your week" and "Your month" cards show one win per slide, then the weight, then the next step, with swipe, dots and Done. | src/log/weekCard.test.tsx (2) |
+| T-271 | A sudden jump on the scale ([spec](../specs/T-271-weight-jump.md)): Progress explains a 1 kg+ jump as water, and for women up to 52 that a period can add 1 to 2 kg. | src/engine/weightJump.test.ts (3), src/progress/Progress.test.tsx (1) |
+| T-270 | Sleep and hunger ([spec](../specs/T-270-sleep-hunger.md)): the weekly check points out when the person feels hungrier, or finds the plan harder, in weeks of poor sleep, from their own last 12 weeks. | src/engine/sleepLink.test.ts (4), src/coach/weeklyCoach.test.tsx (1) |
+| T-269 | Balance a big day ([spec](../specs/T-269-balance-big-day.md)): after a big day, the Food tab kindly offers a little less today and tomorrow, with a reason and a "Why?" card. Nothing changes until the person says yes; not shown for coach targets. | src/engine/balance.test.ts (3), src/log/balanceCard.test.tsx (2) |
+| T-268 | Today look, step 1 ([spec](../specs/T-268-today-look.md)): numbers count up, ring and bars fill smoothly, cards rise in, and each meal has a line icon; all off when motion is off | src/ui/countUp.test.tsx (2) |
 | T-246 | Ask answers fit the person ([spec](../specs/T-246-ask-for-you.md)), from DK's 24 Dec ask: a "For you" box from weight, targets, goal, diet and health answers, a greeting by first name, and a new Ask button (blue pill, sparkle chat icon, glows until first use) | `src/engine/askForYou.test.ts` (1-3), `src/ask/askBox.test.tsx` (17, 18) |
 | T-247 | Ask answers in the language asked ([spec](../specs/T-247-ask-hinglish.md)), from DK's 24 Dec ask: Hinglish versions of all 103 cards, Hinglish labels, greeting and "For you" lines; no switch | `src/ask/hinglish.test.tsx` (1-6), `src/ask/askBox.test.tsx` (13) |
 | T-245 | Admin "Questions" page ([spec](../specs/T-245-ask-misses-admin.md)): Ask questions with no answer, grouped by match words, most asked first, with Clear. Content admins and owners | `src/ask/missGroups.test.ts` (1), `src/admin/questions.test.tsx` (2, 3), `src/db/askMisses.test.ts` (12) |
