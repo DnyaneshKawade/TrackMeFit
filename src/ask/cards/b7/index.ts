@@ -8,5 +8,8 @@ import { B7_SOUTH } from './south'
 import { B7_MOVES } from './moves'
 import { B7_TRAIN } from './train'
 import { B7_CARDIO, B7_YOGA, B7_HOME } from './cardio'
+import { B7_HEALTH } from './health'
+import { B7_WOMEN, B7_AGES } from './people'
+import { B7_SLEEP, B7_MIND, B7_HABITS } from './mind'
 
-export const B7_CARDS: AskCard[] = [...B7_PROTEIN, ...B7_GAIN, ...B7_VITAMINS, ...B7_WATER, ...B7_DRINKS, ...B7_WEST, ...B7_SOUTH, ...B7_MOVES, ...B7_TRAIN, ...B7_CARDIO, ...B7_YOGA, ...B7_HOME]
+export const B7_CARDS: AskCard[] = [...B7_PROTEIN, ...B7_GAIN, ...B7_VITAMINS, ...B7_WATER, ...B7_DRINKS, ...B7_WEST, ...B7_SOUTH, ...B7_MOVES, ...B7_TRAIN, ...B7_CARDIO, ...B7_YOGA, ...B7_HOME, ...B7_HEALTH, ...B7_WOMEN, ...B7_AGES, ...B7_SLEEP, ...B7_MIND, ...B7_HABITS]
