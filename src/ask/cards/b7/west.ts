@@ -75,7 +75,7 @@ export const B7_WEST = cards('indian', ['IFCT 2017', 'ICMR-NIN 2024'], 'good', [
   ['dish-ker-sangri', 'Is ker sangri healthy?', ['ker sangri', 'rajasthani sabzi', 'sangri', 'desert beans', 'ker sangri benefits', 'dry sabzi rajasthan'],
     ['Yes. Ker sangri is high in fibre and minerals.', 'It is cooked with a fair amount of oil.', 'A small katori with bajra roti is a good meal.'], null,
     'Kya ker sangri healthy hai?', ['Haan. Ker sangri me fibre aur minerals zyada hain.', 'Ise thode zyada tel me banaya jaata hai.', 'Bajra roti ke saath chhoti katori achha khana hai.'], null, ['food-sabzi', 'dish-millets']],
-  ['dish-aloo-puri', 'Is puri sabzi okay for breakfast?', ['puri sabzi', 'aloo puri', 'poori bhaji', 'puri calories', 'fried puri breakfast', 'bedmi puri'],
+  ['dish-aloo-puri', 'Is puri sabzi okay for breakfast?', ['puri bhaji breakfast', 'puri sabzi', 'aloo puri', 'poori bhaji', 'puri calories', 'fried puri breakfast'],
     ['Puri is deep fried, about 100 calories each.', 'Aloo sabzi adds more starch.', 'Keep it to a Sunday treat with 2 or 3 puri.'], null,
     'Kya nashte me puri sabzi theek hai?', ['Puri tali hoti hai, har ek me lagbhag 100 calories.', 'Aloo sabzi se starch aur badhta hai.', 'Ise Sunday treat rakho, 2 ya 3 puri ke saath.'], null, ['food-oil', 'indian-roti']],
   ['dish-sattu-paratha', 'Is sattu paratha healthy?', ['sattu paratha', 'sattu roti', 'bihari paratha', 'sattu stuffed', 'sattu breakfast', 'sattu kachori'],

@@ -31,5 +31,6 @@ import { B7_LIFT6 } from './lift6'
 import { B7_IDEAS } from './ideas'
 import { B7_MIND8 } from './mind8'
 import { B7_LIFE9 } from './life9'
+import { B7_REG10 } from './reg10'
 
-export const B7_CARDS: AskCard[] = [...B7_PROTEIN, ...B7_GAIN, ...B7_VITAMINS, ...B7_WATER, ...B7_DRINKS, ...B7_WEST, ...B7_SOUTH, ...B7_MOVES, ...B7_TRAIN, ...B7_CARDIO, ...B7_YOGA, ...B7_HOME, ...B7_HEALTH, ...B7_WOMEN, ...B7_AGES, ...B7_SLEEP, ...B7_MIND, ...B7_HABITS, ...B7_MYTHS, ...B7_LOSS, ...B7_SUPPS, ...B7_BODY, ...B7_SAFETY, ...B7_PRODUCE, ...B7_PANTRY, ...B7_OUT, ...B7_SPORT, ...B7_FEASTS, ...B7_DAILY, ...B7_COUNTS, ...B7_CARE, ...B7_LIFTS, ...B7_FOODS2, ...B7_MIX3, ...B7_WHEN, ...B7_BAKE, ...B7_LIFT6, ...B7_IDEAS, ...B7_MIND8, ...B7_LIFE9]
+export const B7_CARDS: AskCard[] = [...B7_PROTEIN, ...B7_GAIN, ...B7_VITAMINS, ...B7_WATER, ...B7_DRINKS, ...B7_WEST, ...B7_SOUTH, ...B7_MOVES, ...B7_TRAIN, ...B7_CARDIO, ...B7_YOGA, ...B7_HOME, ...B7_HEALTH, ...B7_WOMEN, ...B7_AGES, ...B7_SLEEP, ...B7_MIND, ...B7_HABITS, ...B7_MYTHS, ...B7_LOSS, ...B7_SUPPS, ...B7_BODY, ...B7_SAFETY, ...B7_PRODUCE, ...B7_PANTRY, ...B7_OUT, ...B7_SPORT, ...B7_FEASTS, ...B7_DAILY, ...B7_COUNTS, ...B7_CARE, ...B7_LIFTS, ...B7_FOODS2, ...B7_MIX3, ...B7_WHEN, ...B7_BAKE, ...B7_LIFT6, ...B7_IDEAS, ...B7_MIND8, ...B7_LIFE9, ...B7_REG10]
