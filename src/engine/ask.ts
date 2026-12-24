@@ -52,6 +52,21 @@ const STOP = new Set(
   ].join('|').split('|'),
 )
 
+/** Words that show a question is in Hinglish (T-247). Only ones that are not English words. */
+const HINGLISH = new Set(
+  [
+    'hai|hain|kya|kaise|kese|kitna|kitni|kitne|chahiye|nahi|nhi|nahin|karna|kare|karu|karun|karein|mera|meri|mere',
+    'mujhe|kyu|kyun|kyon|kab|raha|rahi|rahe|hota|hoti|hona|sakta|sakti|sakte|aur|bhi|ka|ki|ke|ko|se|mein|hu|hoon',
+    'vajan|wajan|vazan|wazan|charbi|motapa|khana|khaye|khaana|neend|paani|pani|dard|ghutne|kamar|roz|subah|raat',
+    'doodh|anda|ande|chawal|badhaye|ghataye|kaun|konsa|kaunsa|accha|acha|achha|kab|yaar|bhai|kyunki|thoda|zyada',
+  ].join('|').split('|'),
+)
+
+/** True when a question uses Hinglish words, so the answer can match it. */
+export function isHinglish(text: string): boolean {
+  return text.toLowerCase().split(/[^a-z]+/).some((w) => HINGLISH.has(w))
+}
+
 /** Ends people add to words, removed so "losing" and "lose" match. */
 function stem(w: string): string {
   if (w.length > 5 && w.endsWith('ing')) return w.slice(0, -3)
@@ -119,7 +134,7 @@ export function buildIndex(cards: AskCard[]): AskIndex {
     }
   }
   cards.forEach((c, i) => {
-    for (const q of [c.q, ...c.ask]) addDoc(i, q, false)
+    for (const q of c.hi ? [c.q, ...c.ask, c.hi.q] : [c.q, ...c.ask]) addDoc(i, q, false)
     addDoc(i, c.answer.join(' '), true)
   })
   const ask = docs.filter((d) => !d.answer)

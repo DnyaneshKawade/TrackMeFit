@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-24: T-247 Ask answers in Hinglish or English
+
+- All 103 cards now have a Hinglish version in a warm, local tone.
+- A Hinglish question gets a Hinglish answer. An English question gets English.
+- There is no switch. People choose by how they ask.
+- Labels, greeting and "For you" lines follow the same language.
+- Tests: src/ask/hinglish.test.tsx (1-6), src/ask/askBox.test.tsx (13).
+
 ## 2026-12-24: T-246 personal Ask answers and a new Ask button
 
 - Answers greet people by first name and add a "For you" box.

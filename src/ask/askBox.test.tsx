@@ -21,12 +21,13 @@ describe('Ask box (T-242)', () => {
   it('13. a Hinglish question shows the answer, a step to try, how sure it is, and other questions', () => {
     render(<AskBox onClose={() => {}} listen={null} />)
     askIt('kitna protein chahiye roz')
-    const answer = screen.getByRole('article', { name: 'How much protein do I need?' })
-    expect(answer.textContent).toContain('1.6 g for each kg')
-    expect(answer.textContent).toContain('Try this today:')
-    expect(answer.textContent).toContain('Many good studies agree.')
-    fireEvent.click(screen.getByRole('button', { name: 'How can vegetarians get enough protein?' }))
-    expect(screen.getByRole('article', { name: 'How can vegetarians get enough protein?' })).toBeTruthy()
+    // Since T-247 a Hinglish question gets the Hinglish version of the card.
+    const answer = screen.getByRole('article', { name: 'Roz kitna protein chahiye?' })
+    expect(answer.textContent).toContain('har kg vajan par 1.6 g protein')
+    expect(answer.textContent).toContain('Aaj ye try karo:')
+    expect(answer.textContent).toContain('Kayi achhi studies yahi kehti hain.')
+    fireEvent.click(screen.getByRole('button', { name: 'Vegetarian log protein kaise poora kare?' }))
+    expect(screen.getByRole('article', { name: 'Vegetarian log protein kaise poora kare?' })).toBeTruthy()
   })
 
   it('14. a question we cannot answer is saved once with no name; an off-topic one is not saved', () => {
