@@ -29,7 +29,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | ID | Task | Tests planned |
 |---|---|---|
 | T-288 | Text to plan (gap C5): paste "Push day: bench 4x8" and get a workout plan, with our own reader, no outside AI | Engine tests |
-| T-289 | Coach habits (gap C6): the coach sets 1 to 3 habits a week; the client ticks them; streaks show on Coach Today | Engine, screen and database tests |
 | T-290 | Coach groups (gap C7): a coach's clients in a group with a leaderboard of habit days, never body weight | Database and screen tests |
 | T-291 | Coach pages on a laptop (gap C9): a two-column layout for Clients and a client's page on big screens | Browser test |
 | T-292 | Shareable result card (gap C10): a before and after card a coach can share, only with the client's yes | Screen tests |
@@ -59,6 +58,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-289 | Coach habits ([spec](../specs/T-289-coach-habits.md)): the coach sets up to 3 daily habits; the client ticks them on the Your coach card; the coach sees days done and streaks | src/db/coachHabits.test.ts 1-3, src/engine/habits.test.ts 4-5, src/coach/habits.test.tsx 6-7 |
 | T-285 | Ask comparison cards ([spec](../specs/T-285-ask-comparisons.md)): 2,624 exercise pairs and 1,227 food pairs (10,242 cards in all); dish titles now "Calories in X" | probe of every card, `src/ask/askPack.test.tsx` (15), `src/engine/ask.test.ts` (1) |
 | T-287 | Automatic coach messages ([spec](../specs/T-287-coach-nudges.md)): welcome, no food 2 days, no workout 4 days, no weigh-in 7 days; sent by the server at 10 am, one a day at most, never if the coach just wrote | src/db/coachNudges.test.ts 1-5, src/engine/coachNudges.test.ts 6-7, src/coach/autoMessages.test.tsx 8 |
 | T-286 | Coach Today and week review ([spec](../specs/T-286-coach-today.md)): who needs a message now, with a kind ready message and one-tap Send; a client's week as five tiles; quick replies in chat | src/engine/coachReplies.test.ts 1-4, src/coach/coachToday.test.tsx 5-7, browser test Coach Today |

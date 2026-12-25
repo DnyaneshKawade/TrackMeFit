@@ -1,3 +1,4 @@
+import { CoachHabits } from './Habits'
 import { useEffect, useRef, useState } from 'react'
 import type { Flag } from '../engine/attention'
 import { shiftDate, type LogStore } from '../log/types'
@@ -23,7 +24,7 @@ import { WeekReview } from './WeekReview'
 import type { ChatStore } from './chat'
 import { ClientCheckIns } from './CheckIn'
 import type { CheckInStore } from './checkIns'
-import type { ClientRow, Shares } from './store'
+import type { ClientRow, CoachStore, Shares } from './store'
 import { coachOnlyExercises, copyTemplate, joinText, swapExercises } from './templates'
 import { Skeleton } from '../ui/Skeleton'
 
@@ -60,7 +61,10 @@ export function ClientView({
   programs = [],
   loadFoods,
   onBack,
+  coachStore,
 }: {
+  /** For the client's habits (T-289). */
+  coachStore?: CoachStore
   client: ClientRow
   flags: Flag[]
   stores: ClientStores
@@ -207,6 +211,7 @@ export function ClientView({
       <h2>{client.name}</h2>
       {error && <p className="error" role="alert">{error}</p>}
       <WeekReview client={client} />
+      {coachStore && <CoachHabits store={coachStore} linkId={client.linkId} today={today} />}
       {flags.length ? (
         <ul className="flags" aria-label="Needs attention">
           {flags.map((f) => (

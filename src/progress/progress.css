@@ -144,3 +144,14 @@
 .nudge-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .nudge-head span { display: grid; gap: 2px; }
 .nudge-body { margin: 8px 0 0; font-size: 14px; }
+
+/* Coach habits (T-289). */
+.habit-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.habit-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--soft); border-radius: 18px; padding: 12px 14px; min-height: 48px; }
+.habit-list li.good { background: var(--tile-cyan); }
+.habit-list li.watch { background: var(--tile-amber); }
+.habit-list span { display: grid; gap: 2px; }
+.habit-tick { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; font-weight: 600; }
+.habit-tick input { width: 24px; height: 24px; accent-color: var(--pv); }
+.habit-add { display: flex; gap: 8px; margin-top: 8px; }
+.habit-add input { flex: 1; min-height: 44px; border-radius: 14px; border: 0; background: var(--soft); padding: 0 12px; color: var(--ink); }

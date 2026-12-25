@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Chat } from './Chat'
+import { MyHabits } from './Habits'
 import type { ChatStore } from './chat'
 import type { CoachLink, CoachStore, LinkEnd, Shares } from './store'
 
@@ -173,6 +174,7 @@ export function YourCoach({ store, chat, onLinked }: { store: CoachStore; chat?:
           ) : (
             <button className="link" onClick={() => setConfirming(true)}>Stop sharing with your coach</button>
           )}
+          {!coach.paused && <MyHabits store={store} linkId={coach.id} />}
           {chat && !coach.paused && <Chat store={chat} linkId={coach.id} name={coach.name.split(' ')[0]} />}
         </>
       ) : asking !== null ? (

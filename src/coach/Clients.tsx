@@ -136,6 +136,7 @@ export function Clients({
         client={open.item.client}
         flags={open.item.flags}
         stores={open.stores}
+        coachStore={store}
         coachId={coachId}
         today={today}
         chat={chat}
