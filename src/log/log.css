@@ -275,3 +275,11 @@ button.goal-strip { cursor: pointer; }
 .story .story-dots { display: flex; gap: 6px; }
 .story .story-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: width 0.2s, background 0.2s; }
 .story .story-dots i.on { width: 18px; border-radius: 4px; background: var(--acc, #1f5fae); }
+
+/* Targets form in the Bento look (T-285). */
+.targets { background: var(--tile-blue); border-radius: 26px; padding: 18px; }
+.targets .sheet-head h2, .targets .sheet-head h3 { font-family: var(--head); }
+.targets .target-field { background: var(--card); border-radius: 18px; padding: 10px 14px; margin: 8px 0; font-size: 14px; }
+.targets input { border: 0; background: var(--soft); border-radius: 12px; font-size: 18px; font-weight: 700; font-family: var(--head); }
+.targets .link { display: block; margin: 8px 0; }
+.targets .link:disabled { opacity: 0.6; color: var(--muted); }

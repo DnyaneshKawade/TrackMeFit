@@ -7,6 +7,13 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 DK asked to go live. Supabase Free keeps no backup we can download, so GitHub now makes a locked copy each night at 03:00 India time. It holds roles, schema and data, locked with AES-256, and is kept 30 days. It does nothing until DK adds the `BACKUP_PASSPHRASE` secret. It skips while the repo is public. Photos are not copied yet.
 - Tests: `src/ops/backup.test.ts` (1-6).
 
+## 2026-12-25: Welcome page in the Bento look (T-285)
+
+- DK: "welcome page needs to be updated as per new ui".
+- The welcome page now uses Bento tiles, the app's fonts, number tiles and a dark end card, in day and night.
+- New phone pictures (scripts/store/screenshots.mjs) and a new store picture show the new look.
+- The Privacy, Terms, Delete account and What's new pages, the targets form, plan editor, file picker and admin pages got the look too.
+- Tests: build/welcomePage.test.ts 1-3, build/privacyPage.test.ts.
 ## 2026-12-25: Ask dish and food cards (T-249b)
 - 2,435 dish cards give one serving's calories, protein, carbs and fat, from the app's own recipes.
 - 520 single food cards give the same per 100 g, from the app's food list (USDA).

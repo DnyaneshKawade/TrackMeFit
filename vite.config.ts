@@ -1,7 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { buildId, stampServiceWorker } from './build/swStamp'
 import { deletePage, privacyPage, termsPage } from './build/privacyPage'
@@ -50,6 +50,10 @@ function privacy(): Plugin {
       writeFileSync(resolve(outDir, 'terms.html'), termsPage())
       writeFileSync(resolve(outDir, 'changes.html'), changesPage(log))
       writeFileSync(resolve(outDir, 'welcome.html'), welcomePage())
+      // The welcome page uses the app's fonts at fixed names (T-285).
+      mkdirSync(resolve(outDir, 'fonts'), { recursive: true })
+      copyFileSync(resolve('node_modules/@fontsource-variable/sora/files/sora-latin-wght-normal.woff2'), resolve(outDir, 'fonts/sora.woff2'))
+      copyFileSync(resolve('node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2'), resolve(outDir, 'fonts/inter.woff2'))
     },
   }
 }
