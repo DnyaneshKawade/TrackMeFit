@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Play Store listing (T-266)
+- Listing text in English and Hindi in build/storeListing.ts, checked against Play limits and name rules.
+- Six phone pictures in the Bento look, made by scripts/store/screenshots.mjs.
+- The banner drops "Free", since Play does not allow price words in pictures.
+- docs/play-store.md: coach UPI records in data safety, and why Play billing is not needed.
+- Tests: build/storeListing.test.ts 1-6.
+
 ## 2026-12-25: Shareable result card (T-292)
 
 - The coach asks to share a client's result as exact words; the client says yes or no; no name or photo.
