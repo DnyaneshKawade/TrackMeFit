@@ -9,12 +9,15 @@ function ChatShown({
   store,
   linkId,
   name,
+  suggestions = [],
   appUrl = typeof window === 'undefined' ? '' : window.location.origin,
 }: {
   store: ChatStore
   linkId: string
   /** The other person's first name. */
   name: string
+  /** Ready-made replies (T-286): a tap puts one in the box to change or send. */
+  suggestions?: string[]
   appUrl?: string
 }) {
   // Newest first, as loaded; shown in reverse.
@@ -103,6 +106,15 @@ function ChatShown({
         </>
       )}
       <form onSubmit={send} noValidate>
+        {suggestions.length > 0 && (
+          <div className="quick-replies" role="group" aria-label="Quick replies">
+            {suggestions.map((t) => (
+              <button type="button" key={t} className="chip" onClick={() => setDraft(t)}>
+                {t}
+              </button>
+            ))}
+          </div>
+        )}
         <label className="field">
           <span>Message to {name}</span>
           <textarea value={draft} maxLength={MAX_MESSAGE} onChange={(e) => setDraft(e.target.value)} />

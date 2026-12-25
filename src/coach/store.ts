@@ -2,6 +2,7 @@
 // enters it joins that coach. Either side can end the link.
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import type { Nudge } from '../engine/coachNudges'
 import type { ClientSummary, Goal } from '../engine/attention'
 import { shiftDate } from '../log/types'
 
@@ -67,6 +68,9 @@ export interface CoachStore {
   recentEnds(): Promise<LinkEnd[]>
   /** Most active clients a coach may have (T-026i). */
   clientLimit(): Promise<number>
+  /** The coach's automatic messages (T-287). */
+  nudges?(): Promise<Nudge[]>
+  saveNudge?(n: Nudge): Promise<void>
 }
 
 /** Clients a coach may have unless an admin changes it. */
@@ -110,6 +114,7 @@ export function memoryCoachStore(
   } = {},
 ): CoachStore {
   const limit = start.limit ?? CLIENT_LIMIT
+  const nudges = new Map<string, Nudge>()
   // Codes from coaches who have no room left.
   const full = new Set(start.fullCodes ?? [])
   let coach = start.coach ?? null
@@ -167,6 +172,12 @@ export function memoryCoachStore(
     },
     async clientLimit() {
       return limit
+    },
+    async nudges() {
+      return [...nudges.values()]
+    },
+    async saveNudge(n: Nudge) {
+      nudges.set(n.kind, { ...n })
     },
   }
 }
@@ -303,6 +314,15 @@ export function supabaseCoachStore(sb: SupabaseClient, userId: string): CoachSto
       const { data, error } = await sb.from('profiles').select('client_limit').eq('id', userId).single()
       if (error) throw error
       return (data as { client_limit: number }).client_limit
+    },
+    async nudges() {
+      const { data, error } = await sb.from('coach_nudges').select('kind, is_on, body')
+      if (error) throw error
+      return (data as { kind: Nudge['kind']; is_on: boolean; body: string }[]).map((r) => ({ kind: r.kind, isOn: r.is_on, body: r.body }))
+    },
+    async saveNudge(n: Nudge) {
+      const { error } = await sb.from('coach_nudges').upsert({ kind: n.kind, is_on: n.isOn, body: n.body.trim(), updated_at: new Date().toISOString() }, { onConflict: 'coach_id,kind' })
+      if (error) throw error
     },
   }
 }

@@ -18,6 +18,8 @@ import type { ProfileStore } from '../profile/types'
 import { AboutClient } from './AboutClient'
 import { Chat } from './Chat'
 import { ClientMealPlan } from './ClientMealPlan'
+import { quickReplies } from '../engine/coachReplies'
+import { WeekReview } from './WeekReview'
 import type { ChatStore } from './chat'
 import { ClientCheckIns } from './CheckIn'
 import type { CheckInStore } from './checkIns'
@@ -204,6 +206,7 @@ export function ClientView({
       <button className="link back" onClick={onBack}>All clients</button>
       <h2>{client.name}</h2>
       {error && <p className="error" role="alert">{error}</p>}
+      <WeekReview client={client} />
       {flags.length ? (
         <ul className="flags" aria-label="Needs attention">
           {flags.map((f) => (
@@ -214,7 +217,7 @@ export function ClientView({
         <p className="muted">On track this week.</p>
       )}
 
-      {chat && <Chat store={chat} linkId={client.linkId} name={first} />}
+      {chat && <Chat store={chat} linkId={client.linkId} name={first} suggestions={quickReplies(flags, first)} />}
 
       {stores.profile && shares && (
         <AboutClient

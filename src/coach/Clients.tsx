@@ -7,6 +7,8 @@ import { PlanEditor } from '../training/PlanEditor'
 import type { Plan, WorkoutStore } from '../training/types'
 import { ClientView, type ClientStores } from './ClientView'
 import { CoachSteps } from './CoachSteps'
+import { CoachToday } from './CoachToday'
+import { AutoMessages } from './AutoMessages'
 import { inviteMessage, showCode, type ClientRow, type CoachStore, type Invite, type LinkEnd } from './store'
 import '../log/log.css'
 import '../progress/progress.css'
@@ -173,6 +175,9 @@ export function Clients({
         </div>
       )}
       {error && <p className="error" role="alert">{error}</p>}
+      {clients && clients.length > 0 && chat && (
+        <CoachToday clients={clients} chat={chat} onOpen={storesFor ? (item) => setOpen({ item, stores: storesFor(item.client.clientId) }) : undefined} />
+      )}
       <section aria-label="Your clients">
         <h3>Your clients{clients && limit ? ` (${clients.length} of ${limit})` : clients?.length ? ` (${clients.length})` : ''}</h3>
         {clients === null ? (
@@ -234,6 +239,7 @@ export function Clients({
           </>
         )}
       </section>
+      {clients && clients.length > 0 && <AutoMessages store={store} />}
       <section aria-label="Invite a client">
         <button className="primary" onClick={() => void makeInvite()}>Invite a client</button>
         {invite && (

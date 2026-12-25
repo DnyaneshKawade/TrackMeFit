@@ -5,6 +5,7 @@ export const WELCOME = {
   title: 'Track Me Fit',
   tagline: 'Eat well. Train smart. Free for India.',
   intro: 'A diet and workout app made for Indian food and Indian homes. No ads.',
+  kicker: 'Free diet and workout app',
   open: 'Start free',
   features: [
     { icon: '🍛', title: 'Indian food, easy', text: 'Log roti, dal, poha and dosa in a few taps. Speak a meal to log it.' },
@@ -19,5 +20,13 @@ export const WELCOME = {
     { file: '/screenshots/workouts.png', alt: 'Workouts: your plan and records' },
     { file: '/screenshots/progress.png', alt: 'Progress: weight average and wins' },
   ],
+  stats: [
+    { big: '₹0', small: 'Free for all' },
+    { big: '0 ads', small: 'Ever' },
+    { big: 'Hinglish', small: 'Ask your way' },
+  ],
+  shotsTitle: 'See the app',
+  endTitle: 'Start today',
+  endText: 'It takes one minute to set up.',
   footer: 'Made in India.',
 } as const
