@@ -2,6 +2,14 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: The app opens fast (T-299)
+- The app opens from the phone's saved sign-in. Before, it waited for two network trips first.
+- The app's page and main files are saved when a version installs. The app opens from that copy at once.
+- A fresh copy of the page is saved in the background, for the next open.
+- Every row rule now reads the signed-in person once per query, as Supabase advises.
+- The page links to the database early, and asks for its two fonts at once.
+- Tests: `src/auth/fastStart.test.ts` (5), `src/swSpeed.test.ts` (4), `build/swStamp.test.ts` (5), `src/db/rlsSpeed.test.ts` (2).
+
 ## 2026-12-25: Play Store listing (T-266)
 - Listing text in English and Hindi in build/storeListing.ts, checked against Play limits and name rules.
 - Six phone pictures in the Bento look, made by scripts/store/screenshots.mjs.
