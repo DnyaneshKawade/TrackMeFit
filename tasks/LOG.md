@@ -9,8 +9,11 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - 653 exercise cards say which muscles each one works, and two swaps.
 - Dish and food cards now say if they suit weight loss, from their calories, fat and protein.
 - Adding weight loss phrasings to every food card made Ask slow (450 to 1,000 ms), so they stay out.
+- 71 cards name the best exercises per muscle and kit, like dumbbell chest.
+- 1,104 cards say how much half the oil, ghee or sugar saves in a dish.
+- The most asked words now preload with all their parts, so split words don't load late.
 - The first Ask file is now 1 KB (was 52 KB). The word list loads only when a question has a typo.
-- On a slow phone, Ask answers in about 100 to 300 ms with all 5,229 cards, as fast as before.
+- On a slow phone, Ask answers in about 100 to 300 ms with all 6,403 cards, as fast as before.
 - Tests: `src/ask/askPack.test.tsx` (2, 10, 13, 14), `src/engine/ask.test.ts`, speed check.
 
 ## 2026-12-25: Ask batch 7 and a smaller index (T-248, T-249)

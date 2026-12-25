@@ -125,6 +125,15 @@ describe('Split Ask index (T-244)', () => {
     expect(ASK_CARDS[meta.doctor!].id).toBe('safety-see-doctor')
   })
 
+  it('15. every file of an everyday question word is preloaded, so Ask stays fast', () => {
+    // Generated cards that repeat an everyday word split its list into
+    // parts. Each part must preload, or it loads late on a slow phone (T-250).
+    const { meta } = buildPack(ASK_CARDS)
+    for (const w of queryWords('vajan kaise kam kare', () => undefined).concat(queryWords('how much protein should i eat', () => undefined))) {
+      for (const f of wordFiles(meta, w)) expect(meta.hot, w).toContain(f)
+    }
+  })
+
   it('14. a plain question never loads the word list; a typo loads it once and is fixed', async () => {
     const { source, got } = host()
     await source.ask('how much protein do I need')

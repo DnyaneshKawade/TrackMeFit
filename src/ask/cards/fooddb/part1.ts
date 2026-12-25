@@ -685,9 +685,6 @@ export const FOODDB_1 = dishCards([
   ['fooddb-175166', 'Catfish: calories and protein', ['catfish calories', 'calories in catfish', 'is catfish healthy', 'catfish kitna khaye', 'catfish carbs', 'catfish fat'],
     ['100 g raw: about 145 calories.', 'Protein 18 g, carbs 0 g, fat 7 g.', 'Good for weight loss. It has good protein.'], 'Weigh it once, so you know what 100 g looks like.',
     'Catfish me kitni calories hain?', ['100 g kaccha: lagbhag 145 calories.', 'Protein 18 g, carbs 0 g, fat 7 g.', 'Vajan kam karne me achha. Isme protein achha hai.'], 'Ek baar taulo, taaki 100 g ka andaaza ho.', ['cal-what']],
-  ['fooddb-170250', 'Rice cakes: calories and protein', ['rice cakes calories', 'calories in rice cakes', 'is rice cakes healthy', 'rice cakes kitna khaye', 'rice cakes carbs', 'rice cakes fat', 'rice cake', 'rice thins', 'puffed rice cake'],
-    ['100 g raw: about 385 calories.', 'Protein 8 g, carbs 82 g, fat 3 g.', 'For weight loss, keep it small. It has many calories.'], 'Weigh it once, so you know what 100 g looks like.',
-    'Rice cakes me kitni calories hain?', ['100 g kaccha: lagbhag 385 calories.', 'Protein 8 g, carbs 82 g, fat 3 g.', 'Vajan kam karna hai toh thoda khao. Isme calories zyada hain.'], 'Ek baar taulo, taaki 100 g ka andaaza ho.', ['cal-what']],
   ['fooddb-169759', 'Parboiled rice: calories and protein', ['parboiled rice calories', 'calories in parboiled rice', 'is parboiled rice healthy', 'parboiled rice kitna khaye', 'parboiled rice carbs', 'parboiled rice fat', 'ukda chawal', 'usna bhaat', 'puzhungal arisi sadam'],
     ['100 g cooked: about 125 calories.', 'Protein 3 g, carbs 26 g, fat 0 g.', 'Fine for weight loss. Add dal or curd for protein.'], 'Weigh it once, so you know what 100 g looks like.',
     'Parboiled rice me kitni calories hain?', ['100 g pakka: lagbhag 125 calories.', 'Protein 3 g, carbs 26 g, fat 0 g.', 'Vajan kam karne me theek. Protein ke liye dal ya dahi jodo.'], 'Ek baar taulo, taaki 100 g ka andaaza ho.', ['cal-what']],
@@ -904,4 +901,7 @@ export const FOODDB_1 = dishCards([
   ['fooddb-173475', 'Mint leaves: calories and protein', ['mint leaves calories', 'calories in mint leaves', 'is mint leaves healthy', 'mint leaves kitna khaye', 'mint leaves carbs', 'mint leaves fat', 'pudina patta'],
     ['100 g raw: about 45 calories.', 'Protein 3 g, carbs 8 g, fat 1 g.', 'Fine for weight loss. Add dal or curd for protein.'], 'Weigh it once, so you know what 100 g looks like.',
     'Mint leaves me kitni calories hain?', ['100 g kaccha: lagbhag 45 calories.', 'Protein 3 g, carbs 8 g, fat 1 g.', 'Vajan kam karne me theek. Protein ke liye dal ya dahi jodo.'], 'Ek baar taulo, taaki 100 g ka andaaza ho.', ['cal-what']],
+  ['fooddb-169131', 'Ripe plantain: calories and protein', ['ripe plantain calories', 'calories in ripe plantain', 'is ripe plantain healthy', 'ripe plantain kitna khaye', 'ripe plantain carbs', 'ripe plantain fat', 'baked plantain'],
+    ['100 g raw: about 155 calories.', 'Protein 2 g, carbs 41 g, fat 0 g.', 'Fine for weight loss. Add dal or curd for protein.'], 'Weigh it once, so you know what 100 g looks like.',
+    'Ripe plantain me kitni calories hain?', ['100 g kaccha: lagbhag 155 calories.', 'Protein 2 g, carbs 41 g, fat 0 g.', 'Vajan kam karne me theek. Protein ke liye dal ya dahi jodo.'], 'Ek baar taulo, taaki 100 g ka andaaza ho.', ['cal-what']],
 ], ['USDA SR Legacy', 'Track Me Fit food list'])

@@ -55,7 +55,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
-| T-249b | Ask dish and food cards ([spec](../specs/T-249-ask-dish-cards.md)): 2,434 dish cards, 520 single food cards, 37 activity burn cards and 653 exercise muscle and swap cards from the app's recipes; word list out of the first file (1 KB); typo fixer loads only for typos; preload picks everyday words | `src/ask/askPack.test.tsx` (2, 10, 13, 14), `src/engine/ask.test.ts` (4, 10, 12), speed check |
+| T-249b | Ask dish and food cards ([spec](../specs/T-249-ask-dish-cards.md)): 2,434 dish cards, 520 single food cards, 37 activity burn cards 653 exercise muscle and swap cards, 71 kit cards and 1,104 lighter-cooking cards from the app's recipes; word list out of the first file (1 KB); typo fixer loads only for typos; preload picks everyday words | `src/ask/askPack.test.tsx` (2, 10, 13, 14), `src/engine/ask.test.ts` (4, 10, 12), speed check |
 | T-249 | Ask index stays small ([spec](../specs/T-249-ask-dish-cards.md)): very common words split across files; no card id list in the first file | `src/ask/askPack.test.tsx` (2, 10, 13) |
 | T-248 | Ask batch 7 ([spec](../specs/T-248-ask-batch-7.md)): 1,000 new cards, 89 gym exercise how-to cards, calorie questions find the dish named, health note on every health card | `src/engine/ask.test.ts` (4, 10-13) |
 | T-283 | Bento look step 6: setup questions, welcome page, gym, family sign-in, admin, friends, challenges, install card, empty states and the error screen (soft round fields, Sora headings, blue info tiles) | `src/bentoStep6.test.ts` (3) plus setup, gym, family and admin tests |

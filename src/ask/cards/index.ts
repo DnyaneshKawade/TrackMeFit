@@ -21,8 +21,10 @@ import { DISHDB_CARDS } from './dishdb'
 import { FOODDB_CARDS } from './fooddb'
 import { BURN_CARDS } from './burn'
 import { MOVEFACT_CARDS } from './movefacts'
+import { KIT_CARDS } from './movefacts/kits'
+import { LIGHTDB_CARDS } from './lightdb'
 
-const ALL: AskCard[] = [...FOOD_CARDS, ...BODY_CARDS, ...SUPPLEMENT_CARDS, ...HEALTH_CARDS, ...MOVE_CARDS, ...MIND_CARDS, ...DISH_CARDS, ...GYM_CARDS, ...MORE_CARDS, ...B5_CARDS, ...B6_CARDS, ...B7_CARDS, ...DISHDB_CARDS, ...FOODDB_CARDS, ...BURN_CARDS, ...MOVEFACT_CARDS]
+const ALL: AskCard[] = [...FOOD_CARDS, ...BODY_CARDS, ...SUPPLEMENT_CARDS, ...HEALTH_CARDS, ...MOVE_CARDS, ...MIND_CARDS, ...DISH_CARDS, ...GYM_CARDS, ...MORE_CARDS, ...B5_CARDS, ...B6_CARDS, ...B7_CARDS, ...DISHDB_CARDS, ...FOODDB_CARDS, ...BURN_CARDS, ...MOVEFACT_CARDS, ...KIT_CARDS, ...LIGHTDB_CARDS]
 
 const HI = { ...HI_BASICS, ...HI_HEALTH, ...HI_MORE, ...HI_BATCH4 }
 

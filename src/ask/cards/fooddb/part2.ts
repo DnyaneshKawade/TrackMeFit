@@ -4,9 +4,6 @@
 import { dishCards } from '../dishdb/make'
 
 export const FOODDB_2 = dishCards([
-  ['fooddb-169131', 'Ripe plantain: calories and protein', ['ripe plantain calories', 'calories in ripe plantain', 'is ripe plantain healthy', 'ripe plantain kitna khaye', 'ripe plantain carbs', 'ripe plantain fat', 'baked plantain'],
-    ['100 g raw: about 155 calories.', 'Protein 2 g, carbs 41 g, fat 0 g.', 'Fine for weight loss. Add dal or curd for protein.'], 'Weigh it once, so you know what 100 g looks like.',
-    'Ripe plantain me kitni calories hain?', ['100 g kaccha: lagbhag 155 calories.', 'Protein 2 g, carbs 41 g, fat 0 g.', 'Vajan kam karne me theek. Protein ke liye dal ya dahi jodo.'], 'Ek baar taulo, taaki 100 g ka andaaza ho.', ['cal-what']],
   ['fooddb-172670', 'Scone-style biscuit: calories and protein', ['scone-style biscuit calories', 'calories in scone-style biscuit', 'is scone-style biscuit healthy', 'scone-style biscuit kitna khaye', 'scone-style biscuit carbs', 'scone-style biscuit fat', 'american biscuit'],
     ['100 g raw: about 355 calories.', 'Protein 7 g, carbs 45 g, fat 16 g.', 'For weight loss, keep it small. It has many calories.'], 'Weigh it once, so you know what 100 g looks like.',
     'Scone-style biscuit me kitni calories hain?', ['100 g kaccha: lagbhag 355 calories.', 'Protein 7 g, carbs 45 g, fat 16 g.', 'Vajan kam karna hai toh thoda khao. Isme calories zyada hain.'], 'Ek baar taulo, taaki 100 g ka andaaza ho.', ['cal-what']],

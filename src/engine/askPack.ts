@@ -70,6 +70,8 @@ const TRIPLES_PER_FILE = 1500
 export const CARDS_PER_FILE = 10
 /** Raw text loaded ahead of time, about 120 KB once zipped. */
 const HOT_BUDGET = 600_000
+/** Words asked most, preloaded with all their parts first (T-250). */
+const TOP_WORDS = 40
 /** Raw card text loaded ahead of time, about 40 KB once zipped: some 60
  * cards. */
 const HOT_CARD_BUDGET = 150_000
@@ -194,15 +196,23 @@ export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard
     if (c.answerSearched === false) continue
     for (const q of [c.q, ...c.ask]) for (const w of new Set(words(q))) everyday.set(w, (everyday.get(w) ?? 0) + 1)
   }
-  const use = postings.map((p, i) => ({ i, size: JSON.stringify(p).length, ask: Object.keys(p).reduce((n, w) => n + (everyday.get(w) ?? 0), 0) }))
+  const use = postings.map((p, i) => ({ i, size: JSON.stringify(p).length, ask: Object.keys(p).reduce((n, w) => n + (everyday.get(w.replace(/#\d+$/, '')) ?? 0), 0) }))
   use.sort((a, b) => b.ask / b.size - a.ask / a.size || a.i - b.i)
   const hot: number[] = []
+  const inHot = new Set<number>()
   let spent = 0
-  for (const f of use) {
-    if (spent + f.size > HOT_BUDGET) continue
-    hot.push(f.i)
-    spent += f.size
+  const take = (i: number, size: number) => {
+    if (inHot.has(i) || spent + size > HOT_BUDGET) return
+    hot.push(i)
+    inHot.add(i)
+    spent += size
   }
+  // The most asked words come first with all their parts, so a split word
+  // never waits on a late part. Then files by asks per byte.
+  const sizeOf = new Map(use.map((f) => [f.i, f.size]))
+  const top = [...everyday].sort((a, b) => b[1] - a[1]).slice(0, TOP_WORDS)
+  for (const [w] of top) for (const f of wordFiles({ shards, parts }, w)) take(f, sizeOf.get(f) ?? 0)
+  for (const f of use) take(f.i, f.size)
   const meta: Omit<PackMeta, 'v'> = {
     askDocs: index.askDocs,
     docCount: index.docCount,
