@@ -28,7 +28,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
-| T-290 | Coach groups (gap C7): a coach's clients in a group with a leaderboard of habit days, never body weight | Database and screen tests |
 | T-291 | Coach pages on a laptop (gap C9): a two-column layout for Clients and a client's page on big screens | Browser test |
 | T-292 | Shareable result card (gap C10): a before and after card a coach can share, only with the client's yes | Screen tests |
 | T-281 | (Before the iPhone app) Add Sign in with Apple next to Google. App Store rule 4.8 asks for a private login option (name and email only, email can be hidden, no ad tracking) when Google sign-in is offered; Sign in with Apple meets it | Auth tests |
@@ -56,6 +55,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-290 | Coach group board ([spec](../specs/T-290-coach-groups.md)): clients choose to join; members and the coach see first names ranked by habit days this week, never weight | src/db/coachGroups.test.ts 1-3, src/coach/groupBoard.test.tsx 4-5 |
 | T-288 | Paste a plan as text ([spec](../specs/T-288-text-to-plan.md)): our own reader turns "Push day: bench 4x8" into plan days in the plan editor, lists names it can't find | src/training/textPlan.test.ts 1-3, src/training/pastePlan.test.tsx 4 |
 | T-142 | Coach payments by direct UPI ([spec](../specs/T-142-coach-payments.md)): coach sets UPI ID and fee; client pays in their UPI app and taps "I paid"; coach confirms or records cash; paid/due shown. Razorpay with our share can come later | src/db/coachPayments.test.ts 1-3, src/engine/coachPay.test.ts 4-5, src/coach/payments.test.tsx 6-8 |
 | T-289 | Coach habits ([spec](../specs/T-289-coach-habits.md)): the coach sets up to 3 daily habits; the client ticks them on the Your coach card; the coach sees days done and streaks | src/db/coachHabits.test.ts 1-3, src/engine/habits.test.ts 4-5, src/coach/habits.test.tsx 6-7 |
