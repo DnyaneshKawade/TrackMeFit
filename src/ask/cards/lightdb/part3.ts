@@ -4,15 +4,6 @@
 import { dishCards } from '../dishdb/make'
 
 export const LIGHTDB_3 = dishCards([
-  ['light-thalassery-veg-biryani', 'Thalassery veg biryani: a lighter way to cook it', ['thalassery veg biryani low oil', 'thalassery veg biryani less oil recipe', 'lighter thalassery veg biryani', 'thalassery veg biryani lighter recipe', 'thalassery veg biryani halka tareeka', 'thalassery veg biryani oil free'],
-    ['Each serving has about 7 g of ghee and cooking oil.', 'Use half, and save about 30 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Thalassery veg biryani ka halka tareeka', ['Ek serving me 7 g ghee and cooking oil hai.', 'Aadha daalo. 30 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-thalassery-veg-biryani']],
-  ['light-nippattu-masala', 'Nippattu masala: a lighter way to cook it', ['nippattu masala low oil', 'nippattu masala less oil recipe', 'lighter nippattu masala', 'nippattu masala lighter recipe', 'nippattu masala halka tareeka', 'nippattu masala oil free'],
-    ['Each serving has about 7 g of cooking oil.', 'Use half, and save about 30 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Nippattu masala ka halka tareeka', ['Ek serving me 7 g cooking oil hai.', 'Aadha daalo. 30 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-nippattu-masala']],
-  ['light-badanekai-gojju', 'Badanekai gojju: a lighter way to cook it', ['badanekai gojju low oil', 'badanekai gojju less oil recipe', 'lighter badanekai gojju', 'badanekai gojju lighter recipe', 'badanekai gojju halka tareeka', 'badanekai gojju oil free'],
-    ['Each serving has about 6 g of cooking oil.', 'Use half, and save about 25 calories.', 'Half the sugar saves 15 more.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Badanekai gojju ka halka tareeka', ['Ek serving me 6 g cooking oil hai.', 'Aadha daalo. 25 calories bach jaati hain.', 'Aadhi cheeni se 15 aur bachengi.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-badanekai-gojju']],
   ['light-kathirikai-varuval', 'Kathirikai varuval: a lighter way to cook it', ['kathirikai varuval low oil', 'kathirikai varuval less oil recipe', 'lighter kathirikai varuval', 'kathirikai varuval lighter recipe', 'kathirikai varuval halka tareeka', 'kathirikai varuval oil free'],
     ['Each serving has about 16 g of cooking oil.', 'Use half, and save about 70 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
     'Kathirikai varuval ka halka tareeka', ['Ek serving me 16 g cooking oil hai.', 'Aadha daalo. 70 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-kathirikai-varuval']],
@@ -904,4 +895,13 @@ export const LIGHTDB_3 = dishCards([
   ['light-chak-hao-kheer', 'Chak-hao kheer: a lighter way to cook it', ['chak-hao kheer low oil', 'chak-hao kheer less oil recipe', 'lighter chak-hao kheer', 'chak-hao kheer lighter recipe', 'chak-hao kheer halka tareeka', 'chak-hao kheer oil free'],
     ['Half the sugar saves 40 more.', 'A pinch of elaichi makes less sugar taste fine.'], 'Measure with a spoon, not by pouring.',
     'Chak-hao kheer ka halka tareeka', ['Aadhi cheeni se 40 aur bachengi.', 'Elaichi daalo, kam cheeni bhi achhi lagegi.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-chak-hao-kheer']],
+  ['light-pukhlein', 'Pukhlein: a lighter way to cook it', ['pukhlein low oil', 'pukhlein less oil recipe', 'lighter pukhlein', 'pukhlein lighter recipe', 'pukhlein halka tareeka', 'pukhlein oil free'],
+    ['Each serving has about 5 g of cooking oil.', 'Use half, and save about 20 calories.', 'Half the sugar saves 20 more.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
+    'Pukhlein ka halka tareeka', ['Ek serving me 5 g cooking oil hai.', 'Aadha daalo. 20 calories bach jaati hain.', 'Aadhi cheeni se 20 aur bachengi.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-pukhlein']],
+  ['light-khapse', 'Khapse: a lighter way to cook it', ['khapse low oil', 'khapse less oil recipe', 'lighter khapse', 'khapse lighter recipe', 'khapse halka tareeka', 'khapse oil free'],
+    ['Each serving has about 7 g of butter and cooking oil.', 'Use half, and save about 25 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
+    'Khapse ka halka tareeka', ['Ek serving me 7 g butter and cooking oil hai.', 'Aadha daalo. 25 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-khapse']],
+  ['light-mithi-lolli', 'Mithi lolli: a lighter way to cook it', ['mithi lolli low oil', 'mithi lolli less oil recipe', 'lighter mithi lolli', 'mithi lolli lighter recipe', 'mithi lolli halka tareeka', 'mithi lolli oil free'],
+    ['Each serving has about 10 g of ghee.', 'Use half, and save about 45 calories.', 'Half the sugar saves 30 more.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
+    'Mithi lolli ka halka tareeka', ['Ek serving me 10 g ghee hai.', 'Aadha daalo. 45 calories bach jaati hain.', 'Aadhi cheeni se 30 aur bachengi.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-mithi-lolli']],
 ])

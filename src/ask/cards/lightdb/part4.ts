@@ -4,15 +4,6 @@
 import { dishCards } from '../dishdb/make'
 
 export const LIGHTDB_4 = dishCards([
-  ['light-pukhlein', 'Pukhlein: a lighter way to cook it', ['pukhlein low oil', 'pukhlein less oil recipe', 'lighter pukhlein', 'pukhlein lighter recipe', 'pukhlein halka tareeka', 'pukhlein oil free'],
-    ['Each serving has about 5 g of cooking oil.', 'Use half, and save about 20 calories.', 'Half the sugar saves 20 more.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Pukhlein ka halka tareeka', ['Ek serving me 5 g cooking oil hai.', 'Aadha daalo. 20 calories bach jaati hain.', 'Aadhi cheeni se 20 aur bachengi.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-pukhlein']],
-  ['light-khapse', 'Khapse: a lighter way to cook it', ['khapse low oil', 'khapse less oil recipe', 'lighter khapse', 'khapse lighter recipe', 'khapse halka tareeka', 'khapse oil free'],
-    ['Each serving has about 7 g of butter and cooking oil.', 'Use half, and save about 25 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Khapse ka halka tareeka', ['Ek serving me 7 g butter and cooking oil hai.', 'Aadha daalo. 25 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-khapse']],
-  ['light-mithi-lolli', 'Mithi lolli: a lighter way to cook it', ['mithi lolli low oil', 'mithi lolli less oil recipe', 'lighter mithi lolli', 'mithi lolli lighter recipe', 'mithi lolli halka tareeka', 'mithi lolli oil free'],
-    ['Each serving has about 10 g of ghee.', 'Use half, and save about 45 calories.', 'Half the sugar saves 30 more.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Mithi lolli ka halka tareeka', ['Ek serving me 10 g ghee hai.', 'Aadha daalo. 45 calories bach jaati hain.', 'Aadhi cheeni se 30 aur bachengi.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-mithi-lolli']],
   ['light-singhar-ji-mithai', 'Singhar ji mithai: a lighter way to cook it', ['singhar ji mithai low oil', 'singhar ji mithai less oil recipe', 'lighter singhar ji mithai', 'singhar ji mithai lighter recipe', 'singhar ji mithai halka tareeka', 'singhar ji mithai oil free'],
     ['Each serving has about 3 g of cooking oil.', 'Use half, and save about 15 calories.', 'Half the sugar saves 20 more.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
     'Singhar ji mithai ka halka tareeka', ['Ek serving me 3 g cooking oil hai.', 'Aadha daalo. 15 calories bach jaati hain.', 'Aadhi cheeni se 20 aur bachengi.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-singhar-ji-mithai']],
