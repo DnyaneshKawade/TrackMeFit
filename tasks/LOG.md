@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Coach habits (T-289)
+
+- Coaches set up to 3 small daily habits per client; clients tick them; the coach sees days done and streaks.
+- Clients tick on the Your coach card (Progress tab), next to the coach chat.
+- Tests: src/db/coachHabits.test.ts 1-3, src/engine/habits.test.ts 4-5, src/coach/habits.test.tsx 6-7.
+
 ## 2026-12-25: Ask comparison cards (T-285)
 - 2,624 cards compare two exercises for the same muscle, like bench press vs dumbbell press.
 - 1,227 cards compare two foods of the same kind, like roti vs rice, chai vs coffee or idli vs dosa.

@@ -3,6 +3,7 @@
 
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Nudge } from '../engine/coachNudges'
+import type { Habit } from '../engine/habits'
 import type { ClientSummary, Goal } from '../engine/attention'
 import { shiftDate } from '../log/types'
 
@@ -71,6 +72,12 @@ export interface CoachStore {
   /** The coach's automatic messages (T-287). */
   nudges?(): Promise<Nudge[]>
   saveNudge?(n: Nudge): Promise<void>
+  /** Habits the coach set on a link, with days ticked since `from` (T-289). */
+  habits?(linkId: string, from: string): Promise<Habit[]>
+  addHabit?(linkId: string, body: string): Promise<Habit>
+  removeHabit?(id: string): Promise<void>
+  /** The client ticks or unticks a habit for a day. */
+  tickHabit?(id: string, day: string, done: boolean): Promise<void>
 }
 
 /** Clients a coach may have unless an admin changes it. */
@@ -115,6 +122,7 @@ export function memoryCoachStore(
 ): CoachStore {
   const limit = start.limit ?? CLIENT_LIMIT
   const nudges = new Map<string, Nudge>()
+  let habitList: { id: string; linkId: string; body: string; done: Set<string> }[] = []
   // Codes from coaches who have no room left.
   const full = new Set(start.fullCodes ?? [])
   let coach = start.coach ?? null
@@ -178,6 +186,24 @@ export function memoryCoachStore(
     },
     async saveNudge(n: Nudge) {
       nudges.set(n.kind, { ...n })
+    },
+    async habits(linkId: string, from: string) {
+      return habitList.filter((h) => h.linkId === linkId).map((h) => ({ id: h.id, body: h.body, done: [...h.done].filter((d) => d >= from).sort() }))
+    },
+    async addHabit(linkId: string, body: string) {
+      if (habitList.filter((h) => h.linkId === linkId).length >= 3) throw new Error('A client can have 3 habits at most.')
+      const h = { id: `h${habitList.length + 1}`, linkId, body: body.trim(), done: new Set<string>() }
+      habitList.push(h)
+      return { id: h.id, body: h.body, done: [] }
+    },
+    async removeHabit(id: string) {
+      habitList = habitList.filter((h) => h.id !== id)
+    },
+    async tickHabit(id: string, day: string, done: boolean) {
+      const h = habitList.find((x) => x.id === id)
+      if (!h) throw new Error('No habit')
+      if (done) h.done.add(day)
+      else h.done.delete(day)
     },
   }
 }
@@ -319,6 +345,31 @@ export function supabaseCoachStore(sb: SupabaseClient, userId: string): CoachSto
       const { data, error } = await sb.from('coach_nudges').select('kind, is_on, body')
       if (error) throw error
       return (data as { kind: Nudge['kind']; is_on: boolean; body: string }[]).map((r) => ({ kind: r.kind, isOn: r.is_on, body: r.body }))
+    },
+    async habits(linkId: string, from: string) {
+      const { data, error } = await sb
+        .from('coach_habits')
+        .select('id, body, habit_ticks(done_on)')
+        .eq('link_id', linkId)
+        .gte('habit_ticks.done_on', from)
+        .order('created_at')
+      if (error) throw error
+      return (data as { id: string; body: string; habit_ticks: { done_on: string }[] }[]).map((h) => ({ id: h.id, body: h.body, done: h.habit_ticks.map((t) => t.done_on).sort() }))
+    },
+    async addHabit(linkId: string, body: string) {
+      const { data, error } = await sb.from('coach_habits').insert({ link_id: linkId, body: body.trim() }).select('id, body').single()
+      if (error) throw error
+      return { ...(data as { id: string; body: string }), done: [] }
+    },
+    async removeHabit(id: string) {
+      const { error } = await sb.from('coach_habits').delete().eq('id', id)
+      if (error) throw error
+    },
+    async tickHabit(id: string, day: string, done: boolean) {
+      const { error } = done
+        ? await sb.from('habit_ticks').upsert({ habit_id: id, done_on: day }, { onConflict: 'habit_id,done_on', ignoreDuplicates: true })
+        : await sb.from('habit_ticks').delete().eq('habit_id', id).eq('done_on', day)
+      if (error) throw error
     },
     async saveNudge(n: Nudge) {
       const { error } = await sb.from('coach_nudges').upsert({ kind: n.kind, is_on: n.isOn, body: n.body.trim(), updated_at: new Date().toISOString() }, { onConflict: 'coach_id,kind' })
