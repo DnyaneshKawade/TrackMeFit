@@ -4,6 +4,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Nudge } from '../engine/coachNudges'
 import type { Habit } from '../engine/habits'
+import type { Payment, PaySettings } from '../engine/coachPay'
 import type { ClientSummary, Goal } from '../engine/attention'
 import { shiftDate } from '../log/types'
 
@@ -78,6 +79,15 @@ export interface CoachStore {
   removeHabit?(id: string): Promise<void>
   /** The client ticks or unticks a habit for a day. */
   tickHabit?(id: string, day: string, done: boolean): Promise<void>
+  /** The coach's own UPI ID and fee (T-142). */
+  paySettings?(): Promise<PaySettings | null>
+  savePaySettings?(s: PaySettings): Promise<void>
+  /** A client's coach's UPI ID and fee, to pay them. */
+  coachPaySettings?(coachId: string): Promise<PaySettings | null>
+  payments?(linkId: string): Promise<Payment[]>
+  /** The client says they paid; or the coach records cash as confirmed. */
+  addPayment?(linkId: string, amount: number, paidOn: string, confirmed: boolean): Promise<Payment>
+  confirmPayment?(id: string): Promise<void>
 }
 
 /** Clients a coach may have unless an admin changes it. */
@@ -123,6 +133,8 @@ export function memoryCoachStore(
   const limit = start.limit ?? CLIENT_LIMIT
   const nudges = new Map<string, Nudge>()
   let habitList: { id: string; linkId: string; body: string; done: Set<string> }[] = []
+  let pay: PaySettings | null = null
+  const paid: (Payment & { linkId: string })[] = []
   // Codes from coaches who have no room left.
   const full = new Set(start.fullCodes ?? [])
   let coach = start.coach ?? null
@@ -198,6 +210,27 @@ export function memoryCoachStore(
     },
     async removeHabit(id: string) {
       habitList = habitList.filter((h) => h.id !== id)
+    },
+    async paySettings() {
+      return pay
+    },
+    async savePaySettings(s: PaySettings) {
+      pay = { ...s }
+    },
+    async coachPaySettings() {
+      return pay
+    },
+    async payments(linkId: string) {
+      return paid.filter((p) => p.linkId === linkId).map((p) => ({ id: p.id, amount: p.amount, paidOn: p.paidOn, status: p.status })).sort((a, b) => b.paidOn.localeCompare(a.paidOn))
+    },
+    async addPayment(linkId: string, amount: number, paidOn: string, confirmed: boolean) {
+      const p = { id: `p${paid.length + 1}`, linkId, amount, paidOn, status: confirmed ? ('confirmed' as const) : ('claimed' as const) }
+      paid.push(p)
+      return { id: p.id, amount, paidOn, status: p.status }
+    },
+    async confirmPayment(id: string) {
+      const p = paid.find((x) => x.id === id)
+      if (p) p.status = 'confirmed'
     },
     async tickHabit(id: string, day: string, done: boolean) {
       const h = habitList.find((x) => x.id === id)
@@ -355,6 +388,35 @@ export function supabaseCoachStore(sb: SupabaseClient, userId: string): CoachSto
         .order('created_at')
       if (error) throw error
       return (data as { id: string; body: string; habit_ticks: { done_on: string }[] }[]).map((h) => ({ id: h.id, body: h.body, done: h.habit_ticks.map((t) => t.done_on).sort() }))
+    },
+    async paySettings() {
+      const { data, error } = await sb.from('coach_pay_settings').select('upi_id, monthly_fee').eq('coach_id', userId).maybeSingle()
+      if (error) throw error
+      return data ? { upiId: (data as { upi_id: string }).upi_id, monthlyFee: (data as { monthly_fee: number }).monthly_fee } : null
+    },
+    async savePaySettings(s: PaySettings) {
+      const { error } = await sb.from('coach_pay_settings').upsert({ upi_id: s.upiId.trim(), monthly_fee: s.monthlyFee, updated_at: new Date().toISOString() }, { onConflict: 'coach_id' })
+      if (error) throw error
+    },
+    async coachPaySettings(coachId: string) {
+      const { data, error } = await sb.from('coach_pay_settings').select('upi_id, monthly_fee').eq('coach_id', coachId).maybeSingle()
+      if (error) throw error
+      return data ? { upiId: (data as { upi_id: string }).upi_id, monthlyFee: (data as { monthly_fee: number }).monthly_fee } : null
+    },
+    async payments(linkId: string) {
+      const { data, error } = await sb.from('coach_payments').select('id, amount, paid_on, status').eq('link_id', linkId).order('paid_on', { ascending: false }).limit(12)
+      if (error) throw error
+      return (data as { id: string; amount: number; paid_on: string; status: Payment['status'] }[]).map((r) => ({ id: r.id, amount: r.amount, paidOn: r.paid_on, status: r.status }))
+    },
+    async addPayment(linkId: string, amount: number, paidOn: string, confirmed: boolean) {
+      const status = confirmed ? 'confirmed' : 'claimed'
+      const { data, error } = await sb.from('coach_payments').insert({ link_id: linkId, amount, paid_on: paidOn, status }).select('id').single()
+      if (error) throw error
+      return { id: (data as { id: string }).id, amount, paidOn, status: status as Payment['status'] }
+    },
+    async confirmPayment(id: string) {
+      const { error } = await sb.from('coach_payments').update({ status: 'confirmed' }).eq('id', id)
+      if (error) throw error
     },
     async addHabit(linkId: string, body: string) {
       const { data, error } = await sb.from('coach_habits').insert({ link_id: linkId, body: body.trim() }).select('id, body').single()

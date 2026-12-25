@@ -43,7 +43,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-138 | Steps and health sync: Health Connect on Android and Apple Health on iPhone, steps feed the calories you burn (after T-137) | Mapper tests; engine tests for steps |
 | T-139 | AI help, parked (DK, 22 Oct 2026): the free smart food search is done (T-190); paid AI later only for open questions, with a daily limit and the key on the server | Function test with the key never in the app; daily limit test |
 | T-140b | Real-user test: 20 to 50 people for a month, using "Send feedback" and the "Who comes back" counts (T-140a) | Counts match a seeded database (done in T-140a) |
-| T-142 | Coach payments: clients pay coaches in the app by UPI (Razorpay or similar), with our share; keys stay on the server | Function tests; webhook tests; RLS test |
 | T-143 | Hindi and other Indian languages for every screen (words.md rule 8 keeps text ready) | Every text has a translation; language switch test |
 | T-067 / T-068 later | Parked until users ask (DK, 17 Oct 2026): diet break, SCOFF check, doctor ticks, after the goal, weigh-in habit, plan from logs, gain check, protein choices question | — |
 | T-042a3b | Email to the coach at each approval decision; needs an email service and its key (e.g. Resend), sent from an Edge Function | Function test: one email per decision, key never in the app |
@@ -58,6 +57,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-142 | Coach payments by direct UPI ([spec](../specs/T-142-coach-payments.md)): coach sets UPI ID and fee; client pays in their UPI app and taps "I paid"; coach confirms or records cash; paid/due shown. Razorpay with our share can come later | src/db/coachPayments.test.ts 1-3, src/engine/coachPay.test.ts 4-5, src/coach/payments.test.tsx 6-8 |
 | T-289 | Coach habits ([spec](../specs/T-289-coach-habits.md)): the coach sets up to 3 daily habits; the client ticks them on the Your coach card; the coach sees days done and streaks | src/db/coachHabits.test.ts 1-3, src/engine/habits.test.ts 4-5, src/coach/habits.test.tsx 6-7 |
 | T-285 | Ask comparison cards ([spec](../specs/T-285-ask-comparisons.md)): 2,624 exercise pairs and 1,227 food pairs (10,242 cards in all); dish titles now "Calories in X" | probe of every card, `src/ask/askPack.test.tsx` (15), `src/engine/ask.test.ts` (1) |
 | T-287 | Automatic coach messages ([spec](../specs/T-287-coach-nudges.md)): welcome, no food 2 days, no workout 4 days, no weigh-in 7 days; sent by the server at 10 am, one a day at most, never if the coach just wrote | src/db/coachNudges.test.ts 1-5, src/engine/coachNudges.test.ts 6-7, src/coach/autoMessages.test.tsx 8 |
