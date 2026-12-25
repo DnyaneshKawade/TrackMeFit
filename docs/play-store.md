@@ -3,7 +3,7 @@
 The app ships to Android as a Trusted Web Activity (TWA): a small Android shell that opens the web app full screen, with no browser bar.
 Every web update reaches phones at once, with no new upload, unless the shell itself changes.
 
-Going live is **not planned yet** (DK, 22 Dec 2026). This page is ready for when it is.
+Going live started on 25 Dec 2026: DK chose the website plus the Play Store. Google's 14-day closed test means the earliest public Play listing is about two weeks after the test starts.
 
 ## What it costs
 - Google Play developer account: $25 once (about ₹2,100).
@@ -15,7 +15,7 @@ Going live is **not planned yet** (DK, 22 Dec 2026). This page is ready for when
 1. Open https://play.google.com/console and sign in with the Google account that should own the app.
 2. Pick **Yourself** (personal account), pay the $25, and verify your identity with a PAN or Aadhaar card.
 3. New personal accounts must run a **closed test with at least 12 testers for 14 days** before going public.
-   Check the current rule on the Play Console page, as Google changes it from time to time.
+   Google confirms this rule for personal accounts made after 13 November 2023 ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/14151465)). The 12 testers must stay in for the full 14 days.
 
 ### 2. Make the Android package with PWABuilder
 1. Open https://www.pwabuilder.com and paste `https://track-me-fit-dpvu.vercel.app` (or the new domain, once bought).

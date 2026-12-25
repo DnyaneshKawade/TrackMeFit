@@ -1,0 +1,43 @@
+name: Backup
+
+# Each night, an encrypted copy of the live database (T-228). Supabase Free
+# keeps no backups we can download, so this is our safety copy. Copies are
+# kept 30 days as run files. Needs SUPABASE_DB_URL and BACKUP_PASSPHRASE;
+# see docs/backups.md. Without them, this does nothing.
+on:
+  schedule:
+    - cron: '30 21 * * *' # 03:00 India time
+  workflow_dispatch:
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    # Run files of a public repo can be downloaded by anyone signed in to
+    # GitHub, so no backup is made while the repo is public.
+    if: github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+      - name: Make the encrypted backup
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          SUPABASE_TELEMETRY_DISABLED: '1'
+        run: ./scripts/backup.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: database-backup
+          path: backup/*.enc
+          retention-days: 30
+          if-no-files-found: ignore
+          compression-level: 0
