@@ -21,7 +21,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-012 | USDA search through our server | USDA API key from data.gov (DK) |
 | T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes. Until labels arrive, 37 of them use a close USDA food (T-031a to T-031e) and papad uses USDA; 96 dishes still wait | Packet label photos (DK) |
 | T-036 | Label-photo product adding (scan a pack, reviewed before public) to grow products past 10,000 total | Part of T-018/T-019 |
-| T-219b | Upload the Android app (TWA) to Play: make the package with PWABuilder, then add assetlinks.json ([guide](../docs/play-store.md)) | Going live (not now, DK 22 Dec 2026); Play Console account and package from DK |
+| T-219b | Upload the Android app (TWA) to Play: make the package with PWABuilder, then add assetlinks.json ([guide](../docs/play-store.md)) | Going live (DK chose website plus Play Store, 25 Dec 2026); Play Console account, package and 12 testers from DK |
 | T-032 | Verify cooked weights | Someone cooks each dish and weighs the pot |
 
 ## To do
@@ -47,7 +47,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-042c3 | App health: Sentry with personal data removed, slow screens, phones with unsent entries, app version in use | No health field reaches Sentry |
 | T-220 | Phone alerts fix after DK's setup check | Function and screen tests |
 | T-227 | (Before launch, not now: DK 22 Dec 2026) Move hosting from Vercel to Cloudflare Pages (free, commercial use allowed), with the same headers and redirects; then connect DK's domain | Header and redirect tests; build check |
-| T-228 | (Before launch, not now) Nightly encrypted database backup to Cloudflare's free file storage, kept 30 days, while on Supabase Free | Backup script test on a local Postgres |
 | T-053 | Separate Supabase project for previews (migrations after merge are done in T-053a) | RLS tests still pass |
 | T-041c | (Dropped again by DK, 31 Oct 2026: too complex; in India people still eat vrat food on a fast day) Fasting days, later ([spec](../specs/T-041c-fasting-days.md)): mark a fasting day in the food log and leave it out of food stats; maybe spread missed calories over the week (draft on branch `feat/fasting-spread`). Built in #48, then rolled back (DK, 15 Oct 2026: "better not to include it for now") | As in the spec |
 
@@ -55,6 +54,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-228 | Nightly encrypted database backup: roles, schema and data locked with AES-256, kept 30 days as GitHub run files ([spec](../specs/T-228-nightly-backup.md), [setup](../docs/backups.md)). DK adds the `BACKUP_PASSPHRASE` secret | `src/ops/backup.test.ts` (1-6) |
 | T-285 | Welcome page in the Bento look, day and night, with new phone pictures and store picture | build/welcomePage.test.ts 1-3 |
 | T-249b | Ask dish and food cards ([spec](../specs/T-249-ask-dish-cards.md)): 2,434 dish cards, 520 single food cards, 37 activity burn cards 653 exercise muscle and swap cards, 71 kit cards and 1,104 lighter-cooking cards from the app's recipes; word list out of the first file (1 KB); typo fixer loads only for typos; preload picks everyday words | `src/ask/askPack.test.tsx` (2, 10, 13, 14), `src/engine/ask.test.ts` (4, 10, 12), speed check |
 | T-284 | Every page built to its drawing (21 pages, day and night; part 2 on 25 Dec). Every tab uses the template layout: tab name in the top bar, Workouts Today tile and number tiles, Progress ring with kg to go, calorie and protein tiles, full-screen Add food and workout with round + rows | `src/training/workoutsHome.test.ts` (2), `src/engine/goalRing.test.ts` (5), `src/templateLayout.test.tsx` (2); part 2: templateLayout.test.tsx 6-7, readyPlans, weeklyCoach, motion, workoutClock, skipDay tests |
