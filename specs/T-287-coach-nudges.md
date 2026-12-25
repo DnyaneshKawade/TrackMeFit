@@ -32,4 +32,4 @@ Trigger: a kind message from their coach when they slip. Action: log one meal. R
 8. The coach turns a rule on and changes its words. Test: src/coach/autoMessages.test.tsx 8.
 
 ## Setup note
-The morning timer uses pg_cron. The migration schedules it only where pg_cron is switched on (see docs/phone-alerts-setup.md). Until then nothing is sent.
+The morning timer uses pg_cron. Migration 20270106000000 switches it on and schedules the job, with no secret needed.
