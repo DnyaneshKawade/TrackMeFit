@@ -33,4 +33,4 @@ People ask "roti vs rice" or "bench press vs dumbbell press". Ask had no answer 
 |---|---|
 | 1 | the probe of every card |
 | 2 | the probe of every card; `src/ask/askPack.test.tsx` (15) |
-| 3 | `src/ask/hinglish.test.ts` (2) |
+| 3 | `src/ask/hinglish.test.tsx` (2) |

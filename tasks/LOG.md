@@ -4,9 +4,9 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 
 ## 2026-12-25: Ask comparison cards (T-251)
 - 990 cards compare two exercises for the same muscle, like bench press vs dumbbell press.
-- 413 cards compare two foods of the same kind, like roti vs rice, with calories and protein.
+- 617 cards compare two foods of the same kind, like roti vs rice or banana vs mango.
 - Dish titles changed from "X: calories and protein" to "Calories in X". The old title made "protein" weak in search.
-- Ask now has 7,795 cards, and answers in about 100 to 280 ms on a slow phone.
+- Ask now has 7,999 cards, and answers in about 100 to 280 ms on a slow phone.
 - Tests: probe of every card, `src/ask/askPack.test.tsx` (15), `src/engine/ask.test.ts` (1).
 
 ## 2026-12-25: Ask dish and food cards (T-249b)
