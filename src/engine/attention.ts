@@ -26,8 +26,12 @@ export interface ClientSummary {
   lastWorkoutOn: string | null
 }
 
+export type FlagKind = 'no-food' | 'food-off' | 'protein' | 'no-weigh' | 'weight-up' | 'too-fast' | 'weight-down' | 'gain-fast' | 'workouts'
+
 export interface Flag {
   reason: string
+  /** What the flag is about, for a suggested message (T-286). */
+  kind: FlagKind
   /** Higher means more urgent. */
   weight: number
 }
@@ -58,37 +62,38 @@ export function clientFlags(c: ClientSummary, today: string): Flag[] {
   const flags: Flag[] = []
 
   const noFood = c.lastFoodOn ? daysBetween(c.lastFoodOn, today) : null
-  if (noFood === null) flags.push({ reason: 'No food logged yet.', weight: 3 })
-  else if (noFood >= 3) flags.push({ reason: `No food logged for ${noFood} days.`, weight: 3 })
+  if (noFood === null) flags.push({ reason: 'No food logged yet.', kind: 'no-food', weight: 3 })
+  else if (noFood >= 3) flags.push({ reason: `No food logged for ${noFood} days.`, kind: 'no-food', weight: 3 })
 
   if (c.foodDays >= 3 && c.avgKcal !== null && c.targetKcal) {
     const off = (c.avgKcal - c.targetKcal) / c.targetKcal
     if (Math.abs(off) > 0.15)
       flags.push({
         reason: `Ate about ${round(c.avgKcal, 10)} calories a day last week. That is ${Math.round(Math.abs(off) * 100)}% ${off > 0 ? 'over' : 'under'} ${c.targetKcal} calories.`,
+        kind: 'food-off',
         weight: 2,
       })
   }
   if (c.foodDays >= 3 && c.avgProteinG !== null && c.targetProteinG && c.avgProteinG < c.targetProteinG * 0.8)
-    flags.push({ reason: `Protein was about ${round(c.avgProteinG)} g a day, below the ${c.targetProteinG} g target.`, weight: 1 })
+    flags.push({ reason: `Protein was about ${round(c.avgProteinG)} g a day, below the ${c.targetProteinG} g target.`, kind: 'protein', weight: 1 })
 
   const lastWeigh = c.weighIns.reduce<string | null>((m, w) => (m === null || w.date > m ? w.date : m), null)
-  if (lastWeigh === null) flags.push({ reason: 'No weigh-in yet.', weight: 1 })
-  else if (daysBetween(lastWeigh, today) >= 7) flags.push({ reason: `No weigh-in for ${daysBetween(lastWeigh, today)} days.`, weight: 1 })
+  if (lastWeigh === null) flags.push({ reason: 'No weigh-in yet.', kind: 'no-weigh', weight: 1 })
+  else if (daysBetween(lastWeigh, today) >= 7) flags.push({ reason: `No weigh-in for ${daysBetween(lastWeigh, today)} days.`, kind: 'no-weigh', weight: 1 })
 
   const rate = weeklyRate(c.weighIns)
   if (rate !== null) {
     const pct = `${Math.abs(round(rate * 100, 0.1)).toFixed(1)}%`
-    if (c.goal === 'lose' && rate > 0.0025) flags.push({ reason: `Weight is going up ${pct} a week. The goal is to lose.`, weight: 2 })
-    else if (c.goal === 'lose' && rate < -0.01) flags.push({ reason: `Losing ${pct} a week, faster than the 1% safe limit.`, weight: 2 })
-    else if (c.goal === 'gain' && rate < -0.0025) flags.push({ reason: `Weight is going down ${pct} a week. The goal is to gain.`, weight: 2 })
-    else if (c.goal === 'gain' && rate > 0.005) flags.push({ reason: `Gaining ${pct} a week, faster than 0.5%. More of it may be fat.`, weight: 1 })
+    if (c.goal === 'lose' && rate > 0.0025) flags.push({ reason: `Weight is going up ${pct} a week. The goal is to lose.`, kind: 'weight-up', weight: 2 })
+    else if (c.goal === 'lose' && rate < -0.01) flags.push({ reason: `Losing ${pct} a week, faster than the 1% safe limit.`, kind: 'too-fast', weight: 2 })
+    else if (c.goal === 'gain' && rate < -0.0025) flags.push({ reason: `Weight is going down ${pct} a week. The goal is to gain.`, kind: 'weight-down', weight: 2 })
+    else if (c.goal === 'gain' && rate > 0.005) flags.push({ reason: `Gaining ${pct} a week, faster than 0.5%. More of it may be fat.`, kind: 'gain-fast', weight: 1 })
   }
 
   if (c.trainingDays && c.trainingDays > 0) {
-    if (c.lastWorkoutOn === null) flags.push({ reason: 'No workouts logged yet.', weight: 2 })
+    if (c.lastWorkoutOn === null) flags.push({ reason: 'No workouts logged yet.', kind: 'workouts', weight: 2 })
     else if (c.workouts < c.trainingDays - 1)
-      flags.push({ reason: `${c.workouts} of ${c.trainingDays} planned workouts done in the last 7 days.`, weight: 2 })
+      flags.push({ reason: `${c.workouts} of ${c.trainingDays} planned workouts done in the last 7 days.`, kind: 'workouts', weight: 2 })
   }
 
   return flags.sort((a, b) => b.weight - a.weight)

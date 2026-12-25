@@ -118,3 +118,22 @@
 :root .clients .client-list > li { background: var(--card); border-radius: 24px; padding: 14px 16px; margin: 0 0 12px; border: 0; }
 :root .clients .client-list > li:has(.flags) { background: var(--tile-amber); }
 :root .clients section[aria-label='Invite a client'] .primary { width: 100%; min-height: 52px; border-radius: 16px; background: var(--btn); color: var(--on-btn); font-weight: 700; }
+
+/* Coach Today and the week review (T-286). */
+.coach-today { background: var(--tile-amber); border-radius: 26px; padding: 6px 16px 14px; margin: 10px 0; }
+.today-todo { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.today-todo li { background: var(--card); border-radius: 20px; padding: 12px 14px; }
+.todo-head { display: grid; gap: 2px; }
+.todo-head .muted { font-size: 13px; }
+.todo-msg { margin: 8px 0; font-size: 15px; }
+.today-todo .actions { display: flex; align-items: center; gap: 14px; }
+.today-todo .primary.small { min-height: 40px; padding: 0 20px; border-radius: 999px; width: auto; }
+.today-todo .sent { color: var(--pv); font-weight: 600; }
+.week-review { margin: 10px 0; }
+.review-tiles { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.review-tiles li { border-radius: 20px; padding: 12px 14px; display: grid; gap: 2px; background: var(--tile-cyan); }
+.review-tiles li.watch { background: var(--tile-amber); }
+.review-tiles strong { font-family: var(--head); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+.review-tiles small { color: var(--muted); font-size: 12px; }
+.quick-replies { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+.quick-replies .chip { border: 0; border-radius: 16px; background: var(--soft); color: var(--ink); padding: 8px 12px; font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
