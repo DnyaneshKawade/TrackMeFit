@@ -7,7 +7,7 @@ import type { AskCard, Sure } from '../../types'
 export type DishRow = [string, string, string[], string[], string, string, string[], string, string[], Sure?]
 
 /** Turns rows into dish cards. A dish that uses a stand-in food is marked early. */
-export function dishCards(rows: DishRow[]): AskCard[] {
+export function dishCards(rows: DishRow[], sources = ['Track Me Fit recipes', 'IFCT 2017', 'USDA SR Legacy']): AskCard[] {
   return rows.map(([id, q, ask, answer, step, hq, ha, hstep, related, sure]) => ({
     id,
     topic: 'dishes',
@@ -16,7 +16,7 @@ export function dishCards(rows: DishRow[]): AskCard[] {
     answer,
     step,
     sure: sure ?? 'good',
-    sources: ['Track Me Fit recipes', 'IFCT 2017', 'USDA SR Legacy'],
+    sources,
     answerSearched: false,
     related,
     hi: { q: hq, answer: ha, step: hstep },

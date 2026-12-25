@@ -12,6 +12,7 @@ Ask will grow past 10,000 cards. The first file every question reads must stay s
 3. Given the first file, when it is built, then it holds no list of card ids, and still finds the see-a-doctor card.
 4. Given a dish in the app's recipes, when someone asks its calories, then Ask shows one serving's calories, protein, carbs and fat.
 5. Given a plain question, when it is asked, then the word list never loads; a typo loads it once and is fixed.
+6. Given a single food in the app's food list, when someone asks its calories, then Ask shows calories, protein, carbs and fat per 100 g.
 
 ## Rules and reasons
 - Dish numbers will come from `src/food/indian` recipes, so Ask and the food log agree.
@@ -38,3 +39,4 @@ Packaged food brands.
 | 3 | `src/ask/askPack.test.tsx` (13) |
 | 4 | `src/engine/ask.test.ts` (4, 10, 12) |
 | 5 | `src/ask/askPack.test.tsx` (14) |
+| 6 | `src/engine/ask.test.ts` (4, 10) and the probe of every card |

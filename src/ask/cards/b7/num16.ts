@@ -30,7 +30,7 @@ export const B7_NUM16 = cards('body', ['WHO Asia BMI 2004', 'ICMR-NIN 2024', 'AC
   ['num-protein-grams', 'How much protein is 1.6 g per kg for me?', ['protein per kg calculate', '1.6 g per kg', 'how much protein for my weight', 'protein grams calculate', 'vajan ke hisaab protein', 'protein for 70 kg'],
     ['Multiply your weight in kg by 1.6.', 'For 70 kg, that is about 110 g a day.', 'Split it over 3 or 4 meals.'], null,
     '1.6 g har kg protein mere liye kitna hai?', ['Apne kg vajan ko 1.6 se guna karo.', '70 kg ke liye roz lagbhag 110 g.', '3 ya 4 khane me baanto.'], null, ['protein-how-much', 'prot-per-meal']],
-  ['num-water-litres', 'How many litres of water do I need for my weight?', ['kg ke hisaab paani', 'water per kg', 'litres water calculate', 'kitna paani vajan', 'water 35 ml per kg', 'water amount calculate'],
+  ['num-water-litres', 'How many litres of water do I need for my weight?', ['roz kitne litre paani', 'kg ke hisaab paani', 'water per kg', 'litres water calculate', 'water 35 ml per kg', 'water amount calculate'],
     ['A simple guide is 30 to 35 ml per kg.', 'For 70 kg, that is about 2 to 2.5 litres.', 'Drink more in heat or when you sweat.'], null,
     'Vajan ke hisaab se kitne litre paani chahiye?', ['Seedha hisaab 30 se 35 ml har kg.', '70 kg ke liye lagbhag 2 se 2.5 litre.', 'Garmi ya pasine me zyada piyo.'], null, ['water-how-much', 'water-summer-drinks']],
   ['num-body-fat-range', 'What body fat percent is healthy?', ['healthy body fat', 'body fat range', 'body fat percentage men', 'body fat women', 'fat percent normal', 'kitna fat hona chahiye'],

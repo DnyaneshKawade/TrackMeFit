@@ -501,7 +501,7 @@ export const B5_FOOD: AskCard[] = [
     id: 'food-chinese',
     topic: 'indian',
     q: 'Is Indian Chinese food okay on a diet?',
-    ask: ['chinese food diet', 'noodles weight loss', 'manchurian calories', 'hakka noodles', 'fried rice diet', 'chowmein kha sakte'],
+    ask: ['indo chinese food diet', 'chinese food diet', 'noodles weight loss', 'hakka noodles', 'fried rice diet', 'chowmein kha sakte'],
     answer: [
       'Most Indian Chinese is fried and full of sauce and salt.',
       'Steamed momos are a better pick than fried.',
