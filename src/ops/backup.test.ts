@@ -90,4 +90,8 @@ describe('nightly encrypted backup (T-228)', () => {
     expect(workflow).toContain('secrets.BACKUP_PASSPHRASE')
     expect(workflow).toContain('path: backup/*.enc')
   })
+
+  it('6. no backup runs while the repo is public', () => {
+    expect(workflow).toContain('if: github.event.repository.private == true')
+  })
 })

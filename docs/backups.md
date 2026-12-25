@@ -4,6 +4,8 @@ Each night at 03:00 India time, GitHub makes a locked copy of the live database.
 
 ## One-time setup (5 minutes)
 
+Do this only while the repository is private. The job does not run while it is public, because anyone signed in to GitHub could download the run files.
+
 1. Make a passphrase of at least 6 random words, for example from a password manager. Write it down somewhere safe, outside GitHub. Without it, no backup can be opened.
 2. Open the repository on GitHub. Click **Settings**, then **Secrets and variables**, then **Actions**.
 3. Click **New repository secret**. Name: `BACKUP_PASSPHRASE`. Secret: your passphrase. Click **Add secret**.

@@ -12,10 +12,11 @@ We are going live on Supabase Free, which keeps no backup we can download. If th
 3. Given a backup file, when it is opened with the right passphrase, then it holds roles, schema and data; a wrong passphrase does not open it.
 4. Given the dump fails, when the job runs, then the job fails and leaves no file.
 5. Given the workflow, then it runs each night at 03:00 India time, keeps copies 30 days and only reads the repo.
+6. Given the repo is public, when the night comes, then no backup runs and nothing is stored.
 
 ## Rules and reasons
 - Three files (roles, schema, data) follow Supabase's own guide for moving a database, so a restore uses steps Supabase supports.
-- The pack is locked with AES-256 and a long passphrase kept only in GitHub secrets and with DK. Run files of a public repo can be downloaded by others, so they must never be plain.
+- The pack is locked with AES-256 and a long passphrase kept only in GitHub secrets and with DK. Run files of a public repo can be downloaded by others, so they must never be plain. While the repo is public, the job does not run at all.
 - Copies are kept as GitHub run files for 30 days. This needs no new account. Cloudflare's free file storage can replace it later.
 
 ## Data and privacy
@@ -35,4 +36,4 @@ We are going live on Supabase Free, which keeps no backup we can download. If th
 ## Tests
 | Criterion | Test file |
 |---|---|
-| 1-5 | `src/ops/backup.test.ts` |
+| 1-6 | `src/ops/backup.test.ts` |

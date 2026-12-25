@@ -18,6 +18,9 @@ permissions:
 
 jobs:
   backup:
+    # Run files of a public repo can be downloaded by anyone signed in to
+    # GitHub, so no backup is made while the repo is public.
+    if: github.event.repository.private == true
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
