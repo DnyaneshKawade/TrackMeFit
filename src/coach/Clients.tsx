@@ -8,6 +8,7 @@ import type { Plan, WorkoutStore } from '../training/types'
 import { ClientView, type ClientStores } from './ClientView'
 import { CoachSteps } from './CoachSteps'
 import { CoachToday } from './CoachToday'
+import { AutoMessages } from './AutoMessages'
 import { inviteMessage, showCode, type ClientRow, type CoachStore, type Invite, type LinkEnd } from './store'
 import '../log/log.css'
 import '../progress/progress.css'
@@ -238,6 +239,7 @@ export function Clients({
           </>
         )}
       </section>
+      {clients && clients.length > 0 && <AutoMessages store={store} />}
       <section aria-label="Invite a client">
         <button className="primary" onClick={() => void makeInvite()}>Invite a client</button>
         {invite && (
