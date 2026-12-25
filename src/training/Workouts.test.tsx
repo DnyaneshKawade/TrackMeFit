@@ -38,7 +38,7 @@ describe('workout plans', () => {
   it('builds a plan with a day and an exercise', async () => {
     const store = memoryWorkoutStore()
     render(<Workouts store={store} today={TODAY} />)
-    fireEvent.click(await screen.findByRole('button', { name: '+ New plan' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'New plan' }))
     type('Plan name', 'Full body')
     type('Day 1 name', 'Day A')
     click('+ Add exercise')
@@ -54,7 +54,7 @@ describe('workout plans', () => {
 
   it('4. the plan shows each muscle’s sets a week against its limits, and updates as sets change (T-082d)', async () => {
     render(<Workouts store={memoryWorkoutStore()} today={TODAY} />)
-    fireEvent.click(await screen.findByRole('button', { name: '+ New plan' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'New plan' }))
     expect(screen.queryByRole('region', { name: 'Sets each week' })).toBeNull()
     click('+ Add exercise')
     type('Search exercises', 'squat')
@@ -70,7 +70,7 @@ describe('workout plans', () => {
 
   it('lists what is wrong instead of saving an incomplete plan', async () => {
     render(<Workouts store={memoryWorkoutStore()} today={TODAY} />)
-    fireEvent.click(await screen.findByRole('button', { name: '+ New plan' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'New plan' }))
     click('Save plan')
     const alert = await screen.findByRole('alert')
     expect(alert.textContent).toMatch(/Give the plan a name/)

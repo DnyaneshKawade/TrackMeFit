@@ -43,6 +43,7 @@ export function WeeklyCoach({
 }) {
   const [list, setList] = useState<CheckIn[] | null>(null)
   const [data, setData] = useState<Omit<CoachData, 'checks' | 'today'> | null>(null)
+  const [started, setStarted] = useState(false)
   const [editing, setEditing] = useState(false)
   const [added, setAdded] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -91,9 +92,21 @@ export function WeeklyCoach({
 
   return (
     <section aria-label="Weekly check" className="check-in weekly-coach">
-      <h3>Your weekly check</h3>
+      {!now && !editing && !started ? (
+        // A warm tile with one Start button, like template page 15.
+        <div className="weekly-tile tile-amber">
+          <span>
+            <small className="muted">Six quick taps</small>
+            <h3>Your weekly check</h3>
+            <span className="muted">{linked ? 'Your coach sees it.' : 'The app then suggests one change.'}</span>
+          </span>
+          <button className="start-pill" onClick={() => setStarted(true)}>Start</button>
+        </div>
+      ) : (
+        <h3>Your weekly check</h3>
+      )}
       {error && <p className="error" role="alert">{error}</p>}
-      {!now || editing ? (
+      {!now && !editing && !started ? null : !now || editing ? (
         <>
           <p className="muted">{linked ? 'Tell your coach and the app how this week went.' : 'Six quick taps. Then the app suggests one change.'}</p>
           <CheckInForm initial={now ?? {}} onSave={save} onCancel={editing ? () => setEditing(false) : undefined} forCoach={linked} />

@@ -2,6 +2,10 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: every page like the drawings (T-284 part 2)
+
+DK asked for templates of every page first, then "do it all". Built all 21 pages to their drawings: sign in, setup, Workouts plan days and plan tiles, ready-made plans, start a workout, running workout clock tile, records month, weekly check tile, Me, Settings switches, Coach and family, Ask full screen. Pages inside a tab drop the top bar. Checked side by side in day and night.
+
 ## 2026-12-25: Template layout on every tab (T-284)
 
 DK said only Today matched the template. Each tab now has the template's layout, not just its colours. Workouts got a Today tile and number tiles. Progress got a goal ring, chart and tiles. Add food and a running workout fill the screen.

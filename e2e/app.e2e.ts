@@ -84,7 +84,7 @@ test('logs a bench press set and saves the workout', async ({ page }) => {
   await page.getByRole('button', { name: 'Skip' }).click()
   await expect(page.getByText('✓ Done')).toBeVisible()
   await page.getByRole('button', { name: /^Workout/ }).click()
-  await expect(page.getByRole('timer', { name: 'Workout time' })).toHaveText(/^✓ Done in /)
+  await expect(page.getByRole('timer', { name: 'Workout time' })).toHaveText(/✓ Done$/)
   await expect(page.getByRole('button', { name: 'Done' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Close' }).click()
   expect(errors).toEqual([])
@@ -582,6 +582,7 @@ test('the coach answers a weekly check-in and makes a workout plan the client th
   await linkCoachAndClient(page)
   // Asha sends this week's check-in.
   const checkIn = page.getByRole('region', { name: 'Weekly check' })
+  await checkIn.getByRole('button', { name: 'Start' }).click()
   for (const q of ['Energy', 'Sleep', 'Mood', 'Sticking to your food plan', 'Training', 'Feeling full'])
     await checkIn.getByRole('group', { name: q }).getByRole('button', { name: '4' }).click()
   await checkIn.getByLabel('Anything you need from your coach?').fill('Can I swap rice for roti?')

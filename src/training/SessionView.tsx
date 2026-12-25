@@ -417,6 +417,12 @@ export function SessionView({
             <button className="link" onClick={() => (trained.length && !past ? finish() : void leaveEmpty())}>Done</button>
           )}
         </header>
+        {/* The clock tile comes first, like template page 12. */}
+        {past ? (
+          <p className="muted">Past workout on {new Date(session.performedOn + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.</p>
+        ) : (
+          <WorkoutClock sessionId={session.id} setCount={session.sets.length} startedEmpty={initial.sets.length === 0} endedAt={finished ? ended.at : null} />
+        )}
         {block && <p className="muted">{weekLabel(block.week, block.hardWeeks)}</p>}
         {block && isDeloadWeek(block.week, block.hardWeeks) && onSkipLight && (
           <p className="muted">
@@ -434,11 +440,6 @@ export function SessionView({
               </button>
             ))}
           </div>
-        )}
-        {past ? (
-          <p className="muted">Past workout on {new Date(session.performedOn + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.</p>
-        ) : (
-          <WorkoutClock sessionId={session.id} setCount={session.sets.length} startedEmpty={initial.sets.length === 0} endedAt={finished ? ended.at : null} />
         )}
         {!past && !lightWeekNow && planned.length > 0 && (feel ? (
           <p className="muted feel-note" role="status">

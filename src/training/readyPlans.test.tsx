@@ -15,9 +15,9 @@ describe('Ready-made plans screen (T-135)', () => {
     expect(cards).toHaveLength(16)
     expect(cards[0].textContent).toBe('Strong and Fit')
     const first = screen.getByRole('listitem', { name: 'Strong and Fit' })
-    expect(within(first).getByText('Best for you')).toBeTruthy()
+    expect(within(first).getByText('Best fit for you')).toBeTruthy()
     expect(within(first).getByText('It has 4 workouts a week, like your answer.')).toBeTruthy()
-    expect(screen.getAllByText('Best for you')).toHaveLength(1)
+    expect(screen.getAllByText('Best fit for you')).toHaveLength(1)
   })
 
   it('"Use this plan" hands the plan to the editor', () => {

@@ -54,9 +54,9 @@ describe('motion for wins (T-157)', () => {
   it('3. the Me tab has an On and Off switch', () => {
     render(<Account store={memoryDataStore()} onBack={() => {}} onDeleted={() => {}} />)
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-    const group = within(screen.getByRole('group', { name: 'Moves and buzz for wins' }))
-    expect(group.getByRole('button', { name: 'On' }).getAttribute('aria-pressed')).toBe('true')
-    fireEvent.click(group.getByRole('button', { name: 'Off' }))
+    const sw = screen.getByRole('switch', { name: 'Moves and buzz for wins' }) as HTMLInputElement
+    expect(sw.checked).toBe(true)
+    fireEvent.click(sw)
     expect(readMotion()).toBe('off')
     expect(document.documentElement.dataset.motion).toBe('off')
   })

@@ -26,14 +26,23 @@ export function WorkoutClock({
   if (start !== null && endedAt !== null) {
     return (
       <p className="muted workout-clock" role="timer" aria-label="Workout time">
-        ✓ Done in {durationText(Math.max(0, Math.floor((endedAt - start) / 1000)))}
+        <strong>{durationText(Math.max(0, Math.floor((endedAt - start) / 1000)))}</strong>
+        <small>✓ Done</small>
       </p>
     )
   }
-  if (ticking === null) return null
+  // Before the first set the tile waits at 0:00; it is not a timer yet.
+  if (ticking === null)
+    return (
+      <p className="muted workout-clock idle">
+        <strong>0:00</strong>
+        <small>The clock starts with your first set.</small>
+      </p>
+    )
   return (
     <p className="muted workout-clock" role="timer" aria-label="Workout time">
-      ⏱ {durationText(ticking)}
+      <strong>{durationText(ticking)}</strong>
+      <small>Workout time</small>
     </p>
   )
 }

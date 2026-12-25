@@ -28,6 +28,7 @@ describe('weekly check and coach (T-230)', () => {
   it('1. without a coach: six scores, no coach question, then one change with a habit and Why', async () => {
     const checkIns = memoryCheckInStore([], TODAY)
     render(<WeeklyCoach store={checkIns} load={data()} today={TODAY} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }))
     await screen.findByRole('region', { name: 'Weekly check' })
     expect(screen.queryByLabelText('Anything you need from your coach?')).toBeNull()
     click('Save my week')
@@ -64,6 +65,7 @@ describe('weekly check and coach (T-230)', () => {
   it('4. with a coach: the coach question shows, and the reply shows after', async () => {
     const checkIns = memoryCheckInStore([], TODAY)
     render(<WeeklyCoach store={checkIns} linked load={data()} today={TODAY} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }))
     fireEvent.change(await screen.findByLabelText('Anything you need from your coach?'), { target: { value: 'Swap rice?' } })
     for (const q of QS) score(q, 3)
     click('Send check-in')

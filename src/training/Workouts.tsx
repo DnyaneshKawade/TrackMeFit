@@ -1,3 +1,4 @@
+import { useSubPage } from '../ui/fullScreen'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { takeShortcut } from '../shortcuts'
 import { MenuRow } from '../ui/MenuRow'
@@ -89,6 +90,7 @@ export function Workouts({
   // Workouts since the oldest block began; null when they couldn't load (T-107).
   const [blockWorkouts, setBlockWorkouts] = useState<SessionSummary[] | null>(null)
   const [view, setView] = useState<View>(() => (takeShortcut('workout') ? { kind: 'start' } : { kind: 'home' }))
+  useSubPage(view.kind !== 'home' && view.kind !== 'session')
   // The day a new workout is logged on; an earlier day for a past workout (T-126).
   const [on, setOn] = useState(today)
   const [error, setError] = useState<string | null>(null)
@@ -399,14 +401,33 @@ export function Workouts({
             return (
               <div key={p.id} className="start-plan">
                 <h3>{p.name}</h3>
-                {p.days.map((d) => (
-                  <button key={d.id} className="day-button" onClick={() => void start(d)}>
-                    <strong>{d.name}</strong>
-                    <span className="muted">
-                      {d.exercises.length} exercises{d.id === next?.id ? ' · next up' : ''}
+                {next && (
+                  // Like template page 11: the next day is a tile with a Start pill.
+                  <button className="start-next tile-blue" onClick={() => void start(next)}>
+                    <span className="start-next-text">
+                      <small aria-hidden="true">Next up</small>
+                      <strong>{next.name}</strong>
+                      <span className="muted">{next.exercises.length} exercises · next up</span>
                     </span>
+                    <span className="start-pill" aria-hidden="true">Start</span>
                   </button>
-                ))}
+                )}
+                <ol className="plan-days">
+                  {p.days.map((d, i) =>
+                    d.id === next?.id ? null : (
+                      <li key={d.id ?? i}>
+                        <button className="day-button" onClick={() => void start(d)}>
+                          <span className="plan-day-n" aria-hidden="true">{i + 1}</span>
+                          <span className="plan-day-text">
+                            <strong>{d.name}</strong>
+                            <small>{d.exercises.length} exercises</small>
+                          </span>
+                          <span className="chev" aria-hidden="true">›</span>
+                        </button>
+                      </li>
+                    ),
+                  )}
+                </ol>
                 {next && (
                   <button className="link" onClick={() => setView({ kind: 'skip', plan: p, day: next })}>
                     Skip {next.name}
@@ -485,10 +506,28 @@ export function Workouts({
           </li>
         ))}
       </ul>
-      <div className="menu-card">
-        <MenuRow id="w-records" title="Records and progress" what="Your calendar, best lifts and graphs." icon={ICONS.chart} onClick={() => setView({ kind: 'records' })} />
-        {friends && friendsOn && <MenuRow id="w-friends" title="Friends" what="Follow friends and see their workouts." icon={ICONS.people} onClick={() => setView({ kind: 'friends' })} />}
-      </div>
+      {plans?.[0] && (() => {
+        // Like template page 8: your plan's days as numbered rows, with where you are.
+        const p = plans[0]
+        const at = Math.max(0, p.days.findIndex((d) => d.id === nextOf(p)?.id))
+        const said = (i: number) => (i < at ? 'Done' : i === at ? 'Today' : i === at + 1 ? 'Next' : 'After that')
+        return (
+          <ol className="plan-days" aria-label={`${p.name} days`}>
+            {p.days.map((d, i) => (
+              <li key={d.id ?? i}>
+                <button onClick={() => void start(d)} aria-label={`Start ${d.name}`}>
+                  <span className="plan-day-n" aria-hidden="true">{i + 1}</span>
+                  <span className="plan-day-text">
+                    <strong>{d.name}</strong>
+                    <small>{said(i)}</small>
+                  </span>
+                  <span className="chev" aria-hidden="true">›</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        )
+      })()}
 
       <h2 className="plans-head">{name?.trim() ? `${owner(name)} plans` : 'My plans'}</h2>
       {plans === null && <Skeleton cards={1} lines={1} />}
@@ -547,12 +586,22 @@ export function Workouts({
         })}
       </ul>
       <h3 className="menu-head">{plans?.length ? 'Add another plan' : 'Get a plan'}</h3>
+      <div className="plan-ways">
+        <button id="w-ready" aria-labelledby="w-ready-t" aria-describedby="w-ready-d" className="way-tile tile-blue" onClick={() => setView({ kind: 'ready' })}>
+          <small>16 plans</small><strong id="w-ready-t">Ready-made plans</strong><span id="w-ready-d">The best fit for you comes first.</span>
+        </button>
+        <button id="w-suggest" aria-labelledby="w-suggest-t" aria-describedby="w-suggest-d" className="way-tile tile-amber" onClick={() => setView({ kind: 'suggest' })}>
+          <small>One minute</small><strong id="w-suggest-t">Suggest a plan</strong><span id="w-suggest-d">Made from your answers.</span>
+        </button>
+        <button id="w-build" aria-labelledby="w-build-t" aria-describedby="w-build-d" className="way-tile tile-cyan" onClick={() => setView({ kind: 'suggest', build: true })}>
+          <small>For the keen</small><strong id="w-build-t">Build my own block</strong><span id="w-build-d">Pick the muscles to grow.</span>
+        </button>
+      </div>
       <div className="menu-card">
-        <MenuRow id="w-ready" title="Ready-made plans" what="16 plans. The best fit for you comes first." icon={ICONS.trophy} onClick={() => setView({ kind: 'ready' })} />
-        <MenuRow id="w-suggest" title="Suggest a plan" what="Made from your answers in one minute." icon={ICONS.spark} onClick={() => setView({ kind: 'suggest' })} />
-        <MenuRow id="w-build" title="Build my own block" what="Pick the muscles to grow or keep." icon={ICONS.build} onClick={() => setView({ kind: 'suggest', build: true })} />
-        <MenuRow id="w-new" title="+ New plan" what="Start empty and add your own exercises." icon={ICONS.plus} onClick={() => setView({ kind: 'plan', plan: { name: '', days: [{ dayIndex: 0, name: '', exercises: [] }] } })} />
-        <MenuRow id="w-import" title="Bring in workouts from another app" what="From Strong, Hevy or FitNotes." icon={ICONS.import} onClick={() => setView({ kind: 'import' })} />
+        <MenuRow id="w-new" title="New plan" what="Start empty and add your own." icon={ICONS.plus} onClick={() => setView({ kind: 'plan', plan: { name: '', days: [{ dayIndex: 0, name: '', exercises: [] }] } })} />
+        <MenuRow id="w-import" title="Bring in workouts" what="From another app, like Strong or Hevy." icon={ICONS.import} onClick={() => setView({ kind: 'import' })} />
+        <MenuRow id="w-records" title="Records and progress" what="Your calendar, best lifts and graphs." icon={ICONS.chart} onClick={() => setView({ kind: 'records' })} />
+        {friends && friendsOn && <MenuRow id="w-friends" title="Friends" what="See their workouts." icon={ICONS.people} onClick={() => setView({ kind: 'friends' })} />}
       </div>
     </main>
   )

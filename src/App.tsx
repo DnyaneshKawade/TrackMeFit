@@ -1,3 +1,4 @@
+import { mealChips } from './profile/chips'
 import { RestWeekContext } from './training/restWeek'
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { startShortcut, tabFor } from './shortcuts'
@@ -711,7 +712,7 @@ export function AppShell({
           {viewNote}
         </p>
       )}
-      <header className={onToday ? 'topbar' : 'topbar compact'}>
+      <header className={inSetup ? 'topbar in-setup' : onToday ? 'topbar' : 'topbar compact'}>
         {onToday || inSetup || !TAB_TITLES[tab] ? (
           <div className="topbar-hello">
             <span>
@@ -794,6 +795,7 @@ export function AppShell({
         <Suspense fallback={<main className="log"><Skeleton /></main>}>
           <AccountPage
             load={myData}
+            goalLine={profile ? mealChips(profile).join(' · ') || undefined : undefined}
             onDeleted={() => {
               store?.sync?.clearCache()
               workouts?.sync?.clearCache()

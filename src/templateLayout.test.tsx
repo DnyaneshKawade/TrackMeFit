@@ -32,3 +32,20 @@ describe('template layout (T-284)', () => {
     expect(screen.getByRole('status', { name: 'Protein days' }).textContent).toBe('Protein days1 of 2hit the target')
   })
 })
+
+describe('more pages like the template (T-284)', () => {
+  it('6. ready-made plans show days, place and who as chips', async () => {
+    const { readyChips } = await import('./training/readyPlans')
+    expect(readyChips({ days: [1, 2, 3], kit: 'gym', levels: ['beginner'] })).toEqual(['3 days', 'Gym', 'New to it'])
+    expect(readyChips({ days: [1, 2], kit: 'none', levels: ['beginner', 'advanced'] })).toEqual(['2 days', 'Anywhere'])
+  })
+
+  it('7. a sub page hides the top bar while it is open', async () => {
+    const { useSubPage } = await import('./ui/fullScreen')
+    const { renderHook } = await import('@testing-library/react')
+    const h = renderHook(({ on }) => useSubPage(on), { initialProps: { on: true } })
+    expect(document.documentElement.classList.contains('sub-page')).toBe(true)
+    h.rerender({ on: false })
+    expect(document.documentElement.classList.contains('sub-page')).toBe(false)
+  })
+})
