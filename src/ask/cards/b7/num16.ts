@@ -9,7 +9,7 @@ export const B7_NUM16 = cards('body', ['WHO Asia BMI 2004', 'ICMR-NIN 2024', 'AC
   ['num-ideal-weight', 'What is my ideal weight for my height?', ['lambai ke liye sahi kg', 'ideal weight height', 'weight for height', 'sahi vajan', 'ideal body weight', 'height weight chart'],
     ['Use a BMI of 18.5 to 22.9 for a healthy range.', 'For 165 cm, that is about 50 to 62 kg.', 'Muscle and waist size matter more than one number.'], null,
     'Meri lambai ke hisaab se sahi vajan kya hai?', ['Healthy range ke liye 18.5 se 22.9 BMI lo.', '165 cm ke liye lagbhag 50 se 62 kg.', 'Ek number se zyada muscle aur kamar maayne rakhte hain.'], null, ['loss-bmi', 'everyday-weight-goal']],
-  ['num-1kg-fat', 'How many calories are in 1 kg of fat?', ['1 kg fat calories', 'calories to lose 1 kg', '7700 calories', 'ek kg charbi', 'eat less to lose 1 kg', 'calories per kg'],
+  ['num-1kg-fat', 'How many calories are in 1 kg of fat?', ['1 kg fat calories', 'calories to lose 1 kg', '7700 calories', 'ek kg charbi', 'eat less to lose 1 kg', 'calories in one kg of fat'],
     ['About 7,700 calories.', 'Eating 500 less a day loses about half a kg a week.', 'Real results vary with water and muscle.'], null,
     '1 kg charbi me kitni calories hai?', ['Lagbhag 7,700 calories.', 'Roz 500 kam khane se hafte me lagbhag aadha kg.', 'Paani aur muscle se nateeje badalte hain.'], null, ['loss-speed', 'cal-deficit']],
   ['num-macros-cal', 'How many calories are in protein, carbs and fat?', ['calories per gram', 'protein calories gram', 'fat calories gram', 'carb calories gram', '1 gram fat calories', 'gram calories'],

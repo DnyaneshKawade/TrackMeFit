@@ -5,8 +5,9 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 ## 2026-12-25: Ask dish and food cards (T-249b)
 - 2,435 dish cards give one serving's calories, protein, carbs and fat, from the app's own recipes.
 - 520 single food cards give the same per 100 g, from the app's food list (USDA).
+- 37 activity cards give calories burned in 30 minutes, like kabaddi or jhadu pocha.
 - The first Ask file is now 1 KB (was 52 KB). The word list loads only when a question has a typo.
-- On a slow phone, Ask answers in about 100 to 300 ms with all 4,544 cards.
+- On a slow phone, Ask answers in about 100 to 300 ms with all 4,580 cards, as fast as before.
 - Tests: `src/ask/askPack.test.tsx` (2, 10, 13, 14), `src/engine/ask.test.ts`, speed check.
 
 ## 2026-12-25: Ask batch 7 and a smaller index (T-248, T-249)

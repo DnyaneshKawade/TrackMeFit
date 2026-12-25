@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_7 = dishCards([
-  ['dishdb-farali-pattice', 'Farali pattice: calories and protein', ['farali pattice calories', 'is farali pattice healthy', 'calories in farali pattice', 'farali pattice kitna khaye', 'farali pattice carbs', 'farali pattice fat', 'farali pattice', 'farali patties', 'upvas pattice'],
-    ['One pattice: about 120 calories.', 'Protein 1 g, carbs 14 g, fat 7 g.', 'Much of it is fat, so keep the serving small.'], 'Log it, and see how it fits your day.',
-    'Farali pattice me kitni calories hain?', ['Ek pattice: lagbhag 120 calories.', 'Protein 1 g, carbs 14 g, fat 7 g.', 'Isme fat zyada, toh thoda hi khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-gothambu-payasam', 'Gothambu payasam / godhi huggi: calories and protein', ['gothambu payasam / godhi huggi calories', 'is gothambu payasam / godhi huggi healthy', 'calories in gothambu payasam / godhi huggi', 'gothambu payasam / godhi huggi kitna khaye', 'gothambu payasam / godhi huggi carbs', 'gothambu payasam / godhi huggi fat', 'godhi huggi', 'godhi payasa', 'broken wheat payasam'],
     ['One katori (150 g): about 360 calories.', 'Protein 4 g, carbs 52 g, fat 18 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Gothambu payasam / godhi huggi me kitni calories hain?', ['Ek katori (150 g): lagbhag 360 calories.', 'Protein 4 g, carbs 52 g, fat 18 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what'], 'early'],

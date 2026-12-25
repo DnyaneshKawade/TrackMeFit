@@ -13,6 +13,7 @@ Ask will grow past 10,000 cards. The first file every question reads must stay s
 4. Given a dish in the app's recipes, when someone asks its calories, then Ask shows one serving's calories, protein, carbs and fat.
 5. Given a plain question, when it is asked, then the word list never loads; a typo loads it once and is fixed.
 6. Given a single food in the app's food list, when someone asks its calories, then Ask shows calories, protein, carbs and fat per 100 g.
+7. Given an activity, when someone asks how much it burns, then Ask shows calories for 30 minutes at 60 kg and 80 kg.
 
 ## Rules and reasons
 - Dish numbers will come from `src/food/indian` recipes, so Ask and the food log agree.
@@ -20,6 +21,7 @@ Ask will grow past 10,000 cards. The first file every question reads must stay s
 - Dish card answers are only numbers, so they are left out of search. Their questions still match.
 - Files to preload are picked by everyday cards' words, not dish words.
 - A dish card is skipped when a hand-written card already answers it.
+- Burn = MET x kg x hours, with METs from the 2011 Compendium of Physical Activities.
 - Cards are made by a script from the recipes. It and its skip list are in trackmefit-notes/ask-backup.
 
 ## Data and privacy
@@ -40,3 +42,4 @@ Packaged food brands.
 | 4 | `src/engine/ask.test.ts` (4, 10, 12) |
 | 5 | `src/ask/askPack.test.tsx` (14) |
 | 6 | `src/engine/ask.test.ts` (4, 10) and the probe of every card |
+| 7 | the probe of every card; `src/engine/weeklyTip.test.ts` keeps them out of tips |

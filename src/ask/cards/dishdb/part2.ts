@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_2 = dishCards([
-  ['dishdb-egg-paneer-roll', 'Egg paneer roll: calories and protein', ['egg paneer roll calories', 'is egg paneer roll healthy', 'calories in egg paneer roll', 'egg paneer roll kitna khaye', 'egg paneer roll carbs', 'egg paneer roll fat', 'paneer egg roll', 'anda paneer roll'],
-    ['One roll (253 g): about 700 calories.', 'Protein 27 g, carbs 61 g, fat 38 g.', 'It is a good protein pick.'], 'Log it, and see how it fits your day.',
-    'Egg paneer roll me kitni calories hain?', ['Ek roll (253 g): lagbhag 700 calories.', 'Protein 27 g, carbs 61 g, fat 38 g.', 'Ye achha protein chunav hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what'], 'early'],
   ['dishdb-aloo-pyaz-paratha', 'Aloo pyaz paratha: calories and protein', ['aloo pyaz paratha calories', 'is aloo pyaz paratha healthy', 'calories in aloo pyaz paratha', 'aloo pyaz paratha kitna khaye', 'aloo pyaz paratha carbs', 'aloo pyaz paratha fat', 'aloo onion paratha', 'aloo pyaaz parantha'],
     ['One paratha: about 290 calories.', 'Protein 8 g, carbs 47 g, fat 9 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Aloo pyaz paratha me kitni calories hain?', ['Ek paratha: lagbhag 290 calories.', 'Protein 8 g, carbs 47 g, fat 9 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
@@ -1204,4 +1201,7 @@ export const DISHDB_2 = dishCards([
   ['dishdb-mushroom-on-toast', 'Mushroom on toast: calories and protein', ['mushroom on toast calories', 'is mushroom on toast healthy', 'calories in mushroom on toast', 'mushroom on toast kitna khaye', 'mushroom on toast carbs', 'mushroom on toast fat', 'creamy mushroom toast', 'mushrooms on toast'],
     ['One plate (220 g): about 395 calories.', 'Protein 11 g, carbs 37 g, fat 24 g.', 'Much of it is fat, so keep the serving small.'], 'Log it, and see how it fits your day.',
     'Mushroom on toast me kitni calories hain?', ['Ek plate (220 g): lagbhag 395 calories.', 'Protein 11 g, carbs 37 g, fat 24 g.', 'Isme fat zyada, toh thoda hi khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-crispy-veg-burger', 'Crispy veg burger: calories and protein', ['crispy veg burger calories', 'is crispy veg burger healthy', 'calories in crispy veg burger', 'crispy veg burger kitna khaye', 'crispy veg burger carbs', 'crispy veg burger fat', 'veg crispy burger', 'veg patty burger crispy'],
+    ['One burger (204 g): about 535 calories.', 'Protein 11 g, carbs 62 g, fat 27 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
+    'Crispy veg burger me kitni calories hain?', ['Ek burger (204 g): lagbhag 535 calories.', 'Protein 11 g, carbs 62 g, fat 27 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
 ])

@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_3 = dishCards([
-  ['dishdb-crispy-veg-burger', 'Crispy veg burger: calories and protein', ['crispy veg burger calories', 'is crispy veg burger healthy', 'calories in crispy veg burger', 'crispy veg burger kitna khaye', 'crispy veg burger carbs', 'crispy veg burger fat', 'veg crispy burger', 'veg patty burger crispy'],
-    ['One burger (204 g): about 535 calories.', 'Protein 11 g, carbs 62 g, fat 27 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
-    'Crispy veg burger me kitni calories hain?', ['Ek burger (204 g): lagbhag 535 calories.', 'Protein 11 g, carbs 62 g, fat 27 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-jain-masala-dosa', 'Jain masala dosa: calories and protein', ['jain masala dosa calories', 'is jain masala dosa healthy', 'calories in jain masala dosa', 'jain masala dosa kitna khaye', 'jain masala dosa carbs', 'jain masala dosa fat', 'jain dosa', 'masala dosa without potato onion'],
     ['One dosa: about 295 calories.', 'Protein 5 g, carbs 50 g, fat 8 g.', 'It is mostly carbs. Add dal, curd or paneer for protein.'], 'Log it, and see how it fits your day.',
     'Jain masala dosa me kitni calories hain?', ['Ek dosa: lagbhag 295 calories.', 'Protein 5 g, carbs 50 g, fat 8 g.', 'Ye zyada carbs hai. Protein ke liye dal, dahi ya paneer jodo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
@@ -1204,4 +1201,7 @@ export const DISHDB_3 = dishCards([
   ['dishdb-coconut-bun', 'Coconut bun: calories and protein', ['coconut bun calories', 'is coconut bun healthy', 'calories in coconut bun', 'coconut bun kitna khaye', 'coconut bun carbs', 'coconut bun fat', 'coconut bun', 'nariyal bun', 'thengai bun'],
     ['One bun (100 g): about 335 calories.', 'Protein 8 g, carbs 51 g, fat 12 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Coconut bun me kitni calories hain?', ['Ek bun (100 g): lagbhag 335 calories.', 'Protein 8 g, carbs 51 g, fat 12 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-chicken-keema-pizza', 'Chicken keema pizza: calories and protein', ['chicken keema pizza calories', 'is chicken keema pizza healthy', 'calories in chicken keema pizza', 'chicken keema pizza kitna khaye', 'chicken keema pizza carbs', 'chicken keema pizza fat', 'keema pizza', 'chicken kheema pizza'],
+    ['One medium pizza, 10 in (460 g): about 1170 calories.', 'Protein 52 g, carbs 130 g, fat 48 g.', 'It is a good protein pick.'], 'Log it, and see how it fits your day.',
+    'Chicken keema pizza me kitni calories hain?', ['Ek medium pizza, 10 in (460 g): lagbhag 1170 calories.', 'Protein 52 g, carbs 130 g, fat 48 g.', 'Ye achha protein chunav hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
 ])

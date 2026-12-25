@@ -448,9 +448,6 @@ export const DISHDB_1 = dishCards([
   ['dishdb-shevgyachya-shenganchi-amti', 'Shevgyachya shenganchi amti: calories and protein', ['shevgyachya shenganchi amti calories', 'is shevgyachya shenganchi amti healthy', 'calories in shevgyachya shenganchi amti', 'shevgyachya shenganchi amti kitna khaye', 'shevgyachya shenganchi amti carbs', 'shevgyachya shenganchi amti fat', 'shevga amti', 'drumstick amti', 'shevga varan'],
     ['One katori (150 g): about 115 calories.', 'Protein 5 g, carbs 15 g, fat 5 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Shevgyachya shenganchi amti me kitni calories hain?', ['Ek katori (150 g): lagbhag 115 calories.', 'Protein 5 g, carbs 15 g, fat 5 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
-  ['dishdb-khar', 'Khar: calories and protein', ['khar calories', 'is khar healthy', 'calories in khar', 'khar kitna khaye', 'khar carbs', 'khar fat', 'kol khar', 'assamese khar', 'tenga khar'],
-    ['One katori (150 g): about 155 calories.', 'Protein 3 g, carbs 29 g, fat 3 g.', 'It is mostly carbs. Add dal, curd or paneer for protein.'], 'Log it, and see how it fits your day.',
-    'Khar me kitni calories hain?', ['Ek katori (150 g): lagbhag 155 calories.', 'Protein 3 g, carbs 29 g, fat 3 g.', 'Ye zyada carbs hai. Protein ke liye dal, dahi ya paneer jodo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-bathua-raita', 'Bathua raita: calories and protein', ['bathua raita calories', 'is bathua raita healthy', 'calories in bathua raita', 'bathua raita kitna khaye', 'bathua raita carbs', 'bathua raita fat', 'bathue ka raita'],
     ['One katori (150 g): about 90 calories.', 'Protein 6 g, carbs 8 g, fat 4 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Bathua raita me kitni calories hain?', ['Ek katori (150 g): lagbhag 90 calories.', 'Protein 6 g, carbs 8 g, fat 4 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
@@ -1204,4 +1201,7 @@ export const DISHDB_1 = dishCards([
   ['dishdb-akki-otti', 'Akki otti: calories and protein', ['akki otti calories', 'is akki otti healthy', 'calories in akki otti', 'akki otti kitna khaye', 'akki otti carbs', 'akki otti fat', 'akki ottis', 'coorg otti', 'kodava otti'],
     ['One otti: about 135 calories.', 'Protein 2 g, carbs 27 g, fat 2 g.', 'It is mostly carbs. Add dal, curd or paneer for protein.'], 'Log it, and see how it fits your day.',
     'Akki otti me kitni calories hain?', ['Ek otti: lagbhag 135 calories.', 'Protein 2 g, carbs 27 g, fat 2 g.', 'Ye zyada carbs hai. Protein ke liye dal, dahi ya paneer jodo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-egg-paneer-roll', 'Egg paneer roll: calories and protein', ['egg paneer roll calories', 'is egg paneer roll healthy', 'calories in egg paneer roll', 'egg paneer roll kitna khaye', 'egg paneer roll carbs', 'egg paneer roll fat', 'paneer egg roll', 'anda paneer roll'],
+    ['One roll (253 g): about 700 calories.', 'Protein 27 g, carbs 61 g, fat 38 g.', 'It is a good protein pick.'], 'Log it, and see how it fits your day.',
+    'Egg paneer roll me kitni calories hain?', ['Ek roll (253 g): lagbhag 700 calories.', 'Protein 27 g, carbs 61 g, fat 38 g.', 'Ye achha protein chunav hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what'], 'early'],
 ])

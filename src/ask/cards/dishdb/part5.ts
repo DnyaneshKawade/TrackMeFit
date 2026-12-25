@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_5 = dishCards([
-  ['dishdb-oats-water', 'Oats cooked in water: calories and protein', ['oats cooked in water calories', 'is oats cooked in water healthy', 'calories in oats cooked in water', 'oats cooked in water kitna khaye', 'oats cooked in water carbs', 'oats cooked in water fat', 'oats in water', 'plain oats'],
-    ['One katori (150 g): about 100 calories.', 'Protein 3 g, carbs 18 g, fat 2 g.', 'It is mostly carbs. Add dal, curd or paneer for protein.'], 'Log it, and see how it fits your day.',
-    'Oats cooked in water me kitni calories hain?', ['Ek katori (150 g): lagbhag 100 calories.', 'Protein 3 g, carbs 18 g, fat 2 g.', 'Ye zyada carbs hai. Protein ke liye dal, dahi ya paneer jodo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-chicken-korma', 'Chicken korma: calories and protein', ['chicken korma calories', 'is chicken korma healthy', 'calories in chicken korma', 'chicken korma kitna khaye', 'chicken korma carbs', 'chicken korma fat', 'murgh korma', 'shahi chicken korma', 'chicken qorma'],
     ['One katori (150 g): about 265 calories.', 'Protein 21 g, carbs 7 g, fat 17 g.', 'It is a good protein pick.'], 'Log it, and see how it fits your day.',
     'Chicken korma me kitni calories hain?', ['Ek katori (150 g): lagbhag 265 calories.', 'Protein 21 g, carbs 7 g, fat 17 g.', 'Ye achha protein chunav hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
@@ -1204,4 +1201,7 @@ export const DISHDB_5 = dishCards([
   ['dishdb-beerakaya-pachadi', 'Ridge gourd chutney: calories and protein', ['ridge gourd chutney calories', 'is ridge gourd chutney healthy', 'calories in ridge gourd chutney', 'ridge gourd chutney kitna khaye', 'ridge gourd chutney carbs', 'ridge gourd chutney fat', 'beerakaya pachadi', 'peerkangai thogayal', 'heerekai chutney'],
     ['One 2 tbsp (30 g): about 40 calories.', 'Protein 1 g, carbs 4 g, fat 2 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Ridge gourd chutney me kitni calories hain?', ['Ek 2 tbsp (30 g): lagbhag 40 calories.', 'Protein 1 g, carbs 4 g, fat 2 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-ambur-mutton-biryani', 'Ambur mutton biryani: calories and protein', ['ambur mutton biryani calories', 'is ambur mutton biryani healthy', 'calories in ambur mutton biryani', 'ambur mutton biryani kitna khaye', 'ambur mutton biryani carbs', 'ambur mutton biryani fat', 'ambur star biryani mutton', 'arcot mutton biryani'],
+    ['One restaurant plate (400 g): about 600 calories.', 'Protein 26 g, carbs 76 g, fat 20 g.', 'It is a good protein pick.'], 'Log it, and see how it fits your day.',
+    'Ambur mutton biryani me kitni calories hain?', ['Ek restaurant plate (400 g): lagbhag 600 calories.', 'Protein 26 g, carbs 76 g, fat 20 g.', 'Ye achha protein chunav hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
 ])

@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_6 = dishCards([
-  ['dishdb-ambur-mutton-biryani', 'Ambur mutton biryani: calories and protein', ['ambur mutton biryani calories', 'is ambur mutton biryani healthy', 'calories in ambur mutton biryani', 'ambur mutton biryani kitna khaye', 'ambur mutton biryani carbs', 'ambur mutton biryani fat', 'ambur star biryani mutton', 'arcot mutton biryani'],
-    ['One restaurant plate (400 g): about 600 calories.', 'Protein 26 g, carbs 76 g, fat 20 g.', 'It is a good protein pick.'], 'Log it, and see how it fits your day.',
-    'Ambur mutton biryani me kitni calories hain?', ['Ek restaurant plate (400 g): lagbhag 600 calories.', 'Protein 26 g, carbs 76 g, fat 20 g.', 'Ye achha protein chunav hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-biulir-dal', 'Biulir dal: calories and protein', ['biulir dal calories', 'is biulir dal healthy', 'calories in biulir dal', 'biulir dal kitna khaye', 'biulir dal carbs', 'biulir dal fat', 'biulir dal', 'kalai dal', 'kolai er dal'],
     ['One katori (150 g): about 110 calories.', 'Protein 6 g, carbs 15 g, fat 3 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Biulir dal me kitni calories hain?', ['Ek katori (150 g): lagbhag 110 calories.', 'Protein 6 g, carbs 15 g, fat 3 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
@@ -1204,4 +1201,7 @@ export const DISHDB_6 = dishCards([
   ['dishdb-chow-chow-bath', 'Chow chow bath: calories and protein', ['chow chow bath calories', 'is chow chow bath healthy', 'calories in chow chow bath', 'chow chow bath kitna khaye', 'chow chow bath carbs', 'chow chow bath fat', 'chow chow bhath', 'khara kesari bath', 'chowchow bath'],
     ['One plate (250 g): about 485 calories.', 'Protein 8 g, carbs 71 g, fat 20 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Chow chow bath me kitni calories hain?', ['Ek plate (250 g): lagbhag 485 calories.', 'Protein 8 g, carbs 71 g, fat 20 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-farali-pattice', 'Farali pattice: calories and protein', ['farali pattice calories', 'is farali pattice healthy', 'calories in farali pattice', 'farali pattice kitna khaye', 'farali pattice carbs', 'farali pattice fat', 'farali pattice', 'farali patties', 'upvas pattice'],
+    ['One pattice: about 120 calories.', 'Protein 1 g, carbs 14 g, fat 7 g.', 'Much of it is fat, so keep the serving small.'], 'Log it, and see how it fits your day.',
+    'Farali pattice me kitni calories hain?', ['Ek pattice: lagbhag 120 calories.', 'Protein 1 g, carbs 14 g, fat 7 g.', 'Isme fat zyada, toh thoda hi khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
 ])

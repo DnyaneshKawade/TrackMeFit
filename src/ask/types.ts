@@ -68,4 +68,5 @@ export const TOPICS: Topic[] = [
   { id: 'mind', name: 'Mind and stress' },
   { id: 'body', name: 'How the body works' },
   { id: 'dishes', name: 'Calories in Indian food' },
+  { id: 'burn', name: 'Calories burned by activity' },
 ]

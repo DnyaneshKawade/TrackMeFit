@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_4 = dishCards([
-  ['dishdb-chicken-keema-pizza', 'Chicken keema pizza: calories and protein', ['chicken keema pizza calories', 'is chicken keema pizza healthy', 'calories in chicken keema pizza', 'chicken keema pizza kitna khaye', 'chicken keema pizza carbs', 'chicken keema pizza fat', 'keema pizza', 'chicken kheema pizza'],
-    ['One medium pizza, 10 in (460 g): about 1170 calories.', 'Protein 52 g, carbs 130 g, fat 48 g.', 'It is a good protein pick.'], 'Log it, and see how it fits your day.',
-    'Chicken keema pizza me kitni calories hain?', ['Ek medium pizza, 10 in (460 g): lagbhag 1170 calories.', 'Protein 52 g, carbs 130 g, fat 48 g.', 'Ye achha protein chunav hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-butter-kulcha', 'Butter kulcha: calories and protein', ['butter kulcha calories', 'is butter kulcha healthy', 'calories in butter kulcha', 'butter kulcha kitna khaye', 'butter kulcha carbs', 'butter kulcha fat', 'kulcha with butter', 'makhan kulcha'],
     ['One kulcha: about 305 calories.', 'Protein 6 g, carbs 45 g, fat 11 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Butter kulcha me kitni calories hain?', ['Ek kulcha: lagbhag 305 calories.', 'Protein 6 g, carbs 45 g, fat 11 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
@@ -1204,4 +1201,7 @@ export const DISHDB_4 = dishCards([
   ['dishdb-sukha-bhel', 'Sukha bhel: calories and protein', ['sukha bhel calories', 'is sukha bhel healthy', 'calories in sukha bhel', 'sukha bhel kitna khaye', 'sukha bhel carbs', 'sukha bhel fat', 'dry bhel', 'sukhi bhel'],
     ['One plate: about 335 calories.', 'Protein 8 g, carbs 47 g, fat 13 g.', 'Eat it with salad or veggies to stay full.'], 'Log it, and see how it fits your day.',
     'Sukha bhel me kitni calories hain?', ['Ek plate: lagbhag 335 calories.', 'Protein 8 g, carbs 47 g, fat 13 g.', 'Pet bhara rakhne ke liye salad ya sabzi ke saath khao.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-oats-water', 'Oats cooked in water: calories and protein', ['oats cooked in water calories', 'is oats cooked in water healthy', 'calories in oats cooked in water', 'oats cooked in water kitna khaye', 'oats cooked in water carbs', 'oats cooked in water fat', 'oats in water', 'plain oats'],
+    ['One katori (150 g): about 100 calories.', 'Protein 3 g, carbs 18 g, fat 2 g.', 'It is mostly carbs. Add dal, curd or paneer for protein.'], 'Log it, and see how it fits your day.',
+    'Oats cooked in water me kitni calories hain?', ['Ek katori (150 g): lagbhag 100 calories.', 'Protein 3 g, carbs 18 g, fat 2 g.', 'Ye zyada carbs hai. Protein ke liye dal, dahi ya paneer jodo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
 ])
