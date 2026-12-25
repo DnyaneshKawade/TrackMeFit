@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Welcome page in the Bento look (T-285)
+
+- DK: "welcome page needs to be updated as per new ui".
+- The welcome page now uses Bento tiles, the app's fonts, number tiles and a dark end card, in day and night.
+- New phone pictures (scripts/store/screenshots.mjs) and a new store picture show the new look.
+- The Privacy, Terms, Delete account and What's new pages, the targets form, plan editor, file picker and admin pages got the look too.
+- Tests: build/welcomePage.test.ts 1-3, build/privacyPage.test.ts.
 ## 2026-12-25: Ask dish and food cards (T-249b)
 - 2,435 dish cards give one serving's calories, protein, carbs and fat, from the app's own recipes.
 - 520 single food cards give the same per 100 g, from the app's food list (USDA).

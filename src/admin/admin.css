@@ -25,3 +25,16 @@
 .admin .today-counts div { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 .admin .today-counts dt { color: var(--muted); font-size: 13px; }
 .admin .today-counts dd { margin: 0; font-size: 18px; font-weight: 600; }
+
+/* Admin pages in the Bento look (T-285). */
+.admin > section, .admin > div > section { background: var(--card); border-radius: 26px; padding: 6px 18px 18px; margin: 10px 0; }
+.admin h2, .admin h3 { font-family: var(--head); letter-spacing: -0.01em; }
+.admin input, .admin select, .admin textarea { border: 0; background: var(--soft); border-radius: 12px; padding: 12px; }
+.admin .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.admin .tabs [role='tab'] { border: 0; border-radius: 999px; background: var(--soft); color: var(--ink); padding: 8px 14px; font: inherit; font-weight: 600; }
+.admin .tabs [role='tab'][aria-selected='true'] { background: var(--btn); color: var(--on-btn); }
+.admin .today-counts div { border: 0; border-radius: 20px; padding: 12px 14px; background: var(--tile-blue); }
+.admin .today-counts div:nth-child(3n+2) { background: var(--tile-amber); }
+.admin .today-counts div:nth-child(3n) { background: var(--tile-cyan); }
+.admin .today-counts dd { font-family: var(--head); font-size: 24px; font-weight: 800; }
+.admin-team li { border-bottom-color: var(--soft); }

@@ -50,7 +50,7 @@ describe('delete account page (T-098)', () => {
     for (const heading of ['Delete it in the app', 'What is removed', 'Can’t sign in?']) expect(html, heading).toContain(`<h2>${heading}</h2>`)
     expect(html).toContain('Type DELETE and tap &quot;Delete forever&quot;.')
     expect(html).toContain('Email us at trackmefit5@gmail.com from the email you signed up with.')
-    expect(html).toContain('<a href="/">Open Track Me Fit</a>')
+    expect(html).toContain('<a class="btn" href="/">Open Track Me Fit</a>')
     expect(html).toContain('<a href="/privacy.html">Read our privacy policy</a>')
     expect(privacyPage()).toContain('/delete-account.html')
   })
