@@ -4,15 +4,6 @@
 import { dishCards } from '../dishdb/make'
 
 export const LIGHTDB_2 = dishCards([
-  ['light-bread-omelette', 'Bread omelette: a lighter way to cook it', ['bread omelette low oil', 'bread omelette less oil recipe', 'lighter bread omelette', 'bread omelette lighter recipe', 'bread omelette halka tareeka', 'bread omelette oil free'],
-    ['Each serving has about 15 g of butter and cooking oil.', 'Use half, and save about 60 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Bread omelette ka halka tareeka', ['Ek serving me 15 g butter and cooking oil hai.', 'Aadha daalo. 60 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-bread-omelette']],
-  ['light-akuri', 'Akuri: a lighter way to cook it', ['akuri low oil', 'akuri less oil recipe', 'lighter akuri', 'akuri lighter recipe', 'akuri halka tareeka', 'akuri oil free'],
-    ['Each serving has about 15 g of butter.', 'Use half, and save about 55 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Akuri ka halka tareeka', ['Ek serving me 15 g butter hai.', 'Aadha daalo. 55 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-akuri']],
-  ['light-egg-biryani', 'Egg biryani: a lighter way to cook it', ['egg biryani low oil', 'egg biryani less oil recipe', 'lighter egg biryani', 'egg biryani lighter recipe', 'egg biryani halka tareeka', 'egg biryani oil free'],
-    ['Each serving has about 11 g of cooking oil and ghee.', 'Use half, and save about 50 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
-    'Egg biryani ka halka tareeka', ['Ek serving me 11 g cooking oil and ghee hai.', 'Aadha daalo. 50 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-egg-biryani']],
   ['light-kala-jamun', 'Kala jamun: a lighter way to cook it', ['kala jamun low oil', 'kala jamun less oil recipe', 'lighter kala jamun', 'kala jamun lighter recipe', 'kala jamun halka tareeka', 'kala jamun oil free'],
     ['Half the sugar saves 30 more.', 'A pinch of elaichi makes less sugar taste fine.'], 'Measure with a spoon, not by pouring.',
     'Kala jamun ka halka tareeka', ['Aadhi cheeni se 30 aur bachengi.', 'Elaichi daalo, kam cheeni bhi achhi lagegi.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-kala-jamun']],
@@ -904,4 +895,13 @@ export const LIGHTDB_2 = dishCards([
   ['light-pavakka-kichadi', 'Pavakka kichadi: a lighter way to cook it', ['pavakka kichadi low oil', 'pavakka kichadi less oil recipe', 'lighter pavakka kichadi', 'pavakka kichadi lighter recipe', 'pavakka kichadi halka tareeka', 'pavakka kichadi oil free'],
     ['Each serving has about 7 g of oil.', 'Use half, and save about 30 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
     'Pavakka kichadi ka halka tareeka', ['Ek serving me 7 g oil hai.', 'Aadha daalo. 30 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-pavakka-kichadi']],
+  ['light-thalassery-veg-biryani', 'Thalassery veg biryani: a lighter way to cook it', ['thalassery veg biryani low oil', 'thalassery veg biryani less oil recipe', 'lighter thalassery veg biryani', 'thalassery veg biryani lighter recipe', 'thalassery veg biryani halka tareeka', 'thalassery veg biryani oil free'],
+    ['Each serving has about 7 g of ghee and cooking oil.', 'Use half, and save about 30 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
+    'Thalassery veg biryani ka halka tareeka', ['Ek serving me 7 g ghee and cooking oil hai.', 'Aadha daalo. 30 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-thalassery-veg-biryani']],
+  ['light-nippattu-masala', 'Nippattu masala: a lighter way to cook it', ['nippattu masala low oil', 'nippattu masala less oil recipe', 'lighter nippattu masala', 'nippattu masala lighter recipe', 'nippattu masala halka tareeka', 'nippattu masala oil free'],
+    ['Each serving has about 7 g of cooking oil.', 'Use half, and save about 30 calories.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
+    'Nippattu masala ka halka tareeka', ['Ek serving me 7 g cooking oil hai.', 'Aadha daalo. 30 calories bach jaati hain.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-nippattu-masala']],
+  ['light-badanekai-gojju', 'Badanekai gojju: a lighter way to cook it', ['badanekai gojju low oil', 'badanekai gojju less oil recipe', 'lighter badanekai gojju', 'badanekai gojju lighter recipe', 'badanekai gojju halka tareeka', 'badanekai gojju oil free'],
+    ['Each serving has about 6 g of cooking oil.', 'Use half, and save about 25 calories.', 'Half the sugar saves 15 more.', 'A non-stick pan needs less oil.'], 'Measure with a spoon, not by pouring.',
+    'Badanekai gojju ka halka tareeka', ['Ek serving me 6 g cooking oil hai.', 'Aadha daalo. 25 calories bach jaati hain.', 'Aadhi cheeni se 15 aur bachengi.', 'Non-stick pan me kam tel lagta hai.'], 'Chammach se naapo, seedha mat daalo.', ['dishdb-badanekai-gojju']],
 ])

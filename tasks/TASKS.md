@@ -59,6 +59,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-285 | Ask comparison cards ([spec](../specs/T-285-ask-comparisons.md)): 2,624 exercise pairs and 1,227 food pairs (10,242 cards in all); dish titles now "Calories in X" | probe of every card, `src/ask/askPack.test.tsx` (15), `src/engine/ask.test.ts` (1) |
 | T-287 | Automatic coach messages ([spec](../specs/T-287-coach-nudges.md)): welcome, no food 2 days, no workout 4 days, no weigh-in 7 days; sent by the server at 10 am, one a day at most, never if the coach just wrote | src/db/coachNudges.test.ts 1-5, src/engine/coachNudges.test.ts 6-7, src/coach/autoMessages.test.tsx 8 |
 | T-286 | Coach Today and week review ([spec](../specs/T-286-coach-today.md)): who needs a message now, with a kind ready message and one-tap Send; a client's week as five tiles; quick replies in chat | src/engine/coachReplies.test.ts 1-4, src/coach/coachToday.test.tsx 5-7, browser test Coach Today |
 | T-228 | Nightly encrypted database backup: roles, schema and data locked with AES-256, kept 30 days as GitHub run files ([spec](../specs/T-228-nightly-backup.md), [setup](../docs/backups.md)). DK adds the `BACKUP_PASSPHRASE` secret | `src/ops/backup.test.ts` (1-6) |

@@ -92,7 +92,7 @@ export const FOOD_CARDS: AskCard[] = [
     id: 'protein-how-much',
     topic: 'protein',
     q: 'How much protein do I need?',
-    ask: ['how much protein', 'kitna protein chahiye', 'protein per day', 'daily protein need', 'protein for muscle', 'how many grams of protein', 'protein requirement', 'protein kitna khana chahiye'],
+    ask: ['how much protein should i eat daily', 'how much protein', 'kitna protein chahiye', 'protein per day', 'daily protein need', 'protein for muscle', 'how many grams of protein', 'protein requirement', 'protein kitna khana chahiye'],
     answer: [
       'If you lift weights, eat 1.6 g for each kg you weigh. If you weigh 60 kg, that is about 100 g a day.',
       'If you are losing fat, a bit more helps you keep muscle. Up to 2 g for each kg is fine.',
