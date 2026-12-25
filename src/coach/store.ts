@@ -92,6 +92,16 @@ export interface CoachStore {
   groupBoard?(today: string): Promise<BoardRow[]>
   inGroup?(linkId: string): Promise<boolean>
   setInGroup?(linkId: string, on: boolean): Promise<void>
+  /** Result shares (T-292): the coach asks, the client answers. Newest first. */
+  resultShares?(linkId: string): Promise<ResultShare[]>
+  askResultShare?(linkId: string, body: string): Promise<ResultShare>
+  answerResultShare?(id: string, yes: boolean): Promise<void>
+}
+
+export interface ResultShare {
+  id: string
+  body: string
+  status: 'asked' | 'yes' | 'no'
 }
 
 export interface BoardRow {
@@ -148,6 +158,7 @@ export function memoryCoachStore(
   let pay: PaySettings | null = null
   const paid: (Payment & { linkId: string })[] = []
   const group = new Set<string>()
+  const shares: (ResultShare & { linkId: string })[] = []
   let board: BoardRow[] = start.board ?? []
   // Codes from coaches who have no room left.
   const full = new Set(start.fullCodes ?? [])
@@ -251,6 +262,18 @@ export function memoryCoachStore(
     },
     async inGroup(linkId: string) {
       return group.has(linkId)
+    },
+    async resultShares(linkId: string) {
+      return shares.filter((s) => s.linkId === linkId).map((s) => ({ id: s.id, body: s.body, status: s.status })).reverse()
+    },
+    async askResultShare(linkId: string, body: string) {
+      const s = { id: `r${shares.length + 1}`, linkId, body, status: 'asked' as const }
+      shares.push(s)
+      return { id: s.id, body, status: s.status }
+    },
+    async answerResultShare(id: string, yes: boolean) {
+      const s = shares.find((x) => x.id === id)
+      if (s && s.status === 'asked') s.status = yes ? 'yes' : 'no'
     },
     async setInGroup(linkId: string, on: boolean) {
       if (on) group.add(linkId)
@@ -445,6 +468,20 @@ export function supabaseCoachStore(sb: SupabaseClient, userId: string): CoachSto
       const { data, error } = await sb.rpc('coach_group_board', { p_today: today })
       if (error) throw error
       return (data as { first_name: string; days: number; is_me: boolean }[]).map((r) => ({ firstName: r.first_name, days: r.days, isMe: r.is_me }))
+    },
+    async resultShares(linkId: string) {
+      const { data, error } = await sb.from('result_shares').select('id, body, status').eq('link_id', linkId).order('created_at', { ascending: false }).limit(5)
+      if (error) throw error
+      return data as ResultShare[]
+    },
+    async askResultShare(linkId: string, body: string) {
+      const { data, error } = await sb.from('result_shares').insert({ link_id: linkId, body }).select('id, body, status').single()
+      if (error) throw error
+      return data as ResultShare
+    },
+    async answerResultShare(id: string, yes: boolean) {
+      const { error } = await sb.from('result_shares').update({ status: yes ? 'yes' : 'no', answered_at: new Date().toISOString() }).eq('id', id)
+      if (error) throw error
     },
     async inGroup(linkId: string) {
       const { data, error } = await sb.from('group_members').select('link_id').eq('link_id', linkId).maybeSingle()

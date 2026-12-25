@@ -28,8 +28,6 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests planned |
 |---|---|---|
-| T-291 | Coach pages on a laptop (gap C9): a two-column layout for Clients and a client's page on big screens | Browser test |
-| T-292 | Shareable result card (gap C10): a before and after card a coach can share, only with the client's yes | Screen tests |
 | T-281 | (Before the iPhone app) Add Sign in with Apple next to Google. App Store rule 4.8 asks for a private login option (name and email only, email can be hidden, no ad tracking) when Google sign-in is offered; Sign in with Apple meets it | Auth tests |
 | T-280 | Water reminder as an optional phone alert, a few times a day, with an on/off switch. Build with the phone alerts fix (T-220) | Alert engine tests |
 | T-243 | Ask library batches (plan in [docs/ask-library.md](../docs/ask-library.md)): 10,000+ cards across 29 topics, about 200 a batch, missed questions first. Batch 2 done (24 Dec): 56 cards in 21 topics. Batch 3 done (24 Dec): 80 cards, adding Indian dishes, gym training, sleep and diet myths. Batch 4 done (24 Dec): 103 cards, adding cardio, women's health, heart, liver, back and gut health, supplements and myths. Batch 5 done (24 Dec): 199 cards with Hinglish built in, for 302 in all: fat loss, Indian foods, gym, health, women, ages, sleep, mind, habits, cardio, yoga, supplements, drinks and myths. Batch 6 done (24 Dec): 197 cards, for 499 in all: Indian dishes one by one, exercises move by move, carbs, fats and calories, how the body works, pain and injuries, single foods, veg, vegan, Jain and fasting diets, habits, training methods, women and older adults | Library and self-match tests in `src/engine/ask.test.ts`; words test |
@@ -55,6 +53,8 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-292 | Shareable result card ([spec](../specs/T-292-result-card.md)): the coach asks to share exact words like "Down 6.2 kg in 10 weeks"; the client says yes or no; then the coach shares, no name or photo | src/db/resultShares.test.ts 1-3, src/engine/resultCard.test.ts 4-5, src/coach/resultShare.test.tsx 6-7 |
+| T-291 | Coach pages on a laptop ([spec](../specs/T-291-coach-laptop.md)): two columns for Clients and a client's page from 960 px | e2e/app.e2e.ts "Coach pages use two columns on a laptop (T-291)" |
 | T-290 | Coach group board ([spec](../specs/T-290-coach-groups.md)): clients choose to join; members and the coach see first names ranked by habit days this week, never weight | src/db/coachGroups.test.ts 1-3, src/coach/groupBoard.test.tsx 4-5 |
 | T-288 | Paste a plan as text ([spec](../specs/T-288-text-to-plan.md)): our own reader turns "Push day: bench 4x8" into plan days in the plan editor, lists names it can't find | src/training/textPlan.test.ts 1-3, src/training/pastePlan.test.tsx 4 |
 | T-142 | Coach payments by direct UPI ([spec](../specs/T-142-coach-payments.md)): coach sets UPI ID and fee; client pays in their UPI app and taps "I paid"; coach confirms or records cash; paid/due shown. Razorpay with our share can come later | src/db/coachPayments.test.ts 1-3, src/engine/coachPay.test.ts 4-5, src/coach/payments.test.tsx 6-8 |

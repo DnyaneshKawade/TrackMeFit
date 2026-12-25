@@ -169,3 +169,14 @@
 .group-board { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
 .group-board li { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 16px; background: var(--soft); }
 .group-board li.me { background: var(--tile-blue); }
+
+/* Coach pages on a laptop (T-291): two columns on big screens. */
+@media (min-width: 960px) {
+  main.clients { max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
+  main.clients > h2, main.clients > .back, main.clients > .stat-tiles, main.clients > .error, main.clients > .coach-today { grid-column: 1 / -1; }
+  main.clients > * { min-width: 0; }
+  :root:has(main.clients) .topbar { max-width: 1040px; }
+}
+
+/* Shareable result card (T-292). */
+.result-card { margin: 8px 0; padding: 16px; border-radius: 22px; background: var(--tile-blue); font-family: var(--head); font-size: 18px; font-weight: 600; }
