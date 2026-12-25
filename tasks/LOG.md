@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Coach pages on a laptop (T-291)
+
+- Clients and a client's page use two columns from 960 px; phones unchanged. CSS only.
+- Test: e2e/app.e2e.ts "Coach pages use two columns on a laptop (T-291)".
+
 ## 2026-12-25: Coach group board (T-290)
 
 - Clients can join their coach's group board; it ranks habit days in the last 7 days, first names only, never weight.
