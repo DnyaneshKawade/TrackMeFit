@@ -21,7 +21,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 | T-012 | USDA search through our server | USDA API key from data.gov (DK) |
 | T-031 | Label values for 69 non-USDA ingredients (jaggery 198 dishes, paneer 192, khoya 50, ...); unblocks 777 dishes. Until labels arrive, 37 of them use a close USDA food (T-031a to T-031e) and papad uses USDA; 96 dishes still wait | Packet label photos (DK) |
 | T-036 | Label-photo product adding (scan a pack, reviewed before public) to grow products past 10,000 total | Part of T-018/T-019 |
-| T-219b | Upload the Android app (TWA) to Play: make the package with PWABuilder, then add assetlinks.json ([guide](../docs/play-store.md)) | Going live (not now, DK 22 Dec 2026); Play Console account and package from DK |
+| T-219b | Upload the Android app (TWA) to Play: make the package with PWABuilder, then add assetlinks.json ([guide](../docs/play-store.md)) | Going live (DK chose website plus Play Store, 25 Dec 2026); Play Console account, package and 12 testers from DK |
 | T-032 | Verify cooked weights | Someone cooks each dish and weighs the pot |
 
 ## To do
