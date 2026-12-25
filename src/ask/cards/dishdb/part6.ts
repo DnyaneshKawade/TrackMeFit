@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_6 = dishCards([
-  ['dishdb-mawa-kachori', 'Calories in mawa kachori', ['mawa kachori calories', 'is mawa kachori healthy', 'mawa kachori calorie count', 'mawa kachori calories per serving', 'mawa kachori carbs', 'mawa kachori fat', 'mava kachori', 'jodhpuri mawa kachori', 'sweet kachori'],
-    ['One kachori (80 g): about 385 calories.', 'Protein 6 g, carbs 46 g, fat 20 g.', 'Fine for weight loss. Add salad to stay full.'], 'Log it, and see how it fits your day.',
-    'Mawa kachori ki calories', ['Ek kachori (80 g): lagbhag 385 calories.', 'Protein 6 g, carbs 46 g, fat 20 g.', 'Vajan kam karne me theek. Pet bharne ke liye salad lo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what'], 'early'],
   ['dishdb-mixed-fruit-juice', 'Calories in mixed fruit juice', ['mixed fruit juice calories', 'is mixed fruit juice healthy', 'mixed fruit juice calorie count', 'mixed fruit juice calories per serving', 'mixed fruit juice carbs', 'mixed fruit juice fat', 'mix fruit juice', 'fruit punch fresh'],
     ['One glass (200 ml): about 140 calories.', 'Protein 1 g, carbs 35 g, fat 1 g.', 'Fine for weight loss. Add dal or curd for protein.'], 'Log it, and see how it fits your day.',
     'Mixed fruit juice ki calories', ['Ek glass (200 ml): lagbhag 140 calories.', 'Protein 1 g, carbs 35 g, fat 1 g.', 'Vajan kam karne me theek. Protein ke liye dal ya dahi jodo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
@@ -1204,4 +1201,7 @@ export const DISHDB_6 = dishCards([
   ['dishdb-bathua-saag', 'Calories in bathua saag', ['bathua saag calories', 'is bathua saag healthy', 'bathua saag calorie count', 'bathua saag calories per serving', 'bathua saag carbs', 'bathua saag fat', 'bathua ki sabzi', 'bathue ka saag'],
     ['One katori (150 g): about 185 calories.', 'Protein 7 g, carbs 18 g, fat 11 g.', 'For weight loss, keep it small. Much of it is fat.'], 'Log it, and see how it fits your day.',
     'Bathua saag ki calories', ['Ek katori (150 g): lagbhag 185 calories.', 'Protein 7 g, carbs 18 g, fat 11 g.', 'Vajan kam karna hai toh thoda khao. Isme fat zyada hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-bamboo-karil', 'Calories in karil', ['karil calories', 'is karil healthy', 'karil calorie count', 'karil calories per serving', 'karil carbs', 'karil fat', 'karil ki sabzi', 'bans karil'],
+    ['One katori (150 g): about 80 calories.', 'Protein 3 g, carbs 7 g, fat 5 g.', 'For weight loss, keep it small. Much of it is fat.'], 'Log it, and see how it fits your day.',
+    'Karil ki calories', ['Ek katori (150 g): lagbhag 80 calories.', 'Protein 3 g, carbs 7 g, fat 5 g.', 'Vajan kam karna hai toh thoda khao. Isme fat zyada hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
 ])

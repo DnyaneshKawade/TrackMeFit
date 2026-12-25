@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_7 = dishCards([
-  ['dishdb-bamboo-karil', 'Calories in karil', ['karil calories', 'is karil healthy', 'karil calorie count', 'karil calories per serving', 'karil carbs', 'karil fat', 'karil ki sabzi', 'bans karil'],
-    ['One katori (150 g): about 80 calories.', 'Protein 3 g, carbs 7 g, fat 5 g.', 'For weight loss, keep it small. Much of it is fat.'], 'Log it, and see how it fits your day.',
-    'Karil ki calories', ['Ek katori (150 g): lagbhag 80 calories.', 'Protein 3 g, carbs 7 g, fat 5 g.', 'Vajan kam karna hai toh thoda khao. Isme fat zyada hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-sukha-bhel', 'Calories in sukha bhel', ['sukha bhel calories', 'is sukha bhel healthy', 'sukha bhel calorie count', 'sukha bhel calories per serving', 'sukha bhel carbs', 'sukha bhel fat', 'dry bhel', 'sukhi bhel'],
     ['One plate: about 335 calories.', 'Protein 8 g, carbs 47 g, fat 13 g.', 'Fine for weight loss. Add salad to stay full.'], 'Log it, and see how it fits your day.',
     'Sukha bhel ki calories', ['Ek plate: lagbhag 335 calories.', 'Protein 8 g, carbs 47 g, fat 13 g.', 'Vajan kam karne me theek. Pet bharne ke liye salad lo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],

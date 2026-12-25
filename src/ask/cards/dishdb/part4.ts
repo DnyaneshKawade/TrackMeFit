@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_4 = dishCards([
-  ['dishdb-mango-sheera', 'Calories in mango sheera', ['mango sheera calories', 'is mango sheera healthy', 'mango sheera calorie count', 'mango sheera calories per serving', 'mango sheera carbs', 'mango sheera fat', 'aamras sheera', 'mango rava kesari', 'mango halwa sooji'],
-    ['One small katori (100 g): about 280 calories.', 'Protein 4 g, carbs 39 g, fat 12 g.', 'Fine for weight loss. Add salad to stay full.'], 'Log it, and see how it fits your day.',
-    'Mango sheera ki calories', ['Ek small katori (100 g): lagbhag 280 calories.', 'Protein 4 g, carbs 39 g, fat 12 g.', 'Vajan kam karne me theek. Pet bharne ke liye salad lo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-shakarpara', 'Calories in shakarpara', ['shakarpara calories', 'is shakarpara healthy', 'shakarpara calorie count', 'shakarpara calories per serving', 'shakarpara carbs', 'shakarpara fat', 'shakkar para'],
     ['One handful (30 g): about 130 calories.', 'Protein 2 g, carbs 18 g, fat 6 g.', 'Fine for weight loss. Add salad to stay full.'], 'Log it, and see how it fits your day.',
     'Shakarpara ki calories', ['Ek handful (30 g): lagbhag 130 calories.', 'Protein 2 g, carbs 18 g, fat 6 g.', 'Vajan kam karne me theek. Pet bharne ke liye salad lo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
@@ -1204,4 +1201,7 @@ export const DISHDB_4 = dishCards([
   ['dishdb-boodu-kumbalakai-palya', 'Calories in boodu kumbalakai palya', ['boodu kumbalakai palya calories', 'is boodu kumbalakai palya healthy', 'boodu kumbalakai palya calorie count', 'boodu kumbalakai palya calories per serving', 'boodu kumbalakai palya carbs', 'boodu kumbalakai palya fat', 'ash gourd palya', 'poosanikai poriyal', 'kumbalanga thoran'],
     ['One katori (150 g): about 150 calories.', 'Protein 3 g, carbs 12 g, fat 11 g.', 'For weight loss, keep it small. Much of it is fat.'], 'Log it, and see how it fits your day.',
     'Boodu kumbalakai palya ki calories', ['Ek katori (150 g): lagbhag 150 calories.', 'Protein 3 g, carbs 12 g, fat 11 g.', 'Vajan kam karna hai toh thoda khao. Isme fat zyada hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-kakra-jhal', 'Calories in kakra jhal', ['kakra jhal calories', 'is kakra jhal healthy', 'kakra jhal calorie count', 'kakra jhal calories per serving', 'kakra jhal carbs', 'kakra jhal fat', 'kankrar jhal', 'bengali crab curry', 'kankada jhola'],
+    ['One katori (150 g): about 165 calories.', 'Protein 16 g, carbs 6 g, fat 9 g.', 'Good for weight loss. It has good protein.'], 'Log it, and see how it fits your day.',
+    'Kakra jhal ki calories', ['Ek katori (150 g): lagbhag 165 calories.', 'Protein 16 g, carbs 6 g, fat 9 g.', 'Vajan kam karne me achha. Isme protein achha hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
 ])

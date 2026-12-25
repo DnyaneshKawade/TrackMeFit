@@ -55,7 +55,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
-| T-251 | Ask comparison cards ([spec](../specs/T-251-ask-comparisons.md)): 990 exercise pairs and 617 food pairs; dish titles now "Calories in X" | probe of every card, `src/ask/askPack.test.tsx` (15), `src/engine/ask.test.ts` (1) |
+| T-285 | Ask comparison cards ([spec](../specs/T-285-ask-comparisons.md)): 2,624 exercise pairs and 1,227 food pairs (10,242 cards in all); dish titles now "Calories in X" | probe of every card, `src/ask/askPack.test.tsx` (15), `src/engine/ask.test.ts` (1) |
 | T-249b | Ask dish and food cards ([spec](../specs/T-249-ask-dish-cards.md)): 2,434 dish cards, 520 single food cards, 37 activity burn cards 653 exercise muscle and swap cards, 71 kit cards and 1,104 lighter-cooking cards from the app's recipes; word list out of the first file (1 KB); typo fixer loads only for typos; preload picks everyday words | `src/ask/askPack.test.tsx` (2, 10, 13, 14), `src/engine/ask.test.ts` (4, 10, 12), speed check |
 | T-284 | Every page built to its drawing (21 pages, day and night; part 2 on 25 Dec). Every tab uses the template layout: tab name in the top bar, Workouts Today tile and number tiles, Progress ring with kg to go, calorie and protein tiles, full-screen Add food and workout with round + rows | `src/training/workoutsHome.test.ts` (2), `src/engine/goalRing.test.ts` (5), `src/templateLayout.test.tsx` (2); part 2: templateLayout.test.tsx 6-7, readyPlans, weeklyCoach, motion, workoutClock, skipDay tests |
 | T-249 | Ask index stays small ([spec](../specs/T-249-ask-dish-cards.md)): very common words split across files; no card id list in the first file | `src/ask/askPack.test.tsx` (2, 10, 13) |

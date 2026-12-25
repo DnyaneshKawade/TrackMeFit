@@ -4,9 +4,6 @@
 import { dishCards } from './make'
 
 export const DISHDB_5 = dishCards([
-  ['dishdb-kakra-jhal', 'Calories in kakra jhal', ['kakra jhal calories', 'is kakra jhal healthy', 'kakra jhal calorie count', 'kakra jhal calories per serving', 'kakra jhal carbs', 'kakra jhal fat', 'kankrar jhal', 'bengali crab curry', 'kankada jhola'],
-    ['One katori (150 g): about 165 calories.', 'Protein 16 g, carbs 6 g, fat 9 g.', 'Good for weight loss. It has good protein.'], 'Log it, and see how it fits your day.',
-    'Kakra jhal ki calories', ['Ek katori (150 g): lagbhag 165 calories.', 'Protein 16 g, carbs 6 g, fat 9 g.', 'Vajan kam karne me achha. Isme protein achha hai.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
   ['dishdb-amitar-khar', 'Calories in amitar khar', ['amitar khar calories', 'is amitar khar healthy', 'amitar khar calorie count', 'amitar khar calories per serving', 'amitar khar carbs', 'amitar khar fat', 'amita khar', 'omita khar', 'papaya khar'],
     ['One katori (150 g): about 90 calories.', 'Protein 2 g, carbs 15 g, fat 3 g.', 'Fine for weight loss. Add dal or curd for protein.'], 'Log it, and see how it fits your day.',
     'Amitar khar ki calories', ['Ek katori (150 g): lagbhag 90 calories.', 'Protein 2 g, carbs 15 g, fat 3 g.', 'Vajan kam karne me theek. Protein ke liye dal ya dahi jodo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what'], 'early'],
@@ -1204,4 +1201,7 @@ export const DISHDB_5 = dishCards([
   ['dishdb-mochai-kuzhambu', 'Calories in mochai kottai kuzhambu', ['mochai kottai kuzhambu calories', 'is mochai kottai kuzhambu healthy', 'mochai kottai kuzhambu calorie count', 'mochai kottai kuzhambu calories per serving', 'mochai kottai kuzhambu carbs', 'mochai kottai kuzhambu fat', 'mochai kuzhambu', 'field beans kuzhambu', 'avarekalu saaru'],
     ['One katori (150 g): about 130 calories.', 'Protein 6 g, carbs 18 g, fat 4 g.', 'Fine for weight loss. Add salad to stay full.'], 'Log it, and see how it fits your day.',
     'Mochai kottai kuzhambu ki calories', ['Ek katori (150 g): lagbhag 130 calories.', 'Protein 6 g, carbs 18 g, fat 4 g.', 'Vajan kam karne me theek. Pet bharne ke liye salad lo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what']],
+  ['dishdb-mawa-kachori', 'Calories in mawa kachori', ['mawa kachori calories', 'is mawa kachori healthy', 'mawa kachori calorie count', 'mawa kachori calories per serving', 'mawa kachori carbs', 'mawa kachori fat', 'mava kachori', 'jodhpuri mawa kachori', 'sweet kachori'],
+    ['One kachori (80 g): about 385 calories.', 'Protein 6 g, carbs 46 g, fat 20 g.', 'Fine for weight loss. Add salad to stay full.'], 'Log it, and see how it fits your day.',
+    'Mawa kachori ki calories', ['Ek kachori (80 g): lagbhag 385 calories.', 'Protein 6 g, carbs 46 g, fat 20 g.', 'Vajan kam karne me theek. Pet bharne ke liye salad lo.'], 'Log karo, aur dekho ye din me kaise fit hota hai.', ['cal-what'], 'early'],
 ])

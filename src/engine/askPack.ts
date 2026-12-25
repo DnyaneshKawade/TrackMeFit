@@ -69,7 +69,7 @@ export interface Pack {
 const TRIPLES_PER_FILE = 1500
 export const CARDS_PER_FILE = 10
 /** Raw text loaded ahead of time, about 120 KB once zipped. */
-const HOT_BUDGET = 600_000
+const HOT_BUDGET = 800_000
 /** Words asked most, preloaded with all their parts first (T-250). */
 const TOP_WORDS = 40
 /** Raw card text loaded ahead of time, about 40 KB once zipped: some 60

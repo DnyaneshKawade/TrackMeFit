@@ -1,7 +1,7 @@
-# T-251: Ask comparison cards
+# T-285: Ask comparison cards
 
 Status: built
-Task: [T-251](../tasks/TASKS.md)
+Task: [T-285](../tasks/TASKS.md)
 
 ## Problem
 People ask "roti vs rice" or "bench press vs dumbbell press". Ask had no answer for most of these pairs.
