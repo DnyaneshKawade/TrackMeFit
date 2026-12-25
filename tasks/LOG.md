@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Welcome page in the Bento look (T-285)
+
+- DK: "welcome page needs to be updated as per new ui".
+- The welcome page now uses Bento tiles, the app's fonts, number tiles and a dark end card, in day and night.
+- New phone pictures (scripts/store/screenshots.mjs) and a new store picture show the new look.
+- Tests: build/welcomePage.test.ts 1-3.
+
 ## 2026-12-25: every page like the drawings (T-284 part 2)
 
 DK asked for templates of every page first, then "do it all". Built all 21 pages to their drawings: sign in, setup, Workouts plan days and plan tiles, ready-made plans, start a workout, running workout clock tile, records month, weekly check tile, Me, Settings switches, Coach and family, Ask full screen. Pages inside a tab drop the top bar. Checked side by side in day and night.

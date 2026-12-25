@@ -15,4 +15,11 @@ describe('welcome page (T-224b)', () => {
     expect(html.match(/<img src="\/screenshots\/\w+\.png" alt="[^"]+"/g)).toHaveLength(3)
     expect(html).toContain('og:image" content="/store/feature-graphic.png"')
   })
+  it('3. uses the Bento look of the app, in day and night (T-285)', () => {
+    expect(html).toContain("font-family: 'Sora'")
+    expect(html).toContain('src: url(/fonts/sora.woff2)')
+    expect(html).toContain('@media (prefers-color-scheme: dark)')
+    expect(html.match(/<div class="s\d"><strong>/g)).toHaveLength(3)
+    expect(html).toContain('<a class="pill" href="/#start">Sign in</a>')
+  })
 })
