@@ -478,3 +478,21 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 
 /* Full-screen pages have no top bar or tab bar, like the template (T-284). */
 .full-screen .topbar, .full-screen .bottom-tabs, .full-screen .fab { display: none; }
+/* Meals are one tile each, with a dark round +, like template page 5 (T-284). */
+:root .meals > .meal, :root .today-plan ~ .meal { border: 0; border-radius: 24px; margin: 0 0 12px; padding: 14px 16px; background: var(--card); }
+:root .meals h2 { font-family: var(--head); font-size: 20px; letter-spacing: -0.01em; }
+:root .meal-add { width: 34px; height: 34px; border-radius: 50%; background: var(--btn); color: var(--on-btn); display: grid; place-items: center; }
+:root .meal-add svg { stroke: currentColor; }
+/* Food amount, like template page 7: big name, 2 x 2 coloured number tiles. */
+:root .amount h3 { font-family: var(--head); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 2px; }
+:root .amount .amount-row input, :root .amount .amount-row select { min-height: 48px; border-radius: 14px; border: 1.5px solid transparent; background: var(--soft); }
+:root .amount .macros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+:root .amount .macros > div { border-radius: 24px; padding: 14px 16px; text-align: left; }
+:root .amount .macros > div:nth-child(1) { background: var(--tile-blue); }
+:root .amount .macros > div:nth-child(2) { background: var(--tile-cyan); }
+:root .amount .macros > div:nth-child(3) { background: var(--tile-amber); }
+:root .amount .macros > div:nth-child(4) { background: var(--tile-sky); }
+:root .amount .macros dd { font-family: var(--head); font-size: 24px; font-weight: 800; }
+:root .sheet .field input, :root .sheet .field select { min-height: 48px; border-radius: 14px; border: 1.5px solid transparent; background: var(--soft); }
+:root .sheet .add, :root .sheet button.add { min-height: 48px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); }
+:root .start-plan .day-button { border-radius: 20px; background: var(--card); border: 0; }
