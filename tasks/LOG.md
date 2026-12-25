@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Coach payments by UPI (T-142)
+
+- Direct UPI picked (coordinator, 25 Dec): ₹0 cost, money goes straight to the coach, no keys or KYC.
+- Coach sets UPI ID and fee; client pays and taps "I paid"; coach taps "Got it" or records cash.
+- Tests: src/db/coachPayments.test.ts 1-3, src/engine/coachPay.test.ts 4-5, src/coach/payments.test.tsx 6-8.
+
 ## 2026-12-25: Coach habits (T-289)
 
 - Coaches set up to 3 small daily habits per client; clients tick them; the coach sees days done and streaks.

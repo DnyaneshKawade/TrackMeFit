@@ -1,4 +1,5 @@
 import { CoachHabits } from './Habits'
+import { ClientPayments } from './Payments'
 import { useEffect, useRef, useState } from 'react'
 import type { Flag } from '../engine/attention'
 import { shiftDate, type LogStore } from '../log/types'
@@ -212,6 +213,7 @@ export function ClientView({
       {error && <p className="error" role="alert">{error}</p>}
       <WeekReview client={client} />
       {coachStore && <CoachHabits store={coachStore} linkId={client.linkId} today={today} />}
+      {coachStore && <ClientPayments store={coachStore} linkId={client.linkId} today={today} />}
       {flags.length ? (
         <ul className="flags" aria-label="Needs attention">
           {flags.map((f) => (

@@ -155,3 +155,12 @@
 .habit-tick input { width: 24px; height: 24px; accent-color: var(--pv); }
 .habit-add { display: flex; gap: 8px; margin-top: 8px; }
 .habit-add input { flex: 1; min-height: 44px; border-radius: 14px; border: 0; background: var(--soft); padding: 0 12px; color: var(--ink); }
+
+/* Coach payments (T-142). */
+.client-pay { border-radius: 22px; padding: 14px 16px; }
+.client-pay.good { background: var(--tile-cyan); }
+.client-pay.watch { background: var(--tile-amber); }
+.client-pay .actions { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.client-pay a.primary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--btn); color: var(--on-btn); font-weight: 600; text-decoration: none; }
+.pay-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.pay-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
