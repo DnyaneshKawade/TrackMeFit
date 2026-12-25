@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Coach Today and the week review (T-286)
+
+- DK asked to make our coach tools the best choice for coaches. The study is in trackmefit-notes/coach-platform-study-dec-2026.md.
+- Coach Today lists who needs a message now, with a kind ready message and one-tap Send.
+- A client's page opens with their week as five number tiles. Chat has quick replies.
+- New to-do tasks T-287 to T-292 from the study's other gaps. Payments stay T-142.
+- Tests: src/engine/coachReplies.test.ts 1-4, src/coach/coachToday.test.tsx 5-7, browser test Coach Today.
 ## 2026-12-25: Nightly backups for going live (T-228)
 
 DK asked to go live. Supabase Free keeps no backup we can download, so GitHub now makes a locked copy each night at 03:00 India time. It holds roles, schema and data, locked with AES-256, and is kept 30 days. It does nothing until DK adds the `BACKUP_PASSPHRASE` secret. It skips while the repo is public. Photos are not copied yet.
