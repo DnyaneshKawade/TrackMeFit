@@ -2,7 +2,8 @@
 //   npx vite --config e2e/vite.config.ts --port 5390   (the test app, no real data)
 //   APP=http://localhost:5390 node scripts/store/screenshots.mjs
 //   (or CHROMIUM=/path/to/chromium …)
-// Output: public/screenshots/today.png, workouts.png, progress.png, each 1080 x 1920.
+// Output in public/screenshots, each 1080 x 1920 (T-266 added the last three):
+//   today, workouts, progress, add-food, workout, ask.
 import { chromium } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
 import { resolve, dirname } from 'node:path'
@@ -52,12 +53,41 @@ for (const name of ['OK', 'Got it']) {
 }
 await shot('today.png')
 
+// Searching Indian foods.
+await page.getByRole('button', { name: 'Add food to Dinner' }).click()
+await page.getByLabel('Search foods').fill('rajma')
+await page.getByRole('listitem').first().waitFor()
+await shot('add-food.png')
+await page.getByRole('button', { name: 'Close', exact: true }).click()
+
 // A ready-made plan.
 await page.getByRole('tab', { name: 'Workouts' }).click()
 await page.getByRole('button', { name: 'Ready-made plans' }).click()
 await page.getByRole('button', { name: /^Use / }).first().click()
 await page.getByRole('button', { name: 'Save plan' }).click()
 await shot('workouts.png')
+
+// A workout in progress: two sets of the first exercise.
+await page.getByRole('button', { name: 'Start a workout' }).first().click()
+await page.getByRole('region', { name: 'Start a workout' }).getByRole('button', { name: /next up/ }).first().click()
+const logSet = page.getByRole('button', { name: 'Log set' }).first()
+for (const [kg, reps] of [['60', '10'], ['60', '9']]) {
+  await page.getByLabel(/weight \(kg\)$/).first().fill(kg)
+  await page.getByLabel(/ reps$/).first().fill(reps)
+  await logSet.click()
+}
+await page.waitForTimeout(3000)
+await shot('workout.png')
+await page.getByRole('button', { name: 'Done' }).click()
+await page.getByRole('tab', { name: 'Workouts' }).click()
+
+// An answer from Ask, typed in Hinglish.
+await page.getByRole('button', { name: 'Ask', exact: true }).click()
+await page.getByLabel('Your question').fill('vajan kaise kam kare')
+await page.getByRole('button', { name: 'Ask', exact: true }).last().click()
+await page.getByRole('article', { name: 'Vajan kaise kam kare?' }).waitFor()
+await shot('ask.png')
+await page.getByRole('button', { name: 'Close', exact: true }).first().click()
 
 // Weigh-ins over two weeks.
 await page.getByRole('tab', { name: 'Progress' }).click()

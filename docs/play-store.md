@@ -43,48 +43,15 @@ Going live started on 25 Dec 2026: DK chose the website plus the Play Store. Goo
 4. Fill in the store listing and forms below.
 5. After 14 days of testing, apply for production.
 
-## Store listing text
+## Store listing text (T-266)
 
-**App name** (30 characters at most)
-Track Me Fit: Diet and Gym
+The text lives in `build/storeListing.ts`, in English (`LISTING_EN`) and Hindi (`LISTING_HI`).
+`build/storeListing.test.ts` checks Play's limits (name 30, short 80, full 4,000 characters), Play's name rules and that the numbers match the app.
+A copy ready to paste is in the project files: `trackmefit-notes/play-listing.md`.
 
-**Short description** (80 characters at most)
-Free diet and workout tracker for India. Indian foods, meal plans and gym plans.
-
-**Full description**
-
-Track Me Fit is a free diet and workout app made for India. No ads. No paid plan.
-
-LOG INDIAN FOOD IN SECONDS
-• Thousands of Indian dishes and packed foods, in roti and katori sizes.
-• Type a meal in one line, like "2 roti, 1 katori dal".
-• Your usual meal in one tap, and copy yesterday's meals.
-• Scan a packet's barcode.
-
-A MEAL PLAN THAT FITS YOU
-• Daily calories and protein that you or your coach set.
-• A simple meal plan from foods you like, veg or non-veg.
-• Tick off what you ate. One tap logs the whole plan.
-
-GYM PLANS THAT GROW WITH YOU
-• Ready-made plans, or build your own.
-• 400+ exercises with sets, reps and weight.
-• The app tells you when to add weight, and when to take a light week.
-• Records and graphs for every lift.
-
-SEE YOUR PROGRESS
-• Weight graph with the real trend, not daily ups and downs.
-• Progress photos and body measurements.
-• Challenges like "Log food 21 days", and badges you keep.
-
-FRIENDS AND COACHES
-• Follow friends, see their workouts and cheer them on.
-• Join challenges together.
-• Work with a coach who can set your targets and plans.
-
-YOUR DATA STAYS YOURS
-• Friends see workouts only, never your food, weight or photos.
-• Download a report or delete your account any time.
+- **Main store listing** (English (India)): paste `LISTING_EN`.
+- **Translations → Add → Hindi (hi-IN)**: paste `LISTING_HI`. Use the same pictures.
+- Play does not allow price or ranking words like "free", "best" or "#1" in the app name, or in the icon and pictures. So "No ads." stays in the full description only. The listing makes no promise about price, since gym plans may be paid later.
 
 **Category:** Health & Fitness
 **Tags:** Fitness, Diet, Calorie counter, Workout tracker
@@ -93,7 +60,7 @@ YOUR DATA STAYS YOURS
 
 **Graphics**
 - App icon (512 × 512): `public/icon-512.png`.
-- Phone screenshots (1080 × 1920): `public/screenshots/today.png`, `workouts.png`, `progress.png`.
+- Phone screenshots (1080 × 1920), in this order: `public/screenshots/today.png`, `add-food.png`, `workouts.png`, `workout.png`, `progress.png`, `ask.png`. To remake them, see the top of `scripts/store/screenshots.mjs`.
 - Feature graphic (1024 × 500): `public/store/feature-graphic.png` (T-224b). To remake it, run `node scripts/store/feature-graphic.mjs`.
 - Welcome page: `/welcome.html`, a plain page for people without the app (T-224b). Use it as the store listing website.
 
@@ -106,13 +73,16 @@ YOUR DATA STAYS YOURS
 **Ads:** No.
 
 **Data safety** (match the privacy policy):
-- Collected: email; name; health and fitness (food, weight, body size, workouts); photos (progress photos, optional); app activity.
+- Collected: email; name; health and fitness (food, weight, body size, workouts); photos (progress photos, optional); app activity; financial info → other (only for coaches and their clients: the coach's UPI ID and fee records, optional).
 - Shared with third parties: none. Supabase stores the data for us (a service provider, not sharing).
 - Encrypted in transit: yes.
 - People can ask for their data to be deleted: yes.
   Account deletion link: https://track-me-fit-dpvu.vercel.app/delete-account.html
 
 **Health apps declaration:** pick "Fitness" and "Nutrition". The app is not a medical device.
+
+**Payments policy:** clients pay coaches straight from their own UPI app. The money goes person to person, outside Track Me Fit, and we take no share.
+So Google Play billing is not needed. If we ever take a share of coach fees, check Play's payments policy again first.
 
 ## After it is live
 - Web changes reach the Android app at once. Only a new icon, name or shell version needs a new `.aab`.
