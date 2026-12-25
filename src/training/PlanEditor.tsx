@@ -11,6 +11,7 @@ import { ExercisePicker, type ExerciseLibrary } from './ExercisePicker'
 import { ExerciseDetail } from './ExerciseDetail'
 import { PairWarning } from './PairWarning'
 import { checkPlan, copyDay, MAX_DAYS, nextDayIndex, type Plan, type PlanExercise, type WorkoutStore } from './types'
+import { PastePlan } from './PastePlan'
 
 /** Above this many reps, a set takes long and adds little (T-082l). */
 const HIGH_REPS = 30
@@ -42,6 +43,7 @@ export function PlanEditor({
   const [copying, setCopying] = useState<number | null>(null)
   const [problems, setProblems] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
+  const [pasting, setPasting] = useState(false)
 
   const setDay = (i: number, f: (d: Plan['days'][number]) => Plan['days'][number]) =>
     setPlan((p) => ({ ...p, days: p.days.map((d, j) => (j === i ? f(d) : d)) }))
@@ -100,6 +102,25 @@ export function PlanEditor({
         <span>Plan name</span>
         <input value={plan.name} onChange={(e) => setPlan({ ...plan, name: e.target.value })} placeholder="e.g. Push Pull Legs" />
       </label>
+      {pasting ? (
+        <PastePlan
+          onClose={() => setPasting(false)}
+          onUse={(days) => {
+            setPlan((p) => {
+              const all = [...p.days]
+              for (const d of days.slice(0, MAX_DAYS - p.days.length)) all.push({ ...d, dayIndex: nextDayIndex(all) })
+              return { ...p, days: all }
+            })
+            setPasting(false)
+          }}
+        />
+      ) : (
+        plan.days.length < MAX_DAYS && (
+          <button className="link" onClick={() => setPasting(true)}>
+            Paste a plan as text
+          </button>
+        )
+      )}
 
       {plan.days.map((d, i) => (
         <fieldset key={d.id ?? `new-${d.dayIndex}`} className="plan-day" data-reorder>
