@@ -51,7 +51,7 @@ A copy ready to paste is in the project files: `trackmefit-notes/play-listing.md
 
 - **Main store listing** (English (India)): paste `LISTING_EN`.
 - **Translations → Add → Hindi (hi-IN)**: paste `LISTING_HI`. Use the same pictures.
-- Play does not allow price or ranking words like "free", "best" or "#1" in the app name, or in the icon and pictures. So "No ads. No paid plan." stays in the full description only.
+- Play does not allow price or ranking words like "free", "best" or "#1" in the app name, or in the icon and pictures. So "No ads." stays in the full description only. The listing makes no promise about price, since gym plans may be paid later.
 
 **Category:** Health & Fitness
 **Tags:** Fitness, Diet, Calorie counter, Workout tracker

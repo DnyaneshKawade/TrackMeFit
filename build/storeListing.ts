@@ -14,7 +14,7 @@ export const LISTING_EN: StoreListing = {
   lang: 'en-IN',
   name: 'Track Me Fit: Diet and Gym',
   short: 'Diet and workout tracker for India. Indian foods, meal plans and gym plans.',
-  full: `Track Me Fit is a diet and workout app made for India. No ads. No paid plan.
+  full: `Track Me Fit is a diet and workout app made for India. No ads.
 
 Log Indian food in seconds
 • Over 2,000 Indian dishes, in roti, katori and plate sizes.
@@ -60,7 +60,7 @@ export const LISTING_HI: StoreListing = {
   lang: 'hi-IN',
   name: 'Track Me Fit: डाइट और जिम',
   short: 'भारत के लिए डाइट और वर्कआउट ऐप। भारतीय खाना, मील प्लान और जिम प्लान।',
-  full: `Track Me Fit भारत के लिए बना डाइट और वर्कआउट ऐप है। कोई विज्ञापन नहीं। कोई पेड प्लान नहीं।
+  full: `Track Me Fit भारत के लिए बना डाइट और वर्कआउट ऐप है। कोई विज्ञापन नहीं।
 
 भारतीय खाना सेकंडों में लिखें
 • 2,000 से ज़्यादा भारतीय व्यंजन, रोटी, कटोरी और प्लेट के नाप में।
