@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Automatic coach messages (T-287)
+
+- DK: "it should be cake walk for coaches to coach people".
+- Coaches switch on four kind rules with their own words; the server sends them at 10 am, one a day at most.
+- The timer needs pg_cron switched on; the migration only schedules it then.
+- Tests: src/db/coachNudges.test.ts 1-5, src/engine/coachNudges.test.ts 6-7, src/coach/autoMessages.test.tsx 8.
+
 ## 2026-12-25: Coach Today and the week review (T-286)
 
 - DK asked to make our coach tools the best choice for coaches. The study is in trackmefit-notes/coach-platform-study-dec-2026.md.
