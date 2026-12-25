@@ -33,11 +33,11 @@ describe('Ask box (T-242)', () => {
   it('14. a question we cannot answer is saved once with no name; an off-topic one is not saved', async () => {
     const onMiss = vi.fn()
     const { rerender } = render(<AskBox onClose={() => {}} onMiss={onMiss} listen={null} />)
-    askIt('is spirulina good for muscle')
+    askIt('is astaxanthin good for muscle')
     expect((await screen.findByRole('status')).textContent).toContain("We don't have an answer for this yet.")
     rerender(<AskBox onClose={() => {}} onMiss={(q) => onMiss(q)} listen={null} />)
     expect(onMiss).toHaveBeenCalledTimes(1)
-    expect(onMiss).toHaveBeenCalledWith('is spirulina good for muscle')
+    expect(onMiss).toHaveBeenCalledWith('is astaxanthin good for muscle')
     askIt('who won the election')
     await screen.findByText('I only know about fitness, food and health.')
     expect(onMiss).toHaveBeenCalledTimes(1)

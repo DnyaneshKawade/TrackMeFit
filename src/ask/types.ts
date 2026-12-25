@@ -25,6 +25,9 @@ export interface AskCard {
   related?: string[]
   /** True when the answer tells people to see a doctor. */
   doctor?: boolean
+  /** False when the answer is only numbers, as on dish cards, so its common
+   * words do not crowd the search index (T-249). Its questions still match. */
+  answerSearched?: false
   /** The same card in Hinglish, shown when the question is asked in Hinglish (T-247). */
   hi?: AskHinglish
 }
@@ -64,5 +67,7 @@ export const TOPICS: Topic[] = [
   { id: 'cardio', name: 'Cardio and running' },
   { id: 'mind', name: 'Mind and stress' },
   { id: 'body', name: 'How the body works' },
-  { id: 'dishes', name: 'Calories in Indian dishes' },
+  { id: 'dishes', name: 'Calories in Indian food' },
+  { id: 'burn', name: 'Calories burned by activity' },
+  { id: 'swaps', name: 'Exercise muscles and swaps' },
 ]

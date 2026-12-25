@@ -36,7 +36,7 @@ export const B7_PROTEIN = cards('protein', ['ISSN protein position 2017', 'ICMR-
   ['prot-shake-water-milk', 'Should I mix whey with water or milk?', ['whey with milk or water', 'protein shake milk', 'whey water', 'shake kis me banaye', 'whey in milk for gain', 'protein shake recipe'],
     ['Water gives fewer calories, good for fat loss.', 'Milk adds protein and calories, good for gaining.', 'Both work the same for muscle.'], null,
     'Whey ko paani me milayein ya doodh me?', ['Paani me calories kam, fat loss ke liye achha.', 'Doodh se protein aur calories badhte hain, weight gain ke liye achha.', 'Muscle ke liye dono barabar kaam karte hain.'], null, ['protein-whey', 'supp-whey-types']],
-  ['prot-rest-day', 'Do I need protein on rest days?', ['whey on rest days', 'protein rest day', 'protein when not training', 'off day protein', 'chutti wale din protein', 'skip protein rest day', 'protein on non gym day'],
+  ['prot-rest-day', 'Do I need protein on rest days?', ['whey on rest days', 'protein rest day', 'protein when not training', 'off day protein', 'chutti wale din protein', 'protein on non gym day'],
     ['Yes. Muscles grow while you rest.', 'Eat the same protein as on gym days.', 'You can eat a bit fewer carbs if you like.'], null,
     'Kya rest day par bhi protein chahiye?', ['Haan. Muscle aaram ke time badhte hain.', 'Gym wale din jitna hi protein lo.', 'Chaho toh carbs thode kam kar sakte ho.'], null, ['protein-timing', 'train-sore']],
   ['prot-bloat', 'Why does protein powder give me gas?', ['gas on high protein', 'protein powder gas', 'whey bloating', 'whey stomach upset', 'protein shake pet kharab', 'whey makes me fart', 'whey loose motion'],
