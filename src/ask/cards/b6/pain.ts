@@ -36,7 +36,7 @@ export const B6_PAIN = cards('safety', SRC, 'good', [
   ['pain-knee-click', 'Is knee clicking a problem?', ['knee clicking', 'knee cracking', 'ghutne se awaaz', 'joint popping', 'knee sound squat', 'crunchy knees'],
     ['Clicking without pain is usually harmless.', 'Pain, swelling or locking with it needs a check.', 'Strong thighs and hips support the knee.'], null,
     'Kya ghutne se awaaz aana problem hai?', ['Bina dard ki awaaz aksar nuksaan nahi karti.', 'Dard, sujan ya atakna ho toh check karao.', 'Mazboot jaangh aur hips ghutne ko sahara dete hain.'], null, ['gym-knees', 'move-wall-sit']],
-  ['pain-runners-knee', 'Why do my knees hurt when running?', ['runners knee', 'runner knee pain', 'daudne se ghutna dard', 'knee pain after jog', 'it band pain', 'outside knee pain'],
+  ['pain-runners-knee', 'Why do my knees hurt when running?', ['runners knee pain fix', 'runner knee pain', 'daudne se ghutna dard', 'knee pain after jog', 'it band pain', 'outside knee pain'],
     ['Doing too much too fast is the most common cause.', 'Cut distance for a while and add hip and thigh work.', 'Check your shoes. See a doctor if it lasts.'], null,
     'Daudne se ghutne kyun dukhte hai?', ['Bahut jaldi bahut zyada karna sabse aam wajah hai.', 'Kuch time doori kam karo, hips aur jaangh mazboot karo.', 'Joote check karo. Na jaaye toh doctor ko dikhao.'], null, ['cardio-run-start', 'gym-knees']],
   ['pain-muscle-pull', 'What do I do for a pulled muscle?', ['pulled muscle', 'muscle strain', 'nas chadh gayi', 'hamstring pull', 'groin strain', 'calf strain'],

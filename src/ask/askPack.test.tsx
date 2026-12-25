@@ -8,7 +8,7 @@ import { tipCards } from '../engine/weeklyTip'
 import { readFileSync } from 'node:fs'
 import { ASK_CARDS } from './cards'
 import { ask, buildIndex, queryWords, questionLanguage, toLatin, fold } from '../engine/ask'
-import { buildPack, packView, unpackList, wordFiles } from '../engine/askPack'
+import { buildPack, packView, unpackFile, wordFiles } from '../engine/askPack'
 import { packSource } from './askSource'
 import { Lru } from './lru'
 import { askFiles } from '../../build/askPack'
@@ -43,8 +43,8 @@ describe('Split Ask index (T-244)', () => {
     const { source, got } = host()
     await source.ask('how much protein do I need')
     // A very common word may sit in a few parts (T-249); only those load.
-    const meta = buildPack(ASK_CARDS).meta
-    const words = new Set(queryWords('how much protein do I need').flatMap((w) => (meta.vocab[w] ? wordFiles(meta, w) : []))).size
+    const { meta, vocab } = buildPack(ASK_CARDS)
+    const words = new Set(queryWords('how much protein do I need').flatMap((w) => (w in vocab ? wordFiles(meta, w) : []))).size
     const postingFiles = got.filter((u) => /\/p\d+\.json$/.test(u)).length
     const cardFiles = got.filter((u) => /\/c\d+\.json$/.test(u)).length
     expect(got[0]).toBe('/ask/meta.json')
@@ -114,14 +114,33 @@ describe('Split Ask index (T-244)', () => {
     expect(Math.max(...sizes)).toBeLessThan(250_000)
     // A very common word is cut into parts in other files (T-249).
     expect(pack.meta.parts?.calory).toBeGreaterThan(1)
-    const view = packView(pack.meta, new Map(pack.postings.map((p, i) => [i, Object.fromEntries(Object.entries(p).map(([w, l]) => [w, unpackList(l, pack.meta)]))])))
+    const view = packView(pack.meta, new Map(pack.postings.map((p, i) => [i, unpackFile(p, pack.meta)])))
     expect(view.postings('calory')!.length / 3).toBe(buildIndex(big).lists.get('calory')!.length / 3)
   })
 
-  it('13. the first file has no card id list, and still finds the see-a-doctor card', () => {
+  it('13. the first file has no card id list or word list, and still finds the see-a-doctor card', () => {
     const meta = buildPack(ASK_CARDS).meta
     expect('ids' in meta).toBe(false)
+    expect('vocab' in meta).toBe(false)
     expect(ASK_CARDS[meta.doctor!].id).toBe('safety-see-doctor')
+  })
+
+  it('15. every file of an everyday question word is preloaded, so Ask stays fast', () => {
+    // Generated cards that repeat an everyday word split its list into
+    // parts. Each part must preload, or it loads late on a slow phone (T-250).
+    const { meta } = buildPack(ASK_CARDS)
+    for (const w of queryWords('vajan kaise kam kare', () => undefined).concat(queryWords('how much protein should i eat', () => undefined))) {
+      for (const f of wordFiles(meta, w)) expect(meta.hot, w).toContain(f)
+    }
+  })
+
+  it('14. a plain question never loads the word list; a typo loads it once and is fixed', async () => {
+    const { source, got } = host()
+    await source.ask('how much protein do I need')
+    expect(got.some((u) => u.endsWith('/vocab.json'))).toBe(false)
+    const r = await source.ask('is creatin safe')
+    expect(r.card?.id).toBe('supp-creatine')
+    expect(got.filter((u) => u.endsWith('/vocab.json')).length).toBe(1)
   })
 
   afterEach(() => {

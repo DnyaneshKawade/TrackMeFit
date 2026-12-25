@@ -41,7 +41,7 @@ export const SUPPLEMENT_CARDS: AskCard[] = [
     id: 'supp-fat-burner',
     topic: 'supplements',
     q: 'Do fat burner pills work?',
-    ask: ['do fat burners work', 'fat burner pills', 'fat cutter tablet', 'weight loss pills safe', 'charbi ghatane ki goli', 'L carnitine for fat loss', 'green tea pills weight loss', 'best fat burner'],
+    ask: ['do fat burners work', 'fat burner pills', 'fat cutter tablet', 'weight loss pills safe', 'charbi ghatane ki goli', 'green tea pills weight loss', 'best fat burner'],
     answer: [
       'Most fat burners do not work in a way you would notice.',
       'Many are mostly caffeine. That can make you feel shaky and hurt your sleep.',

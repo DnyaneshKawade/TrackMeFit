@@ -74,7 +74,7 @@ export const MIND_CARDS: AskCard[] = [
     id: 'indian-eggs',
     topic: 'indian',
     q: 'How many eggs can I eat a day?',
-    ask: ['anda roz kitne', 'how many eggs a day', 'eggs and cholesterol', 'ande kitne khaye', 'egg yolk bad', 'boiled egg protein', 'egg white or whole egg', 'eggs for muscle'],
+    ask: ['anda roz kitne', 'how many eggs a day', 'eggs and cholesterol', 'ande kitne khaye', 'egg yolk bad', 'egg white or whole egg', 'eggs for muscle'],
     answer: [
       'For most healthy people, 1 to 3 eggs a day is fine.',
       'One egg has about 6 g of protein and 70 calories. The yolk has vitamins too.',

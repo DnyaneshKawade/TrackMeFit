@@ -18,7 +18,7 @@ export const B6_BODY = cards('body', ['ICMR-NIN 2024', 'WHO 2023'], 'good', [
   ['fat-good-bad', 'Which fats are good and which are bad?', ['good fats', 'bad fats', 'trans fat', 'saturated fat', 'healthy fats list', 'fat kaunsa achha'],
     ['Good: nuts, seeds, fish, mustard and groundnut oil.', 'Limit: ghee, butter, cream and coconut oil.', 'Avoid: vanaspati and reused fried oil, which have trans fat.'], null,
     'Kaunsa fat achha aur kaunsa bura?', ['Achha: nuts, beej, machli, sarson aur moongfali tel.', 'Kam karo: ghee, makhan, malai aur nariyal tel.', 'Bacho: vanaspati aur baar baar garam tel, trans fat hai.'], null, ['food-oil', 'indian-ghee']],
-  ['fat-how-much', 'How much fat should I eat?', ['how much fat daily', 'fat per day', 'fat intake', 'fat grams', 'roz kitna fat', 'low fat diet'],
+  ['fat-how-much', 'How much fat should I eat?', ['how much fat daily', 'how much fat daily', 'fat per day', 'fat intake', 'roz kitna fat', 'low fat diet'],
     ['About 20 to 30 percent of calories comes from fat.', 'For most people that is 40 to 70 g a day.', 'Keep cooking oil to 3 to 4 spoons a day.'], null,
     'Roz kitna fat khana chahiye?', ['Calories ka lagbhag 20 se 30 percent fat se aaye.', 'Zyada tar logon ke liye 40 se 70 g roz.', 'Khane ka tel roz 3 se 4 chammach rakho.'], null, ['food-oil', 'fat-good-bad']],
   ['cal-what', 'What is a calorie?', ['calorie meaning', 'what are calories', 'calories kya hai', 'energy in food', 'unit of food energy', 'what does calorie mean'],
