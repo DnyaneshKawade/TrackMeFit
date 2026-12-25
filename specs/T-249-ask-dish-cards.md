@@ -14,6 +14,7 @@ Ask will grow past 10,000 cards. The first file every question reads must stay s
 5. Given a plain question, when it is asked, then the word list never loads; a typo loads it once and is fixed.
 6. Given a single food in the app's food list, when someone asks its calories, then Ask shows calories, protein, carbs and fat per 100 g.
 7. Given an activity, when someone asks how much it burns, then Ask shows calories for 30 minutes at 60 kg and 80 kg.
+8. Given an exercise in the app's list, when someone asks its muscles or a swap, then Ask names them from the list.
 
 ## Rules and reasons
 - Dish numbers will come from `src/food/indian` recipes, so Ask and the food log agree.
@@ -43,3 +44,4 @@ Packaged food brands.
 | 5 | `src/ask/askPack.test.tsx` (14) |
 | 6 | `src/engine/ask.test.ts` (4, 10) and the probe of every card |
 | 7 | the probe of every card; `src/engine/weeklyTip.test.ts` keeps them out of tips |
+| 8 | the probe of every card |
