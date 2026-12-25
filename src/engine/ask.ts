@@ -322,7 +322,7 @@ export function buildIndex(cards: AskCard[]): AskIndex {
   }
   cards.forEach((c, i) => {
     for (const q of c.hi ? [c.q, ...c.ask, c.hi.q] : [c.q, ...c.ask]) addDoc(i, q, false)
-    addDoc(i, c.answer.join(' '), true)
+    if (c.answerSearched !== false) addDoc(i, c.answer.join(' '), true)
   })
   let askLen = 0
   let ansLen = 0

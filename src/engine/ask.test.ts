@@ -43,7 +43,7 @@ describe('Ask matcher (T-242)', () => {
   })
 
   it('5. an unknown fitness question says so and offers close cards, never a wrong answer', () => {
-    const r = ask(index, 'is spirulina good for muscle')
+    const r = ask(index, 'is astaxanthin good for muscle')
     expect(r.card).toBeNull()
     expect(r.reason).toBe("We don't have an answer for this yet.")
     // A rare word we have no card for outweighs common ones.
