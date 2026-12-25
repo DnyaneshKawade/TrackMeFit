@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Coach message timer switches on by itself (T-287)
+
+- A migration switches on pg_cron and schedules the 10 am coach messages, so DK has nothing to do by hand.
+- Tests: src/db tests (166) run the migration where pg_cron is missing and nothing breaks.
+
 ## 2026-12-25: Automatic coach messages (T-287)
 
 - DK: "it should be cake walk for coaches to coach people".
