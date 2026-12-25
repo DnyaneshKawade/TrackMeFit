@@ -88,6 +88,16 @@ export interface CoachStore {
   /** The client says they paid; or the coach records cash as confirmed. */
   addPayment?(linkId: string, amount: number, paidOn: string, confirmed: boolean): Promise<Payment>
   confirmPayment?(id: string): Promise<void>
+  /** Group board (T-290): members ranked by habit days in the last 7 days. */
+  groupBoard?(today: string): Promise<BoardRow[]>
+  inGroup?(linkId: string): Promise<boolean>
+  setInGroup?(linkId: string, on: boolean): Promise<void>
+}
+
+export interface BoardRow {
+  firstName: string
+  days: number
+  isMe: boolean
 }
 
 /** Clients a coach may have unless an admin changes it. */
@@ -128,6 +138,8 @@ export function memoryCoachStore(
     fullCodes?: string[]
     ends?: LinkEnd[]
     invites?: Invite[]
+    /** The group board as the server would return it (T-290). */
+    board?: BoardRow[]
   } = {},
 ): CoachStore {
   const limit = start.limit ?? CLIENT_LIMIT
@@ -135,6 +147,8 @@ export function memoryCoachStore(
   let habitList: { id: string; linkId: string; body: string; done: Set<string> }[] = []
   let pay: PaySettings | null = null
   const paid: (Payment & { linkId: string })[] = []
+  const group = new Set<string>()
+  let board: BoardRow[] = start.board ?? []
   // Codes from coaches who have no room left.
   const full = new Set(start.fullCodes ?? [])
   let coach = start.coach ?? null
@@ -231,6 +245,19 @@ export function memoryCoachStore(
     async confirmPayment(id: string) {
       const p = paid.find((x) => x.id === id)
       if (p) p.status = 'confirmed'
+    },
+    async groupBoard() {
+      return board
+    },
+    async inGroup(linkId: string) {
+      return group.has(linkId)
+    },
+    async setInGroup(linkId: string, on: boolean) {
+      if (on) group.add(linkId)
+      else {
+        group.delete(linkId)
+        board = board.filter((r) => !r.isMe)
+      }
     },
     async tickHabit(id: string, day: string, done: boolean) {
       const h = habitList.find((x) => x.id === id)
@@ -413,6 +440,22 @@ export function supabaseCoachStore(sb: SupabaseClient, userId: string): CoachSto
       const { data, error } = await sb.from('coach_payments').insert({ link_id: linkId, amount, paid_on: paidOn, status }).select('id').single()
       if (error) throw error
       return { id: (data as { id: string }).id, amount, paidOn, status: status as Payment['status'] }
+    },
+    async groupBoard(today: string) {
+      const { data, error } = await sb.rpc('coach_group_board', { p_today: today })
+      if (error) throw error
+      return (data as { first_name: string; days: number; is_me: boolean }[]).map((r) => ({ firstName: r.first_name, days: r.days, isMe: r.is_me }))
+    },
+    async inGroup(linkId: string) {
+      const { data, error } = await sb.from('group_members').select('link_id').eq('link_id', linkId).maybeSingle()
+      if (error) throw error
+      return !!data
+    },
+    async setInGroup(linkId: string, on: boolean) {
+      const { error } = on
+        ? await sb.from('group_members').upsert({ link_id: linkId }, { onConflict: 'link_id', ignoreDuplicates: true })
+        : await sb.from('group_members').delete().eq('link_id', linkId)
+      if (error) throw error
     },
     async confirmPayment(id: string) {
       const { error } = await sb.from('coach_payments').update({ status: 'confirmed' }).eq('id', id)

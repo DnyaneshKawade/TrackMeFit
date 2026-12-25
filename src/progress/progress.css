@@ -164,3 +164,8 @@
 .client-pay a.primary { display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 24px; background: var(--btn); color: var(--on-btn); font-weight: 600; text-decoration: none; }
 .pay-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
 .pay-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; }
+
+/* Coach group board (T-290). */
+.group-board { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.group-board li { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 16px; background: var(--soft); }
+.group-board li.me { background: var(--tile-blue); }

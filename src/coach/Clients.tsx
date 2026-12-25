@@ -10,6 +10,7 @@ import { CoachSteps } from './CoachSteps'
 import { CoachToday } from './CoachToday'
 import { AutoMessages } from './AutoMessages'
 import { PaySettingsForm } from './Payments'
+import { CoachGroupBoard } from './GroupBoard'
 import { inviteMessage, showCode, type ClientRow, type CoachStore, type Invite, type LinkEnd } from './store'
 import '../log/log.css'
 import '../progress/progress.css'
@@ -242,6 +243,7 @@ export function Clients({
         )}
       </section>
       {clients && clients.length > 0 && <AutoMessages store={store} />}
+      {clients && clients.length > 0 && <CoachGroupBoard store={store} />}
       {clients && clients.length > 0 && <PaySettingsForm store={store} />}
       <section aria-label="Invite a client">
         <button className="primary" onClick={() => void makeInvite()}>Invite a client</button>

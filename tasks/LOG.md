@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Coach group board (T-290)
+
+- Clients can join their coach's group board; it ranks habit days in the last 7 days, first names only, never weight.
+- Only members and the coach see it.
+- Tests: src/db/coachGroups.test.ts 1-3, src/coach/groupBoard.test.tsx 4-5.
+
 ## 2026-12-25: Paste a plan as text (T-288)
 
 - The plan editor reads a pasted plan into days, with a preview and names it can't find.
