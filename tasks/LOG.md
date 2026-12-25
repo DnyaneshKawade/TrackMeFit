@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Shareable result card (T-292)
+
+- The coach asks to share a client's result as exact words; the client says yes or no; no name or photo.
+- Tests: src/db/resultShares.test.ts 1-3, src/engine/resultCard.test.ts 4-5, src/coach/resultShare.test.tsx 6-7.
+
 ## 2026-12-25: Coach pages on a laptop (T-291)
 
 - Clients and a client's page use two columns from 960 px; phones unchanged. CSS only.

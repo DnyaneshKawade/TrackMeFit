@@ -177,3 +177,6 @@
   main.clients > * { min-width: 0; }
   :root:has(main.clients) .topbar { max-width: 1040px; }
 }
+
+/* Shareable result card (T-292). */
+.result-card { margin: 8px 0; padding: 16px; border-radius: 22px; background: var(--tile-blue); font-family: var(--head); font-size: 18px; font-weight: 600; }
