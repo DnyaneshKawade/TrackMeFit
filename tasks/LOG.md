@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Paste a plan as text (T-288)
+
+- The plan editor reads a pasted plan into days, with a preview and names it can't find.
+- Plain "bench press" falls back to the barbell, then dumbbell, then machine one.
+- Tests: src/training/textPlan.test.ts 1-3, src/training/pastePlan.test.tsx 4.
+
 ## 2026-12-25: Coach payments by UPI (T-142)
 
 - Direct UPI picked (coordinator, 25 Dec): ₹0 cost, money goes straight to the coach, no keys or KYC.
