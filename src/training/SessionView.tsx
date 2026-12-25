@@ -178,7 +178,6 @@ export function SessionView({
   onSkipLight?: () => Promise<void>
   onClose: () => void
 }) {
-  useFullScreen()
   const [session, setSession] = useState(initial)
   // Exercises done as a superset with the next one; starts from the plan.
   const [linked, setLinked] = useState(() => new Set(planned.filter((p) => p.supersetNext).map((p) => p.exerciseId)))
@@ -273,6 +272,8 @@ export function SessionView({
   const trained = [...new Set(session.sets.map((s) => exerciseById.get(s.exerciseId)?.primary).filter((m) => m !== undefined))]
 
   // Set changes for the muscles just trained, once the answers are saved (T-177).
+  // The running workout fills the screen; the finish and review screens do not (T-284).
+  useFullScreen(!finishing && !askFeedback && !(reviewing && nextTime))
   if (reviewing && nextTime) {
     return <NextTimeView store={store} plan={nextTime.plan} today={session.performedOn} trained={trained} beginner={nextTime.beginner} sessionId={session.id} onDone={onClose} />
   }

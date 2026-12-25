@@ -528,7 +528,7 @@ async function linkCoachAndClient(page: Page, before: () => Promise<void> = asyn
   await page.getByLabel('Email').fill(EMAIL)
   await page.getByLabel('Password').fill(PASSWORD)
   await page.getByRole('button', { name: 'Create account' }).click()
-  await page.getByRole('tab', { name: 'Today' }).click()
+  // A new account opens on Today's setup, whatever tab the last person used (T-284).
   await page.getByRole('button', { name: 'Skip setup and start logging' }).click()
   await before()
   await page.getByRole('tab', { name: 'Progress' }).click()
@@ -700,7 +700,7 @@ test('a friend follows by code, is allowed, and sees the workout; no one can fol
   await page.getByLabel('Email').fill('ravi@example.com')
   await page.getByLabel('Password').fill('lift4life')
   await page.getByRole('button', { name: 'Create account' }).click()
-  await page.getByRole('tab', { name: 'Today' }).click()
+  // A new account opens on Today's setup, whatever tab the last person used (T-284).
   await page.getByRole('button', { name: 'Skip setup and start logging' }).click()
   await page.getByRole('tab', { name: 'Workouts' }).click()
   await page.getByRole('button', { name: 'Friends' }).click()

@@ -63,6 +63,7 @@ export function AddFood({
   excluded,
   dayEntries,
   listen,
+  fullScreen = false,
 }: {
   meal: Meal
   date: string
@@ -93,8 +94,10 @@ export function AddFood({
   dayEntries?: LogEntry[] | null
   /** Voice typing (T-194); the phone's own when left out, null for none. */
   listen?: Listen | null
+  /** Fill the screen, hiding the top bar and tabs (T-284). Only from Today. */
+  fullScreen?: boolean
 }) {
-  useFullScreen()
+  useFullScreen(fullScreen)
   const scanOn = useFeature('barcode scan')
   const to = target ?? MEAL_NAMES[meal]
   const [view, setView] = useState<View>('search')

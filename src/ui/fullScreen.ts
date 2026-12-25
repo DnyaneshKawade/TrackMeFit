@@ -4,13 +4,14 @@ import { useEffect } from 'react'
 
 let open = 0
 
-export function useFullScreen() {
+export function useFullScreen(active = true) {
   useEffect(() => {
+    if (!active) return
     open++
     document.documentElement.classList.add('full-screen')
     return () => {
       open--
       if (open === 0) document.documentElement.classList.remove('full-screen')
     }
-  }, [])
+  }, [active])
 }

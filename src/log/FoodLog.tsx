@@ -887,6 +887,7 @@ export function FoodLog({
       <main className="log">
         <Suspense fallback={<Skeleton cards={1} lines={1} />}>
           <AddFood
+            fullScreen
             meal={adding}
             date={date}
             index={allFoods}
