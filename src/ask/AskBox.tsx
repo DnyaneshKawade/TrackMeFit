@@ -2,6 +2,7 @@
 // Nothing is saved to the person's account. A question we can't answer is
 // passed to onMiss, with no name, so we know which card to write next.
 
+import { useFullScreen } from '../ui/fullScreen'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { questionLanguage, type AskResult } from '../engine/ask'
 import { forYou, hello, type AskMe } from '../engine/askForYou'
@@ -110,6 +111,7 @@ export function AskBox({
     onMiss?.(q)
   }, [result, asked, onMiss])
 
+  useFullScreen()
   const go = (q: string) => {
     setText(q)
     setAsked(q)
@@ -117,12 +119,12 @@ export function AskBox({
 
   return (
     <main className="ask" lang={hin ? 'hi-Latn' : 'en'}>
-      <header className="ask-head">
-        <button className="link back" onClick={onClose}>
-          Back
+      {/* Full screen with Close on the right, like template page 20. */}
+      <header className="ask-head sheet-head">
+        <h1 aria-label="Ask a question">Ask</h1>
+        <button className="link" onClick={onClose}>
+          Close
         </button>
-        <h1>Ask a question</h1>
-        <p className="muted">Ask about food, workouts, sleep or your body. English or Hinglish is fine.</p>
       </header>
       <form
         onSubmit={(e) => {
@@ -130,7 +132,7 @@ export function AskBox({
           setAsked(text)
         }}
       >
-        <SearchField value={text} onChange={setText} label="Your question" placeholder="Type or speak your question" example="vajan kaise kam kare" listen={listen} autoFocus />
+        <SearchField value={text} onChange={setText} label="Your question" placeholder="Ask in English or Hinglish" example="vajan kaise kam kare" listen={listen} autoFocus />
         <button type="submit" className="primary" disabled={!text.trim()}>
           Ask
         </button>

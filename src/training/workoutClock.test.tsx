@@ -43,9 +43,9 @@ describe('workout clock (T-116)', () => {
     fireEvent.change(card.getByLabelText(`${BENCH} weight (kg)`), { target: { value: '60' } })
     fireEvent.change(card.getByLabelText(`${BENCH} reps`), { target: { value: '10' } })
     fireEvent.click(card.getByRole('button', { name: 'Log set' }))
-    expect((await screen.findByRole('timer', { name: 'Workout time' })).textContent).toBe('⏱ 0:00')
+    expect((await screen.findByRole('timer', { name: 'Workout time' })).textContent).toBe('0:00Workout time')
     await act(async () => void vi.advanceTimersByTime(65_000))
-    expect(screen.getByRole('timer', { name: 'Workout time' }).textContent).toBe('⏱ 1:05')
+    expect(screen.getByRole('timer', { name: 'Workout time' }).textContent).toBe('1:05Workout time')
   })
 
   it('3. keeps one start per workout and clears old ones', () => {

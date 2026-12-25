@@ -157,53 +157,21 @@ export function Clients({
 
   return (
     <main className="log progress clients">
-      <h2>Clients</h2>
-      <section aria-label="Invite a client">
-        <button className="primary" onClick={() => void makeInvite()}>Invite a client</button>
-        {invite && (
-          <div className="invite">
-            <p>
-              Code: <strong className="code">{showCode(invite.code)}</strong>
-            </p>
-            <p className="muted">It works once, until {day(invite.expiresAt)}. Your client enters it under Your coach on the Progress tab.</p>
-            <div className="actions">
-              <a className="link" href={`https://wa.me/?text=${encodeURIComponent(inviteMessage(invite.code))}`} target="_blank" rel="noreferrer">
-                Share on WhatsApp
-              </a>
-              <button className="link" onClick={() => void copy()}>{copied ? 'Copied' : 'Copy code'}</button>
-            </div>
+      <h2 className="sr-only">Clients</h2>
+      {clients && clients.length > 0 && (
+        // Two number tiles first, like template page 21.
+        <div className="stat-tiles">
+          <div className="tile tile-cyan" role="status" aria-label="Clients">
+            <span className="tile-k">Clients</span>
+            <strong className="tile-big">{clients.length}</strong>
           </div>
-        )}
-        {codes.length > 0 && (
-          <div className="open-codes">
-            <h4>Codes not used yet</h4>
-            <ul className="weigh-list" aria-label="Codes not used yet">
-              {codes.map((c) => (
-                <li key={c.code}>
-                  <strong className="code">{showCode(c.code)}</strong>
-                  <span className="muted">Works until {day(c.expiresAt)}</span>
-                  <button
-                    className="link"
-                    aria-label={`Cancel code ${showCode(c.code)}`}
-                    onClick={async () => {
-                      try {
-                        await store.cancelInvite(c.code)
-                        if (invite?.code === c.code) setInvite(null)
-                        await loadCodes()
-                      } catch {
-                        setError('Couldn’t cancel the code. Check your connection.')
-                      }
-                    }}
-                  >
-                    Cancel
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <p className="muted">A used code leaves this list. The person then shows under Your clients.</p>
+          <div className="tile tile-amber" role="status" aria-label="Need you">
+            <span className="tile-k">Need you</span>
+            <strong className="tile-big">{clients.filter((c) => c.flags.length).length}</strong>
+            <span className="tile-k">look at these first</span>
           </div>
-        )}
-      </section>
+        </div>
+      )}
       {error && <p className="error" role="alert">{error}</p>}
       <section aria-label="Your clients">
         <h3>Your clients{clients && limit ? ` (${clients.length} of ${limit})` : clients?.length ? ` (${clients.length})` : ''}</h3>
@@ -264,6 +232,52 @@ export function Clients({
               })}
             </ul>
           </>
+        )}
+      </section>
+      <section aria-label="Invite a client">
+        <button className="primary" onClick={() => void makeInvite()}>Invite a client</button>
+        {invite && (
+          <div className="invite">
+            <p>
+              Code: <strong className="code">{showCode(invite.code)}</strong>
+            </p>
+            <p className="muted">It works once, until {day(invite.expiresAt)}. Your client enters it under Your coach on the Progress tab.</p>
+            <div className="actions">
+              <a className="link" href={`https://wa.me/?text=${encodeURIComponent(inviteMessage(invite.code))}`} target="_blank" rel="noreferrer">
+                Share on WhatsApp
+              </a>
+              <button className="link" onClick={() => void copy()}>{copied ? 'Copied' : 'Copy code'}</button>
+            </div>
+          </div>
+        )}
+        {codes.length > 0 && (
+          <div className="open-codes">
+            <h4>Codes not used yet</h4>
+            <ul className="weigh-list" aria-label="Codes not used yet">
+              {codes.map((c) => (
+                <li key={c.code}>
+                  <strong className="code">{showCode(c.code)}</strong>
+                  <span className="muted">Works until {day(c.expiresAt)}</span>
+                  <button
+                    className="link"
+                    aria-label={`Cancel code ${showCode(c.code)}`}
+                    onClick={async () => {
+                      try {
+                        await store.cancelInvite(c.code)
+                        if (invite?.code === c.code) setInvite(null)
+                        await loadCodes()
+                      } catch {
+                        setError('Couldn’t cancel the code. Check your connection.')
+                      }
+                    }}
+                  >
+                    Cancel
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p className="muted">A used code leaves this list. The person then shows under Your clients.</p>
+          </div>
         )}
       </section>
       {ends.length > 0 && (

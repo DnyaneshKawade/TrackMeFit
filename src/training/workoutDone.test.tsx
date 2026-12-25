@@ -44,9 +44,9 @@ describe('finished workout (T-196)', () => {
     await act(async () => void vi.advanceTimersByTime(10 * 60_000))
     fireEvent.click(screen.getByRole('button', { name: /^Push/ }))
     const clock = await screen.findByRole('timer', { name: 'Workout time' })
-    expect(clock.textContent).toBe('✓ Done in 40:00')
+    expect(clock.textContent).toBe('40:00✓ Done')
     await act(async () => void vi.advanceTimersByTime(65_000))
-    expect(screen.getByRole('timer', { name: 'Workout time' }).textContent).toBe('✓ Done in 40:00')
+    expect(screen.getByRole('timer', { name: 'Workout time' }).textContent).toBe('40:00✓ Done')
     expect(screen.queryByRole('button', { name: 'Done' })).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(await screen.findByRole('button', { name: /^Push/ })).toBeTruthy()
@@ -63,7 +63,7 @@ describe('finished workout (T-196)', () => {
     fireEvent.change(card.getByLabelText(`${NAME} reps`), { target: { value: '8' } })
     fireEvent.click(card.getByRole('button', { name: 'Log set' }))
     expect(await screen.findByRole('button', { name: 'Done' })).toBeTruthy()
-    expect(screen.getByRole('timer', { name: 'Workout time' }).textContent).toMatch(/^⏱ /)
+    expect(screen.getByRole('timer', { name: 'Workout time' }).textContent).toMatch(/Workout time$/)
   })
 
   it('3. the finish time is kept per workout, and old ones are cleared', () => {

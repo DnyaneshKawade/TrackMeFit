@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useFullScreen } from '../ui/fullScreen'
 import { describePlates, gymFor, platesFor } from '../engine/plates'
 import { shownWeight, stepIn, toKg, weightText, type WeightUnit } from '../engine/units'
 import { useWeightUnit } from '../settings/units'
@@ -271,6 +272,8 @@ export function SessionView({
   const trained = [...new Set(session.sets.map((s) => exerciseById.get(s.exerciseId)?.primary).filter((m) => m !== undefined))]
 
   // Set changes for the muscles just trained, once the answers are saved (T-177).
+  // The running workout fills the screen; the finish and review screens do not (T-284).
+  useFullScreen(!finishing && !askFeedback && !(reviewing && nextTime))
   if (reviewing && nextTime) {
     return <NextTimeView store={store} plan={nextTime.plan} today={session.performedOn} trained={trained} beginner={nextTime.beginner} sessionId={session.id} onDone={onClose} />
   }
@@ -414,6 +417,12 @@ export function SessionView({
             <button className="link" onClick={() => (trained.length && !past ? finish() : void leaveEmpty())}>Done</button>
           )}
         </header>
+        {/* The clock tile comes first, like template page 12. */}
+        {past ? (
+          <p className="muted">Past workout on {new Date(session.performedOn + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.</p>
+        ) : (
+          <WorkoutClock sessionId={session.id} setCount={session.sets.length} startedEmpty={initial.sets.length === 0} endedAt={finished ? ended.at : null} />
+        )}
         {block && <p className="muted">{weekLabel(block.week, block.hardWeeks)}</p>}
         {block && isDeloadWeek(block.week, block.hardWeeks) && onSkipLight && (
           <p className="muted">
@@ -431,11 +440,6 @@ export function SessionView({
               </button>
             ))}
           </div>
-        )}
-        {past ? (
-          <p className="muted">Past workout on {new Date(session.performedOn + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.</p>
-        ) : (
-          <WorkoutClock sessionId={session.id} setCount={session.sets.length} startedEmpty={initial.sets.length === 0} endedAt={finished ? ended.at : null} />
         )}
         {!past && !lightWeekNow && planned.length > 0 && (feel ? (
           <p className="muted feel-note" role="status">

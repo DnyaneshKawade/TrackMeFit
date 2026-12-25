@@ -404,11 +404,7 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 :root .tabs button[aria-selected='true'] { background: var(--btn); color: var(--on-btn); }
 
 /* Bento step 5 (T-279): sign in, setup and the other pages. */
-:root .auth-primary { background: var(--btn); color: var(--on-btn); border-radius: 16px; min-height: 52px; }
-:root .auth-google { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); color: var(--ink); }
 .google-g { width: 20px; height: 20px; flex: none; }
-:root .auth-tabs { border-radius: 16px; }
-:root .auth-tabs button { border-radius: 12px; }
 :root details.coach-own, :root details.about-client { border: 0; border-radius: 24px; }
 :root .challenges .challenge, :root .friends .feed-item { border: 0; border-radius: 20px; }
 :root .badges .badge.got { border-color: var(--pv); }
@@ -436,7 +432,6 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 :root .gym .gym-list li { background: var(--soft); border-radius: 16px; padding: 12px 14px; }
 :root .admin > section, :root .admin .requests > li { background: var(--card); border-radius: 24px; padding: 16px; border: 0; }
 :root .admin h2 { font-family: var(--head); }
-:root .auth .auth-brand { font-family: var(--head); letter-spacing: -0.02em; }
 :root .auth { background: var(--bg); }
 :root .friends .results > li, :root .friends .friend-workouts > li, :root .challenge-list > li { background: var(--card); border-radius: 20px; border: 0; }
 :root .friends h1, :root .challenges h1, :root .error-screen h1 { font-family: var(--head); letter-spacing: -0.02em; }
@@ -444,3 +439,96 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 :root .empty { background: var(--card); border-radius: 24px; padding: 20px 16px; }
 :root .empty-art { stroke: var(--pv); }
 :root .error-screen .primary { min-height: 52px; border-radius: 16px; }
+
+/* Template layout on every tab (spec T-284). */
+.tile-amber { background: var(--tile-amber); }
+.tile-blue { background: var(--tile-blue); }
+:root .topbar.compact .topbar-hello strong.tab-title { font-family: var(--head); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+.workout-hero { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--tile-blue); border-radius: 24px; padding: 18px; margin: 4px 0 12px; }
+.workout-hero > div { display: grid; gap: 2px; min-width: 0; }
+.workout-hero strong { font-family: var(--head); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+:root .workout-hero .primary.start-workout { width: auto; min-height: 44px; margin: 0; padding: 0 20px; border-radius: 999px; flex-shrink: 0; }
+.workout-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
+.stat-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 12px; }
+:root .progress .goal-ring, .goal-ring { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; background: var(--tile-blue); border-radius: 24px; padding: 18px; margin: 4px 0 12px; }
+.goal-ring-dial { position: relative; width: 124px; height: 124px; }
+.goal-ring-dial svg { width: 100%; height: 100%; }
+.goal-ring-dial .ring-track { fill: none; stroke: var(--card); stroke-width: 10; opacity: 0.7; }
+.goal-ring-dial .ring-fill { fill: none; stroke: var(--pv); stroke-width: 10; stroke-linecap: round; transition: stroke-dasharray 0.3s ease-out; }
+.goal-ring-dial > div { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.goal-ring-dial strong { font-family: var(--head); font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.goal-ring-dial span { font-size: 12px; color: var(--muted); }
+.goal-ring dl { display: grid; gap: 8px; margin: 0; }
+.goal-ring dt { font-size: 12px; color: var(--muted); }
+.goal-ring dd { margin: 0; font-family: var(--head); font-weight: 800; font-size: 17px; }
+:root .progress .weight-chart, :root .progress .diet-stats { background: var(--card); border-radius: 24px; padding: 14px; margin: 0 0 12px; }
+@media (prefers-reduced-motion: reduce) { .goal-ring-dial .ring-fill { transition: none; } }
+/* Food rows end in a round + like the template (T-284). Only rows that add a food. */
+:root .sheet .results > li > button:only-child { position: relative; padding-right: 48px; }
+:root .sheet .results > li > button:only-child::after {
+  content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--btn); color: var(--on-btn); font-size: 20px; font-weight: 600; line-height: 1;
+}
+
+/* Full-screen pages have no top bar or tab bar, like the template (T-284). */
+.full-screen .topbar, .full-screen .bottom-tabs, .full-screen .fab { display: none; }
+/* Meals are one tile each, with a dark round +, like template page 5 (T-284). */
+:root .meals > .meal, :root .today-plan ~ .meal { border: 0; border-radius: 24px; margin: 0 0 12px; padding: 14px 16px; background: var(--card); }
+:root .meals h2 { font-family: var(--head); font-size: 20px; letter-spacing: -0.01em; }
+:root .meal-add { width: 34px; height: 34px; border-radius: 50%; background: var(--btn); color: var(--on-btn); display: grid; place-items: center; }
+:root .meal-add svg { stroke: currentColor; }
+/* Food amount, like template page 7: big name, 2 x 2 coloured number tiles. */
+:root .amount h3 { font-family: var(--head); font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 2px; }
+:root .amount .amount-row input, :root .amount .amount-row select { min-height: 48px; border-radius: 14px; border: 1.5px solid transparent; background: var(--soft); }
+:root .amount .macros { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+:root .amount .macros > div { border-radius: 24px; padding: 14px 16px; text-align: left; }
+:root .amount .macros > div:nth-child(1) { background: var(--tile-blue); }
+:root .amount .macros > div:nth-child(2) { background: var(--tile-cyan); }
+:root .amount .macros > div:nth-child(3) { background: var(--tile-amber); }
+:root .amount .macros > div:nth-child(4) { background: var(--tile-sky); }
+:root .amount .macros dd { font-family: var(--head); font-size: 24px; font-weight: 800; }
+:root .sheet .field input, :root .sheet .field select { min-height: 48px; border-radius: 14px; border: 1.5px solid transparent; background: var(--soft); }
+:root .sheet .add, :root .sheet button.add { min-height: 48px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); }
+:root .start-plan .day-button { border-radius: 20px; background: var(--card); border: 0; }
+/* Setup like template pages 2 and 3: no top bar, big title, soft boxes. */
+:root .topbar.in-setup { display: none; }
+:root .onboarding { padding-top: 24px; }
+:root .onboarding h1 { font-family: var(--head); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 4px; }
+:root .onboarding .step-count { font-size: 13px; font-weight: 600; margin: 14px 0 0; }
+:root .onboarding .field input, :root .onboarding .field select { min-height: 50px; border-radius: 16px; border: 1.5px solid transparent; background: var(--soft); }
+:root .onboarding .choice button { border-radius: 999px; background: var(--card); }
+:root .onboarding .link.inline { font-weight: 700; text-decoration: none; color: var(--pv); }
+/* Pages inside a tab drop the top bar, like template pages 10-13 and 18-19. */
+.sub-page .topbar { display: none; }
+:root .page-title, :root .sub-page .sheet-head h2 { font-family: var(--head); font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 12px; }
+:root .account .link.back::before { content: '‹ '; }
+/* Me like template page 17. */
+:root .me-head { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 24px; background: var(--tile-blue); }
+.me-text { display: grid; }
+:root .me-text .me-name { margin: 0; font-family: var(--head); font-size: 22px; font-weight: 800; }
+.me-goal { color: var(--muted); font-size: 13px; }
+:root .me-details { padding: 0; background: none; border: 0; }
+.me-details-tile { position: relative; display: grid; gap: 2px; width: 100%; text-align: left; padding: 16px 40px 16px 16px; border: 0; border-radius: 24px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.me-details-tile strong { font-family: var(--head); font-size: 17px; }
+.me-details-tile .chev { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 20px; }
+/* Ask like template page 20. */
+:root .ask-head h1 { font-family: var(--head); font-size: 26px; font-weight: 800; margin: 0; }
+:root .ask form .primary { width: 100%; min-height: 52px; border-radius: 16px; background: var(--btn); color: var(--on-btn); font-weight: 700; margin-top: 12px; }
+:root .ask-starters button, :root .ask-also button { border-radius: 999px; background: var(--card); border: 0; }
+.weekly-tile { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: 24px; }
+.weekly-tile > span { display: grid; flex: 1; }
+.weekly-tile h3 { margin: 0; font-family: var(--head); font-size: 18px; }
+.weekly-tile small, .weekly-tile .muted { font-size: 13px; }
+button.start-pill { border: 0; font: inherit; font-weight: 700; cursor: pointer; min-height: 44px; }
+:root .weekly-coach { background: none; border: 0; padding: 0; }
+:root .check-in .choice button, :root .check-in [role='group'] button { width: 40px; height: 40px; border-radius: 50%; }
+/* Settings like template page 18: each setting a tile, switches on the right. */
+:root .switch:checked { background: var(--pv); }
+:root .account section[aria-label] { background: var(--card); border-radius: 24px; border: 0; }
+:root .account .switch-row h3 { margin: 0; }
+/* Coach and family like template page 19: your coach is the blue tile. */
+:root .account section[aria-label='Your coach'], :root .your-coach { background: var(--tile-blue); border-radius: 24px; padding: 16px; }
+:root .account section h3 { font-family: var(--head); font-size: 18px; }
+:root .account section input:not(.switch):not([type='checkbox']):not([type='radio']) { min-height: 48px; border-radius: 16px; border: 1.5px solid transparent; background: var(--soft); }
+:root .account section .primary { width: 100%; min-height: 50px; border-radius: 16px; background: var(--btn); color: var(--on-btn); font-weight: 700; }

@@ -26,7 +26,7 @@ describe('bring in workouts screen (T-045)', () => {
     const store = memoryWorkoutStore({ sessions: [{ id: 's1', performedOn: '2024-03-04', planDayId: null, name: 'Workout', sets: [] }] })
     const exercises = memoryExerciseStore()
     render(<Workouts store={store} exercises={exercises} today="2024-04-01" />)
-    fireEvent.click(await screen.findByRole('button', { name: 'Bring in workouts from another app' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Bring in workouts' }))
     await pick(STRONG)
     expect(await screen.findByText('From Strong')).toBeTruthy()
     expect(screen.getByText(/2 workouts from/)).toBeTruthy()
@@ -53,7 +53,7 @@ describe('bring in workouts screen (T-045)', () => {
 
   it('says so when the file is not a workout export', async () => {
     render(<Workouts store={memoryWorkoutStore()} today="2024-04-01" />)
-    fireEvent.click(await screen.findByRole('button', { name: 'Bring in workouts from another app' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Bring in workouts' }))
     await pick('name,calories\nroti,100\n')
     expect((await screen.findByRole('alert')).textContent).toMatch(/can’t read this file/)
   })

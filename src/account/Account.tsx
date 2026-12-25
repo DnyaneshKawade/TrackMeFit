@@ -1,6 +1,7 @@
 // The Account page (spec T-042a5): download my data, ask for a change, and
 // delete my account.
 
+import { useSubPage } from '../ui/fullScreen'
 import { Credits } from './Credits'
 import { ConfirmDelete } from '../ui/ConfirmDelete'
 import { useEffect, useState, type ReactNode } from 'react'
@@ -67,15 +68,14 @@ function Motion() {
   }
   return (
     <section aria-label="Motion">
-      <h3>Motion</h3>
-      <span className="range" role="group" aria-label="Moves and buzz for wins">
-        {(['on', 'off'] as const).map((c) => (
-          <button key={c} className="chip" aria-pressed={c === choice} onClick={() => pick(c)}>
-            {c === 'on' ? 'On' : 'Off'}
-          </button>
-        ))}
-      </span>
-      <p className="muted">Small moves and a short buzz when you win. If your phone is set to reduce motion, they stay off.</p>
+      {/* A switch, like template page 18. */}
+      <label className="switch-row">
+        <span>
+          <h3>Motion</h3>
+          <span className="muted switch-what">Small moves and a buzz when you win. Off if your phone reduces motion.</span>
+        </span>
+        <input type="checkbox" role="switch" className="switch" aria-label="Moves and buzz for wins" checked={choice === 'on'} onChange={() => pick(choice === 'on' ? 'off' : 'on')} />
+      </label>
     </section>
   )
 }
@@ -89,15 +89,13 @@ function WeekCount() {
   }
   return (
     <section aria-label="Week count">
-      <h3>Week count</h3>
-      <span className="range" role="group" aria-label="Days this week on the Food tab">
-        {(['show', 'hide'] as const).map((c) => (
-          <button key={c} className="chip" aria-pressed={c === choice} onClick={() => pick(c)}>
-            {c === 'show' ? 'Show' : 'Hide'}
-          </button>
-        ))}
-      </span>
-      <p className="muted">The Food tab shows how many days you came this week. You can hide it.</p>
+      <label className="switch-row">
+        <span>
+          <h3>Week count</h3>
+          <span className="muted switch-what">Days you logged this week, on the Food tab.</span>
+        </span>
+        <input type="checkbox" role="switch" className="switch" aria-label="Days this week on the Food tab" checked={choice === 'show'} onChange={() => pick(choice === 'show' ? 'hide' : 'show')} />
+      </label>
     </section>
   )
 }
@@ -487,8 +485,11 @@ export function Account({
   units,
   alerts,
   gym,
+  goalLine,
 }: {
   store: DataStore
+  /** "Lose fat · Veg" under the name, like the template (T-284). */
+  goalLine?: string
   /** Absent on the Me tab, which needs no Back (T-101d). */
   onBack?: () => void
   /** Signs out on this phone (T-101d). */
@@ -519,6 +520,7 @@ export function Account({
   alerts?: { store: AlertStore; enable: () => Promise<PushResult> }
 }) {
   const [page, setPage] = useState<MePage | null>(null)
+  useSubPage(!!page)
   const open = (p: MePage | null) => {
     setPage(p)
     document.documentElement.scrollTop = 0
@@ -533,8 +535,8 @@ export function Account({
   if (page) {
     return (
       <main className="log account">
-        <button className="link back" onClick={() => open(null)}>Back</button>
-        <h2>{ME_PAGES[page].title}</h2>
+        <button className="link back" aria-label="Back" onClick={() => open(null)}>Me</button>
+        <h2 className="page-title">{ME_PAGES[page].title}</h2>
         {page === 'settings' && (
           <>
             <Look />
@@ -592,18 +594,24 @@ export function Account({
   return (
     <main className="log account">
       {onBack && <button className="link back" onClick={onBack}>Back</button>}
-      <h2>Me</h2>
+      <h2 className="sr-only">Me</h2>
       {who && (
         <div className="me-head">
           <span className="me-avatar" aria-hidden="true">{who.trim().charAt(0).toUpperCase()}</span>
-          <p className="me-name">{who}</p>
+          <span className="me-text">
+            <p className="me-name">{who}</p>
+            {goalLine && <small className="me-goal">{goalLine}</small>}
+          </span>
         </div>
       )}
       {onDetails && (
+        // One tile you tap, like template page 17.
         <section aria-label="Your details" className="me-details">
-          <h3>Your details</h3>
-          <p className="muted">About you, health, training, goal and food.</p>
-          <button className="link" onClick={onDetails}>See and change your details</button>
+          <button className="me-details-tile" aria-label="See and change your details" onClick={onDetails}>
+            <strong>Your details</strong>
+            <span className="muted">About you, health, training, goal and food.</span>
+            <span className="chev" aria-hidden="true">›</span>
+          </button>
         </section>
       )}
       <nav className="menu-card" aria-label="More about you and the app">
@@ -637,6 +645,7 @@ export function AccountTab({
   coach?: CoachStore
   onCoach?: () => void
   family?: { store: FamilyStore; teen: boolean }
+  goalLine?: string
   canCoach?: boolean
   gym?: GymStore
   units?: UnitsProps

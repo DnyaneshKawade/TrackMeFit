@@ -339,9 +339,9 @@ export function Onboarding({
             <p className="muted">Change any answer. Your food, workouts and weigh-ins stay as they are.</p>
           ) : (
             <p className="muted">
-              This sets your starting point. You can change it later.{' '}
-              <button type="button" className="link inline" onClick={() => void skip()} disabled={busy}>
-                Skip setup and start logging
+              You can change this later.{' '}
+              <button type="button" className="link inline" aria-label="Skip setup and start logging" onClick={() => void skip()} disabled={busy}>
+                Skip
               </button>
             </p>
           )}

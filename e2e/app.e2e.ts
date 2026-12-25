@@ -84,7 +84,7 @@ test('logs a bench press set and saves the workout', async ({ page }) => {
   await page.getByRole('button', { name: 'Skip' }).click()
   await expect(page.getByText('✓ Done')).toBeVisible()
   await page.getByRole('button', { name: /^Workout/ }).click()
-  await expect(page.getByRole('timer', { name: 'Workout time' })).toHaveText(/^✓ Done in /)
+  await expect(page.getByRole('timer', { name: 'Workout time' })).toHaveText(/✓ Done$/)
   await expect(page.getByRole('button', { name: 'Done' })).toHaveCount(0)
   await page.getByRole('button', { name: 'Close' }).click()
   expect(errors).toEqual([])
@@ -528,7 +528,7 @@ async function linkCoachAndClient(page: Page, before: () => Promise<void> = asyn
   await page.getByLabel('Email').fill(EMAIL)
   await page.getByLabel('Password').fill(PASSWORD)
   await page.getByRole('button', { name: 'Create account' }).click()
-  await page.getByRole('tab', { name: 'Today' }).click()
+  // A new account opens on Today's setup, whatever tab the last person used (T-284).
   await page.getByRole('button', { name: 'Skip setup and start logging' }).click()
   await before()
   await page.getByRole('tab', { name: 'Progress' }).click()
@@ -582,6 +582,7 @@ test('the coach answers a weekly check-in and makes a workout plan the client th
   await linkCoachAndClient(page)
   // Asha sends this week's check-in.
   const checkIn = page.getByRole('region', { name: 'Weekly check' })
+  await checkIn.getByRole('button', { name: 'Start' }).click()
   for (const q of ['Energy', 'Sleep', 'Mood', 'Sticking to your food plan', 'Training', 'Feeling full'])
     await checkIn.getByRole('group', { name: q }).getByRole('button', { name: '4' }).click()
   await checkIn.getByLabel('Anything you need from your coach?').fill('Can I swap rice for roti?')
@@ -700,7 +701,7 @@ test('a friend follows by code, is allowed, and sees the workout; no one can fol
   await page.getByLabel('Email').fill('ravi@example.com')
   await page.getByLabel('Password').fill('lift4life')
   await page.getByRole('button', { name: 'Create account' }).click()
-  await page.getByRole('tab', { name: 'Today' }).click()
+  // A new account opens on Today's setup, whatever tab the last person used (T-284).
   await page.getByRole('button', { name: 'Skip setup and start logging' }).click()
   await page.getByRole('tab', { name: 'Workouts' }).click()
   await page.getByRole('button', { name: 'Friends' }).click()
@@ -830,7 +831,7 @@ test('brings in weights from another app’s table and shows the trend', async (
   await expect(found).toContainText('1 row was left out')
   await page.getByRole('button', { name: 'Bring them in' }).click()
   await expect(page.getByText('Brought in 2 weights.')).toBeVisible()
-  await expect(page.getByText('69.6 kg', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Recent weigh-ins' }).getByText('69.6 kg', { exact: true })).toBeVisible()
   await expectNoSideScroll(page)
   expect(errors).toEqual([])
 })
