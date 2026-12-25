@@ -2,6 +2,10 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Template layout on every tab (T-284)
+
+DK said only Today matched the template. Each tab now has the template's layout, not just its colours. Workouts got a Today tile and number tiles. Progress got a goal ring, chart and tiles. Add food and a running workout fill the screen.
+
 ## 2026-12-25: Ask batch 7 and a smaller index (T-248, T-249)
 - Batch 7 adds 1,000 cards, plus how-to cards for 89 gym exercises in the app.
 - "How many calories in dhokla" now finds dhokla, not samosa.

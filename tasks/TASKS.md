@@ -56,6 +56,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-284 | Every tab uses the template layout: tab name in the top bar, Workouts Today tile and number tiles, Progress ring with kg to go, calorie and protein tiles, full-screen Add food and workout with round + rows | `src/training/workoutsHome.test.ts` (2), `src/engine/goalRing.test.ts` (5), `src/templateLayout.test.tsx` (2) |
 | T-249 | Ask index stays small ([spec](../specs/T-249-ask-dish-cards.md)): very common words split across files; no card id list in the first file | `src/ask/askPack.test.tsx` (2, 10, 13) |
 | T-248 | Ask batch 7 ([spec](../specs/T-248-ask-batch-7.md)): 1,000 new cards, 89 gym exercise how-to cards, calorie questions find the dish named, health note on every health card | `src/engine/ask.test.ts` (4, 10-13) |
 | T-283 | Bento look step 6: setup questions, welcome page, gym, family sign-in, admin, friends, challenges, install card, empty states and the error screen (soft round fields, Sora headings, blue info tiles) | `src/bentoStep6.test.ts` (3) plus setup, gym, family and admin tests |

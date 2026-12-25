@@ -830,7 +830,7 @@ test('brings in weights from another app’s table and shows the trend', async (
   await expect(found).toContainText('1 row was left out')
   await page.getByRole('button', { name: 'Bring them in' }).click()
   await expect(page.getByText('Brought in 2 weights.')).toBeVisible()
-  await expect(page.getByText('69.6 kg', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Recent weigh-ins' }).getByText('69.6 kg', { exact: true })).toBeVisible()
   await expectNoSideScroll(page)
   expect(errors).toEqual([])
 })

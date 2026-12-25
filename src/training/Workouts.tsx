@@ -30,6 +30,7 @@ import './training.css'
 import type { FriendStore } from '../friends/store'
 import { useFeature } from '../features'
 import { Skeleton } from '../ui/Skeleton'
+import { doneThisWeek } from './workoutsHome'
 const Friends = lazy(() => import('../friends/Friends').then((m) => ({ default: m.Friends })))
 const ImportWorkouts = lazy(() => import('./ImportWorkouts').then((m) => ({ default: m.ImportWorkouts })))
 
@@ -422,10 +423,49 @@ export function Workouts({
 
   return (
     <main className="log">
-      <h2>Today’s training</h2>
+      <h2 className="sr-only">Today’s training</h2>
       {error && <p className="error" role="alert">{error}</p>}
       <SyncNote sync={store.sync} noun={['workout entry', 'workout entries']} />
-      {sessions.length === 0 && <p className="muted">No workout yet today. Ready when you are.</p>}
+      {(() => {
+        // The Today tile and two number tiles (spec T-284).
+        const plan = plans?.[0]
+        const next = plan ? nextOf(plan) : undefined
+        const done = doneThisWeek(blockWorkouts ?? [], today)
+        return (
+          <>
+            <section className="workout-hero" aria-label="Today">
+              <div>
+                <span className="tile-k">{next && plan ? `Today · ${plan.name} · ${next.exercises.length} exercises` : 'Today'}</span>
+                <strong>{next ? next.name : sessions.length ? 'Nice work today' : 'Today’s training'}</strong>
+                <span className="tile-k">{sessions.length ? `${sessions.length} logged today` : 'No workout yet today. Ready when you are.'}</span>
+              </div>
+              <button className="primary start-workout" aria-label="Start a workout" onClick={() => setView({ kind: 'start' })}>
+                Start
+              </button>
+            </section>
+            <div className="workout-tiles">
+              <div className="tile tile-cyan" role="status" aria-label="This week">
+                <span className="tile-k">This week</span>
+                <strong className="tile-big">{plan ? `${done} of ${plan.days.length}` : done}</strong>
+                <span className="tile-k">workouts done</span>
+              </div>
+              {plan ? (
+                <div className="tile tile-amber" role="status" aria-label="Plan week">
+                  <span className="tile-k">Plan week</span>
+                  <strong className="tile-big">{`${weekOf(plan)} of ${plan.hardWeeks ?? 4}`}</strong>
+                  <span className="tile-k">{plan.name}</span>
+                </div>
+              ) : (
+                <button className="tile tile-amber" onClick={() => setView({ kind: 'records' })}>
+                  <span className="tile-k">Best lifts</span>
+                  <strong className="tile-big">See</strong>
+                  <span className="tile-k">Records and graphs</span>
+                </button>
+              )}
+            </div>
+          </>
+        )
+      })()}
       <ul className="session-list">
         {sessions.map((s) => (
           <li key={s.id}>
@@ -445,7 +485,6 @@ export function Workouts({
           </li>
         ))}
       </ul>
-      <button className="primary start-workout" onClick={() => setView({ kind: 'start' })}>Start a workout</button>
       <div className="menu-card">
         <MenuRow id="w-records" title="Records and progress" what="Your calendar, best lifts and graphs." icon={ICONS.chart} onClick={() => setView({ kind: 'records' })} />
         {friends && friendsOn && <MenuRow id="w-friends" title="Friends" what="Follow friends and see their workouts." icon={ICONS.people} onClick={() => setView({ kind: 'friends' })} />}

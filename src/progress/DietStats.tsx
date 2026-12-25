@@ -68,8 +68,29 @@ function Average({ label, value, target, unit }: { label: string; value: number;
 
 function StatsView({ stats, range, today, who }: { stats: Stats; range: Range; today: string; who?: string }) {
   const { average: a, target: t } = stats
+  // Days that reached at least 90% of the protein target (spec T-284).
+  const withTarget = stats.days.filter((d) => d.eaten && d.target && d.target.proteinG > 0)
+  const proteinDays = withTarget.filter((d) => d.eaten!.proteinG >= 0.9 * d.target!.proteinG).length
   return (
     <>
+      {a && (
+        <div className="stat-tiles">
+          <div className="tile tile-cyan" role="status" aria-label="Average calories">
+            <span className="tile-k">Average calories</span>
+            <strong className="tile-big">{fmt(a.kcal)}</strong>
+            <span className="tile-k">per day, last {range} days</span>
+          </div>
+          {withTarget.length > 0 && (
+            <div className="tile tile-amber" role="status" aria-label="Protein days">
+              <span className="tile-k">Protein days</span>
+              <strong className="tile-big">
+                {proteinDays} of {withTarget.length}
+              </strong>
+              <span className="tile-k">hit the target</span>
+            </div>
+          )}
+        </div>
+      )}
       {a && (
         <dl className="macros" aria-label="Average per day">
           <Average label="Calories" value={a.kcal} target={t?.kcal} unit="" />

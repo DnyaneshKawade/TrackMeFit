@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useFullScreen } from '../ui/fullScreen'
 import { describePlates, gymFor, platesFor } from '../engine/plates'
 import { shownWeight, stepIn, toKg, weightText, type WeightUnit } from '../engine/units'
 import { useWeightUnit } from '../settings/units'
@@ -177,6 +178,7 @@ export function SessionView({
   onSkipLight?: () => Promise<void>
   onClose: () => void
 }) {
+  useFullScreen()
   const [session, setSession] = useState(initial)
   // Exercises done as a superset with the next one; starts from the plan.
   const [linked, setLinked] = useState(() => new Set(planned.filter((p) => p.supersetNext).map((p) => p.exerciseId)))

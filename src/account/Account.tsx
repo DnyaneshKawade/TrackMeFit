@@ -592,7 +592,7 @@ export function Account({
   return (
     <main className="log account">
       {onBack && <button className="link back" onClick={onBack}>Back</button>}
-      <h2>Me</h2>
+      <h2 className="sr-only">Me</h2>
       {who && (
         <div className="me-head">
           <span className="me-avatar" aria-hidden="true">{who.trim().charAt(0).toUpperCase()}</span>
