@@ -68,7 +68,7 @@ describe('Ask box (T-242)', () => {
     await screen.findByRole('region', { name: 'Breakfast' })
     fireEvent.click(screen.getByRole('button', { name: 'Ask' }))
     expect(await screen.findByRole('heading', { name: 'Ask a question' })).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     expect(await screen.findByRole('region', { name: 'Breakfast' })).toBeTruthy()
     act(() => openAsk('Why is my weight not going down?'))
     expect(await screen.findByRole('article', { name: 'Why is my weight not going down?' })).toBeTruthy()

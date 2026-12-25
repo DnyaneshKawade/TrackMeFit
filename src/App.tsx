@@ -1,3 +1,4 @@
+import { mealChips } from './profile/chips'
 import { RestWeekContext } from './training/restWeek'
 import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import { startShortcut, tabFor } from './shortcuts'
@@ -247,6 +248,10 @@ export function AppShell({
     const s = startShortcut()
     return s ? tabFor(s) : 'food'
   })
+  // Signing out goes back to Today, so the next sign-in starts there (T-284).
+  useEffect(() => {
+    if (account === null) setTab('food')
+  }, [account])
   const admin = useMemo(() => (account ? adminFor(account) : null), [account?.id]) // eslint-disable-line react-hooks/exhaustive-deps
   const [adminLevel, setAdminLevel] = useState<AdminLevel | null>(null)
   useEffect(() => {
@@ -707,14 +712,21 @@ export function AppShell({
           {viewNote}
         </p>
       )}
-      <header className={onToday ? 'topbar' : 'topbar compact'}>
-        <div className="topbar-hello">
-          <span>
-            {dayLine(now)}
-            {account.role === 'coach' ? ' · Coach' : ''}
-          </span>
-          <strong>{greeting(now, account.name)}</strong>
-        </div>
+      <header className={inSetup ? 'topbar in-setup' : onToday ? 'topbar' : 'topbar compact'}>
+        {onToday || inSetup || !TAB_TITLES[tab] ? (
+          <div className="topbar-hello">
+            <span>
+              {dayLine(now)}
+              {account.role === 'coach' ? ' · Coach' : ''}
+            </span>
+            <strong>{greeting(now, account.name)}</strong>
+          </div>
+        ) : (
+          // Other tabs show their own name, like the template (T-284).
+          <div className="topbar-hello">
+            <strong className="tab-title">{TAB_TITLES[tab]}</strong>
+          </div>
+        )}
         {!view && !inSetup && (
           <button
             className={askNew ? 'ask-ask ask-new' : 'ask-ask'}
@@ -783,6 +795,7 @@ export function AppShell({
         <Suspense fallback={<main className="log"><Skeleton /></main>}>
           <AccountPage
             load={myData}
+            goalLine={profile ? mealChips(profile).join(' · ') || undefined : undefined}
             onDeleted={() => {
               store?.sync?.clearCache()
               workouts?.sync?.clearCache()
@@ -966,6 +979,9 @@ export function AppShell({
     </>
   )
 }
+
+/** Tab names shown in the slim top bar, like the template (T-284). */
+const TAB_TITLES: Partial<Record<string, string>> = { training: 'Workouts', progress: 'Progress', clients: 'Clients', admin: 'Admin', account: 'Me' }
 
 export default function App() {
   const sb = useMemo(() => supabaseFromEnv(), [])

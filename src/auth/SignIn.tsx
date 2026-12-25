@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { cloneElement, useEffect, useState, type FormEvent } from 'react'
 import googleG from './google-g.svg' // Google's coloured G, as its sign-in button rules ask (T-279)
 import { START_HASH, showWelcomeFirst } from '../welcome/firstVisit'
 import { friendlyAuthError, type AuthService, type Notice, type Role } from './types'
@@ -86,7 +86,7 @@ export function SignIn({ auth, switches = null }: { auth: AuthService; switches?
       <form onSubmit={submit} noValidate>
         {mode === 'signUp' && (
           <fieldset className="auth-roles">
-            <legend>I am</legend>
+            <legend className="sr-only">I am</legend>
             <label className={role === 'user' ? 'picked' : ''}>
               <input type="radio" name="role" checked={role === 'user'} onChange={() => setRole('user')} />
               <strong>Tracking my own fitness</strong>
@@ -148,11 +148,12 @@ export function SignIn({ auth, switches = null }: { auth: AuthService; switches?
   )
 }
 
-function Field({ label, error, children }: { label: string; error?: string; children: React.ReactElement }) {
+function Field({ label, error, children }: { label: string; error?: string; children: React.ReactElement<{ placeholder?: string }> }) {
+  // Like the template: the label sits inside the box as a hint; screen readers still hear it.
   return (
     <label className="auth-field">
-      <span>{label}</span>
-      {children}
+      <span className="sr-only">{label}</span>
+      {cloneElement(children, { placeholder: label })}
       {error && <small className="auth-error">{error}</small>}
     </label>
   )

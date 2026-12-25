@@ -245,3 +245,62 @@
 .friends .cheer-count { font-size: 14px; font-weight: 600; color: var(--p-ink); }
 :root:not([data-motion='off']) .friends .cheer.on { animation: tmf-pop 0.3s ease-out; }
 .friends .cheers-for-you ul { list-style: none; padding: 0; margin: 4px 0; display: grid; gap: 6px; }
+
+/* Workouts like template pages 8 and 9. */
+.plan-days { list-style: none; margin: 12px 0; padding: 4px 16px; background: var(--card); border-radius: 24px; }
+.plan-days li + li { border-top: 1px solid var(--line); }
+.plan-days button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 0; background: none; border: 0; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.plan-day-n { width: 34px; height: 34px; border-radius: 12px; background: var(--soft); display: grid; place-items: center; font-family: var(--head); font-weight: 700; flex: none; }
+.plan-day-text { display: grid; flex: 1; }
+.plan-day-text small { color: var(--muted); font-size: 12px; }
+.plan-days .chev, .way-tile::after { color: var(--muted); font-size: 20px; }
+.plan-ways { display: grid; gap: 12px; margin: 8px 0 12px; }
+.way-tile { position: relative; display: grid; gap: 2px; text-align: left; border: 0; border-radius: 24px; padding: 16px 40px 16px 16px; color: var(--ink); font: inherit; cursor: pointer; }
+.way-tile::after { content: '›'; position: absolute; right: 16px; top: 50%; transform: translateY(-50%); }
+.way-tile small { color: var(--muted); font-size: 12px; }
+.way-tile strong { font-family: var(--head); font-size: 17px; font-weight: 700; }
+.way-tile span { color: var(--muted); font-size: 13px; }
+.way-tile:active { transform: scale(0.98); }
+:root .training .menu-head { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: none; }
+/* Ready-made plans like template page 10. */
+:root .ready-plans .ready-tile { background: var(--card); border: 0; border-radius: 24px; padding: 16px; margin-bottom: 12px; }
+:root .ready-plans .ready-tile.best { background: var(--tile-blue); }
+:root .ready-plans .ready-tile h3 { font-family: var(--head); font-size: 19px; margin: 2px 0 8px; }
+:root .ready-plans .ready-tile .badge { background: none; padding: 0; margin: 0; color: var(--muted); font-size: 12px; font-weight: 600; }
+.chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.fact-chip { padding: 7px 13px; border-radius: 999px; background: var(--soft); font-size: 13px; font-weight: 600; }
+:root .ready-tile.best .fact-chip { background: var(--card); }
+:root .ready-plans .ready-tile .primary { width: 100%; min-height: 50px; border-radius: 16px; background: var(--btn); color: var(--on-btn); font-weight: 700; }
+/* Start a workout like template page 11. */
+:root .start-plan { background: none; border: 0; padding: 0; }
+:root .start-plan h3 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 16px 0 8px; }
+.start-next { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; border-radius: 24px; padding: 16px; text-align: left; color: var(--ink); font: inherit; cursor: pointer; }
+.start-next-text { display: grid; flex: 1; }
+.start-next-text small { color: var(--muted); font-size: 12px; }
+.start-next-text strong { font-family: var(--head); font-size: 18px; }
+.start-pill { padding: 10px 18px; border-radius: 999px; background: var(--btn); color: var(--on-btn); font-weight: 700; }
+:root .start-plan .plan-days .day-button { border: 0; border-radius: 0; background: none; box-shadow: none; padding: 8px 0; margin: 0; }
+:root .sheet[aria-label='Start a workout'] > .add { width: 100%; min-height: 52px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); font-weight: 700; }
+/* Running workout like template page 12: clock tile, exercise tiles, set rows. */
+:root .workout-clock { display: grid; justify-items: center; gap: 2px; margin: 8px 0 12px; padding: 18px 16px; border-radius: 24px; background: var(--tile-blue); color: var(--ink); }
+:root .workout-clock strong { font-family: var(--head); font-size: 44px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+:root .workout-clock small { font-size: 12px; color: var(--muted); }
+:root .rest-timer { border-radius: 20px; background: var(--tile-amber); padding: 12px 16px; border: 0; }
+:root .session .exercise { border: 0; border-radius: 24px; background: var(--card); padding: 14px 16px; margin: 0 0 12px; }
+:root .session .exercise > header { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; row-gap: 2px; }
+:root .session .exercise > header h3 { flex: 1 1 70%; order: -1; margin: 0; font-family: var(--head); font-size: 19px; }
+:root .session .exercise > header .drag-handle { order: -2; }
+:root .session .exercise > header .ex-sub { flex: 1; }
+:root .session .exercise > header .link { font-size: 13px; }
+:root .session .exercise .fold { font: inherit; text-align: left; }
+:root .session .sheet-head h2 { font-family: var(--head); font-size: 24px; font-weight: 800; }
+:root .session .choice .chip { border-radius: 999px; }
+/* Records like template page 13: the month is a tile of rounded squares. */
+:root .calendar { background: var(--card); border-radius: 24px; padding: 14px 12px; border: 0; }
+:root .month .day { width: 38px; height: 38px; border-radius: 10px; background: var(--soft); }
+:root .month .day.trained { background: var(--pv); color: var(--bg); }
+:root .month .day.today { outline: 2px solid var(--pv); outline-offset: -2px; }
+:root .records-view .session-list .day-button { border: 0; border-radius: 0; background: none; padding: 10px 0; }
+:root .records-view .session-list { background: var(--card); border-radius: 24px; padding: 4px 16px; }
+:root .records-view .session-list > li + li { border-top: 1px solid var(--line); }
+:root .records-view .sheet-head h2 { font-family: var(--head); font-size: 28px; font-weight: 800; }

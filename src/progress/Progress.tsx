@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { goalRing } from '../engine/goalRing'
 import { Badges } from './Badges'
 import { useFeature } from '../features'
 import { Challenges } from '../challenges/Challenges'
@@ -90,6 +91,34 @@ export function WeightChartView({ weighIns, goalKg = null }: { weighIns: WeighIn
         {chart.goalY !== null && ` The dashed line is your goal, ${goalKg} kg.`}
       </figcaption>
     </figure>
+  )
+}
+
+/** The ring at the top of Progress, like the template (spec T-284). */
+export function GoalRingView({ weighIns, goalKg }: { weighIns: WeighIn[]; goalKg: number | null }) {
+  const g = goalRing(weighIns, goalKg)
+  if (!g) return null
+  const R = 44
+  const C = 2 * Math.PI * R
+  return (
+    <section className="goal-ring" aria-label="Weight to goal">
+      <div className="goal-ring-dial">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r={R} className="ring-track" />
+          {g.done > 0 && <circle cx="50" cy="50" r={R} className="ring-fill" strokeDasharray={`${C * g.done} ${C}`} transform="rotate(-90 50 50)" />}
+        </svg>
+        <div>
+          <strong>{g.toGoKg ?? g.latestKg}</strong>
+          <span>{g.toGoKg === null ? 'kg now' : 'kg to go'}</span>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Today</dt><dd>{g.latestKg.toFixed(1)} kg</dd></div>
+        <div><dt>Started</dt><dd>{g.startedKg.toFixed(1)} kg</dd></div>
+        <div><dt>Goal</dt><dd>{g.goalKg === null ? 'Not set' : `${g.goalKg.toFixed(1)} kg`}</dd></div>
+      </dl>
+      <p className="sr-only">{g.reason}</p>
+    </section>
   )
 }
 
@@ -390,8 +419,11 @@ export function Progress({
 
   return (
     <main className="log progress">
-      <h2>Progress</h2>
+      <h2 className="sr-only">Progress</h2>
       {loadError && <p className="error">{loadError}</p>}
+      {weighIns && <GoalRingView weighIns={weighIns} goalKg={profile?.targetWeightKg ?? null} />}
+      {weighIns && <WeightChartView weighIns={weighIns} goalKg={profile?.targetWeightKg ?? null} />}
+      {log && <DietStats log={log} targets={targets} today={today} />}
       {story && (
         <section className="story" aria-label="Since you started">
           <h3>
@@ -480,7 +512,6 @@ export function Progress({
         />
       )}
 
-      <WeightChartView weighIns={weighIns} goalKg={profile?.targetWeightKg ?? null} />
       {profile?.targetWeightKg ? <GoalPace weighIns={weighIns} goalKg={profile.targetWeightKg} today={today} /> : null}
 
       {challenges && challengesOn && <Challenges store={challenges} log={log} weighIns={weighIns} workoutSummaries={workoutSummaries} today={today} />}
@@ -502,8 +533,6 @@ export function Progress({
       )}
 
       {weighIns && <ImportWeights store={store} have={weighIns} today={today} onDone={load} />}
-
-      {log && <DietStats log={log} targets={targets} today={today} />}
 
       <Patterns log={log} workouts={workoutSummaries} today={today} />
 

@@ -47,6 +47,9 @@ describe('clients tab (T-026a)', () => {
       'No weigh-in yet.',
     ])
     expect(within(items[1]).getByText('On track this week.')).toBeTruthy()
+    // Template page 21 (T-284): two number tiles first.
+    expect(screen.getByRole('status', { name: 'Clients' }).textContent).toBe('Clients2')
+    expect(screen.getByRole('status', { name: 'Need you' }).textContent).toBe('Need you1look at these first')
   })
 
   it('1 (T-026i). shows the client count against the limit and explains when it is reached', async () => {

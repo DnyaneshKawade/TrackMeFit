@@ -321,3 +321,22 @@ export function bestPlan(a: PlanAnswers): BestPlan {
   reasons.push('It fits where you train.', 'The app still sets your sets and weights each week.')
   return { plan: best, reasons }
 }
+
+const KIT_WORD = { gym: "Gym", home: "Home", none: "Anywhere" } as const;
+
+/** Short facts shown as chips, like template page 10: days, where, who. */
+export function readyChips(p: {
+  days: unknown[];
+  kit: keyof typeof KIT_WORD;
+  levels: readonly string[];
+}): string[] {
+  const who =
+    p.levels.length === 1
+      ? {
+          beginner: "New to it",
+          intermediate: "Some years",
+          advanced: "Seasoned",
+        }[p.levels[0]]
+      : undefined;
+  return [`${p.days.length} days`, KIT_WORD[p.kit], ...(who ? [who] : [])];
+}

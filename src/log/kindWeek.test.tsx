@@ -40,7 +40,7 @@ describe('kind week count on the Food tab (T-141)', () => {
     const store = { requests: async () => [], report: async () => EMPTY_REPORT } as unknown as DataStore
     render(<Account store={store} />)
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Hide' }))
+    fireEvent.click(screen.getByRole('switch', { name: 'Days this week on the Food tab' }))
     expect(readWeekCount()).toBe('hide')
     cleanup()
     show()

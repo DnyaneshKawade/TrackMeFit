@@ -4,7 +4,7 @@
 
 import { useMemo } from 'react'
 import { exerciseById } from './exercises'
-import { bestPlan, READY_PLANS, toPlan } from './readyPlans'
+import { bestPlan, READY_PLANS, readyChips, toPlan } from './readyPlans'
 import type { TrainingAnswers } from './SuggestPlan'
 import type { Plan } from './types'
 
@@ -32,21 +32,26 @@ export function ReadyPlans({ answers, age, onUse, onClose }: { answers?: Trainin
         {list.map((p) => {
           const plan = toPlan(p)
           return (
-            <li key={p.id} className="plan-card" aria-label={p.name}>
+            <li key={p.id} className={p === best.plan ? 'plan-card ready-tile best' : 'plan-card ready-tile'} aria-label={p.name}>
+              {p === best.plan && <p className="badge">Best fit for you</p>}
               <h3>{p.name}</h3>
-              {p === best.plan && (
-                <>
-                  <p className="badge">Best for you</p>
+              <p className="chips-row" aria-label="Plan facts">
+                {readyChips(p).map((c) => (
+                  <span key={c} className="fact-chip">
+                    {c}
+                  </span>
+                ))}
+              </p>
+              <details>
+                <summary>See why and the days</summary>
+                {p === best.plan && (
                   <ul className="reasons">
                     {best.reasons.map((r) => (
                       <li key={r}>{r}</li>
                     ))}
                   </ul>
-                </>
-              )}
-              <p className="muted">{p.line}</p>
-              <details>
-                <summary>See the days</summary>
+                )}
+                <p className="muted">{p.line}</p>
                 {plan.days.map((d) => (
                   <section key={d.dayIndex} aria-label={d.name} className="suggest-day">
                     <h4>{d.name}</h4>
@@ -60,7 +65,7 @@ export function ReadyPlans({ answers, age, onUse, onClose }: { answers?: Trainin
                   </section>
                 ))}
               </details>
-              <button className="secondary" aria-label={`Use ${p.name}`} onClick={() => onUse(plan)}>
+              <button className={p === best.plan ? 'primary' : 'secondary'} aria-label={`Use ${p.name}`} onClick={() => onUse(plan)}>
                 Use this plan
               </button>
             </li>
