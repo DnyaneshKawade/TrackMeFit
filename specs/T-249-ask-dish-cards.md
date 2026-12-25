@@ -1,6 +1,6 @@
 # T-249: Ask index stays small as cards grow, then dish cards
 
-Status: part built (index); dish cards waiting
+Status: built
 Task: [T-249](../tasks/TASKS.md)
 
 ## Problem
@@ -10,11 +10,16 @@ Ask will grow past 10,000 cards. The first file every question reads must stay s
 1. Given a word in very many cards, like "calories", when the split index is built, then the word is cut into parts so no file grows too big.
 2. Given a question, when it is asked, then only the index files for its words and their parts load.
 3. Given the first file, when it is built, then it holds no list of card ids, and still finds the see-a-doctor card.
-4. (Waiting) Given a dish in the app's recipes, when someone asks its calories, then Ask shows one serving's calories, protein, carbs and fat.
+4. Given a dish in the app's recipes, when someone asks its calories, then Ask shows one serving's calories, protein, carbs and fat.
+5. Given a plain question, when it is asked, then the word list never loads; a typo loads it once and is fixed.
 
 ## Rules and reasons
 - Dish numbers will come from `src/food/indian` recipes, so Ask and the food log agree.
-- Dish cards wait because 2,485 of them made the first file 168 KB. The Ask answer took 620 ms on a slow phone, over the 400 ms limit. The word list must be split first.
+- The word list moved out of the first file, so it is 1 KB. Each posting file keeps its own words' counts.
+- Dish card answers are only numbers, so they are left out of search. Their questions still match.
+- Files to preload are picked by everyday cards' words, not dish words.
+- A dish card is skipped when a hand-written card already answers it.
+- Cards are made by a script from the recipes. It and its skip list are in trackmefit-notes/ask-backup.
 
 ## Data and privacy
 No tables change.
@@ -31,3 +36,5 @@ Packaged food brands.
 | 1 | `src/ask/askPack.test.tsx` (10) |
 | 2 | `src/ask/askPack.test.tsx` (2) |
 | 3 | `src/ask/askPack.test.tsx` (13) |
+| 4 | `src/engine/ask.test.ts` (4, 10, 12) |
+| 5 | `src/ask/askPack.test.tsx` (14) |

@@ -4,7 +4,7 @@
 // offline use. Tests use the full library in memory instead.
 
 import { ask, buildFixer, buildIndex, queryWords, rank, toResult, type AskIndex, type AskResult } from '../engine/ask'
-import { packView, unpackList, wordFiles, type PackCard, type PackMeta, type TipCard } from '../engine/askPack'
+import { knowsWord, packView, unpackFile, wordFiles, type LoadedFile, type PackCard, type PackMeta, type TipCard } from '../engine/askPack'
 import type { AskCard } from './types'
 import { Lru } from './lru'
 
@@ -23,7 +23,8 @@ export function packSource(base = '/ask/', get: Fetch = (u) => fetch(u)): AskSou
   let meta: Promise<PackMeta> | null = null
   let fix: ((w: string) => string | undefined) | null = null
   let tipList: Promise<TipCard[]> | null = null
-  const postings = new Lru<number, Promise<Record<string, number[]>>>(128)
+  const postings = new Lru<number, Promise<LoadedFile>>(128)
+  let vocab: Promise<Record<string, number>> | null = null
   const cardFiles = new Lru<number, Promise<PackCard[]>>(32)
 
   const load = async <T,>(url: string): Promise<T> => {
@@ -52,12 +53,8 @@ export function packSource(base = '/ask/', get: Fetch = (u) => fetch(u)): AskSou
   const postingFile = (m: PackMeta, n: number) => {
     let p = postings.get(n)
     if (!p) {
-      p = load<Record<string, number[]>>(`${base}${m.v}/p${n}.json`).then((raw) => {
-        const out: Record<string, number[]> = {}
-        for (const w in raw) out[w] = unpackList(raw[w], m)
-        return out
-      })
-      p.catch(() => postings.set(n, undefined as unknown as Promise<Record<string, number[]>>))
+      p = load<Record<string, number[]>>(`${base}${m.v}/p${n}.json`).then((raw) => unpackFile(raw, m))
+      p.catch(() => postings.set(n, undefined as unknown as Promise<LoadedFile>))
       postings.set(n, p)
     }
     return p
@@ -96,17 +93,33 @@ export function packSource(base = '/ask/', get: Fetch = (u) => fetch(u)): AskSou
         })
       return tipList
     },
-    async ask(question) {
+    ask: (question) => answer(question),
+  }
+
+  async function answer(question: string): Promise<AskResult> {
+    {
       const m = await loadMeta()
-      // The typo fixer is built only when a word is not in the library, so a
-      // plain question does not pay for it on a slow phone (T-249).
-      if (!fix) {
-        let full: ((w: string) => string | undefined) | null = null
-        fix = (w) => (Object.prototype.hasOwnProperty.call(m.vocab, w) ? undefined : (full ??= buildFixer(Object.entries(m.vocab)))(w))
+      const filesFor = async (ws: string[]) => {
+        const first = new Map(await Promise.all([...new Set(ws.map((w) => wordFiles(m, w)[0]))].map((f) => postingFile(m, f).then((p) => [f, p] as const))))
+        // A word cut into parts needs its other files too (T-249).
+        const rest = [...new Set(ws.filter((w) => knowsWord(m, first, w)).flatMap((w) => wordFiles(m, w).slice(1)))].filter((f) => !first.has(f))
+        for (const [f, p] of await Promise.all(rest.map((f) => postingFile(m, f).then((p) => [f, p] as const)))) first.set(f, p)
+        return first
       }
-      const qWords = queryWords(question, fix)
-      const files = [...new Set(qWords.filter((w) => Object.prototype.hasOwnProperty.call(m.vocab, w)).flatMap((w) => wordFiles(m, w)))]
-      const loaded = new Map(await Promise.all(files.map((f) => postingFile(m, f).then((p) => [f, p] as const))))
+      // Words are first looked up as typed. Only when one is not in the
+      // library does the app load the word list and build the typo fixer, so
+      // a plain question stays fast on a slow phone (T-249).
+      let qWords = queryWords(question, () => undefined)
+      let loaded = await filesFor(qWords)
+      if (qWords.some((w) => !knowsWord(m, loaded, w))) {
+        vocab ??= load<Record<string, number>>(`${base}${m.v}/vocab.json`).catch((e) => {
+          vocab = null
+          throw e
+        })
+        fix ??= buildFixer(Object.entries(await vocab))
+        qWords = queryWords(question, fix)
+        loaded = await filesFor(qWords)
+      }
       const r = rank(packView(m, loaded), question, qWords)
       const doctor = m.doctor
       const first = r.kind === 'hit' || r.kind === 'miss' ? r.top : r.kind === 'doctor' && doctor !== undefined ? [doctor] : []
@@ -122,7 +135,7 @@ export function packSource(base = '/ask/', get: Fetch = (u) => fetch(u)): AskSou
         return t ? ({ id: t.id, topic: '', q: t.q, ask: [], answer: [], sure: 'good', sources: [], ...(t.hq ? { hi: { q: t.hq, answer: [] } } : {}) } as AskCard) : undefined
       }
       return toResult(r, at, byId)
-    },
+    }
   }
 }
 

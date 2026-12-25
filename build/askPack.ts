@@ -15,6 +15,7 @@ export function askFiles(): Map<string, string> {
   pack.postings.forEach((p, i) => files.set(`${v}/p${i}.json`, JSON.stringify(p)))
   pack.cards.forEach((c, i) => files.set(`${v}/c${i}.json`, JSON.stringify(c)))
   files.set(`${v}/tips.json`, JSON.stringify(pack.tips))
+  files.set(`${v}/vocab.json`, JSON.stringify(pack.vocab))
   return files
 }
 

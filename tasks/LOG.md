@@ -2,6 +2,12 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Ask dish cards (T-249b)
+- 2,445 dish cards give one serving's calories, protein, carbs and fat, from the app's own recipes.
+- The first Ask file is now 1 KB (was 52 KB). The word list loads only when a question has a typo.
+- On a slow phone, Ask answers in about 100 to 300 ms with all 4,031 cards.
+- Tests: `src/ask/askPack.test.tsx` (2, 10, 13, 14), `src/engine/ask.test.ts`, speed check.
+
 ## 2026-12-25: Ask batch 7 and a smaller index (T-248, T-249)
 - Batch 7 adds 1,000 cards, plus how-to cards for 89 gym exercises in the app.
 - "How many calories in dhokla" now finds dhokla, not samosa.

@@ -25,6 +25,9 @@ export interface AskCard {
   related?: string[]
   /** True when the answer tells people to see a doctor. */
   doctor?: boolean
+  /** False when the answer is only numbers, as on dish cards, so its common
+   * words do not crowd the search index (T-249). Its questions still match. */
+  answerSearched?: false
   /** The same card in Hinglish, shown when the question is asked in Hinglish (T-247). */
   hi?: AskHinglish
 }

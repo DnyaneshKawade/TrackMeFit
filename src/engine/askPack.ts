@@ -5,7 +5,7 @@
 // the loader in src/ask/askSource.ts fetches the files.
 
 import type { AskCard } from '../ask/types'
-import { buildIndex, type AskView } from './ask'
+import { buildIndex, words, type AskView } from './ask'
 
 /** The small file every search reads first. */
 export interface PackMeta {
@@ -24,9 +24,10 @@ export interface PackMeta {
   /** The see-a-doctor card's number, for health warnings. Card ids are not
    * listed here: they made this first file grow with every card (T-249). */
   doctor?: number
-  /** Every library word and how many phrasings hold it: for word rarity and
-   * the typo fixer. */
-  vocab: Record<string, number>
+  /** How many words the library has. The words themselves, with how many
+   * phrasings hold each, are in vocab.json, read only by the typo fixer. Each
+   * posting file holds its own words' counts, so this file stays small (T-249). */
+  words: number
   /** Posting files to load ahead while the phone is idle, most used words
    * first, within a small data budget. Then most questions need only their
    * card file from the web host. */
@@ -54,15 +55,18 @@ export type TipCard = Pick<AskCard, 'id' | 'topic' | 'q' | 'answer' | 'doctor'>
 
 export interface Pack {
   meta: PackMeta
-  /** File number -> word -> packed posting triples (see packList). */
+  /** File number -> word -> [phrasings holding the word, ...packed posting
+   * triples (see packList)]. Parts after the first hold 0 as the count. */
   postings: Record<string, number[]>[]
+  /** Word -> phrasings holding it, for the typo fixer only. */
+  vocab: Record<string, number>
   /** File number -> cards. */
   cards: PackCard[][]
   tips: TipCard[]
 }
 
 /** Posting triples per file, about. Small files load fast on a slow phone. */
-const TRIPLES_PER_FILE = 3000
+const TRIPLES_PER_FILE = 1500
 export const CARDS_PER_FILE = 10
 /** Raw text loaded ahead of time, about 120 KB once zipped. */
 const HOT_BUDGET = 600_000
@@ -150,7 +154,8 @@ export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard
     if (n > 1) parts[w] = n
     for (let k = 0; k < n; k++) {
       const key = partKey(w, k)
-      postings[shardOf(key, shards)][key] = packList(list.slice(k * 3 * TRIPLES_PER_PART, (k + 1) * 3 * TRIPLES_PER_PART), index.docLen)
+      const held = k ? 0 : (index.askHolding.get(w) ?? 0)
+      postings[shardOf(key, shards)][key] = [held, ...packList(list.slice(k * 3 * TRIPLES_PER_PART, (k + 1) * 3 * TRIPLES_PER_PART), index.docLen)]
     }
   }
   let maxAsk = 0
@@ -181,8 +186,15 @@ export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard
   }
   const vocab: Record<string, number> = {}
   for (const [w, n] of index.askHolding) vocab[w] = n
-  // Files whose words people ask about most go first, while they fit.
-  const use = postings.map((p, i) => ({ i, size: JSON.stringify(p).length, ask: Object.keys(p).reduce((n, w) => n + (vocab[w] ?? 0), 0) }))
+  // Files whose words people ask about most go first, while they fit. Words
+  // count from everyday cards only: thousands of dish cards would otherwise
+  // fill the preload with dish words (T-249).
+  const everyday = new Map<string, number>()
+  for (const c of cards) {
+    if (c.answerSearched === false) continue
+    for (const q of [c.q, ...c.ask]) for (const w of new Set(words(q))) everyday.set(w, (everyday.get(w) ?? 0) + 1)
+  }
+  const use = postings.map((p, i) => ({ i, size: JSON.stringify(p).length, ask: Object.keys(p).reduce((n, w) => n + (everyday.get(w) ?? 0), 0) }))
   use.sort((a, b) => b.ask / b.size - a.ask / a.size || a.i - b.i)
   const hot: number[] = []
   let spent = 0
@@ -199,7 +211,7 @@ export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard
     shards,
     cardsPer: CARDS_PER_FILE,
     ...(byId.has('safety-see-doctor') ? { doctor: cards.findIndex((c) => c.id === 'safety-see-doctor') } : {}),
-    vocab,
+    words: Object.keys(vocab).length,
     hot,
     hotCards: [] as number[],
     ...(Object.keys(parts).length ? { parts } : {}),
@@ -210,24 +222,47 @@ export function buildPack(cards: AskCard[], tipFilter: (c: AskCard[]) => AskCard
     if (cardSpent > HOT_CARD_BUDGET) break
     meta.hotCards.push(i)
   }
-  return { meta: { v: fingerprint(JSON.stringify(cards)), ...meta }, postings, cards: cardFiles, tips }
+  return { meta: { v: fingerprint(JSON.stringify(cards)), ...meta }, postings, vocab, cards: cardFiles, tips }
+}
+
+/** A posting file once loaded: each word's triples, and how many phrasings
+ * hold the word. */
+export interface LoadedFile {
+  lists: Record<string, number[]>
+  held: Record<string, number>
+}
+
+/** Unpacks one posting file as it comes from the web host. */
+export function unpackFile(raw: Record<string, number[]>, meta: Pick<PackMeta, 'normAsk' | 'normAnswer'>): LoadedFile {
+  const lists: Record<string, number[]> = {}
+  const held: Record<string, number> = {}
+  for (const w in raw) {
+    held[w] = raw[w][0]
+    lists[w] = unpackList(raw[w].slice(1), meta)
+  }
+  return { lists, held }
+}
+
+/** True when the word's first file is loaded and the library has the word. */
+export function knowsWord(meta: Pick<PackMeta, 'shards'>, loaded: ReadonlyMap<number, LoadedFile>, w: string): boolean {
+  return Object.prototype.hasOwnProperty.call(loaded.get(shardOf(w, meta.shards))?.held ?? {}, w)
 }
 
 /** The ranker's view over the posting files loaded so far. A word whose
  * file is not loaded counts as unused, so the loader must load first. */
-export function packView(meta: PackMeta, loaded: ReadonlyMap<number, Record<string, number[]>>): AskView {
+export function packView(meta: PackMeta, loaded: ReadonlyMap<number, LoadedFile>): AskView {
   return {
     askDocs: meta.askDocs,
     docCount: meta.docCount,
-    holding: (w) => (Object.prototype.hasOwnProperty.call(meta.vocab, w) ? meta.vocab[w] : undefined),
+    holding: (w) => (knowsWord(meta, loaded, w) ? loaded.get(shardOf(w, meta.shards))!.held[w] : undefined),
     postings: (w) => {
-      if (!Object.prototype.hasOwnProperty.call(meta.vocab, w)) return undefined
+      if (!knowsWord(meta, loaded, w)) return undefined
       const n = meta.parts?.[w] ?? 1
-      if (n === 1) return loaded.get(shardOf(w, meta.shards))?.[w]
+      if (n === 1) return loaded.get(shardOf(w, meta.shards))!.lists[w]
       const all: number[] = []
       for (let k = 0; k < n; k++) {
         const key = partKey(w, k)
-        const part = loaded.get(shardOf(key, meta.shards))?.[key]
+        const part = loaded.get(shardOf(key, meta.shards))?.lists[key]
         if (!part) return undefined
         for (const x of part) all.push(x)
       }
