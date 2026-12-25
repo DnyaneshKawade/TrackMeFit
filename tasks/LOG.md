@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-25: Nightly backups for going live (T-228)
+
+DK asked to go live. Supabase Free keeps no backup we can download, so GitHub now makes a locked copy each night at 03:00 India time. It holds roles, schema and data, locked with AES-256, and is kept 30 days. It does nothing until DK adds the `BACKUP_PASSPHRASE` secret. Photos are not copied yet.
+- Tests: `src/ops/backup.test.ts` (1-5).
+
 ## 2026-12-25: every page like the drawings (T-284 part 2)
 
 DK asked for templates of every page first, then "do it all". Built all 21 pages to their drawings: sign in, setup, Workouts plan days and plan tiles, ready-made plans, start a workout, running workout clock tile, records month, weekly check tile, Me, Settings switches, Coach and family, Ask full screen. Pages inside a tab drop the top bar. Checked side by side in day and night.
