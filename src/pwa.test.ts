@@ -94,11 +94,17 @@ describe('service worker pages (T-077)', () => {
     const listeners: Record<string, (e: unknown) => void> = {}
     const self = { location: { origin: 'https://app.test' }, addEventListener: (t: string, fn: (e: unknown) => void) => (listeners[t] = fn) }
     const caches = { open: async () => ({ put: async (key: string) => void saved.push(key) }), match: async () => undefined, keys: async () => [] }
-    const fetch = async () => ({ clone: () => ({}) })
+    const fetch = async () => ({ ok: true, clone: () => ({}) })
     new Function('self', 'caches', 'fetch', read('public/sw.js').toString())(self, caches, fetch)
     let reply: Promise<unknown> = Promise.resolve()
-    listeners.fetch({ request: { method: 'GET', url: `https://app.test${path}`, mode: 'navigate' }, respondWith: (p: Promise<unknown>) => (reply = p) })
+    const waits: Promise<unknown>[] = []
+    listeners.fetch({
+      request: { method: 'GET', url: `https://app.test${path}`, mode: 'navigate' },
+      respondWith: (p: Promise<unknown>) => (reply = p),
+      waitUntil: (p: Promise<unknown>) => waits.push(p),
+    })
     await reply
+    await Promise.all(waits)
     await new Promise((r) => setTimeout(r, 0))
     return saved
   }
