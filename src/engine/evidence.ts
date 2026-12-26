@@ -13,9 +13,19 @@ export interface Evidence {
   studies: string[]
 }
 
-export type EvidenceId = 'loss-pace' | 'follow-plan' | 'diet-break' | 'sleep' | 'fewer-days' | 'steady' | 'habit' | 'hold' | 'build' | 'balance'
+export type EvidenceId = 'loss-pace' | 'follow-plan' | 'diet-break' | 'sleep' | 'fewer-days' | 'steady' | 'habit' | 'hold' | 'build' | 'balance' | 'calorie-step' | 'protein'
 
 export const EVIDENCE: Record<EvidenceId, Evidence> = {
+  'calorie-step': {
+    says: ['When weight stops moving, the body has adjusted to the calories.', 'A small step of 5 to 10% restarts the change.', 'Small steps cost less muscle than big cuts.'],
+    sure: 'good',
+    studies: ['Hall 2011', 'Trexler 2014', 'Helms 2014'],
+  },
+  protein: {
+    says: ['About 1.6 g of protein per kg a day helps build muscle.', 'More than about 2.2 g adds little.'],
+    sure: 'strong',
+    studies: ['Morton 2018', 'Helms 2014'],
+  },
   'loss-pace': {
     says: ['Losing fast can cost you muscle and strength.', 'Most people do best losing under 1% of their weight a week.'],
     sure: 'good',

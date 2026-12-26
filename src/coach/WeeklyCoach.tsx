@@ -1,27 +1,11 @@
+import { WhyCard } from './WhyCard'
 import { useEffect, useState } from 'react'
-import type { CoachAdvice } from '../engine/coach'
-import { EVIDENCE, SURE_WORD, type EvidenceId } from '../engine/evidence'
 import { CheckInForm, CheckInView } from './CheckIn'
 import { weekLabel, weekStart, type Answers, type CheckIn, type CheckInStore } from './checkIns'
 import { adviceFrom, type CoachData } from './weekCoach'
 import { sleepLink } from '../engine/sleepLink'
 
-/** "Why?" under a coach decision: what the studies say and how sure (T-230). */
-export function WhyCard({ advice, evidence }: { advice?: CoachAdvice; evidence?: EvidenceId }) {
-  const e = EVIDENCE[evidence ?? advice!.evidence]
-  return (
-    <details className="coach-why">
-      <summary>Why?</summary>
-      <ul>
-        {e.says.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-      <p className="muted">How sure: {SURE_WORD[e.sure]}</p>
-      <p className="muted">Studies: {e.studies.join(', ')}</p>
-    </details>
-  )
-}
+export { WhyCard }
 
 /** The weekly check and the app's coach on Progress, for everyone (T-230).
  * A person with a coach also sends the check to them and sees the reply. */

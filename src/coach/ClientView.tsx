@@ -64,7 +64,10 @@ export function ClientView({
   loadFoods,
   onBack,
   coachStore,
+  nextCheckIn,
 }: {
+  /** The next client with a check-in waiting, for the review queue (T-293). */
+  nextCheckIn?: { name: string; go: () => void }
   /** For the client's habits (T-289). */
   coachStore?: CoachStore
   client: ClientRow
@@ -238,7 +241,22 @@ export function ClientView({
         />
       )}
 
-      <ClientCheckIns store={stores.checkIns} weighIns={weighIns} first={first} />
+      <ClientCheckIns
+        store={stores.checkIns}
+        weighIns={weighIns}
+        first={first}
+        draftFor={
+          target !== undefined && weighIns
+            ? {
+                client,
+                target,
+                latestKg: weighIns.length ? weighIns.reduce((a, b) => (b.date > a.date ? b : a)).kg : null,
+                onApply: async (v) => setTarget(await stores.targets.save({ ...v, trainingDays: target?.trainingDays }, today, 'manual')),
+                next: nextCheckIn,
+              }
+            : undefined
+        }
+      />
 
       <section aria-label="Targets">
         {editing ? (

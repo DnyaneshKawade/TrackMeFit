@@ -52,6 +52,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-293 | Drafted check-in replies with one suggested target change, and a review queue for coaches ([spec](../specs/T-293-check-in-drafts.md)) | src/engine/checkInDraft.test.ts 1-6, src/coach/checkInQueue.test.tsx 7-8 |
 | T-266 | Play Store listing in English and Hindi, six Bento screenshots, banner without "Free", data safety and payments notes | build/storeListing.test.ts 1-6 |
 | T-292 | Shareable result card ([spec](../specs/T-292-result-card.md)): the coach asks to share exact words like "Down 6.2 kg in 10 weeks"; the client says yes or no; then the coach shares, no name or photo | src/db/resultShares.test.ts 1-3, src/engine/resultCard.test.ts 4-5, src/coach/resultShare.test.tsx 6-7 |
 | T-291 | Coach pages on a laptop ([spec](../specs/T-291-coach-laptop.md)): two columns for Clients and a client's page from 960 px | e2e/app.e2e.ts "Coach pages use two columns on a laptop (T-291)" |
