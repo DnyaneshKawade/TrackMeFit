@@ -2,6 +2,10 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-26: T-295 starting plan and meal plan refit
+
+New clients get a one-tap starting plan from their sign-up answers. Risky health answers need a doctor's OK first. Meal plans now follow new targets with the same foods. Tests: startKit.test.ts 1-5, startKit.test.tsx 6-9.
+
 ## 2026-12-26: Drop-off radar (T-294)
 - New `client_activity` database function: 4 weeks of food and workout days per client, in one call.
 - The radar compares each client with their own usual weeks, and watches slow starts.

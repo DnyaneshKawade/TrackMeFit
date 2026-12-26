@@ -193,3 +193,10 @@
 .drop-radar .risk-at-risk { color: var(--danger); font-weight: 600; }
 .drop-radar .risk-drifting { background: var(--warn-bg); color: var(--ink); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
 .drop-radar .risk-reasons { margin: 4px 0; padding-left: 18px; }
+
+/* Starting plan for a new client (T-295). */
+.start-kit h4 { margin: 12px 0 4px; font-size: 14px; }
+.start-kit .kit-line { font-weight: 600; margin: 0; }
+.start-kit .kit-why { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+.start-kit .kit-ok { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; min-height: 48px; }
+.start-kit .primary { margin-top: 12px; width: 100%; }

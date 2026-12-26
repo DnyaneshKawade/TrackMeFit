@@ -6,6 +6,8 @@ import { Suspense, lazy, useEffect, useMemo, useState } from 'react'
 import type { FoodFinder } from '../food/finder'
 import type { DietTag } from '../food/types'
 import { excludedTags } from '../profile/dietRules'
+import { PLAN_FOODS_BY_ID } from '../profile/planFoods'
+import { rescaleMealPlan } from '../engine/mealRescale'
 import type { MealPlanStore, SavedMealPlan } from '../profile/mealPlanStore'
 import type { ProfileInfo, ProfileStore } from '../profile/types'
 import type { ProgressStore } from '../progress/types'
@@ -48,6 +50,20 @@ export function ClientMealPlan({
 
   // The client's food rules: veg, allergies and foods they don't eat.
   const excluded = useMemo(() => (info ? excludedTags(info.dietPref, info.foodRules, info.allergies) : new Set<DietTag>()), [info])
+
+  // When targets change, the plan can follow: same foods, new amounts (T-295).
+  const stale =
+    saved && target && (Math.abs(saved.plan.targets.kcal - target.kcal) >= 50 || Math.abs(saved.plan.targets.proteinG - target.proteinG) >= 5)
+  const refit = async () => {
+    if (!saved || !target) return
+    const to = { kcal: target.kcal, proteinG: target.proteinG, carbG: target.carbG, fatG: target.fatG }
+    try {
+      setSaved(await mealPlans.save(rescaleMealPlan(saved.plan, to, PLAN_FOODS_BY_ID), saved.picks))
+      setError('')
+    } catch {
+      setError('Couldn’t update the meal plan. Check your connection.')
+    }
+  }
 
   if (editing) {
     return (
@@ -99,6 +115,14 @@ export function ClientMealPlan({
         </>
       ) : (
         <p className="muted">No meal plan yet.</p>
+      )}
+      {stale && (
+        <div className="draft-note" role="note" aria-label="Meal plan is out of date">
+          <p>
+            This plan fits the old targets of {fmt(saved.plan.targets.kcal)} calories. The same foods can fit the new {fmt(target.kcal)}.
+          </p>
+          <button className="primary" onClick={refit}>Fit to new targets</button>
+        </div>
       )}
       {saved !== undefined && (
         <button className="link" onClick={() => setEditing(true)}>
