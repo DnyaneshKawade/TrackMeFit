@@ -174,9 +174,10 @@ function stem(w: string): string {
  * "much", so "how much" questions still find amount cards. */
 export function words(text: string): string[] {
   const out: string[] = []
-  for (const raw of text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s]/g, ' ').split(/\s+/)) {
-    if (raw) for (const w of wordForms(raw)) out.push(w)
-  }
+  // Most text is plain English letters, which need no accent folding.
+  const lower = text.toLowerCase()
+  const plain = /[^ -~\s]/.test(lower) ? lower.normalize('NFKD') : lower
+  for (const raw of plain.match(/[a-z0-9]+/g) ?? []) for (const w of wordForms(raw)) out.push(w)
   return out
 }
 
@@ -336,21 +337,27 @@ export function buildIndex(cards: AskCard[]): AskIndex {
   }
   const avgAsk = askLen / Math.max(1, askDocs)
   const avgAnswer = ansLen / Math.max(1, docs.length - askDocs)
-  const lists = new Map<string, number[]>()
-  const askHolding = new Map<string, number>()
+  // One map look-up per word: its list, and how many ways of asking hold it.
+  const byWord = new Map<string, { list: number[]; ask: number }>()
   const normOf = (len: number, answer: boolean) => round4(((K1 + 1) / (1 + K1 * (1 - B + B * len / (answer ? avgAnswer : avgAsk)))) * (answer ? ANSWER_WEIGHT : 1))
   const docLen = new Int32Array(docs.length)
   docs.forEach((doc, d) => {
     docLen[d] = doc.answer ? -doc.len : doc.len
     const norm = normOf(doc.len, doc.answer)
+    const card = doc.answer ? -doc.card - 1 : doc.card
     for (const w of docWords[d]) {
-      let list = lists.get(w)
-      if (!list) lists.set(w, (list = []))
-      list.push(d, doc.answer ? -doc.card - 1 : doc.card, norm)
-      if (!doc.answer) askHolding.set(w, (askHolding.get(w) ?? 0) + 1)
-      else if (!askHolding.has(w)) askHolding.set(w, 0)
+      let entry = byWord.get(w)
+      if (!entry) byWord.set(w, (entry = { list: [], ask: 0 }))
+      entry.list.push(d, card, norm)
+      if (!doc.answer) entry.ask++
     }
   })
+  const lists = new Map<string, number[]>()
+  const askHolding = new Map<string, number>()
+  for (const [w, { list, ask }] of byWord) {
+    lists.set(w, list)
+    askHolding.set(w, ask)
+  }
   // The typo fixer is built the first time a question has a word no card uses.
   let fixer: ((w: string) => string | undefined) | undefined
   return {
