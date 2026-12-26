@@ -7,6 +7,13 @@ Newest first. One entry per finished piece of work: what changed, which tests co
 - It suggests one calorie or protein step when the numbers call for it; the coach saves it with the reply.
 - Clients shows a "Check-ins to answer" queue, going from one client to the next.
 - Tests: src/engine/checkInDraft.test.ts 1-6, src/coach/checkInQueue.test.tsx 7-8.
+## 2026-12-25: The app opens fast (T-299)
+- The app opens from the phone's saved sign-in. Before, it waited for two network trips first.
+- The app's page and main files are saved when a version installs. The app opens from that copy at once.
+- A fresh copy of the page is saved in the background, for the next open.
+- Every row rule now reads the signed-in person once per query, as Supabase advises.
+- The page links to the database early, and asks for its two fonts at once.
+- Tests: `src/auth/fastStart.test.ts` (5), `src/swSpeed.test.ts` (4), `build/swStamp.test.ts` (5), `src/db/rlsSpeed.test.ts` (2).
 
 ## 2026-12-25: Play Store listing (T-266)
 - Listing text in English and Hindi in build/storeListing.ts, checked against Play limits and name rules.
