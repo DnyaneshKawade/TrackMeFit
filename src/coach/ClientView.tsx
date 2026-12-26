@@ -23,6 +23,7 @@ import { Chat } from './Chat'
 import { ClientMealPlan } from './ClientMealPlan'
 import { quickReplies } from '../engine/coachReplies'
 import { WeekReview } from './WeekReview'
+import { StartKit } from './StartKit'
 import type { ChatStore } from './chat'
 import { ClientCheckIns } from './CheckIn'
 import type { CheckInStore } from './checkIns'
@@ -238,6 +239,25 @@ export function ClientView({
           first={first}
           today={today}
           healthShared={shares.health}
+        />
+      )}
+
+      {stores.profile && shares && target === null && plans?.length === 0 && weighIns && (
+        <StartKit
+          profile={stores.profile}
+          weightKg={weighIns.length ? weighIns.reduce((a, b) => (b.date > a.date ? b : a)).kg : null}
+          first={first}
+          today={today}
+          healthShared={shares.health}
+          onStart={async (t, p) => {
+            if (p) {
+              const saved = await stores.workouts.savePlan(p)
+              await stores.workouts.startBlock(saved.id!, today, 1)
+            }
+            if (t) setTarget(await stores.targets.save(t, today, 'manual'))
+            setPlans(await stores.workouts.plans())
+            setAdded(`${first}’s starting plan is set. ${first} sees it today.`)
+          }}
         />
       )}
 

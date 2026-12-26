@@ -13,9 +13,19 @@ export interface Evidence {
   studies: string[]
 }
 
-export type EvidenceId = 'loss-pace' | 'follow-plan' | 'diet-break' | 'sleep' | 'fewer-days' | 'steady' | 'habit' | 'hold' | 'build' | 'balance' | 'calorie-step' | 'protein'
+export type EvidenceId = 'loss-pace' | 'follow-plan' | 'diet-break' | 'sleep' | 'fewer-days' | 'steady' | 'habit' | 'hold' | 'build' | 'balance' | 'calorie-step' | 'protein' | 'drop-off' | 'early-results'
 
 export const EVIDENCE: Record<EvidenceId, Evidence> = {
+  'drop-off': {
+    says: ['People log less for weeks before they stop.', 'A short, kind message from a real person helps them come back.'],
+    sure: 'good',
+    studies: ['Mohr 2011', 'Alexander 2018', 'Burke 2011'],
+  },
+  'early-results': {
+    says: ['Little change in the first 2 weeks often comes before quitting.', 'Praise the habits they kept, not only the scale.'],
+    sure: 'good',
+    studies: ['Greenberg 2009', 'Unick 2015'],
+  },
   'calorie-step': {
     says: ['When weight stops moving, the body has adjusted to the calories.', 'A small step of 5 to 10% restarts the change.', 'Small steps cost less muscle than big cuts.'],
     sure: 'good',

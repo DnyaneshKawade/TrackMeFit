@@ -2,11 +2,26 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-26: T-296 coach guide
+
+Coaches can search 40 research cards in 7 topics from the Clients page. Each card says what to do, what studies found and how sure they are. Tests: guide.test.tsx 1-3.
+
+## 2026-12-26: T-295 starting plan and meal plan refit
+
+New clients get a one-tap starting plan from their sign-up answers. Risky health answers need a doctor's OK first. Meal plans now follow new targets with the same foods. Tests: startKit.test.ts 1-5, startKit.test.tsx 6-9.
+
+## 2026-12-26: Drop-off radar (T-294)
+- New `client_activity` database function: 4 weeks of food and workout days per client, in one call.
+- The radar compares each client with their own usual weeks, and watches slow starts.
+- Clients shows "Might stop soon" with reasons and a kind message to send in one tap.
+- Tests: src/db/clientActivity.test.ts 1-2, src/engine/dropRisk.test.ts 1-5, src/coach/dropRadar.test.tsx 6-7.
+
 ## 2026-12-26: Drafted check-in replies (T-293)
 - The app drafts each weekly check-in reply for the coach: a win, one change with its reason, a habit.
 - It suggests one calorie or protein step when the numbers call for it; the coach saves it with the reply.
 - Clients shows a "Check-ins to answer" queue, going from one client to the next.
 - Tests: src/engine/checkInDraft.test.ts 1-6, src/coach/checkInQueue.test.tsx 7-8.
+
 ## 2026-12-25: The app opens fast (T-299)
 - The app opens from the phone's saved sign-in. Before, it waited for two network trips first.
 - The app's page and main files are saved when a version installs. The app opens from that copy at once.

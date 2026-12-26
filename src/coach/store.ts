@@ -1,6 +1,7 @@
 // Coach links (spec T-026a): a coach makes a one-time code, the person who
 // enters it joins that coach. Either side can end the link.
 
+import type { Activity } from '../engine/dropRisk'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Nudge } from '../engine/coachNudges'
 import type { Habit } from '../engine/habits'
@@ -99,6 +100,8 @@ export interface CoachStore {
   /** Clients (of these) with a check-in from the last 2 weeks still waiting
    * for a reply (T-293). One request for all clients. */
   openCheckIns?(clientIds: string[], today: string): Promise<Set<string>>
+  /** Four weeks of activity per client, for the drop-off radar (T-294). One request. */
+  activity?(today: string): Promise<Map<string, Activity>>
 }
 
 export interface ResultShare {
@@ -153,8 +156,8 @@ export function memoryCoachStore(
     invites?: Invite[]
     /** The group board as the server would return it (T-290). */
     board?: BoardRow[]
-    /** Clients with a check-in waiting for a reply (T-293). */
     openCheckIns?: string[]
+    activity?: { [clientId: string]: Activity }
   } = {},
 ): CoachStore {
   const limit = start.limit ?? CLIENT_LIMIT
@@ -267,6 +270,9 @@ export function memoryCoachStore(
     },
     async inGroup(linkId: string) {
       return group.has(linkId)
+    },
+    async activity() {
+      return new Map(Object.entries(start.activity ?? {}))
     },
     async openCheckIns(clientIds: string[]) {
       return new Set((start.openCheckIns ?? []).filter((id) => clientIds.includes(id)))
@@ -476,6 +482,12 @@ export function supabaseCoachStore(sb: SupabaseClient, userId: string): CoachSto
       const { data, error } = await sb.rpc('coach_group_board', { p_today: today })
       if (error) throw error
       return (data as { first_name: string; days: number; is_me: boolean }[]).map((r) => ({ firstName: r.first_name, days: r.days, isMe: r.is_me }))
+    },
+    async activity(today: string) {
+      const { data, error } = await sb.rpc('client_activity', { p_today: today })
+      if (error) throw error
+      type R = { client_id: string; coached_since: string; food_weeks: number[]; workout_weeks: number[]; last_check_in: string | null }
+      return new Map((data as R[]).map((r) => [r.client_id, { coachedSince: r.coached_since, foodWeeks: r.food_weeks, workoutWeeks: r.workout_weeks, lastCheckIn: r.last_check_in }]))
     },
     async openCheckIns(clientIds: string[], today: string) {
       if (!clientIds.length) return new Set<string>()

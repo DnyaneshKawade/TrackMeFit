@@ -1,4 +1,7 @@
 import { useEffect, useState } from 'react'
+import { CoachGuide } from './guide/CoachGuide'
+import { DropRadar } from './DropRadar'
+import type { Activity } from '../engine/dropRisk'
 import type { FoodFinder } from '../food/finder'
 import { sortByAttention, type ClientAttention } from '../engine/attention'
 import { localDate } from '../log/types'
@@ -57,6 +60,9 @@ export function Clients({
   const [codes, setCodes] = useState<Invite[]>([])
   // Clients with a check-in waiting for a reply, for the review queue (T-293).
   const [waiting, setWaiting] = useState<Set<string>>(new Set())
+  // Four weeks of activity per client, for the drop-off radar (T-294).
+  const [activity, setActivity] = useState<Map<string, Activity>>(new Map())
+  const [guide, setGuide] = useState(false)
   const loadCodes = () => store.invites().then(setCodes, () => undefined)
 
   useEffect(() => {
@@ -99,6 +105,11 @@ export function Clients({
     if (!clients?.length || open || !store.openCheckIns) return
     store.openCheckIns(clients.map((c) => c.client.clientId), today).then(setWaiting, () => undefined)
   }, [clients, open, store, today])
+
+  useEffect(() => {
+    if (!clients?.length || !store.activity) return
+    store.activity(today).then(setActivity, () => undefined)
+  }, [clients, store, today])
 
   const queue = (clients ?? []).filter((c) => waiting.has(c.client.clientId))
   const openItem = (item: ClientAttention<ClientRow>) => storesFor && setOpen({ item, stores: storesFor(item.client.clientId) })
@@ -176,6 +187,8 @@ export function Clients({
       />
     )
 
+  if (guide) return <CoachGuide onBack={() => setGuide(false)} />
+
   if (editingProgram)
     return (
       <main className="log">
@@ -206,6 +219,7 @@ export function Clients({
         </div>
       )}
       {error && <p className="error" role="alert">{error}</p>}
+      <button className="link guide-link" onClick={() => setGuide(true)}>Coach guide: what the research says</button>
       {queue.length > 0 && storesFor && (
         <section className="tile tile-blue check-queue" aria-label="Check-ins to answer">
           <span className="tile-k">Check-ins to answer</span>
@@ -215,6 +229,9 @@ export function Clients({
             Start with {queue[0].client.name.split(' ')[0]}
           </button>
         </section>
+      )}
+      {clients && clients.length > 0 && (
+        <DropRadar clients={clients} activity={activity} today={today} chat={chat} onOpen={storesFor ? openItem : undefined} />
       )}
       {clients && clients.length > 0 && chat && (
         <CoachToday clients={clients} chat={chat} onOpen={storesFor ? (item) => setOpen({ item, stores: storesFor(item.client.clientId) }) : undefined} />
