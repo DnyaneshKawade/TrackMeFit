@@ -52,6 +52,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-297 | Fix: picked buttons in setup (Sex, health, goal) went white on white | e2e/app.e2e.ts "picked setup choices stay readable" |
 | T-296 | Coach guide: 40 research cards in 7 topics, searchable, on the Clients page | src/coach/guide/guide.test.tsx 1-3 |
 | T-295 | Starting plan for new clients (targets, workout plan, doctor's OK) and meal plans that follow new targets | src/engine/startKit.test.ts 1-5, src/coach/startKit.test.tsx 6-9 |
 | T-294 | Drop-off radar: compares each client with their own usual weeks and flags drifting clients with a kind message ([spec](../specs/T-294-drop-off-radar.md)) | src/db/clientActivity.test.ts 1-2, src/engine/dropRisk.test.ts 1-5, src/coach/dropRadar.test.tsx 6-7 |
