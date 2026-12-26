@@ -173,7 +173,7 @@
 /* Coach pages on a laptop (T-291): two columns on big screens. */
 @media (min-width: 960px) {
   main.clients { max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; align-items: start; }
-  main.clients > h2, main.clients > .back, main.clients > .stat-tiles, main.clients > .error, main.clients > .coach-today, main.clients > .check-queue { grid-column: 1 / -1; }
+  main.clients > h2, main.clients > .back, main.clients > .stat-tiles, main.clients > .error, main.clients > .coach-today, main.clients > .check-queue, main.clients > .drop-radar { grid-column: 1 / -1; }
   main.clients > * { min-width: 0; }
   :root:has(main.clients) .topbar { max-width: 1040px; }
 }
@@ -188,3 +188,8 @@
 .draft-note p { margin: 4px 0; }
 .draft-step strong { display: block; }
 .draft-step .check { display: flex; gap: 8px; align-items: center; min-height: 48px; }
+
+/* Drop-off radar (T-294). */
+.drop-radar .risk-at-risk { color: var(--danger); font-weight: 600; }
+.drop-radar .risk-drifting { background: var(--warn-bg); color: var(--ink); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
+.drop-radar .risk-reasons { margin: 4px 0; padding-left: 18px; }
