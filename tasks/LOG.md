@@ -3,6 +3,10 @@
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
 
+## 2026-12-26: T-298 no more blank buttons in setup
+
+DK found a blank button on the plan step. The setup pill style hit every button in a choice row, including main buttons. Now it only styles pick buttons. A new browser test walks all setup steps and the 4 tabs, in day and night, and fails on any button with unreadable words.
+
 ## 2026-12-26: Ask index builds faster (T-244)
 - Words are read in one pass, and accents are folded only when the text has them.
 - Each word needs one map look-up while the index is built.

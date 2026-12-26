@@ -910,24 +910,92 @@ test('Coach pages use two columns on a laptop (T-291)', async ({ page }) => {
   expect(errors).toEqual([])
 })
 
-// T-297: a picked choice in setup keeps readable text (white on white was a bug).
-test('picked setup choices stay readable', async ({ page }) => {
-  await page.goto('/')
-  await page.getByText('Create account', { exact: true }).first().click()
-  await page.getByLabel(/Tracking my own fitness/).check()
-  await page.getByLabel('Your name').fill('Asha')
-  await page.getByLabel('Email').fill(EMAIL)
-  await page.getByLabel('Password').fill(PASSWORD)
-  await page.getByRole('button', { name: 'Create account' }).click()
-  await page.getByRole('button', { name: 'Female' }).click()
-  const ratio = await page.getByRole('button', { name: 'Female' }).evaluate((el) => {
-    const lum = (c: string) => {
-      const [r, g, b] = c.match(/[\d.]+/g)!.map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
-      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+// T-297, T-298: every button in setup and on the main tabs has readable
+// words, in day and night (white on white was a bug twice).
+async function unreadableButtons(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    type C = { r: number; g: number; b: number; a: number }
+    const parse = (c: string): C | null => {
+      const m = c.match(/[\d.]+/g)
+      if (!m) return null
+      const [r, g, b, a = 1] = m.map(Number)
+      return { r, g, b, a }
     }
-    const s = getComputedStyle(el)
-    const [a, b] = [lum(s.color), lum(s.backgroundColor)]
-    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    const bgOf = (start: Element) => {
+      const layers: C[] = []
+      for (let el: Element | null = start; el; el = el.parentElement) {
+        const c = parse(getComputedStyle(el).backgroundColor)
+        if (c && c.a > 0) {
+          layers.push(c)
+          if (c.a >= 0.99) break
+        }
+      }
+      let out = { r: 255, g: 255, b: 255 }
+      for (const l of layers.reverse()) out = { r: l.r * l.a + out.r * (1 - l.a), g: l.g * l.a + out.g * (1 - l.a), b: l.b * l.a + out.b * (1 - l.a) }
+      return out
+    }
+    const lum = ({ r, g, b }: { r: number; g: number; b: number }) => {
+      const f = (v: number) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+      return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+    }
+    const bad: string[] = []
+    for (const el of document.querySelectorAll<HTMLElement>('button, a, [role=button], [role=tab]')) {
+      const text = el.textContent?.trim()
+      if (!text || !el.offsetParent || (el as HTMLButtonElement).disabled) continue
+      const fg = lum(parse(getComputedStyle(el).color)!)
+      const bg = lum(bgOf(el))
+      const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05)
+      if (ratio < 3) bad.push(`${text.slice(0, 30)} (${ratio.toFixed(1)})`)
+    }
+    return bad
   })
-  expect(ratio).toBeGreaterThanOrEqual(4.5)
-})
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`every button in setup and the tabs is readable (${colorScheme})`, async ({ page }) => {
+    test.setTimeout(90_000)
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/')
+    await page.getByText('Create account', { exact: true }).first().click()
+    await page.getByLabel(/Tracking my own fitness/).check()
+    await page.getByLabel('Your name').fill('Asha')
+    await page.getByLabel('Email').fill(EMAIL)
+    await page.getByLabel('Password').fill(PASSWORD)
+    await page.getByRole('button', { name: 'Create account' }).click()
+    const bad: string[] = []
+    const note = async (where: string) => bad.push(...(await unreadableButtons(page)).map((b) => `${where}: ${b}`))
+    for (let step = 1; step <= 8; step++) {
+      const title = (await page.locator('h1').first().textContent()) ?? ''
+      if (/Health/.test(title)) {
+        const nones = page.getByRole('button', { name: /^None/ })
+        for (let k = 0; k < (await nones.count()); k++) await nones.nth(k).click()
+      } else {
+        const groups = page.locator('.choice')
+        for (let g = 0; g < (await groups.count()); g++) {
+          const pick = groups.nth(g).locator('button[aria-pressed]')
+          if (await pick.count()) await pick.first().click()
+        }
+        const lose = page.getByRole('button', { name: /^Lose/ })
+        if (await lose.count()) await lose.first().click()
+      }
+      for (const [label, value] of [['Date of birth', '1994-12-24'], ['Height (cm)', '170'], ['Weight today (kg)', '70']]) {
+        const field = page.getByLabel(label, { exact: true })
+        if (await field.count()) await field.fill(value)
+      }
+      await note(title)
+      const next = page.getByRole('button', { name: /^(Next|Skip this step)$/ })
+      if (!(await next.count())) break
+      await next.click()
+      await expect(page.locator('h1').first()).not.toHaveText(/Making/, { timeout: 15_000 })
+    }
+    await expect(page.getByRole('button', { name: 'Yes, suggest a plan' })).toBeVisible()
+    await note('Your plan')
+    await page.getByRole('button', { name: 'Start my plan' }).click()
+    for (const tab of ['Today', 'Workouts', 'Progress', 'Me']) {
+      await page.getByRole('tab', { name: tab }).click()
+      await page.waitForTimeout(500)
+      await note(tab)
+    }
+    expect(bad).toEqual([])
+  })
+}

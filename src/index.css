@@ -422,8 +422,8 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 :root .onboarding .field input:focus-visible, :root .onboarding .field select:focus-visible, :root .gym .field input:focus-visible, :root .admin .field input:focus-visible {
   border-color: var(--pv); background: var(--card); outline: none;
 }
-:root .onboarding .choice button { min-height: 44px; border-radius: 14px; padding: 0 16px; border-color: transparent; }
-:root .onboarding .choice button:not([aria-pressed='true']) { background: var(--soft); }
+:root .onboarding .choice button[aria-pressed] { min-height: 44px; border-radius: 14px; padding: 0 16px; border-color: transparent; }
+:root .onboarding .choice button[aria-pressed='false'] { background: var(--soft); }
 :root .onboarding .info { background: var(--tile-blue); border-radius: 20px; padding: 14px 16px; }
 :root .onboarding .plan-targets { background: var(--tile-blue); border-radius: 24px; padding: 18px; }
 :root .onboarding .plan-targets strong { font-family: var(--head); }
@@ -498,8 +498,8 @@ h1, h2, h3, .topbar-hello strong, .left .ring-text strong, .left .bars strong, .
 :root .onboarding h1 { font-family: var(--head); font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 6px 0 4px; }
 :root .onboarding .step-count { font-size: 13px; font-weight: 600; margin: 14px 0 0; }
 :root .onboarding .field input, :root .onboarding .field select { min-height: 50px; border-radius: 16px; border: 1.5px solid transparent; background: var(--soft); }
-:root .onboarding .choice button { border-radius: 999px; }
-:root .onboarding .choice button:not([aria-pressed='true']) { background: var(--card); }
+:root .onboarding .choice button[aria-pressed] { border-radius: 999px; }
+:root .onboarding .choice button[aria-pressed='false'] { background: var(--card); }
 :root .onboarding .link.inline { font-weight: 700; text-decoration: none; color: var(--pv); }
 /* Pages inside a tab drop the top bar, like template pages 10-13 and 18-19. */
 .sub-page .topbar { display: none; }
