@@ -52,6 +52,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-296 | Coach guide: 40 research cards in 7 topics, searchable, on the Clients page | src/coach/guide/guide.test.tsx 1-3 |
 | T-295 | Starting plan for new clients (targets, workout plan, doctor's OK) and meal plans that follow new targets | src/engine/startKit.test.ts 1-5, src/coach/startKit.test.tsx 6-9 |
 | T-294 | Drop-off radar: compares each client with their own usual weeks and flags drifting clients with a kind message ([spec](../specs/T-294-drop-off-radar.md)) | src/db/clientActivity.test.ts 1-2, src/engine/dropRisk.test.ts 1-5, src/coach/dropRadar.test.tsx 6-7 |
 | T-293 | Drafted check-in replies with one suggested target change, and a review queue for coaches ([spec](../specs/T-293-check-in-drafts.md)) | src/engine/checkInDraft.test.ts 1-6, src/coach/checkInQueue.test.tsx 7-8 |

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { CoachGuide } from './guide/CoachGuide'
 import { DropRadar } from './DropRadar'
 import type { Activity } from '../engine/dropRisk'
 import type { FoodFinder } from '../food/finder'
@@ -61,6 +62,7 @@ export function Clients({
   const [waiting, setWaiting] = useState<Set<string>>(new Set())
   // Four weeks of activity per client, for the drop-off radar (T-294).
   const [activity, setActivity] = useState<Map<string, Activity>>(new Map())
+  const [guide, setGuide] = useState(false)
   const loadCodes = () => store.invites().then(setCodes, () => undefined)
 
   useEffect(() => {
@@ -185,6 +187,8 @@ export function Clients({
       />
     )
 
+  if (guide) return <CoachGuide onBack={() => setGuide(false)} />
+
   if (editingProgram)
     return (
       <main className="log">
@@ -215,6 +219,7 @@ export function Clients({
         </div>
       )}
       {error && <p className="error" role="alert">{error}</p>}
+      <button className="link guide-link" onClick={() => setGuide(true)}>Coach guide: what the research says</button>
       {queue.length > 0 && storesFor && (
         <section className="tile tile-blue check-queue" aria-label="Check-ins to answer">
           <span className="tile-k">Check-ins to answer</span>

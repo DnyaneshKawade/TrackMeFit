@@ -200,3 +200,14 @@
 .start-kit .kit-why { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
 .start-kit .kit-ok { display: flex; gap: 8px; align-items: flex-start; margin: 12px 0; min-height: 48px; }
 .start-kit .primary { margin-top: 12px; width: 100%; }
+
+/* Coach guide (T-296). */
+.coach-guide input[type='search'] { width: 100%; min-height: 48px; margin: 8px 0; }
+.coach-guide .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.coach-guide .chips button { min-height: 40px; }
+.guide-cards { list-style: none; padding: 0; display: grid; gap: 8px; }
+.guide-cards > li { background: var(--card); border-radius: 18px; padding: 12px 14px; }
+.guide-cards summary { font-weight: 600; min-height: 32px; cursor: pointer; }
+.guide-cards h4 { margin: 10px 0 4px; font-size: 14px; }
+.guide-cards ul { margin: 0; padding-left: 18px; }
+main.clients > .guide-link { grid-column: 1 / -1; justify-self: start; }
