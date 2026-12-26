@@ -2,6 +2,11 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-26: Drafted check-in replies (T-293)
+- The app drafts each weekly check-in reply for the coach: a win, one change with its reason, a habit.
+- It suggests one calorie or protein step when the numbers call for it; the coach saves it with the reply.
+- Clients shows a "Check-ins to answer" queue, going from one client to the next.
+- Tests: src/engine/checkInDraft.test.ts 1-6, src/coach/checkInQueue.test.tsx 7-8.
 ## 2026-12-25: The app opens fast (T-299)
 - The app opens from the phone's saved sign-in. Before, it waited for two network trips first.
 - The app's page and main files are saved when a version installs. The app opens from that copy at once.

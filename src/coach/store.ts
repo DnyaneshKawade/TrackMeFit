@@ -96,6 +96,9 @@ export interface CoachStore {
   resultShares?(linkId: string): Promise<ResultShare[]>
   askResultShare?(linkId: string, body: string): Promise<ResultShare>
   answerResultShare?(id: string, yes: boolean): Promise<void>
+  /** Clients (of these) with a check-in from the last 2 weeks still waiting
+   * for a reply (T-293). One request for all clients. */
+  openCheckIns?(clientIds: string[], today: string): Promise<Set<string>>
 }
 
 export interface ResultShare {
@@ -150,6 +153,8 @@ export function memoryCoachStore(
     invites?: Invite[]
     /** The group board as the server would return it (T-290). */
     board?: BoardRow[]
+    /** Clients with a check-in waiting for a reply (T-293). */
+    openCheckIns?: string[]
   } = {},
 ): CoachStore {
   const limit = start.limit ?? CLIENT_LIMIT
@@ -262,6 +267,9 @@ export function memoryCoachStore(
     },
     async inGroup(linkId: string) {
       return group.has(linkId)
+    },
+    async openCheckIns(clientIds: string[]) {
+      return new Set((start.openCheckIns ?? []).filter((id) => clientIds.includes(id)))
     },
     async resultShares(linkId: string) {
       return shares.filter((s) => s.linkId === linkId).map((s) => ({ id: s.id, body: s.body, status: s.status })).reverse()
@@ -468,6 +476,15 @@ export function supabaseCoachStore(sb: SupabaseClient, userId: string): CoachSto
       const { data, error } = await sb.rpc('coach_group_board', { p_today: today })
       if (error) throw error
       return (data as { first_name: string; days: number; is_me: boolean }[]).map((r) => ({ firstName: r.first_name, days: r.days, isMe: r.is_me }))
+    },
+    async openCheckIns(clientIds: string[], today: string) {
+      if (!clientIds.length) return new Set<string>()
+      const from = new Date(today + 'T00:00:00')
+      from.setDate(from.getDate() - 14)
+      const since = `${from.getFullYear()}-${String(from.getMonth() + 1).padStart(2, '0')}-${String(from.getDate()).padStart(2, '0')}`
+      const { data, error } = await sb.from('check_ins').select('user_id').in('user_id', clientIds).is('coach_reply', null).gte('week_start', since)
+      if (error) throw error
+      return new Set((data as { user_id: string }[]).map((r) => r.user_id))
     },
     async resultShares(linkId: string) {
       const { data, error } = await sb.from('result_shares').select('id, body, status').eq('link_id', linkId).order('created_at', { ascending: false }).limit(5)

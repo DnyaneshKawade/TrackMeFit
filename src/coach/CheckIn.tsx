@@ -1,4 +1,8 @@
 import { useEffect, useState } from 'react'
+import type { ClientSummary } from '../engine/attention'
+import { draftCheckIn, type CheckInDraft } from '../engine/checkInDraft'
+import type { TargetValues } from '../targets/types'
+import { WhyCard } from './WhyCard'
 import type { WeighIn } from '../progress/types'
 import { checkAnswers, describeWeekWeight, MAX_NOTE, MAX_REPLY, QUESTIONS, scoreLine, weekLabel, weekWeight, type Answers, type CheckIn, type CheckInStore, type Score } from './checkIns'
 import { Skeleton } from '../ui/Skeleton'
@@ -74,10 +78,24 @@ export function CheckInView({ c, replyLabel }: { c: CheckIn; replyLabel: string 
 }
 
 /** A client's check-ins for their coach, with the week's weight and a reply box (T-026e). */
-export function ClientCheckIns({ store, weighIns, first }: { store: CheckInStore; weighIns: WeighIn[] | null; first: string }) {
+/** What the coach's reply draft needs (T-293). */
+export interface DraftFor {
+  client: ClientSummary
+  target: TargetValues | null
+  latestKg: number | null
+  /** Saves the suggested target change, after the coach sends the reply. */
+  onApply: (values: TargetValues) => Promise<void>
+  /** Opens the next client with a check-in waiting, once this one is sent. */
+  next?: { name: string; go: () => void }
+}
+
+export function ClientCheckIns({ store, weighIns, first, draftFor }: { store: CheckInStore; weighIns: WeighIn[] | null; first: string; draftFor?: DraftFor }) {
   const [list, setList] = useState<CheckIn[] | null>(null)
   const [drafts, setDrafts] = useState<Record<string, string>>({})
   const [error, setError] = useState<string | null>(null)
+  const [plan, setPlan] = useState<{ id: string; draft: CheckInDraft } | null>(null)
+  const [apply, setApply] = useState(true)
+  const [done, setDone] = useState<string | null>(null)
 
   useEffect(() => {
     store.list(8).then(setList, () => {
@@ -85,6 +103,17 @@ export function ClientCheckIns({ store, weighIns, first }: { store: CheckInStore
       setError('Couldn’t load check-ins. Check your connection.')
     })
   }, [store])
+
+  // The newest check-in without a reply gets a drafted reply, once (T-293).
+  useEffect(() => {
+    if (!list || !draftFor || plan) return
+    const open = list.findIndex((c) => !c.reply)
+    if (open !== 0) return
+    const draft = draftCheckIn({ client: draftFor.client, checks: list, target: draftFor.target, latestKg: draftFor.latestKg })
+    if (!draft) return
+    setPlan({ id: list[0].id, draft })
+    setDrafts((d) => ({ ...d, [list[0].id]: d[list[0].id] || draft.text }))
+  }, [list, draftFor, plan])
 
   const send = async (c: CheckIn) => {
     const text = (drafts[c.id] ?? '').trim()
@@ -94,8 +123,17 @@ export function ClientCheckIns({ store, weighIns, first }: { store: CheckInStore
       const saved = await store.reply(c.id, text)
       setList((l) => l?.map((x) => (x.id === c.id ? saved : x)) ?? null)
     } catch {
-      setError('Couldn’t send the reply. Check your connection.')
+      return setError('Couldn’t send the reply. Check your connection.')
     }
+    const step = plan?.id === c.id && apply ? plan.draft.step : null
+    if (step && draftFor) {
+      try {
+        await draftFor.onApply(step.values)
+        setDone(`Reply sent. New targets saved: ${step.line}.`)
+      } catch {
+        setError('Reply sent, but the new targets weren’t saved. Change them below.')
+      }
+    } else setDone('Reply sent.')
   }
 
   return (
@@ -114,6 +152,24 @@ export function ClientCheckIns({ store, weighIns, first }: { store: CheckInStore
             <CheckInView c={c} replyLabel="You replied:" />
             {!c.reply && (
               <div className="check-in-answer">
+                {plan?.id === c.id && (
+                  <div className="draft-note" role="note" aria-label="Drafted reply">
+                    <p className="muted">Drafted from {first}’s week. Change anything before you send.</p>
+                    {plan.draft.step ? (
+                      <div className="draft-step">
+                        <strong>Suggested change: {plan.draft.step.line}</strong>
+                        <p className="muted">{plan.draft.step.why}</p>
+                        <label className="check">
+                          <input type="checkbox" checked={apply} onChange={(e) => setApply(e.target.checked)} />
+                          Save this change when I send
+                        </label>
+                      </div>
+                    ) : (
+                      <p className="muted">No target change this week. {plan.draft.why}</p>
+                    )}
+                    <WhyCard evidence={plan.draft.evidence} />
+                  </div>
+                )}
                 <label className="field">
                   <span>Reply to {first}</span>
                   <textarea value={drafts[c.id] ?? ''} maxLength={MAX_REPLY} onChange={(e) => setDrafts({ ...drafts, [c.id]: e.target.value })} />
@@ -123,6 +179,16 @@ export function ClientCheckIns({ store, weighIns, first }: { store: CheckInStore
             )}
           </article>
         ))
+      )}
+      {done && (
+        <p role="status" className="sent">
+          {done}{' '}
+          {draftFor?.next && (
+            <button className="link" onClick={draftFor.next.go}>
+              Next check-in: {draftFor.next.name}
+            </button>
+          )}
+        </p>
       )}
     </section>
   )

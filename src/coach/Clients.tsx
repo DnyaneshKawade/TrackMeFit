@@ -55,6 +55,8 @@ export function Clients({
   const [ends, setEnds] = useState<LinkEnd[]>([])
   // Codes that still work (T-095).
   const [codes, setCodes] = useState<Invite[]>([])
+  // Clients with a check-in waiting for a reply, for the review queue (T-293).
+  const [waiting, setWaiting] = useState<Set<string>>(new Set())
   const loadCodes = () => store.invites().then(setCodes, () => undefined)
 
   useEffect(() => {
@@ -90,6 +92,30 @@ export function Clients({
     await templates!.deletePlan(id)
     setPrograms(await templates!.plans())
     setEditingProgram(null)
+  }
+
+  // Asked again when the coach comes back from a client's page.
+  useEffect(() => {
+    if (!clients?.length || open || !store.openCheckIns) return
+    store.openCheckIns(clients.map((c) => c.client.clientId), today).then(setWaiting, () => undefined)
+  }, [clients, open, store, today])
+
+  const queue = (clients ?? []).filter((c) => waiting.has(c.client.clientId))
+  const openItem = (item: ClientAttention<ClientRow>) => storesFor && setOpen({ item, stores: storesFor(item.client.clientId) })
+  const nextAfter = (id: string) => {
+    const next = queue.find((c) => c.client.clientId !== id)
+    if (!next) return undefined
+    return {
+      name: next.client.name.split(' ')[0],
+      go: () => {
+        setWaiting((w) => {
+          const s = new Set(w)
+          s.delete(id)
+          return s
+        })
+        openItem(next)
+      },
+    }
   }
 
   // Counted again when the coach comes back from a client's page.
@@ -135,6 +161,7 @@ export function Clients({
   if (open)
     return (
       <ClientView
+        key={open.item.client.linkId}
         client={open.item.client}
         flags={open.item.flags}
         stores={open.stores}
@@ -145,6 +172,7 @@ export function Clients({
         programs={programs ?? []}
         loadFoods={loadFoods}
         onBack={() => setOpen(null)}
+        nextCheckIn={nextAfter(open.item.client.clientId)}
       />
     )
 
@@ -178,6 +206,16 @@ export function Clients({
         </div>
       )}
       {error && <p className="error" role="alert">{error}</p>}
+      {queue.length > 0 && storesFor && (
+        <section className="tile tile-blue check-queue" aria-label="Check-ins to answer">
+          <span className="tile-k">Check-ins to answer</span>
+          <strong className="tile-big">{queue.length}</strong>
+          <p className="muted">Each reply is drafted for you. Read, change, send.</p>
+          <button className="primary" onClick={() => openItem(queue[0])}>
+            Start with {queue[0].client.name.split(' ')[0]}
+          </button>
+        </section>
+      )}
       {clients && clients.length > 0 && chat && (
         <CoachToday clients={clients} chat={chat} onOpen={storesFor ? (item) => setOpen({ item, stores: storesFor(item.client.clientId) }) : undefined} />
       )}

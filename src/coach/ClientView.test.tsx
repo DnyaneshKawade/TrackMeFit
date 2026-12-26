@@ -243,6 +243,9 @@ describe('check-ins on the client page (T-026e)', () => {
     expect(within(week).getByText(/Energy 2 · Sleep 3/)).toBeTruthy()
     expect(within(week).getByText('“Office party”')).toBeTruthy()
     expect(within(week).getByText(/Average 70\.\d kg, down 0\.\d kg from the week before\./)).toBeTruthy()
+    // The reply comes drafted (T-293); an empty one is not sent.
+    expect((within(week).getByLabelText('Reply to Asha') as HTMLTextAreaElement).value).toMatch(/^Hi Asha/)
+    fireEvent.change(within(week).getByLabelText('Reply to Asha'), { target: { value: '' } })
     fireEvent.click(within(week).getByRole('button', { name: 'Send reply' }))
     expect((await screen.findByRole('alert')).textContent).toBe('Write a reply first.')
     fireEvent.change(within(week).getByLabelText('Reply to Asha'), { target: { value: 'Yes, two rotis.' } })
