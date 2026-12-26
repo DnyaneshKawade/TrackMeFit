@@ -1,6 +1,6 @@
 // Spec T-190: a meal typed in one line.
 import { describe, expect, it } from 'vitest'
-import { amountOf, looksLikeMeal, parseItem, parseMealLine, rankForLine } from './mealLine'
+import { amountOf, looksLikeMeal, parseItem, parseMealLine, plainDishFor, rankForLine } from './mealLine'
 import type { Food } from './types'
 
 const food = (name: string, portions: Food['portions']): Food => ({
@@ -46,8 +46,9 @@ describe('one-line meal matches (T-190)', () => {
     const packaged = food('Roti, packaged', [])
     const plate = food('2 roti + dal', [{ label: '1 plate', grams: 230 }])
     const ghee = food('Roti with ghee', [{ label: '1 roti', grams: 43 }])
-    expect(rankForLine([packaged, plate, ghee], parseItem('2 roti')!).map((f) => f.name)).toEqual(['Roti with ghee', '2 roti + dal', 'Roti, packaged'])
-    expect(rankForLine([packaged, plate, ghee], parseItem('1 plate roti')!).map((f) => f.name)).toEqual(['2 roti + dal', 'Roti with ghee', 'Roti, packaged'])
+    // A combo plate is never picked for a plain word (T-299).
+    expect(rankForLine([packaged, plate, ghee], parseItem('2 roti')!).map((f) => f.name)).toEqual(['Roti, packaged', 'Roti with ghee', '2 roti + dal'])
+    expect(rankForLine([packaged, plate, ghee], parseItem('1 plate roti')!).map((f) => f.name)).toEqual(['2 roti + dal', 'Roti, packaged', 'Roti with ghee'])
     expect(rankForLine([packaged, plate], parseItem('80 g roti')!).map((f) => f.name)).toEqual(['Roti, packaged', '2 roti + dal'])
   })
 })
@@ -62,5 +63,45 @@ describe('spoken meals (T-194)', () => {
     expect(parseMealLine('do roti 200 g paneer').map((i) => i.words)).toEqual(['roti', 'paneer'])
     expect(parseMealLine('1 plate chicken 65').map((i) => i.words)).toEqual(['chicken 65'])
     expect(parseMealLine('cup of tea with a biscuit').map((i) => i.words)).toEqual(['tea with a biscuit'])
+  })
+})
+
+describe('plain words pick the plain dish (T-299)', () => {
+  const plate = (name: string, label = '1 plate') => food(name, [{ label, grams: 300 }])
+  const bowl = (name: string) => food(name, [{ label: '1 katori (150 g)', grams: 150 }])
+
+  it('1. "dal" is a bowl of dal, not a dal chawal plate or a puri combo', () => {
+    const dalChawal = plate('Dal chawal (plate)', '1 plate (dal + rice)')
+    const moong = bowl('Moong dal')
+    expect(rankForLine([dalChawal, moong], parseItem('dal')!)[0].name).toBe('Moong dal')
+    const puri = plate('Puri with aloo sabzi (plate)')
+    const sukhi = bowl('Sukhi aloo sabzi (haldi wale aloo)')
+    expect(rankForLine([puri, sukhi], parseItem('aloo sabzi')!)[0].name).toBe('Sukhi aloo sabzi (haldi wale aloo)')
+  })
+
+  it('2. asking for the combo still gets the combo', () => {
+    const dalChawal = plate('Dal chawal (plate)', '1 plate (dal + rice)')
+    expect(rankForLine([bowl('Arhar dal'), dalChawal], parseItem('dal chawal')!)[0].name).toBe('Dal chawal (plate)')
+  })
+
+  it('3. fewest extra words wins: "toor dal" is not a chutney', () => {
+    const chutney = food('Kandi pachadi', [{ label: '2 tbsp (toor dal chutney)', grams: 30 }])
+    expect(rankForLine([chutney, bowl('Dal tadka (toor dal)')], parseItem('toor dal')!)[0].name).toBe('Dal tadka (toor dal)')
+  })
+
+  it('4. every word said must be in the name, and dry foods lose', () => {
+    const rusk = food('Rusk (toast)', [{ label: '2 rusk', grams: 20 }])
+    const chai = food('Chai with milk, no sugar', [{ label: '1 cup (120 ml)', grams: 120 }])
+    expect(rankForLine([rusk, chai], parseItem('chai')!)[0].name).toBe('Chai with milk, no sugar')
+    const dry = food('Masoor dal (red lentils), dry', [])
+    expect(rankForLine([dry, bowl('Masoor dal tadka')], parseItem('masoor dal')!)[0].name).toBe('Masoor dal tadka')
+  })
+
+  it('5. plain words with raw or packed matches use the everyday dish', () => {
+    expect(plainDishFor(parseItem('rice')!)).toBe('steamed rice')
+    expect(plainDishFor(parseItem('2 egg')!)).toBe('boiled egg')
+    const dryRice = food('Rice', [])
+    const steamed = food('Steamed rice', [{ label: '1 katori (150 g)', grams: 150 }])
+    expect(rankForLine([dryRice, steamed], parseItem('rice')!)[0].name).toBe('Steamed rice')
   })
 })
