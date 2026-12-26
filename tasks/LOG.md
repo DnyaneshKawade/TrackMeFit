@@ -2,6 +2,10 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+## 2026-12-26: T-297 picked setup buttons readable again
+
+DK found that picking Female in setup made the button blank. Setup styles set a white background on every choice, so the picked one had white text on white. Now only unpicked choices get that background. A browser test checks the contrast.
+
 ## 2026-12-26: T-296 coach guide
 
 Coaches can search 40 research cards in 7 topics from the Clients page. Each card says what to do, what studies found and how sure they are. Tests: guide.test.tsx 1-3.

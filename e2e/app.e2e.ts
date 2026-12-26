@@ -909,3 +909,25 @@ test('Coach pages use two columns on a laptop (T-291)', async ({ page }) => {
   await expectNoSideScroll(page)
   expect(errors).toEqual([])
 })
+
+// T-297: a picked choice in setup keeps readable text (white on white was a bug).
+test('picked setup choices stay readable', async ({ page }) => {
+  await page.goto('/')
+  await page.getByText('Create account', { exact: true }).first().click()
+  await page.getByLabel(/Tracking my own fitness/).check()
+  await page.getByLabel('Your name').fill('Asha')
+  await page.getByLabel('Email').fill(EMAIL)
+  await page.getByLabel('Password').fill(PASSWORD)
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await page.getByRole('button', { name: 'Female' }).click()
+  const ratio = await page.getByRole('button', { name: 'Female' }).evaluate((el) => {
+    const lum = (c: string) => {
+      const [r, g, b] = c.match(/[\d.]+/g)!.map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 })
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const s = getComputedStyle(el)
+    const [a, b] = [lum(s.color), lum(s.backgroundColor)]
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+  })
+  expect(ratio).toBeGreaterThanOrEqual(4.5)
+})
