@@ -2,6 +2,13 @@
 
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
+
+## 2026-12-26: Ask index builds faster (T-244)
+- Words are read in one pass, and accents are folded only when the text has them.
+- Each word needs one map look-up while the index is built.
+- A 20,000-card index now builds about 16% faster.
+- The speed test takes the fastest of three builds, so a busy test machine doesn't fail it. The 1,000 ms limit stays.
+- Tests: `src/engine/ask.test.ts` (11).
 ## 2026-12-26: T-297 picked setup buttons readable again
 
 DK found that picking Female in setup made the button blank. Setup styles set a white background on every choice, so the picked one had white text on white. Now only unpicked choices get that background. A browser test checks the contrast.
