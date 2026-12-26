@@ -52,6 +52,7 @@ The single list of work for Track Me Fit. Update it in the same change as the wo
 
 | ID | Task | Tests |
 |---|---|---|
+| T-298 | Fix: "Yes, suggest a plan" button was blank on the plan step; plan card Back and Next in one row; browser test checks every button in setup and the tabs, day and night | e2e/app.e2e.ts "every button in setup and the tabs is readable" |
 | T-297 | Fix: picked buttons in setup (Sex, health, goal) went white on white | e2e/app.e2e.ts "picked setup choices stay readable" |
 | T-296 | Coach guide: 40 research cards in 7 topics, searchable, on the Clients page | src/coach/guide/guide.test.tsx 1-3 |
 | T-295 | Starting plan for new clients (targets, workout plan, doctor's OK) and meal plans that follow new targets | src/engine/startKit.test.ts 1-5, src/coach/startKit.test.tsx 6-9 |
