@@ -3,7 +3,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import type { FoodFinder } from '../food/finder'
-import { amountOf, rankForLine, type LineItem } from '../food/mealLine'
+import { amountOf, plainDishFor, rankForLine, type LineItem } from '../food/mealLine'
 import { createSearchIndex, searchFoods } from '../food/search'
 import { amountFor, type Food } from '../food/types'
 
@@ -55,7 +55,11 @@ export function MealLine({
     if (!index) return
     setRows(
       items.slice(0, MAX_ITEMS).map((item) => {
-        const choices = rankForLine(searchFoods(index, item.words, CHOICES * 2), item).slice(0, CHOICES)
+        const plain = plainDishFor(item)
+        const found = searchFoods(index, item.words, CHOICES * 2)
+        // The everyday dish ("steamed rice" for "rice") is always a choice.
+        if (plain) for (const f of searchFoods(index, plain, 1)) if (!found.some((x) => x.id === f.id)) found.push(f)
+        const choices = rankForLine(found, item).slice(0, CHOICES)
         return { item, choices, chosen: choices.length ? 0 : -1, count: String(item.count) }
       }),
     )

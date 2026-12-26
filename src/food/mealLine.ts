@@ -147,13 +147,82 @@ export function amountOf(item: LineItem, food: Food): Amount {
   return { grams: Math.round(100 * count), how: `${nice(count * 100)} g, a guess`, check: true }
 }
 
-/** Orders matches for a line item: a food with an amount named like the
- * unit or the food ("1 katori", "1 roti") first, then any food with an
- * amount, then the rest; search order breaks ties. Grams need no amount. */
+/** Words in a food name, without the part in brackets. */
+const nameWords = (name: string) => normalize(name.replace(/\([^)]*\)/g, ' ')).split(' ').filter((w) => w.length > 2 || /\d/.test(w))
+
+/** The main words of a name, before any comma: "Banana, raw" is a banana. */
+const mainWords = (name: string) => nameWords(name.split(',')[0])
+
+/** A combo of foods ("Dal chawal (plate)", "2 roti + dal", "Puri with aloo
+ * sabzi") when the person named only one of them. */
+function isCombo(f: Food, said: Set<string>): boolean {
+  const name = normalize(f.name)
+  if ((/\b(plate|thali|combo)\b/.test(name) || f.name.includes('+')) && !said.has('plate') && !said.has('thali')) return true
+  // "X with Y" is a combo when the person asked for Y, not X.
+  const [main] = name.split(' with ')
+  return name.includes(' with ') && !main.split(' ').some((w) => said.has(w))
+}
+
+/** The everyday cooked dish for plain words that also match raw or packaged
+ * foods: "rice" means a plate of steamed rice, not 100 g of dry rice. */
+const PLAIN_DISH: Record<string, string> = {
+  rice: 'steamed rice',
+  chawal: 'steamed rice',
+  'toor dal': 'dal tadka toor dal',
+  'arhar dal': 'dal tadka toor dal',
+  'chana dal': 'chana dal tadka',
+  egg: 'boiled egg',
+  eggs: 'boiled egg',
+  anda: 'boiled egg',
+  milk: 'glass of milk full cream',
+  doodh: 'glass of milk full cream',
+  chai: 'chai with milk and sugar',
+  paratha: 'plain paratha',
+  dosa: 'plain dosa',
+  coffee: 'coffee with milk and sugar',
+  maggi: 'maggi instant noodles 1 packet',
+}
+
+/** Extra words to search for a line item, so its plain dish is a choice. */
+export const plainDishFor = (item: LineItem): string | null => PLAIN_DISH[normalize(item.words)] ?? null
+
+/** Orders matches for a line item (spec T-299). Plain words pick the plain
+ * dish: "dal" is a bowl of dal, not a dal chawal plate. In order:
+ * 1. a food with an amount named like the unit ("1 katori"), when one is given;
+ * 2. the everyday dish for plain words ("rice" is steamed rice);
+ * 3. a name with every word they said ("chai" is a chai, not a rusk);
+ * 4. not a combo the person didn't ask for ("Puri with aloo sabzi");
+ * 5. not dry or flour, unless they said so;
+ * 6. fewest extra words before any comma ("Banana, raw" beats "Banana split");
+ * 7. a food with an amount, then a cooked food; then search order.
+ * Grams keep search order. */
 export function rankForLine(matches: Food[], item: LineItem): Food[] {
   if (item.unit && GRAM_UNITS[item.unit] !== undefined) return matches
-  const named = new Set([...(item.unit ? (UNITS[item.unit] ?? [item.unit]) : []), ...item.words.split(' ')])
-  const rank = (f: Food) =>
-    f.portions.some((p) => normalize(p.label).split(' ').some((w) => named.has(w) || named.has(w.replace(/s$/, '')))) ? 0 : f.portions.length ? 1 : 2
-  return matches.map((f, i) => ({ f, i, r: rank(f) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.f)
+  const units = new Set(item.unit ? (UNITS[item.unit] ?? [item.unit]) : [])
+  const said = new Set([...normalize(item.words).split(' '), ...units])
+  const plain = plainDishFor(item)
+  const unitHit = (f: Food) =>
+    !units.size || f.portions.some((p) => normalize(p.label).split(' ').some((w) => units.has(w) || units.has(w.replace(/s$/, ''))))
+  const has = (w: string) => said.has(w) || said.has(w.replace(/s$/, ''))
+  const asked = normalize(item.words).split(' ').filter((w) => w.length > 2)
+  const all = (f: Food) => { const n = new Set(nameWords(f.name).flatMap((w) => [w, w.replace(/s$/, '')])); return asked.every((w) => n.has(w)) }
+  const raw = (f: Food) => nameWords(f.name).some((w) => ['dry', 'uncooked', 'powder', 'flour'].includes(w) && !said.has(w))
+  const extra = (f: Food) => mainWords(f.name).filter((w) => !has(w)).length
+  const key = (f: Food) => {
+    const extras = extra(f)
+    return [
+      unitHit(f) ? 0 : 1,
+      plain && normalize(f.name) === plain ? 0 : 1,
+      all(f) ? 0 : 1,
+      extras && isCombo(f, said) ? 1 : 0,
+      raw(f) ? 1 : 0,
+      extras,
+      f.portions.length ? 0 : 1,
+      f.state === 'cooked' ? 0 : 1,
+    ]
+  }
+  return matches
+    .map((f, i) => ({ f, i, k: key(f) }))
+    .sort((a, b) => a.k.reduce((d, v, j) => d || v - b.k[j], 0) || a.i - b.i)
+    .map((x) => x.f)
 }

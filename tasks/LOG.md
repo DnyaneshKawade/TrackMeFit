@@ -3,6 +3,10 @@
 Newest first. One entry per finished piece of work: what changed, which tests cover it, and anything left open.
 
 
+## 2026-12-26: T-299 one-line meals pick the plain dish
+
+"2 roti, dal, aloo sabzi" now gives roti, moong dal and sukhi aloo sabzi: 524 calories, not 1,205. Plain words skip combo plates, raw and dry foods, and names with extra words. Common words like rice, egg, milk and chai map to their everyday dish. Checked on 35 everyday meals. Tests: mealLine.test.ts T-299 1-5.
+
 ## 2026-12-26: T-298 no more blank buttons in setup
 
 DK found a blank button on the plan step. The setup pill style hit every button in a choice row, including main buttons. Now it only styles pick buttons. A new browser test walks all setup steps and the 4 tabs, in day and night, and fails on any button with unreadable words.
